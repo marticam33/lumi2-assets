@@ -49,13 +49,13 @@ Najprv **E0** (karta), vyber najlepšiu a prikladaj ju ku všetkým ďalším. O
 | E2 | `ela-chodza-1.png` … `ela-chodza-8.png` | `Same girl as the reference, cheerful walking cycle with a little skip, frame X of 8 (write which foot is forward).` || ✅ |
 | E3 | `ela-skok-1.png` … `ela-skok-6.png` | `Same girl as the reference, jump, frame X of 6: 1 crouch, 2 take-off, 3 rising with arms up, 4 top, 5 falling, 6 landing.` || ✅ |
 | E4 | `ela-rebrik-1.png` … `ela-rebrik-6.png` | `Same girl as the reference, climbing a ladder, seen from behind, frame X of 6 (hands and feet alternating), no ladder drawn.` || ✅ |
-| E5 | `ela-plazenie-1.png` … `ela-plazenie-6.png` | `Same girl as the reference, crawling on hands and knees through a low tunnel, side view, frame X of 6.` | ⬜ |
+| E5 | `ela-plazenie-1.png` … `ela-plazenie-6.png` | `Same girl as the reference, crawling on hands and knees through a low tunnel, side view, frame X of 6.` || ✅ |
 | E6 | `ela-nesenie-1.png` … `ela-nesenie-8.png` | `Same girl as the reference, walking while carrying something in both hands in front of her chest (hands cupped, nothing drawn in them), frame X of 8.` || ✅ |
-| E7 | `ela-tahanie-1.png` … `ela-tahanie-3.png` | `Same girl as the reference, pulling a lever or a rope with both hands, leaning back, frame X of 3.` | ⬜ |
-| E8 | `ela-strach-1.png`, `ela-strach-2.png` | `Same girl as the reference, scared, hands over her mouth, knees together, frame X of 2.` | ⬜ |
+| E7 | `ela-tahanie-1.png` … `ela-tahanie-3.png` | `Same girl as the reference, pulling a lever or a rope with both hands, leaning back, frame X of 3.` || ✅ |
+| E8 | `ela-strach-1.png`, `ela-strach-2.png` | `Same girl as the reference, scared, hands over her mouth, knees together, frame X of 2.` || ✅ |
 | E9 | `ela-zasah-1.png` … `ela-zasah-3.png` | `Same girl as the reference, knocked back and falling on her bottom, cartoon stars, frame X of 3 (3 = sitting up, dizzy).` || ✅ |
 | E10 | `ela-otocka-1.png` … `ela-otocka-3.png` | `Same girl as the reference, turning around from facing right to facing left, frame X of 3.` || ✅ |
-| E11 | `ela-mava.png`, `ela-radost.png` | `Same girl as the reference, waving happily with one hand` / `Same girl as the reference, jumping for joy with both arms up, big smile.` | ⬜ |
+| E11 | `ela-mava.png`, `ela-radost.png` | `Same girl as the reference, waving happily with one hand` / `Same girl as the reference, jumping for joy with both arms up, big smile.` || ✅ |
 
 Ako duch za zrkadlom bude Ela svietiť namodro. To urobí hra sama, netreba osobitné obrázky.
 
@@ -307,19 +307,19 @@ Posledný dom. Hrá sa za Tora-chlapca a jeho sestru Elu (ducha) spolu, hráč m
 ### Postavy → priečinok `dom10/` (Tor-chlapec je už hotový v `tor-chlapec/`)
 | # | Súbor | Prompt (+ [KONIEC-POSTAVA]) | Stav |
 |---|---|---|---|
-| E1 | `ela-duch-karta.png` | `Character sheet of Ela, a 6-year-old girl as a glowing translucent pale-blue ghost, brown pigtails, a pink bow, a simple nightgown fading into wisps at the bottom, sweet and brave, not scary. Three views: side facing right, front, back.` | ⬜ |
-| E2 | `ela-duch-leti-1.png` … `ela-duch-leti-4.png` | `Same ghost girl Ela as the reference, floating forward, frame X of 4.` | ⬜ |
-| E3 | `ela-duch-nesie.png`, `ela-duch-mava.png` | `Same ghost girl Ela as the reference, carrying a small glowing object in both hands / waving goodbye with a sad smile.` | ⬜ |
+| E1 | `ela-duch-karta.png` | `Character sheet of Ela, a 6-year-old girl as a glowing translucent pale-blue ghost, brown pigtails, a pink bow, a simple nightgown fading into wisps at the bottom, sweet and brave, not scary. Three views: side facing right, front, back.` || ✅ |
+| E2 | `ela-duch-leti-1.png` … `ela-duch-leti-4.png` | `Same ghost girl Ela as the reference, floating forward, frame X of 4.` || ✅ |
+| E3 | `ela-duch-nesie.png`, `ela-duch-mava.png` | `Same ghost girl Ela as the reference, carrying a small glowing object in both hands / waving goodbye with a sad smile.` || ✅ |
 | E4 | `mesiac.png` | `The Moon as a character: a huge pale full moon with a calm, cold, mysterious face, looking down, a little sad, not evil.` + [KONIEC-PREDMET] || ✅ |
 
 ### Pozadia a predmety → priečinok `dom10/`
 | # | Súbor | Prompt | Stav |
 |---|---|---|---|
-| W1 | `dom10-veza.png` | `A tall slender silver tower reaching to a giant full moon, a garden of glowing white moon flowers at its base, starry night sky.` + [KONIEC-POZADIE] | ⬜ |
-| W2 | `dom10-vrchol.png` | `The top room of the moon tower, a huge round window filled with the full moon, a stone altar in the middle, silver light.` + [KONIEC-POZADIE] | ⬜ |
-| W3 | `carovne-hodiny.png`, `stojan.png`, `banka.png`, `mesacny-piesok.png` | `A magic hourglass with a golden stand and glowing silver moon sand` / `Its empty golden stand` / `Its empty glass bulb` / `A small heap of glowing silver moon sand` + [KONIEC-PREDMET] | ⬜ |
-| W4 | `mesacny-krystal.png`, `mreza.png`, `urna.png` | `A glowing pale-blue moon crystal` / `An ornate silver gate grille` / `A silver urn on a chain` + [KONIEC-PREDMET] | ⬜ |
-| W5 | `spomienka-pravda.png` | `Bittersweet final memory scene, soft painterly 3D cartoon style, the first warm light of dawn with a dreamy vignette: a glowing ghost girl with pigtails and a pink bow floating home towards a little house, waving; on a hill a small pile of bones with a dark-blue bow tie lies in the sunrise. Gentle, hopeful, not scary. Wide 16:9, no text.` | ⬜ |
+| W1 | `dom10-veza.png` | `A tall slender silver tower reaching to a giant full moon, a garden of glowing white moon flowers at its base, starry night sky.` + [KONIEC-POZADIE] || ✅ |
+| W2 | `dom10-vrchol.png` | `The top room of the moon tower, a huge round window filled with the full moon, a stone altar in the middle, silver light.` + [KONIEC-POZADIE] || ✅ |
+| W3 | `carovne-hodiny.png`, `stojan.png`, `banka.png`, `mesacny-piesok.png` | `A magic hourglass with a golden stand and glowing silver moon sand` / `Its empty golden stand` / `Its empty glass bulb` / `A small heap of glowing silver moon sand` + [KONIEC-PREDMET] || ✅ |
+| W4 | `mesacny-krystal.png`, `mreza.png`, `urna.png` | `A glowing pale-blue moon crystal` / `An ornate silver gate grille` / `A silver urn on a chain` + [KONIEC-PREDMET] || ✅ |
+| W5 | `spomienka-pravda.png` | `Bittersweet final memory scene, soft painterly 3D cartoon style, the first warm light of dawn with a dreamy vignette: a glowing ghost girl with pigtails and a pink bow floating home towards a little house, waving; on a hill a small pile of bones with a dark-blue bow tie lies in the sunrise. Gentle, hopeful, not scary. Wide 16:9, no text.` || ✅ |
 
 ---
 
