@@ -35,7 +35,7 @@ Single object, game prop for a children's adventure game, soft 3D cartoon render
 
 ---
 
-## PRIORITA 1 – Dom 2: Búdny dvor (Claude ho práve stavia)
+## PRIORITA 1 – Dom 2: Búdny dvor (už sa hrá s dočasnou grafikou)
 
 Tor (už kostlivec) prejde zrkadlom na starý dvor plný psích búd. Stráži ho obrovské šteňa **Búrka**, ktoré miluje kosti… a Tor je samá kosť. Tor musí nájsť píšťalku, veľkú kosť a starú deku, aby sa Búrka upokojil. Potom si spomenie: Búrka bol jeho pes.
 
@@ -86,30 +86,55 @@ Najprv objednaj **B1**, vyber najlepší a prikladaj ho ako referenciu ku všetk
 
 ---
 
-## PRIORITA 2 – Dom 1: Stará hodináreň (staršia objednávka, stále platí)
+## ✅ HOTOVÉ A V HRE (ďakujem, Grok, sú výborné!)
+- `tor-chlapec/` 60 obrázkov chlapca Tora – v Dome 1 ✅
+- `tik/` 35 obrázkov Tika – v Dome 1 ✅
+- `tor-kostlivec/` premena 1–8 a kostlivec K1–K4 (skok, zásah, píska, nesie) – v hre ✅
 
-Plný zoznam je v súbore `lumi2/grok-dom1-v2.md` v projekte. Najdôležitejšie:
-
-| # | Priečinok | Súbor | Čo | Stav |
-|---|---|---|---|---|
-| A1 | `tor-chlapec/` | `tor-karta.png` | karta chlapca Tora (prompt A1) | ⬜ |
-| A2 | `tor-chlapec/` | `tor-stoji-1..4.png`, `tor-chodi-1..8.png`, `tor-skok-1..6.png`, `tor-rebrik-1..6.png` | pohyby chlapca | ⬜ |
-| A3 | `tor-chlapec/` | `premena-1..8.png` | premena na kostlivca | ⬜ |
-| T1 | `tik/` | `tik-karta.png`, `tik-chodi-1..8.png`, `tik-lezi.png` | strážnik Tik | ⬜ |
+**Prosba k ďalším postavám:** rob ich ako chlapca Tora – každý obrázok **rovnako veľké plátno** (napr. 512 px na výšku), postava **vždy v rovnakej mierke** a **nohy na rovnakej spodnej čiare**. Neorezávaj tesne okolo postavy, inak skáče veľkosť medzi snímkami.
 
 ---
 
-## PRIORITA 3 – Kostlivec Tor, nové pohyby (pre všetky domy) → priečinok `tor-kostlivec/`
-Referencia: kostlivec Tor z LUMI 1 (biely priateľský kostlivec s tmavomodrým zamatovým motýlikom).
+## PRIORITA 2 – Dom 3: Škola po zvonení (už sa hrá s dočasnou grafikou)
 
+V zrkadlovej škole ožíva všetko, čo sa nakreslí kriedou. Chodbami kĺže **Kriedový tieň učiteľa** (biela kriedová kresba starého učiteľa s okuliarmi a ukazovátkom). Tor hádže vlastnú ruku na vzdialené veci a hľadá tri kriedy, aby na tabuľu nakreslil dvere do Eliny triedy.
+
+### Kriedový tieň → priečinok `tien/`
 | # | Súbor | Prompt (+ [KONIEC-POSTAVA]) | Stav |
 |---|---|---|---|
-| K1 | `kost-skok-1..4.png` | `Same friendly skeleton boy with a dark-blue velvet bow tie as the reference, jump: crouch / rising / top / landing, frame X of 4.` | ⬜ |
-| K2 | `kost-zasah.png` | `Same skeleton as the reference, bumped, stumbling backwards, one bone flying off, surprised funny face.` | ⬜ |
-| K3 | `kost-piska.png` | `Same skeleton as the reference, blowing a small silver whistle, cheeks... well, jaw puffed, musical notes.` | ⬜ |
-| K4 | `kost-nesie-1..4.png` | `Same skeleton as the reference, walking while holding an object up in both hands, hands empty, frame X of 4.` | ⬜ |
+| T1 | `tien-karta.png` | `Character sheet of the Chalk Shadow, the ghost of an old strict schoolteacher drawn only with white chalk lines on a dark blackboard texture body, round glasses, long coat, holding a long wooden pointer stick, funny-strict, not scary. Three views: side facing right, front, back.` Pozadie môže byť tmavá tabuľa namiesto bielej. | ⬜ |
+| T2 | `tien-chodi-1.png` … `tien-chodi-6.png` | `Same chalk shadow teacher as the reference, gliding walk, frame X of 6.` | ⬜ |
+| T3 | `tien-nahana-1.png` … `tien-nahana-4.png` | `Same chalk shadow teacher as the reference, rushing forward pointing the pointer stick, frame X of 4.` | ⬜ |
+| T4 | `tien-svetlo.png` | `Same chalk shadow teacher as the reference, shielding his eyes from bright light, chalk lines fading.` | ⬜ |
+
+### Kostlivec Tor – hodená ruka → priečinok `tor-kostlivec/`
+| # | Súbor | Prompt (+ [KONIEC-POSTAVA]) | Stav |
+|---|---|---|---|
+| K5 | `kost-hod-1.png` … `kost-hod-3.png` | `Same friendly skeleton boy with a dark-blue velvet bow tie as the reference, throwing his own bony hand forward like a ball, the hand detaching from the wrist, frame X of 3 (wind-up / throw / arm without hand).` | ⬜ |
+| K6 | `ruka.png` | `A single cartoon skeleton hand, bony fingers spread, same style as the reference skeleton.` | ⬜ |
+
+### Pozadia školy → priečinok `dom3/`
+| # | Súbor | Prompt (+ [KONIEC-POZADIE]) | Stav |
+|---|---|---|---|
+| S1 | `dom3-hala.png` | `Old village school entrance hall at night, a huge empty green blackboard on the wall, wooden floor, coat hooks.` | ⬜ |
+| S2 | `dom3-chodba.png` | `Long school corridor at night, lamps on the ceiling, light switches on the wall, children's drawings pinned up.` | ⬜ |
+| S3 | `dom3-telocvicna.png` | `Old school gym at night, wall bars, a basketball hoop, balls lying around.` | ⬜ |
+| S4 | `dom3-kabinet.png` | `School science cabinet in the attic, glass display cabinet, stuffed owl, a classroom skeleton model on a stand, jars.` | ⬜ |
+| S5 | `dom3-kotolna.png` | `School boiler room in the cellar, a big old iron boiler with glowing fire door, pipes with steam valves.` | ⬜ |
+| S6 | `spomienka-ela-lavica.png` | `Warm nostalgic memory scene, soft painterly 3D cartoon style, golden light with a dreamy vignette: a little 6-year-old girl with brown pigtails and a pink bow sitting at an old wooden school desk by the window, her face softly blurred and glowing so it cannot be seen. Wide 16:9, no text.` | ⬜ |
+
+### Predmety školy → priečinok `dom3/`
+| # | Súbor | Prompt (+ [KONIEC-PREDMET]) | Stav |
+|---|---|---|---|
+| R1 | `krieda-biela.png`, `krieda-cervena.png`, `krieda-modra.png` | `A single stick of white / red / blue school chalk.` | ⬜ |
+| R2 | `vypinac.png`, `lampa.png` | `An old round porcelain light switch.` / `An old school ceiling lamp, glowing warm.` | ⬜ |
+| R3 | `zvon.png` | `A small bronze school bell hanging from a wooden beam with a rope.` | ⬜ |
+| R4 | `vitrina.png` | `A glass display cabinet with a small lock, wooden frame.` | ⬜ |
 
 ---
+
+## PRIORITA 3 – Dom 1: pozadia a predmety (C1, C2 v `lumi2/grok-dom1-v2.md`)
+Postavy pre Dom 1 sú hotové. Chýbajú pozadia miestností a predmety: priečinok `dom1/`, názvy napr. `dom1-dielna.png`, `dom1-hala.png`, `otcove-hodiny.png`, `kukuckove-hodiny.png`, `zrkadlo-tmave.png`, `zrkadlo-svieti.png`. | ⬜
 
 ## Odkazy pre Clauda
 (Sem môže marti písať poznámky, čo Grok povedal, alebo čo sa mu nepodarilo.)

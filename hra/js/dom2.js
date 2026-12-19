@@ -6,7 +6,7 @@
 const FY=[1200,960,720,480];
 const YARD=[1480,2400],BUDA=1900,BOWL=2080,WELL=1150,CHEST=700,GATE=3080,RAKE=520,HLAD=2500,MIRROR=120;
 const H={
-  n:2,name:'Búdny dvor',next:0,W:3200,FY,
+  n:2,name:'Búdny dvor',next:3,W:3200,FY,
   SEGS:[[[950,1800],[2300,2900]],[[60,3140]],[[80,880],[2450,2800]],[[2050,2800]]],
   ROOMS:[[0,950,1800,'Krtie chodby'],[0,2300,2900,'Starý pelech'],
     [1,60,900,'Stodola'],[1,900,1480,'Záhrada so studňou'],[1,1480,2400,'Psí dvor'],[1,2400,2850,'Pri holubníku'],[1,2850,3140,'Brána'],
@@ -67,12 +67,12 @@ H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry,bk=h.burka;
   if(p.f===1&&Math.abs(p.x-GATE)<70&&!h.gate)return{label:'↓ brána',act:()=>E.say(h.friend?'Brána sa otvára…':'Brána je zamknutá na veľkú visiacu zámku. Kľúč visí… na Búrkovom obojku!',3.4)};
   if(p.f===1&&Math.abs(p.x-MIRROR)<60)return{label:'↓ zrkadlo',act:()=>E.say('Zrkadlo, ktorým som prišiel. Späť sa nevrátim, kým nenájdem Elu.',3)};
   return null};
-function whistle(E){const bk=E.S.h.burka;E.sfx.whistle();if(bk.carry){dropBone(E,bk)}bk.state='sit';bk.st=0;bk.face=Math.sign(E.S.p.x-bk.x)||1;
+function whistle(E){const bk=E.S.h.burka;E.sfx.whistle();E.S.p.pose={k:'kost-piska',t:.9};if(bk.carry){dropBone(E,bk)}bk.state='sit';bk.st=0;bk.face=Math.sign(E.S.p.x-bk.x)||1;
   E.npcSay('Haf?',bk.x,1,1.4,'#f0e6d2');if(!E.S.seen.sit1){E.S.seen.sit1=1;E.say('Sadni, Búrka! …On ma počúva!',2.6)}}
 function check(E){const h=E.S.h;if(h.whistle&&h.bowl&&h.blanket&&!h.friend)setTimeout(()=>finale(E),1800)}
 function finale(E){const S=E.S,h=S.h,bk=h.burka,p=S.p;h.friend=true;S.cut=1;E.hint('x','',0.01);
   const T=(ms,f)=>setTimeout(f,ms);
-  E.sfx.whistle();bk.state='come';bk.st=0;E.say('Búrka! Poď sem, chlapče!',2.6);
+  E.sfx.whistle();p.pose={k:'kost-piska',t:1.2};bk.state='come';bk.st=0;E.say('Búrka! Poď sem, chlapče!',2.6);
   T(2600,()=>{bk.state='sit';bk.st=0;bk.face=Math.sign(p.x-bk.x)||1;E.sfx.bark();E.npcSay('HAF!',bk.x,1,1.6,'#f0e6d2')});
   T(4200,()=>{E.say('Na obojku má mosadznú známku… je na nej napísané BÚRKA. Tú známku som vyrezal ja!',4)});
   T(8400,()=>{E.sfx.memory();E.say('Búrka bol môj pes! Ja si spomínam!',3.2)});

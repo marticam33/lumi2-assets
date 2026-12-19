@@ -120,7 +120,7 @@ function update(dt){
   const p=S.p;
   if(S.cut){for(const k in pressed)pressed[k]=false;p.mt+=dt;p.anim+=dt;if(p.mode==='assemble'&&p.mt>=.7){p.mode='stand';p.mt=0}
     if(p.air){p.vy+=1700*dt;p.y+=p.vy*dt;if(p.y>=FY[p.f]){p.y=FY[p.f];p.air=false}}H.update&&H.update(E,dt);cams(dt);return}
-  p.mt+=dt;p.anim+=dt;if(p.cool>0)p.cool-=dt;if(p.inv>0)p.inv-=dt;
+  p.mt+=dt;p.anim+=dt;if(p.cool>0)p.cool-=dt;if(p.inv>0)p.inv-=dt;if(p.pose)p.pose.t-=dt;
   if(p.mode==='collapse'){if(p.mt>=.7){p.mode='pile';p.mt=0}}
   else if(p.mode==='dead'){if(p.mt>1.5&&!p.rs){p.rs=1;setTimeout(()=>{respawn();p.rs=0},300)}}
   else if(p.mode==='pile'){p.pile+=dt;if((p.mt>.5&&(tap('D')||tap('U')||tap('J')||keys.L||keys.R))||p.pile>6)assemble()}
@@ -154,12 +154,16 @@ function move(dt){
   if((tap('J')||(tap('U')&&!nearLad))&&!p.air){p.vy=-640;p.air=true;sfx.jump()}
   if(dir){const f=dir>0?'R':'L';if(f!==p.face){p.turn={from:p.face,t:0};p.face=f}}
   if(p.knock){p.x+=p.knock*dt;p.knock*=.9;if(Math.abs(p.knock)<20)p.knock=0}
-  const sg=segOf(p.f,p.x);p.x=clamp(p.x+dir*215*dt,sg[0],sg[1]);
+  const sg=segOf(p.f,p.x);let nx=clamp(p.x+dir*215*dt,sg[0],sg[1]);
+  // zatvorené dvere (H.blocks): nedajú sa prejsť, kým nie sú otvorené
+  for(const bl of H.blocks||[]){if(bl.f!==p.f||(bl.open&&bl.open(E)))continue;if(p.x<=bl.x&&nx>bl.x-18){nx=bl.x-18;bump(bl)}else if(p.x>=bl.x&&nx<bl.x+18){nx=bl.x+18;bump(bl)}}
+  p.x=nx;
   if(p.air){p.vy+=1700*dt;p.y+=p.vy*dt;if(p.y>=FY[p.f]){p.y=FY[p.f];p.air=false;p.vy=0;sfx.land()}}
   p.mode=p.air?'jump':dir?'walk':'stand';
   if(p.mode==='walk'){p.stepT=(p.stepT||0)+dt;if(p.stepT>.33){p.stepT=0;sfx.step()}}
   if(p.turn&&(p.turn.t+=dt)>.2)p.turn=null;
 }
+function bump(bl){if(!S.seen['bl'+bl.x+bl.f]||S.bumpT<S.time-4){S.seen['bl'+bl.x+bl.f]=1;S.bumpT=S.time;if(bl.msg)say(typeof bl.msg==='function'?bl.msg(E):bl.msg,2.8)}}
 function finish(){S.scene='memory';S.mem=0;sfx.memory()}
 
 // ================= kreslenie =================
@@ -177,7 +181,11 @@ function drawTor(){const p=S.p;
   else if(p.mode==='pile'){drawPile(p);g.strokeStyle='rgba(240,220,170,.7)';g.lineWidth=4;g.beginPath();g.arc(p.x,p.y-120,12,-Math.PI/2,-Math.PI/2+TAU*(1-p.pile/6));g.stroke()}
   else if(p.mode==='climb')sp('climb-'+(Math.floor(p.anim*8)%6),p.x,p.y+4);
   else if(p.turn){const seq=p.turn.from==='R'?[2,1,0]:[0,1,2];sp('b:turn-'+seq[Math.min(2,Math.floor(p.turn.t/.2*3))],p.x,p.y)}
+  else if(p.inv>1.1&&p.knock&&sprReady('kost'))sprDraw(g,'kost','kost-zasah',p.x,p.y+3,p.face==='R')
+  else if(p.pose&&p.pose.t>0&&sprReady('kost'))sprDraw(g,'kost',p.pose.k,p.x,p.y+3,p.face==='L')
+  else if(p.mode==='walk'&&p.carry&&sprReady('kost'))sprDraw(g,'kost','kost-nesie-'+(1+Math.floor(p.anim*8)%4),p.x,p.y+3,p.face==='L')
   else if(p.mode==='walk')sp('b:walk-'+p.face+'-'+(Math.floor(p.anim*12)%8),p.x,p.y);
+  else if(p.mode==='jump'&&sprReady('kost'))sprDraw(g,'kost','kost-skok-'+(p.vy<-350?2:p.vy<-60?3:p.vy<250?4:1),p.x,p.y+3,p.face==='L')
   else if(p.mode==='jump'){g.translate(p.x,p.y);g.scale(1,p.vy<0?1.05:.97);sp('b:idle-'+p.face+'-0',0,0)}
   else sp('b:idle-'+p.face+'-'+(Math.floor(p.anim*4)%4),p.x,p.y);
   g.restore();
