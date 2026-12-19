@@ -70,6 +70,16 @@ for k,im in tk.items():
     ay=y1 if base!='tik-kluc' else (y0+y1)/2
     fr.append((k,im2,ax,ay))
 SPR['tik']=build('tik',fr,0.5)
+# Búrka (Dom 2): Grokove obrázky majú rovnakú mierku psa, jedna mierka pre všetky
+bk={os.path.basename(f)[:-4]:cutout(f) for f in sorted(glob.glob(SRC+'/burka/burka-*.png')) if 'karta' not in f}
+if bk:
+    hb=np.median([bbox(bk[k])[3]-bbox(bk[k])[1] for k in bk if k.startswith('burka-chodi')])
+    sc=330/hb  # stojace šteňa 330 px v atlase = 165 vo svete
+    fr=[]
+    for k,im in bk.items():
+        im2=im.resize((round(im.width*sc),round(im.height*sc)),Image.LANCZOS);x0,y0,x1,y1=bbox(im2)
+        fr.append((k,im2,(x0+x1)/2,y1))
+    SPR['burka']=build('burka',fr,0.5)
 with open(OUT+'/js/sprites.js','w') as f:
     f.write('// Sprity od Groka (vygenerované nástrojom mkatlas.py): [x,y,šírka,výška,posun x,posun y] v px atlasu, s = svet na px\nconst SPR='+json.dumps(SPR,separators=(',',':'))+';\nfor(const s in SPR)if(typeof sprReady==="function")sprReady(s);\n')
 for k,v in SPR.items():

@@ -6,7 +6,7 @@
 const FY=[1200,960,720,480];
 const ORGAN=1330,STAND=850,HOLE=520,SWITCH=1150,GATE=2900,WHEEL={x:2350,cy:720,r:240},SLIDE=2680,MIRROR=120;
 const H={
-  n:4,name:'Kolotoč',next:0,W:3200,FY,
+  n:4,name:'Kolotoč',next:5,W:3200,FY,
   SEGS:[[[300,1200],[1800,3000]],[[60,3140]],[[1250,1950]],[[2100,2700]]],
   ROOMS:[[0,300,1200,'Rúry pod pódiom'],[0,1800,3000,'Strašidelný vláčik'],[1,60,600,'Vchod na púť'],[1,600,1100,'Strelnica'],[1,1100,2100,'Kolotoč'],
     [1,2100,2600,'Ruské kolo'],[1,2600,3140,'Pri vláčiku'],[2,1250,1950,'Strecha kolotoča'],[3,2100,2700,'Vrchol ruského kola']],

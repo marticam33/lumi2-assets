@@ -44,14 +44,14 @@ Najprv objednaj **B1**, vyber najlepší a prikladaj ho ako referenciu ku všetk
 
 | # | Súbor | Prompt (+ [KONIEC-POSTAVA]) | Stav |
 |---|---|---|---|
-| B1 | `burka-karta.png` | `Character sheet of Burka, a giant fluffy puppy, as big as a small horse, clumsy and playful, not scary. Grey-and-white shaggy fur, one floppy ear and one standing ear, huge paws, big wet black nose, kind brown eyes, a worn red leather collar with a round brass name tag. Three views side by side: side facing right, front, back.` | ⬜ |
-| B2 | `burka-chodi-1.png` … `burka-chodi-6.png` | `Same giant puppy as the reference, trotting cycle, frame X of 6 (write which paws are forward).` | ⬜ |
-| B3 | `burka-bezi-1.png` … `burka-bezi-6.png` | `Same giant puppy as the reference, excited gallop with tongue out and ears flying, frame X of 6.` | ⬜ |
-| B4 | `burka-ovoniava.png` | `Same giant puppy as the reference, nose to the ground, sniffing curiously, tail up.` | ⬜ |
-| B5 | `burka-sedi.png` | `Same giant puppy as the reference, sitting obediently, ears up, listening, head tilted.` | ⬜ |
-| B6 | `burka-spi-1.png`, `burka-spi-2.png` | `Same giant puppy as the reference, curled up asleep on an old patchwork blanket, frame X of 2 (breathing in / out).` | ⬜ |
-| B7 | `burka-kost.png` | `Same giant puppy as the reference, lying down happily chewing a huge cartoon bone between its front paws.` | ⬜ |
-| B8 | `burka-skok.png` | `Same giant puppy as the reference, playful pounce, front paws up in the air, mouth open in a happy bark.` | ⬜ |
+| B1 | `burka-karta.png` | `Character sheet of Burka, a giant fluffy puppy, as big as a small horse, clumsy and playful, not scary. Grey-and-white shaggy fur, one floppy ear and one standing ear, huge paws, big wet black nose, kind brown eyes, a worn red leather collar with a round brass name tag. Three views side by side: side facing right, front, back.` | ✅ |
+| B2 | `burka-chodi-1.png` … `burka-chodi-6.png` | `Same giant puppy as the reference, trotting cycle, frame X of 6 (write which paws are forward).` | ✅ |
+| B3 | `burka-bezi-1.png` … `burka-bezi-6.png` | `Same giant puppy as the reference, excited gallop with tongue out and ears flying, frame X of 6.` | ✅ |
+| B4 | `burka-ovoniava.png` | `Same giant puppy as the reference, nose to the ground, sniffing curiously, tail up.` | ✅ |
+| B5 | `burka-sedi.png` | `Same giant puppy as the reference, sitting obediently, ears up, listening, head tilted.` | ✅ |
+| B6 | `burka-spi-1.png`, `burka-spi-2.png` | `Same giant puppy as the reference, curled up asleep on an old patchwork blanket, frame X of 2 (breathing in / out).` | ✅ |
+| B7 | `burka-kost.png` | `Same giant puppy as the reference, lying down happily chewing a huge cartoon bone between its front paws.` | ✅ |
+| B8 | `burka-skok.png` | `Same giant puppy as the reference, playful pounce, front paws up in the air, mouth open in a happy bark.` | ✅ |
 
 ### Pozadia dvora → priečinok `dom2/`
 | # | Súbor | Prompt (+ [KONIEC-POZADIE]) | Stav |
@@ -159,6 +159,30 @@ Nočná púť. Flašinet stíchol a drevené kolotočové koníky zoskočili a c
 | F6 | `strelnica.png`, `kacicka.png` | `A funfair duck shooting gallery stall.` / `A yellow tin duck target.` + [KONIEC-PREDMET] | ⬜ |
 | F7 | `strasidlo.png` | `A funny paper ghost on a spring, popping up from a ghost train, cute.` + [KONIEC-PREDMET] | ⬜ |
 | F8 | `spomienka-smiech.png` | `Warm nostalgic memory scene, soft painterly 3D cartoon style, golden light with a dreamy vignette: a little girl with brown pigtails and a pink bow laughing happily on a white carousel horse, her older brother (9-year-old boy, messy chestnut hair, white shirt, suspenders, dark-blue bow tie) standing beside, holding her hand, carousel lights blurred. Wide 16:9, no text.` (referencia: karta chlapca Tora) | ⬜ |
+
+---
+
+## PRIORITA 2c – Dom 5: Krajčírsky dom (už sa hrá s dočasnou grafikou)
+
+Starý krajčírsky dom plný látok a šijacích strojov. Na povale pradie mladá **Pradiarka** a nevie prestať, jej ihly lietajú po dome. Ožila aj krajčírska figurína. Tor lezie po nitiach z cievok a nosí Pradiarke tri klbká. Na konci mu dá strih na motýlik a Tor si spomenie: motýlik mu ušila mama.
+
+### Pradiarka a figurína → priečinok `dom5/` (rovnaké plátno, nohy na spodnej čiare)
+| # | Súbor | Prompt (+ [KONIEC-POSTAVA]) | Stav |
+|---|---|---|---|
+| P1 | `pradiarka-karta.png` | `Character sheet of the Young Spinner, a kind but tired young woman of about 20, long golden braid, purple dress with a patched apron, a thimble on her finger, gentle and a little sad, not scary. Three views: side facing right, front, back.` | ⬜ |
+| P2 | `pradiarka-pradie-1.png`, `pradiarka-pradie-2.png` | `Same young spinner as the reference, sitting at a wooden spinning wheel and spinning thread, frame X of 2.` | ⬜ |
+| P3 | `pradiarka-usmev.png` | `Same young spinner as the reference, standing, relieved and smiling, holding out a paper sewing pattern of a bow tie.` | ⬜ |
+| P4 | `figurina-1.png` … `figurina-4.png` | `A living tailor's dress form (mannequin on a wooden stand) with pins stuck in it and a red tape measure, hopping on its one leg, funny and clumsy, not scary, frame X of 4.` | ⬜ |
+
+### Pozadia a predmety → priečinok `dom5/`
+| # | Súbor | Prompt | Stav |
+|---|---|---|---|
+| T1 | `dom5-dielna.png` | `Inside an old tailor's workshop at night, rolls of colourful fabric on shelves, a big cutting table, scissors and patterns on the walls, warm lamp light.` + [KONIEC-POZADIE] | ⬜ |
+| T2 | `dom5-povala.png` | `An attic spinning room under wooden roof beams, a spinning wheel by a round window, baskets of yarn balls, moonlight.` + [KONIEC-POZADIE] | ⬜ |
+| T3 | `sijaci-stroj.png` | `An old black cast-iron sewing machine with golden ornaments on a treadle table.` + [KONIEC-PREDMET] | ⬜ |
+| T4 | `kolovrat.png` | `An old wooden spinning wheel, side view.` + [KONIEC-PREDMET] | ⬜ |
+| T5 | `cievka.png`, `ihla.png`, `klbko-cervene.png`, `klbko-zlate.png`, `klbko-modre.png` | `A big wooden thread spool with red thread` / `A large silver sewing needle with a pink thread` / `A ball of red / golden / blue yarn` + [KONIEC-PREDMET] | ⬜ |
+| T6 | `spomienka-mama.png` | `Warm nostalgic memory scene, soft painterly 3D cartoon style, golden light with a dreamy vignette: a mother with a kind face sewing a small dark-blue velvet bow tie by a window, her 9-year-old son (messy chestnut hair, white shirt, suspenders) watching happily beside her. Wide 16:9, no text.` (referencia: karta chlapca Tora) | ⬜ |
 
 ---
 

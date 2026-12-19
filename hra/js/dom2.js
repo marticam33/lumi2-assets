@@ -217,6 +217,15 @@ function burkaDraw(E,bk){const g=E.g,TAU=E.TAU,x=bk.x,y=E.FY[1],st=bk.state;
   const sw=moving?Math.sin(bk.ph):0,bob=moving?-Math.abs(Math.sin(bk.ph))*5:0;
   g.save();g.translate(x,y);if(bk.face<0)g.scale(-1,1);
   if(E.pic('burka',0,0,170)){g.restore();return}
+  {let k;const fast=['run','fetch','carry'].includes(st);
+    if(st==='nap')k='burka-spi-'+(1+Math.floor(E.S.time*.8)%2);else if(st==='eat')k='burka-kost';else if(st==='sit'||st==='friend')k='burka-sedi';
+    else if(st==='sniff')k='burka-ovoniava';else if(st==='run'&&bk.st<.35)k='burka-skok';
+    else if(moving)k=(fast?'burka-bezi-':'burka-chodi-')+(1+Math.floor(bk.ph/(2*Math.PI)*6)%6);else k='burka-chodi-1';
+    if(sprDraw(g,'burka',k,0,0)){if(bk.carry)E.drawBone(fast?92:86,fast?-88:-96,.9,false);g.restore();
+      if(st==='nap'){g.fillStyle='#e9dcc0';g.font='600 22px Fredoka';g.textAlign='center';const q=(E.S.time*.7)%1;g.globalAlpha=1-q;g.fillText('z',x+(bk.face>0?60:-60)+q*20,y-90-q*40);g.fillText('Z',x+(bk.face>0?80:-80)+q*30,y-120-q*50);g.globalAlpha=1}
+      if(st==='eat'){g.fillStyle='#e9dcc0';g.font='600 18px Fredoka';g.textAlign='center';g.fillText('mňam mňam',x,y-130)}
+      if(st==='sit'){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('♪',x+(bk.face>0?40:-40),y-220-Math.sin(E.S.time*5)*4)}
+      return}}
   const fur='#c8c8cc',fur2='#a8a8b0',white='#f2f0ea';
   if(st==='nap'){ // leží stočený
     g.fillStyle=fur2;g.beginPath();g.ellipse(0,-34,95,36,0,0,TAU);g.fill();g.fillStyle=fur;g.beginPath();g.ellipse(-10,-40,85,30,0,0,TAU);g.fill();
