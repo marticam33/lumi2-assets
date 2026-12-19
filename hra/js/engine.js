@@ -15,6 +15,8 @@ let AC=null,muted=false;const BUF={};
 // zvuky a hudba od ElevenLabs (snd/), syntetické pípance zostávajú ako záloha
 const SFILES=['rattle','bonk','lever','secret','memory','bark','pick','shard','win','fail','bell','train','cuckoo','gong','chalk','ghost','mirror','jack','applause','squeak','sewing','ice','sand','door','organ'];
 const MUS=new Audio('snd/hudba-dom'+H.n+'.mp3');MUS.loop=true;MUS.volume=.3;MUS.preload='auto';
+// hlas Tora v spomienke (ElevenLabs), len pre domy, ktoré ho majú
+const VOICE=(H.voice||[3,4,5,6,7,9].includes(H.n))?new Audio(H.voice||'snd/hlas-dom'+H.n+'.mp3'):null;if(VOICE){VOICE.preload='auto';VOICE.volume=.95}
 function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
   for(const n of ['tick1','tick2','gear',...(H.sounds||[])])fetch('img/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[n]=d).catch(()=>{});
   for(const n of SFILES)fetch('snd/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[n]=d).catch(()=>{});
@@ -128,7 +130,7 @@ function nearThing(){
 
 // ================= update =================
 function update(dt){
-  S.time+=dt;S.t+=dt;if(tap('M')){muted=!muted;MUS.muted=muted}
+  S.time+=dt;S.t+=dt;if(tap('M')){muted=!muted;MUS.muted=muted;if(VOICE)VOICE.muted=muted}
   if(S.bubble&&(S.bubble.t-=dt)<=0)S.bubble=null;if(S.hintT>0&&(S.hintT-=dt)<=0)S.hint=null;if(S.npc&&(S.npc.t-=dt)<=0)S.npc=null;
   if(S.fade>0)S.fade-=dt;if(S.roomT>0)S.roomT-=dt;if(S.shake>0)S.shake-=dt;
   if(S.scene==='title'){if(tap('X')){LUMI2HUB.go(0);return}if(anyTap()){S.scene='intro';S.intro=0}return}
@@ -187,7 +189,7 @@ function move(dt){
   if(p.turn&&(p.turn.t+=dt)>.2)p.turn=null;
 }
 function bump(bl){if(!S.seen['bl'+bl.x+bl.f]||S.bumpT<S.time-4){S.seen['bl'+bl.x+bl.f]=1;S.bumpT=S.time;if(bl.msg)say(typeof bl.msg==='function'?bl.msg(E):bl.msg,2.8)}}
-function finish(){S.scene='memory';S.mem=0;sfx.memory()}
+function finish(){S.scene='memory';S.mem=0;sfx.memory();if(VOICE)setTimeout(()=>{if(muted)return;MUS.volume=.1;VOICE.onended=()=>{MUS.volume=.3};VOICE.play().catch(()=>{})},1000)}
 
 // ================= kreslenie =================
 let BG=null;
