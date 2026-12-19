@@ -56,34 +56,31 @@ Najprv objednaj **B1**, vyber najlepší a prikladaj ho ako referenciu ku všetk
 ### Pozadia dvora → priečinok `dom2/`
 | # | Súbor | Prompt (+ [KONIEC-POZADIE]) | Stav |
 |---|---|---|---|
-| D1 | `dom2-dvor.png` | `Big old farmyard behind a crooked wooden house, many dog kennels of different sizes, a stone well with a wooden crank, a wooden fence, a full moon, a big barn on one side.` | ⬜ |
-| D2 | `dom2-stodola.png` | `Inside of an old wooden barn, hay bales, a hayloft with a ladder, hanging lanterns, old tools on the wall.` | ⬜ |
-| D3 | `dom2-podzemie.png` | `Underground mole tunnels and a dry well bottom, roots hanging from the ceiling, glowing mushrooms, old bones and lost toys in the dirt.` | ⬜ |
-| D4 | `dom2-holubnik.png` | `Top of an old wooden dovecote tower and the roofs around it at night, crows sitting on the ridge, stars, a big tree with a tree house next to it.` | ⬜ |
-| D5 | `dom2-domcek-na-strome.png` | `Inside a small wooden tree house built by children, a rope bridge leaving through the door, drawings pinned on the walls, a tiny window with the moon.` | ⬜ |
-
+| D1 | `dom2-dvor.png` | `Big old farmyard behind a crooked wooden house, many dog kennels of different sizes, a stone well with a wooden crank, a wooden fence, a full moon, a big barn on one side.` | ✅ |
+| D2 | `dom2-stodola.png` | `Inside of an old wooden barn, hay bales, a hayloft with a ladder, hanging lanterns, old tools on the wall.` | ✅ |
+| D3 | `dom2-podzemie.png` | `Underground mole tunnels and a dry well bottom, roots hanging from the ceiling, glowing mushrooms, old bones and lost toys in the dirt.` | ✅ |
+| D4 | `dom2-holubnik.png` | `Top of an old wooden dovecote tower and the roofs around it at night, crows sitting on the ridge, stars, a big tree with a tree house next to it.` | ✅ |
+| D5 | `dom2-domcek-na-strome.png` | `Inside a small wooden tree house built by children, a rope bridge leaving through the door, drawings pinned on the walls, a tiny window with the moon.` | ✅ |
 ### Predmety Domu 2 → priečinok `dom2/`
 | # | Súbor | Prompt (+ [KONIEC-PREDMET]) | Stav |
 |---|---|---|---|
-| P1 | `buda-velka.png` | `A huge wooden dog kennel big enough for a horse-sized puppy, painted red with a name sign BURKA above the round entrance, old patched roof.` (nápis môže byť nečitateľný) | ⬜ |
-| P2 | `buda-mala.png` | `A small empty wooden dog kennel, grey weathered wood, slightly crooked.` | ⬜ |
-| P3 | `studna.png` | `An old stone well with a wooden roof, a crank handle and a rope with a wooden bucket.` | ⬜ |
-| P4 | `piscalka.png` | `A small old silver dog whistle on a blue string.` | ⬜ |
-| P5 | `velka-kost.png` | `A huge cartoon dog bone, creamy white, glossy.` | ⬜ |
-| P6 | `deka.png` | `A folded old patchwork blanket, warm colours.` | ⬜ |
-| P7 | `obojok.png` | `A worn red leather dog collar with a round brass name tag.` | ⬜ |
-| P8 | `misa.png` | `A giant metal dog bowl, dented.` | ⬜ |
-| P9 | `truhla-senik.png`, `truhla-senik-otvorena.png` | `An old wooden chest with iron bands, closed.` / `the same chest open and empty.` | ⬜ |
-| P10 | `vrana-1.png` … `vrana-3.png` | `A cartoon crow, a bit grumpy but funny, flying with wings up / middle / down (frame X of 3).` | ⬜ |
-| P11 | `hrable.png` | `An old wooden garden rake lying on the ground, teeth up.` | ⬜ |
-| P12 | `sud.png` | `An old wooden barrel lying on its side.` | ⬜ |
-| P13 | `brana.png`, `brana-otvorena.png` | `An old wooden farmyard gate in a fence, closed with a big padlock.` / `the same gate standing open.` | ⬜ |
-
+| P1 | `buda-velka.png` | `A huge wooden dog kennel big enough for a horse-sized puppy, painted red with a name sign BURKA above the round entrance, old patched roof.` (nápis môže byť nečitateľný) | ✅ |
+| P2 | `buda-mala.png` | `A small empty wooden dog kennel, grey weathered wood, slightly crooked.` | ✅ |
+| P3 | `studna.png` | `An old stone well with a wooden roof, a crank handle and a rope with a wooden bucket.` | ✅ |
+| P4 | `piscalka.png` | `A small old silver dog whistle on a blue string.` | ✅ |
+| P5 | `velka-kost.png` | `A huge cartoon dog bone, creamy white, glossy.` | ✅ |
+| P6 | `deka.png` | `A folded old patchwork blanket, warm colours.` | ✅ |
+| P7 | `obojok.png` | `A worn red leather dog collar with a round brass name tag.` | ✅ |
+| P8 | `misa.png` | `A giant metal dog bowl, dented.` | ✅ |
+| P9 | `truhla-senik.png`, `truhla-senik-otvorena.png` | `An old wooden chest with iron bands, closed.` / `the same chest open and empty.` | ✅ |
+| P10 | `vrana-1.png` … `vrana-3.png` | `A cartoon crow, a bit grumpy but funny, flying with wings up / middle / down (frame X of 3).` | ✅ |
+| P11 | `hrable.png` | `An old wooden garden rake lying on the ground, teeth up.` | ✅ |
+| P12 | `sud.png` | `An old wooden barrel lying on its side.` | ✅ |
+| P13 | `brana.png`, `brana-otvorena.png` | `An old wooden farmyard gate in a fence, closed with a big padlock.` / `the same gate standing open.` | ✅ |
 ### Spomienka Domu 2 → priečinok `dom2/`
 | # | Súbor | Prompt | Stav |
 |---|---|---|---|
-| S1 | `spomienka-burka.png` | `Warm nostalgic memory scene, soft painterly 3D cartoon style, golden afternoon light with a dreamy glowing vignette: a 9-year-old boy with messy chestnut hair, white shirt, brown suspenders and a small dark-blue bow tie laughing and hugging a tiny grey-and-white fluffy puppy with a red collar, in front of a small red dog kennel. Wide 16:9, no text.` (referencia: karta chlapca Tora, ak už je) | ⬜ |
-
+| S1 | `spomienka-burka.png` | `Warm nostalgic memory scene, soft painterly 3D cartoon style, golden afternoon light with a dreamy glowing vignette: a 9-year-old boy with messy chestnut hair, white shirt, brown suspenders and a small dark-blue bow tie laughing and hugging a tiny grey-and-white fluffy puppy with a red collar, in front of a small red dog kennel. Wide 16:9, no text.` (referencia: karta chlapca Tora, ak už je) | ✅ |
 ---
 
 ## ✅ HOTOVÉ A V HRE (ďakujem, Grok, sú výborné!)
