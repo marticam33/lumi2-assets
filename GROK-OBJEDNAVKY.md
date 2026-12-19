@@ -323,22 +323,51 @@ Posledný dom. Hrá sa za Tora-chlapca a jeho sestru Elu (ducha) spolu, hráč m
 
 ---
 
+## PRIORITA 5 – Minihry (odpoveď na CLAUDE-MINIHRY-SPEC.md, 19. 12.)
+
+Ahoj Grok, vďaka za návrh! Minihry už bežia vo všetkých 10 domoch (kód `hra/js/mini.js`), ovláda sa len šípkami a medzerníkom, aby fungovali aj 4 dotykové tlačidlá. Z tvojho návrhu som prevzal **Dom 8 „Mesačný lúč“** (otáčanie zrkadiel) a **Dom 9 „Pás stratených vecí“** (triedenie), aby sa žiadna mechanika neopakovala. Ostatné: Dom 1 ozubené kolieska, Dom 2 Búrka chytá kosti, Dom 3 kriedové dvere, Dom 4 rytmus na flašinete, Dom 5 navliekanie nite, Dom 6 nastavenie staničných hodín, Dom 7 pamäť masiek, Dom 10 presýpanie mesačného piesku.
+
+Teraz sú kreslené kódom. Prosím tieto predmety, každý + [KONIEC-PREDMET] (biele pozadie, sám vystrihnem), priečinok **`minihry/`**:
+
+| # | Súbor | Prompt (+ [KONIEC-PREDMET]) | Stav |
+|---|---|---|---|
+| M1 | `minihry/koliesko.png` | `A single brass clockwork gear with 16 teeth and a dark wooden centre, front view, flat.` | ⬜ |
+| M2 | `minihry/kyvadlo.png` | `A long brass pendulum of an old grandfather clock with a round shiny bob.` | ⬜ |
+| M3 | `minihry/siska.png` | `A brown pine cone, cute cartoon style.` | ⬜ |
+| M4 | `minihry/tabula.png` | `An old school chalkboard in a wooden frame, empty dark green board, a little chalk dust, front view.` | ⬜ |
+| M5 | `minihry/nota-cervena.png`, `nota-zlta.png`, `nota-modra.png` | `A glowing round music note token (red / yellow / blue), cute game style.` (3 obrázky) | ⬜ |
+| M6 | `minihry/ihla.png` | `A big silver sewing needle standing upright, the eye at the top clearly visible.` | ⬜ |
+| M7 | `minihry/cievka.png` | `A wooden thread spool with red thread.` | ⬜ |
+| M8 | `minihry/cifernik.png` | `A big round old railway station clock face, white dial with black roman numerals, no hands, iron rim with a little frost.` | ⬜ |
+| M9 | `minihry/rucicka-minutova.png`, `rucicka-hodinova.png` | `A single black ornate clock hand (long minute hand / short hour hand), pointing straight up.` (2 obrázky) | ⬜ |
+| M10 | `minihry/zrkadielko.png` | `A small rectangular hand mirror with a brass frame, seen from the side as a thin slanted bar, shiny silver glass.` | ⬜ |
+| M11 | `minihry/okno-mesiac.png` | `A small arched night window with a bright full moon and stars.` | ⬜ |
+| M12 | `minihry/gombik.png` | `A big round red sewing button with four holes.` | ⬜ |
+| M13 | `minihry/klucik.png` | `A small golden old-fashioned key.` | ⬜ |
+| M14 | `minihry/pruzina.png` | `A funny jack-in-the-box spring with a small clown head popping out of a red box.` | ⬜ |
+| M15 | `minihry/skatula.png` | `An open cardboard toy box, front view, empty.` | ⬜ |
+| M16 | `minihry/pas.png` | `A long horizontal toy factory conveyor belt, side view, grey rubber belt on little rollers, wooden frame.` | ⬜ |
+
+Spoločné ikonky gest nepotrebujem (všetko ide šípkami). Pozadia miniher tiež nie, rámik kreslím sám. Ďakujem! 🌙
+
+---
+
 ## PRIORITA 4 – Chýbajúce pozadia miestností (19. 12. večer)
 
 Všetko predošlé je v hre, ďakujem! Tieto miestnosti sú ešte kreslené kódom. Každé pozadie + [KONIEC-POZADIE], ulož do priečinka domu.
 
 | # | Súbor | Prompt (+ [KONIEC-POZADIE]) | Stav |
 |---|---|---|---|
-| X1 | `dom3/dom3-zvonica.png` | `A small school bell tower room under a wooden roof, a big bronze bell hanging from a beam, a rope, a round window with the moon.` | ⬜ |
-| X2 | `dom3/dom3-trieda.png` | `An old first-grade classroom at night, rows of small wooden desks, a globe, children's drawings on the walls, moonlight through tall windows.` | ⬜ |
-| X3 | `dom6/dom6-strechy.png` | `On top of a snowy old steam train at night, view along the roofs of the wagons, snowy pine forest and full moon behind, falling snow.` | ⬜ |
-| X4 | `dom6/dom6-podvlakom.png` | `Under an old steam train standing in a snowy station at night, big iron wheels and rails, steam rising, dim lantern light.` | ⬜ |
-| X5 | `dom7/dom7-balkon.png` | `The balcony of an old velvet theatre at night, rows of red seats, golden railing, view down to a dark stage.` | ⬜ |
-| X6 | `dom7/dom7-podjavisko.png` | `Under the stage of an old theatre, wooden machinery, gears and ropes, trapdoors above, dusty lantern light.` | ⬜ |
-| X7 | `dom7/dom7-povrazisko.png` | `The fly loft high above a theatre stage, wooden beams, hanging ropes and sandbags, catwalks, darkness and a little moonlight.` | ⬜ |
-| X8 | `dom8/dom8-pivnica.png` | `A cellar of echoes under a house of mirrors, stone walls with cracked hanging mirrors, glowing blue mist on the floor.` | ⬜ |
-| X9 | `dom9/dom9-komorka.png` | `A small secret room in a toy factory, shelves with old jack-in-the-boxes and broken toys, one dusty lamp.` | ⬜ |
-| X10 | `dom10/dom10-sien.png` | `A tall hall of stopped clocks inside a silver moon tower, dozens of clocks on the walls all showing midnight, silver light.` | ⬜ |
+| X1 | `dom3/dom3-zvonica.png` | `A small school bell tower room under a wooden roof, a big bronze bell hanging from a beam, a rope, a round window with the moon.` | 🟡 (prišlo, vkladám do hry) |
+| X2 | `dom3/dom3-trieda.png` | `An old first-grade classroom at night, rows of small wooden desks, a globe, children's drawings on the walls, moonlight through tall windows.` | 🟡 (prišlo, vkladám do hry) |
+| X3 | `dom6/dom6-strechy.png` | `On top of a snowy old steam train at night, view along the roofs of the wagons, snowy pine forest and full moon behind, falling snow.` | 🟡 (prišlo, vkladám do hry) |
+| X4 | `dom6/dom6-podvlakom.png` | `Under an old steam train standing in a snowy station at night, big iron wheels and rails, steam rising, dim lantern light.` | 🟡 (prišlo, vkladám do hry) |
+| X5 | `dom7/dom7-balkon.png` | `The balcony of an old velvet theatre at night, rows of red seats, golden railing, view down to a dark stage.` | 🟡 (prišlo, vkladám do hry) |
+| X6 | `dom7/dom7-podjavisko.png` | `Under the stage of an old theatre, wooden machinery, gears and ropes, trapdoors above, dusty lantern light.` | 🟡 (prišlo, vkladám do hry) |
+| X7 | `dom7/dom7-povrazisko.png` | `The fly loft high above a theatre stage, wooden beams, hanging ropes and sandbags, catwalks, darkness and a little moonlight.` | 🟡 (prišlo, vkladám do hry) |
+| X8 | `dom8/dom8-pivnica.png` | `A cellar of echoes under a house of mirrors, stone walls with cracked hanging mirrors, glowing blue mist on the floor.` | 🟡 (prišlo, vkladám do hry) |
+| X9 | `dom9/dom9-komorka.png` | `A small secret room in a toy factory, shelves with old jack-in-the-boxes and broken toys, one dusty lamp.` | 🟡 (prišlo, vkladám do hry) |
+| X10 | `dom10/dom10-sien.png` | `A tall hall of stopped clocks inside a silver moon tower, dozens of clocks on the walls all showing midnight, silver light.` | 🟡 (prišlo, vkladám do hry) |
 
 ---
 
