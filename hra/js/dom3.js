@@ -70,7 +70,7 @@ H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry;
     if(canThrow(E,sw)&&Math.abs(p.x-sw.x)<260)return{label:'↓ hodiť ruku na vypínač',act:()=>throwHand(E,sw.x,FY[sw.f]-110,sw.f,()=>light(E,i))}}
   return null};
 function light(E,i){const h=E.S.h;h.lights[i]=14;E.sfx.lever();E.tone(1200,.08,'square',.04);if(!E.S.seen.light1){E.S.seen.light1=1;E.say('Svetlo! Tieň sa svetla bojí.',2.6)}}
-function ringBell(E){const h=E.S.h,sh=h.shadow;h.bell=25;for(let i=0;i<4;i++){E.tone(392,1.4,'sine',.16,0,i*.5);E.tone(784,1,'sine',.05,0,i*.5)}
+function ringBell(E){const h=E.S.h,sh=h.shadow;h.bell=25;E.sfx.bell&&E.sfx.bell(0.6);for(let i=0;i<4;i++){E.tone(392,1.4,'sine',.16,0,i*.5);E.tone(784,1,'sine',.05,0,i*.5)}
   sh.state='gone';sh.st=0;E.npcSay('Zvoní! Všetci do tried!',sh.x,sh.f,2.4,'#e8eef4');E.say('Bim-bam! Tieň učiteľa odišiel na hodinu. Mám chvíľu pokoj.',3.2)}
 function drawDoor(E){const S=E.S,h=S.h;S.cut=1;h.drawT=0.01;E.sfx.memory();E.say('Biela na rám, červená na dvere, modrá na kľučku…',3.2);
   setTimeout(()=>{h.drawn=true;S.cut=0;E.sfx.secret();E.say('Dvere ožili! Za nimi je Elina trieda.',3);S.hint='Stlač ↓ pri tabuli a vojdi dverami.';S.hintT=8},3600)}

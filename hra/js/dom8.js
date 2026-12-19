@@ -45,7 +45,7 @@ H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry;
     return{label:'↓ veľké zrkadlo',act:()=>E.say('Veľké zrkadlo je rozbité. Chýbajú mu tri črepy.',2.6)}}
   if(p.f===1&&Math.abs(p.x-MIRROR)<60)return{label:'↓ zrkadlo',act:()=>E.say('Zrkadlo, ktorým som prišiel. Ela je ďalej.',2.4)};
   if(p.f===2&&Math.abs(p.x-PLATE_R)<40&&!h.door&&h.ctrl==='tor')return{label:'↓ tlačidlo',act:()=>E.say('Tlačidlo cvaká, ale samo nestačí. V zrkadle je druhé – pre Elu.',2.8)};
-  if((inRoom(ROOMA,p)||inRoom(ROOMB,p))&&!S.cut&&!h.done)return{label:h.ctrl==='tor'?'↓ hrať sa za Elu':'↓ späť za Tora',act:()=>{h.ctrl=h.ctrl==='tor'?'ela':'tor';E.tone(h.ctrl==='ela'?880:520,.25,'sine',.08,h.ctrl==='ela'?200:-100);
+  if((inRoom(ROOMA,p)||inRoom(ROOMB,p))&&!S.cut&&!h.done)return{label:h.ctrl==='tor'?'↓ hrať sa za Elu':'↓ späť za Tora',act:()=>{h.ctrl=h.ctrl==='tor'?'ela':'tor';E.sfx.mirror&&E.sfx.mirror(0.3);E.tone(h.ctrl==='ela'?880:520,.25,'sine',.08,h.ctrl==='ela'?200:-100);
     if(h.ctrl==='ela'&&!S.seen.elaCtrl){S.seen.elaCtrl=1;const R=inRoom(ROOMA,p)?ROOMA:ROOMB,r=R===ROOMA?h.rA:h.rB;E.npcSay('Teraz vediem ja! Ty robíš všetko naopak.',r.x,R.f,2.6,'#cfe8ff')}}};
   return null};
 function finale(E){const S=E.S,h=S.h;h.done=true;S.cut=1;S.p.x=BIG+130;S.p.face='L';E.sfx.secret();

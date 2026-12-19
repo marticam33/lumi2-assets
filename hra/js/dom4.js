@@ -57,7 +57,7 @@ H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry;
   return null};
 function headBack(E){const S=E.S,p=S.p,h=S.h;S.fade=.4;E.sfx.rattleUp();setTimeout(()=>{E.warp(h.head.f,h.head.x);p.isHead=false;h.head=null;E.assemble()},150)}
 function ride(E,dir){const S=E.S,h=S.h;h.ride={t:0,dir};h.wantRide=0;S.cut=1;E.sfx.secret()}
-function playMusic(E){const S=E.S,h=S.h;h.music=true;S.cut=1;const mel=[523,659,784,659,523,784,880,784,659,523,587,659];mel.forEach((f,i)=>{E.tone(f,.38,'triangle',.1,0,i*.3);E.tone(f/2,.38,'sine',.06,0,i*.3)});
+function playMusic(E){const S=E.S,h=S.h;h.music=true;S.cut=1;E.sfx.organ&&E.sfx.organ(0.5);const mel=[523,659,784,659,523,784,880,784,659,523,587,659];mel.forEach((f,i)=>{E.tone(f,.38,'triangle',.1,0,i*.3);E.tone(f/2,.38,'sine',.06,0,i*.3)});
   E.say('Hrá! Ťa-ra-ra-ra…',2.6);for(const hr of h.horses){hr.state='home';hr.st=0}
   setTimeout(()=>{E.say('Koníky sa vracajú na kolotoč! A kolotoč sa točí…',3.2)},3000);
   setTimeout(()=>{E.say('Ten smiech… počujem Elin smiech!',3);E.sfx.memory()},7000);

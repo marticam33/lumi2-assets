@@ -53,7 +53,7 @@ H.update=(E,dt)=>{const S=E.S,h=S.h,p=S.p;h.pop+=dt;if(h.done)return;
   // pasce na myši na polici
   for(const tx of TRAPS)if(p.f===3&&!p.air&&!E.hidden()&&Math.abs(p.x-tx)<22&&p.mode!=='climb')E.hurt('Cvak! Pasca na myši!',tx);
   // pajáci v tajnej komôrke
-  for(const px of POPS)if(p.f===3&&popUp(h,px)&&!E.hidden()&&Math.abs(p.x-px)<34)E.hurt('Bŕŕŕ! Vyskočil pajác!',px);
+  for(const px of POPS)if(p.f===3&&popUp(h,px)&&!E.hidden()&&Math.abs(p.x-px)<34){if(E.hurt('Bŕŕŕ! Vyskočil pajác!',px))E.sfx.jack&&E.sfx.jack(0.5);}
   // lakovňa: zlatá niť na žeriave, dočiahne sa len z pružiny
   if(!h.thread&&p.f===0&&Math.abs(p.x-THREAD)<44&&p.y<FY[0]-170){if(p.carry){if(!S.seen.thfull){S.seen.thfull=1;E.say('Niť by som chytil, ale mám plné ruky.',2.4)}}else{h.thread=true;p.carry='thread';E.sfx.pick();E.say('Zlatá niť! Hračkár ňou šije cesty.',2.6)}}
   if(S.cut)return;

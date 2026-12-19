@@ -53,7 +53,7 @@ H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry;
     if(!ps&&!it)return{label:'↓ zastaviť čas',act:()=>stopTime(E)}}
   return null};
 function stopTime(E){const h=E.S.h;h.stop=5;E.sfx.lever();E.tone(880,.6,'sine',.08,-600);E.say('Stoj, čas!',1.4)}
-function finale(E){const S=E.S,h=S.h;h.done=true;S.cut=1;h.stop=0;E.sfx.secret();
+function finale(E){const S=E.S,h=S.h;h.done=true;S.cut=1;h.stop=0;E.sfx.secret();setTimeout(()=>{E.sfx.train&&E.sfx.train(0.6);},1500);
   E.say('Tik… tak… Hodiny idú!',2.6);
   setTimeout(()=>{E.npcSay('Nieee! Moje minúty!',h.ruc.x,1,2.4,'#e8e0ff');h.ruc.flee=true},2400);
   setTimeout(()=>{h.depart=0.01;E.tone(520,1.2,'square',.06,0);E.tone(660,1.2,'square',.05,0,.1);E.say('Vlak sa pohol! A sneh zasa padá.',3)},5000);

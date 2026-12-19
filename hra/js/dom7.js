@@ -51,7 +51,7 @@ H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry;
     return{label:'↓ šašo',act:()=>E.npcSay(h.mask?'Ty nie si šašo! Ja sa hrám len so šašami!':'Chi-chi! Scenár je môj! Dám ho len inému šašovi!',h.jester.x,1,3,'#ffd0d0')}}
   if(p.f===1&&Math.abs(p.x-MIRROR)<60)return{label:'↓ zrkadlo',act:()=>E.say(h.mask?'V zrkadle je maska. A pod ňou… nič, iba lebka.':'Zrkadlo, ktorým som prišiel. Ela je ďalej.',2.6)};
   return null};
-function finale(E){const S=E.S,h=S.h;h.done=true;S.cut=1;h.show=0.01;h.mask=null;E.warp(1,1500);S.p.face='R';
+function finale(E){const S=E.S,h=S.h;h.done=true;S.cut=1;setTimeout(()=>{E.sfx.applause&&E.sfx.applause(0.5);},1200);h.show=0.01;h.mask=null;E.warp(1,1500);S.p.face='R';
   setTimeout(()=>{E.sfx.secret();E.say('Opona sa otvára…',2)},600);
   setTimeout(()=>E.npcSay('Masky, na javisko! Ukážte svoje tváre!',DIRECTOR,1,3,'#f0e0c8'),2800);
   setTimeout(()=>E.say('Tá maska… má tvár chlapca s motýlikom. To som ja!',3.2),6600);
