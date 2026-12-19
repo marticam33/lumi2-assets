@@ -7,7 +7,7 @@ const FY=[1200,960,720,480];
 const WHEEL=1700,MIRROR=140,M1=1200,M2=1800;
 const SPOOLS=[{id:'s1',f:3,x:1200,rope:'r1',txt:'Niť spadla až dolu do šijacej sály!'},{id:'s2',f:1,x:2550,rope:'r2',txt:'Niť sa spustila dolu do skladu. Cesta späť!'},{id:'s3',f:2,x:900,rope:'r3',txt:'Niť spadla do dielne. Teraz sa dá zliezť dolu.'}];
 const H={
-  n:5,name:'Krajčírsky dom',next:0,W:3000,FY,
+  n:5,name:'Krajčírsky dom',next:6,W:3000,FY,
   SEGS:[[[400,2600]],[[70,2930]],[[70,1400],[1600,2930]],[[900,2900]]],
   ROOMS:[[0,400,2600,'Sklad látok'],[1,70,1500,'Krajčírska dielňa'],[1,1500,2930,'Šijacie stroje'],[2,70,1400,'Izba s gombíkmi'],[2,1600,2930,'Šijacia sála'],[3,900,2900,'Pradiareň na povale']],
   LADDERS:[{x:500,from:0,to:1},{x:2800,from:1,to:2},{x:2000,from:2,to:3},

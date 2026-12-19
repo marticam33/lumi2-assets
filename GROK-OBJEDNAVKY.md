@@ -186,6 +186,30 @@ Starý krajčírsky dom plný látok a šijacích strojov. Na povale pradie mlad
 
 ---
 
+## PRIORITA 2d – Dom 6: Zamrznutý vlak (už sa hrá s dočasnou grafikou)
+
+Zasnežená stanica, vlak stojí a ani sneh nepadá. **Ručičkár** ukradol staničným hodinám ručičky a s nimi čas. Tor dostane vreckové hodinky od zamrznutého sprievodcu a vie nimi na chvíľu zastaviť čas. Vráti hodinám ručičky a kľúčik, vlak sa pohne a Tor si spomenie na noc, keď sa zastavili všetky otcove hodiny.
+
+### Postavy → priečinok `dom6/` (rovnaké plátno, nohy na spodnej čiare)
+| # | Súbor | Prompt (+ [KONIEC-POSTAVA]) | Stav |
+|---|---|---|---|
+| Z1 | `ruckar-karta.png` | `Character sheet of the Hand-Man, a tall thin sneaky but funny thief, his head is a round white clock face with a mischievous smile, a tall black top hat, a long purple coat with brass buttons, arms and legs thin like golden clock hands, a little sack of glowing golden minutes on his belt, a big golden minute hand strapped on his back. Not scary. Three views: side facing right, front, back.` | ⬜ |
+| Z2 | `ruckar-chodi-1.png` … `ruckar-chodi-4.png` | `Same Hand-Man as the reference, sneaking on tiptoes, frame X of 4.` | ⬜ |
+| Z3 | `ruckar-nahana.png`, `ruckar-zamrznuty.png` | `Same Hand-Man as the reference, running and grabbing forward / frozen mid-step, covered in a thin blue frost.` | ⬜ |
+| Z4 | `sprievodca.png`, `strojvodca.png` | `A friendly old train conductor in a blue uniform and cap holding out a golden pocket watch, frozen and covered with frost / a train driver in a sooty cap holding a lever, frozen and covered with frost.` | ⬜ |
+
+### Pozadia a predmety → priečinok `dom6/`
+| # | Súbor | Prompt | Stav |
+|---|---|---|---|
+| V1 | `dom6-stanica.png` | `A small snowy railway station at night, an old steam train standing still, a footbridge over the tracks with a big round station clock without hands, pine trees, full moon.` + [KONIEC-POZADIE] | ⬜ |
+| V2 | `dom6-vozen.png` | `Inside an old wooden train dining car at night, tables with white cloths and frozen cups, frosted windows, everything covered with thin ice.` + [KONIEC-POZADIE] | ⬜ |
+| V3 | `stanicne-hodiny.png`, `vreckove-hodinky.png` | `A big round railway station clock without hands` / `An open golden pocket watch` + [KONIEC-PREDMET] | ⬜ |
+| V4 | `minutova-rucicka.png`, `hodinova-rucicka.png`, `natahovaci-klucik.png` | `A large ornate golden clock minute hand` / `A shorter ornate golden hour hand` / `A brass clock winding key` + [KONIEC-PREDMET] | ⬜ |
+| V5 | `semafor.png`, `cencul.png` | `An old railway semaphore signal with a red-and-white arm` / `A sharp icicle` + [KONIEC-PREDMET] | ⬜ |
+| V6 | `spomienka-hodiny.png` | `Warm but sad nostalgic memory scene, soft painterly 3D cartoon style, dim golden lamp light with a dreamy vignette: a clockmaker father sitting late at night in his workshop full of stopped clocks, his head in his hands, his 9-year-old son (messy chestnut hair, white shirt, suspenders) standing in the doorway. Wide 16:9, no text.` (referencia: karta chlapca Tora) | ⬜ |
+
+---
+
 ## PRIORITA 3 – Dom 1: pozadia a predmety (C1, C2 v `lumi2/grok-dom1-v2.md`)
 Postavy pre Dom 1 sú hotové. Chýbajú pozadia miestností a predmety: priečinok `dom1/`, názvy napr. `dom1-dielna.png`, `dom1-hala.png`, `otcove-hodiny.png`, `kukuckove-hodiny.png`, `zrkadlo-tmave.png`, `zrkadlo-svieti.png`. | ⬜
 
