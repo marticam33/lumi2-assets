@@ -4,7 +4,7 @@ const HOUSES=[
   {n:1,name:'Stará hodináreň',ready:true},
   {n:2,name:'Búdny dvor',ready:true},
   {n:3,name:'Škola po zvonení',ready:true},
-  {n:4,name:'Kolotoč'},
+  {n:4,name:'Kolotoč',ready:true},
   {n:5,name:'Krajčírsky dom'},
   {n:6,name:'Zamrznutý vlak'},
   {n:7,name:'Divadlo masiek'},

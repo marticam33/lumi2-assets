@@ -7,7 +7,7 @@ const FY=[1200,960,720,480];
 const BOARD=1150,HOOK={f:1,x:300,h:210},DOOR={f:2,x:2000},HOOP={f:1,x:2620,h:200},VITRINA={f:3,x:1300},BELL={f:3,x:2050},MIRROR=140;
 const SWITCHES=[{f:1,x:900},{f:1,x:1500},{f:2,x:1050},{f:2,x:1700}];
 const H={
-  n:3,name:'Škola po zvonení',next:0,W:3000,FY,
+  n:3,name:'Škola po zvonení',next:4,W:3000,FY,
   SEGS:[[[1700,2900]],[[70,2930]],[[70,2930]],[[900,2300]]],
   ROOMS:[[0,1700,2900,'Kotolňa'],[1,70,650,'Šatňa'],[1,650,1650,'Hala s tabuľou'],[1,1650,2200,'Jedáleň'],[1,2200,2930,'Telocvičňa'],
     [2,70,800,'Trieda 1.A'],[2,800,2000,'Chodba'],[2,2000,2500,'Zborovňa'],[2,2500,2930,'Knižnica'],[3,900,1600,'Kabinet prírodopisu'],[3,1600,2300,'Zvonica']],

@@ -133,6 +133,35 @@ V zrkadlovej škole ožíva všetko, čo sa nakreslí kriedou. Chodbami kĺže *
 
 ---
 
+## PRIORITA 2b – Dom 4: Kolotoč (už sa hrá s dočasnou grafikou)
+
+Nočná púť. Flašinet stíchol a drevené kolotočové koníky zoskočili a cválajú po púti. Tor kotúľa vlastnú hlavu úzkymi dierami, hádže ruku na kačičky na strelnici, vozí sa na ruskom kole a opraví flašinet.
+
+### Koníky → priečinok `koniky/` (rovnaké plátno, nohy na spodnej čiare)
+| # | Súbor | Prompt (+ [KONIEC-POSTAVA]) | Stav |
+|---|---|---|---|
+| H1 | `konik-karta.png` | `Character sheet of a living wooden carousel horse, painted white with a golden mane, red saddle and a golden pole hole in its back, cheeky and playful, not scary. Three views: side facing right, front, back.` | ⬜ |
+| H2 | `konik-cval-1.png` … `konik-cval-6.png` | `Same wooden carousel horse as the reference, galloping happily, frame X of 6.` | ⬜ |
+| H3 | `konik-skok.png` | `Same wooden carousel horse as the reference, jumping high over something, legs tucked.` | ⬜ |
+| H4 | `konik-zlty.png`, `konik-hnedy.png` | `Same horse design as the reference but painted golden-yellow / reddish-brown.` | ⬜ |
+
+### Kostlivec Tor – hlava → priečinok `tor-kostlivec/`
+| K7 | `hlava-1.png` … `hlava-4.png` | `The skull of the same friendly skeleton boy with blue glass eyes and dark-blue bow tie reference, only the skull rolling like a ball, rotation frame X of 4, cheerful expression.` + [KONIEC-POSTAVA] | ⬜ |
+
+### Pozadia a predmety púte → priečinok `dom4/`
+| # | Súbor | Prompt | Stav |
+|---|---|---|---|
+| F1 | `dom4-put.png` | `Old-fashioned night fairground with garlands of colourful light bulbs, a carousel, a Ferris wheel and stalls, under a full moon.` + [KONIEC-POZADIE] | ⬜ |
+| F2 | `dom4-vlacik.png` | `Inside a cardboard ghost train tunnel at a funfair, painted bats and moons on the walls, rails on the floor, purple light.` + [KONIEC-POZADIE] | ⬜ |
+| F3 | `kolotoc.png` | `A beautiful old carousel with a red-and-white striped canopy, golden poles, light bulbs, empty (no horses).` + [KONIEC-PREDMET] | ⬜ |
+| F4 | `flasinet.png` | `An old street barrel organ on small wheels, carved wood, golden pipes, with a crank handle on the side.` + [KONIEC-PREDMET] | ⬜ |
+| F5 | `ruske-kolo.png` | `An old Ferris wheel with eight colourful gondolas, front view.` + [KONIEC-PREDMET] | ⬜ |
+| F6 | `strelnica.png`, `kacicka.png` | `A funfair duck shooting gallery stall.` / `A yellow tin duck target.` + [KONIEC-PREDMET] | ⬜ |
+| F7 | `strasidlo.png` | `A funny paper ghost on a spring, popping up from a ghost train, cute.` + [KONIEC-PREDMET] | ⬜ |
+| F8 | `spomienka-smiech.png` | `Warm nostalgic memory scene, soft painterly 3D cartoon style, golden light with a dreamy vignette: a little girl with brown pigtails and a pink bow laughing happily on a white carousel horse, her older brother (9-year-old boy, messy chestnut hair, white shirt, suspenders, dark-blue bow tie) standing beside, holding her hand, carousel lights blurred. Wide 16:9, no text.` (referencia: karta chlapca Tora) | ⬜ |
+
+---
+
 ## PRIORITA 3 – Dom 1: pozadia a predmety (C1, C2 v `lumi2/grok-dom1-v2.md`)
 Postavy pre Dom 1 sú hotové. Chýbajú pozadia miestností a predmety: priečinok `dom1/`, názvy napr. `dom1-dielna.png`, `dom1-hala.png`, `otcove-hodiny.png`, `kukuckove-hodiny.png`, `zrkadlo-tmave.png`, `zrkadlo-svieti.png`. | ⬜
 
