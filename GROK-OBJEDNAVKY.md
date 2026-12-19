@@ -44,17 +44,17 @@ Najprv **E0** (karta), vyber najlepšiu a prikladaj ju ku všetkým ďalším. O
 
 | # | Súbor | Prompt (+ [KONIEC-POSTAVA]) | Stav |
 |---|---|---|---|
-| E0 | `ela-karta.png` | `Character sheet of Ela, a cheerful 6-year-old girl, the little sister of the boy in the reference image (same family, same soft 3D cartoon style, a head shorter than him). Chestnut-brown hair in two short pigtails tied with big pink ribbon bows, big brown eyes, rosy cheeks, a light-blue pinafore dress over a white blouse with a round collar, white knee socks, red Mary Jane shoes. Three views side by side: side facing right, front, back.` | ⬜ |
-| E1 | `ela-stoji-1.png` … `ela-stoji-4.png` | `Same girl as the reference, standing idle, relaxed, breathing, frame X of 4 (tiny chest and pigtail movement).` | ⬜ |
-| E2 | `ela-chodza-1.png` … `ela-chodza-8.png` | `Same girl as the reference, cheerful walking cycle with a little skip, frame X of 8 (write which foot is forward).` | ⬜ |
-| E3 | `ela-skok-1.png` … `ela-skok-6.png` | `Same girl as the reference, jump, frame X of 6: 1 crouch, 2 take-off, 3 rising with arms up, 4 top, 5 falling, 6 landing.` | ⬜ |
-| E4 | `ela-rebrik-1.png` … `ela-rebrik-6.png` | `Same girl as the reference, climbing a ladder, seen from behind, frame X of 6 (hands and feet alternating), no ladder drawn.` | ⬜ |
+| E0 | `ela-karta.png` | `Character sheet of Ela, a cheerful 6-year-old girl, the little sister of the boy in the reference image (same family, same soft 3D cartoon style, a head shorter than him). Chestnut-brown hair in two short pigtails tied with big pink ribbon bows, big brown eyes, rosy cheeks, a light-blue pinafore dress over a white blouse with a round collar, white knee socks, red Mary Jane shoes. Three views side by side: side facing right, front, back.` || ✅ |
+| E1 | `ela-stoji-1.png` … `ela-stoji-4.png` | `Same girl as the reference, standing idle, relaxed, breathing, frame X of 4 (tiny chest and pigtail movement).` || ✅ |
+| E2 | `ela-chodza-1.png` … `ela-chodza-8.png` | `Same girl as the reference, cheerful walking cycle with a little skip, frame X of 8 (write which foot is forward).` || ✅ |
+| E3 | `ela-skok-1.png` … `ela-skok-6.png` | `Same girl as the reference, jump, frame X of 6: 1 crouch, 2 take-off, 3 rising with arms up, 4 top, 5 falling, 6 landing.` || ✅ |
+| E4 | `ela-rebrik-1.png` … `ela-rebrik-6.png` | `Same girl as the reference, climbing a ladder, seen from behind, frame X of 6 (hands and feet alternating), no ladder drawn.` || ✅ |
 | E5 | `ela-plazenie-1.png` … `ela-plazenie-6.png` | `Same girl as the reference, crawling on hands and knees through a low tunnel, side view, frame X of 6.` | ⬜ |
-| E6 | `ela-nesenie-1.png` … `ela-nesenie-8.png` | `Same girl as the reference, walking while carrying something in both hands in front of her chest (hands cupped, nothing drawn in them), frame X of 8.` | ⬜ |
+| E6 | `ela-nesenie-1.png` … `ela-nesenie-8.png` | `Same girl as the reference, walking while carrying something in both hands in front of her chest (hands cupped, nothing drawn in them), frame X of 8.` || ✅ |
 | E7 | `ela-tahanie-1.png` … `ela-tahanie-3.png` | `Same girl as the reference, pulling a lever or a rope with both hands, leaning back, frame X of 3.` | ⬜ |
 | E8 | `ela-strach-1.png`, `ela-strach-2.png` | `Same girl as the reference, scared, hands over her mouth, knees together, frame X of 2.` | ⬜ |
-| E9 | `ela-zasah-1.png` … `ela-zasah-3.png` | `Same girl as the reference, knocked back and falling on her bottom, cartoon stars, frame X of 3 (3 = sitting up, dizzy).` | ⬜ |
-| E10 | `ela-otocka-1.png` … `ela-otocka-3.png` | `Same girl as the reference, turning around from facing right to facing left, frame X of 3.` | ⬜ |
+| E9 | `ela-zasah-1.png` … `ela-zasah-3.png` | `Same girl as the reference, knocked back and falling on her bottom, cartoon stars, frame X of 3 (3 = sitting up, dizzy).` || ✅ |
+| E10 | `ela-otocka-1.png` … `ela-otocka-3.png` | `Same girl as the reference, turning around from facing right to facing left, frame X of 3.` || ✅ |
 | E11 | `ela-mava.png`, `ela-radost.png` | `Same girl as the reference, waving happily with one hand` / `Same girl as the reference, jumping for joy with both arms up, big smile.` | ⬜ |
 
 Ako duch za zrkadlom bude Ela svietiť namodro. To urobí hra sama, netreba osobitné obrázky.
@@ -125,34 +125,34 @@ V zrkadlovej škole ožíva všetko, čo sa nakreslí kriedou. Chodbami kĺže *
 ### Kriedový tieň → priečinok `tien/`
 | # | Súbor | Prompt (+ [KONIEC-POSTAVA]) | Stav |
 |---|---|---|---|
-| T1 | `tien-karta.png` | `Character sheet of the Chalk Shadow, the ghost of an old strict schoolteacher drawn only with white chalk lines on a dark blackboard texture body, round glasses, long coat, holding a long wooden pointer stick, funny-strict, not scary. Three views: side facing right, front, back.` Pozadie môže byť tmavá tabuľa namiesto bielej. | ⬜ |
-| T2 | `tien-chodi-1.png` … `tien-chodi-6.png` | `Same chalk shadow teacher as the reference, gliding walk, frame X of 6.` | ⬜ |
-| T3 | `tien-nahana-1.png` … `tien-nahana-4.png` | `Same chalk shadow teacher as the reference, rushing forward pointing the pointer stick, frame X of 4.` | ⬜ |
-| T4 | `tien-svetlo.png` | `Same chalk shadow teacher as the reference, shielding his eyes from bright light, chalk lines fading.` | ⬜ |
+| T1 | `tien-karta.png` | `Character sheet of the Chalk Shadow, the ghost of an old strict schoolteacher drawn only with white chalk lines on a dark blackboard texture body, round glasses, long coat, holding a long wooden pointer stick, funny-strict, not scary. Three views: side facing right, front, back.` Pozadie môže byť tmavá tabuľa namiesto bielej. || ✅ |
+| T2 | `tien-chodi-1.png` … `tien-chodi-6.png` | `Same chalk shadow teacher as the reference, gliding walk, frame X of 6.` || ✅ |
+| T3 | `tien-nahana-1.png` … `tien-nahana-4.png` | `Same chalk shadow teacher as the reference, rushing forward pointing the pointer stick, frame X of 4.` || ✅ |
+| T4 | `tien-svetlo.png` | `Same chalk shadow teacher as the reference, shielding his eyes from bright light, chalk lines fading.` || ✅ |
 
 ### Kostlivec Tor – hodená ruka → priečinok `tor-kostlivec/`
 | # | Súbor | Prompt (+ [KONIEC-POSTAVA]) | Stav |
 |---|---|---|---|
-| K5 | `kost-hod-1.png` … `kost-hod-3.png` | `Same friendly skeleton boy with a dark-blue velvet bow tie as the reference, throwing his own bony hand forward like a ball, the hand detaching from the wrist, frame X of 3 (wind-up / throw / arm without hand).` | ⬜ |
-| K6 | `ruka.png` | `A single cartoon skeleton hand, bony fingers spread, same style as the reference skeleton.` | ⬜ |
+| K5 | `kost-hod-1.png` … `kost-hod-3.png` | `Same friendly skeleton boy with a dark-blue velvet bow tie as the reference, throwing his own bony hand forward like a ball, the hand detaching from the wrist, frame X of 3 (wind-up / throw / arm without hand).` || ✅ |
+| K6 | `ruka.png` | `A single cartoon skeleton hand, bony fingers spread, same style as the reference skeleton.` || ✅ |
 
 ### Pozadia školy → priečinok `dom3/`
 | # | Súbor | Prompt (+ [KONIEC-POZADIE]) | Stav |
 |---|---|---|---|
-| S1 | `dom3-hala.png` | `Old village school entrance hall at night, a huge empty green blackboard on the wall, wooden floor, coat hooks.` | ⬜ |
-| S2 | `dom3-chodba.png` | `Long school corridor at night, lamps on the ceiling, light switches on the wall, children's drawings pinned up.` | ⬜ |
-| S3 | `dom3-telocvicna.png` | `Old school gym at night, wall bars, a basketball hoop, balls lying around.` | ⬜ |
-| S4 | `dom3-kabinet.png` | `School science cabinet in the attic, glass display cabinet, stuffed owl, a classroom skeleton model on a stand, jars.` | ⬜ |
-| S5 | `dom3-kotolna.png` | `School boiler room in the cellar, a big old iron boiler with glowing fire door, pipes with steam valves.` | ⬜ |
-| S6 | `spomienka-ela-lavica.png` | `Warm nostalgic memory scene, soft painterly 3D cartoon style, golden light with a dreamy vignette: a little 6-year-old girl with brown pigtails and a pink bow sitting at an old wooden school desk by the window, her face softly blurred and glowing so it cannot be seen. Wide 16:9, no text.` | ⬜ |
+| S1 | `dom3-hala.png` | `Old village school entrance hall at night, a huge empty green blackboard on the wall, wooden floor, coat hooks.` || ✅ |
+| S2 | `dom3-chodba.png` | `Long school corridor at night, lamps on the ceiling, light switches on the wall, children's drawings pinned up.` || ✅ |
+| S3 | `dom3-telocvicna.png` | `Old school gym at night, wall bars, a basketball hoop, balls lying around.` || ✅ |
+| S4 | `dom3-kabinet.png` | `School science cabinet in the attic, glass display cabinet, stuffed owl, a classroom skeleton model on a stand, jars.` || ✅ |
+| S5 | `dom3-kotolna.png` | `School boiler room in the cellar, a big old iron boiler with glowing fire door, pipes with steam valves.` || ✅ |
+| S6 | `spomienka-ela-lavica.png` | `Warm nostalgic memory scene, soft painterly 3D cartoon style, golden light with a dreamy vignette: a little 6-year-old girl with brown pigtails and a pink bow sitting at an old wooden school desk by the window, her face softly blurred and glowing so it cannot be seen. Wide 16:9, no text.` || ✅ |
 
 ### Predmety školy → priečinok `dom3/`
 | # | Súbor | Prompt (+ [KONIEC-PREDMET]) | Stav |
 |---|---|---|---|
-| R1 | `krieda-biela.png`, `krieda-cervena.png`, `krieda-modra.png` | `A single stick of white / red / blue school chalk.` | ⬜ |
-| R2 | `vypinac.png`, `lampa.png` | `An old round porcelain light switch.` / `An old school ceiling lamp, glowing warm.` | ⬜ |
-| R3 | `zvon.png` | `A small bronze school bell hanging from a wooden beam with a rope.` | ⬜ |
-| R4 | `vitrina.png` | `A glass display cabinet with a small lock, wooden frame.` | ⬜ |
+| R1 | `krieda-biela.png`, `krieda-cervena.png`, `krieda-modra.png` | `A single stick of white / red / blue school chalk.` || ✅ |
+| R2 | `vypinac.png`, `lampa.png` | `An old round porcelain light switch.` / `An old school ceiling lamp, glowing warm.` || ✅ |
+| R3 | `zvon.png` | `A small bronze school bell hanging from a wooden beam with a rope.` || ✅ |
+| R4 | `vitrina.png` | `A glass display cabinet with a small lock, wooden frame.` || ✅ |
 
 ---
 
@@ -163,25 +163,25 @@ Nočná púť. Flašinet stíchol a drevené kolotočové koníky zoskočili a c
 ### Koníky → priečinok `koniky/` (rovnaké plátno, nohy na spodnej čiare)
 | # | Súbor | Prompt (+ [KONIEC-POSTAVA]) | Stav |
 |---|---|---|---|
-| H1 | `konik-karta.png` | `Character sheet of a living wooden carousel horse, painted white with a golden mane, red saddle and a golden pole hole in its back, cheeky and playful, not scary. Three views: side facing right, front, back.` | ⬜ |
-| H2 | `konik-cval-1.png` … `konik-cval-6.png` | `Same wooden carousel horse as the reference, galloping happily, frame X of 6.` | ⬜ |
-| H3 | `konik-skok.png` | `Same wooden carousel horse as the reference, jumping high over something, legs tucked.` | ⬜ |
-| H4 | `konik-zlty.png`, `konik-hnedy.png` | `Same horse design as the reference but painted golden-yellow / reddish-brown.` | ⬜ |
+| H1 | `konik-karta.png` | `Character sheet of a living wooden carousel horse, painted white with a golden mane, red saddle and a golden pole hole in its back, cheeky and playful, not scary. Three views: side facing right, front, back.` || ✅ |
+| H2 | `konik-cval-1.png` … `konik-cval-6.png` | `Same wooden carousel horse as the reference, galloping happily, frame X of 6.` || ✅ |
+| H3 | `konik-skok.png` | `Same wooden carousel horse as the reference, jumping high over something, legs tucked.` || ✅ |
+| H4 | `konik-zlty.png`, `konik-hnedy.png` | `Same horse design as the reference but painted golden-yellow / reddish-brown.` || ✅ |
 
 ### Kostlivec Tor – hlava → priečinok `tor-kostlivec/`
-| K7 | `hlava-1.png` … `hlava-4.png` | `The skull of the same friendly skeleton boy with blue glass eyes and dark-blue bow tie reference, only the skull rolling like a ball, rotation frame X of 4, cheerful expression.` + [KONIEC-POSTAVA] | ⬜ |
+| K7 | `hlava-1.png` … `hlava-4.png` | `The skull of the same friendly skeleton boy with blue glass eyes and dark-blue bow tie reference, only the skull rolling like a ball, rotation frame X of 4, cheerful expression.` + [KONIEC-POSTAVA] || ✅ |
 
 ### Pozadia a predmety púte → priečinok `dom4/`
 | # | Súbor | Prompt | Stav |
 |---|---|---|---|
-| F1 | `dom4-put.png` | `Old-fashioned night fairground with garlands of colourful light bulbs, a carousel, a Ferris wheel and stalls, under a full moon.` + [KONIEC-POZADIE] | ⬜ |
-| F2 | `dom4-vlacik.png` | `Inside a cardboard ghost train tunnel at a funfair, painted bats and moons on the walls, rails on the floor, purple light.` + [KONIEC-POZADIE] | ⬜ |
-| F3 | `kolotoc.png` | `A beautiful old carousel with a red-and-white striped canopy, golden poles, light bulbs, empty (no horses).` + [KONIEC-PREDMET] | ⬜ |
-| F4 | `flasinet.png` | `An old street barrel organ on small wheels, carved wood, golden pipes, with a crank handle on the side.` + [KONIEC-PREDMET] | ⬜ |
-| F5 | `ruske-kolo.png` | `An old Ferris wheel with eight colourful gondolas, front view.` + [KONIEC-PREDMET] | ⬜ |
-| F6 | `strelnica.png`, `kacicka.png` | `A funfair duck shooting gallery stall.` / `A yellow tin duck target.` + [KONIEC-PREDMET] | ⬜ |
-| F7 | `strasidlo.png` | `A funny paper ghost on a spring, popping up from a ghost train, cute.` + [KONIEC-PREDMET] | ⬜ |
-| F8 | `spomienka-smiech.png` | `Warm nostalgic memory scene, soft painterly 3D cartoon style, golden light with a dreamy vignette: a little girl with brown pigtails and a pink bow laughing happily on a white carousel horse, her older brother (9-year-old boy, messy chestnut hair, white shirt, suspenders, dark-blue bow tie) standing beside, holding her hand, carousel lights blurred. Wide 16:9, no text.` (referencia: karta chlapca Tora) | ⬜ |
+| F1 | `dom4-put.png` | `Old-fashioned night fairground with garlands of colourful light bulbs, a carousel, a Ferris wheel and stalls, under a full moon.` + [KONIEC-POZADIE] || ✅ |
+| F2 | `dom4-vlacik.png` | `Inside a cardboard ghost train tunnel at a funfair, painted bats and moons on the walls, rails on the floor, purple light.` + [KONIEC-POZADIE] || ✅ |
+| F3 | `kolotoc.png` | `A beautiful old carousel with a red-and-white striped canopy, golden poles, light bulbs, empty (no horses).` + [KONIEC-PREDMET] || ✅ |
+| F4 | `flasinet.png` | `An old street barrel organ on small wheels, carved wood, golden pipes, with a crank handle on the side.` + [KONIEC-PREDMET] || ✅ |
+| F5 | `ruske-kolo.png` | `An old Ferris wheel with eight colourful gondolas, front view.` + [KONIEC-PREDMET] || ✅ |
+| F6 | `strelnica.png`, `kacicka.png` | `A funfair duck shooting gallery stall.` / `A yellow tin duck target.` + [KONIEC-PREDMET] || ✅ |
+| F7 | `strasidlo.png` | `A funny paper ghost on a spring, popping up from a ghost train, cute.` + [KONIEC-PREDMET] || ✅ |
+| F8 | `spomienka-smiech.png` | `Warm nostalgic memory scene, soft painterly 3D cartoon style, golden light with a dreamy vignette: a little girl with brown pigtails and a pink bow laughing happily on a white carousel horse, her older brother (9-year-old boy, messy chestnut hair, white shirt, suspenders, dark-blue bow tie) standing beside, holding her hand, carousel lights blurred. Wide 16:9, no text.` (referencia: karta chlapca Tora) || ✅ |
 
 ---
 
@@ -192,20 +192,20 @@ Starý krajčírsky dom plný látok a šijacích strojov. Na povale pradie mlad
 ### Pradiarka a figurína → priečinok `dom5/` (rovnaké plátno, nohy na spodnej čiare)
 | # | Súbor | Prompt (+ [KONIEC-POSTAVA]) | Stav |
 |---|---|---|---|
-| P1 | `pradiarka-karta.png` | `Character sheet of the Young Spinner, a kind but tired young woman of about 20, long golden braid, purple dress with a patched apron, a thimble on her finger, gentle and a little sad, not scary. Three views: side facing right, front, back.` | ⬜ |
-| P2 | `pradiarka-pradie-1.png`, `pradiarka-pradie-2.png` | `Same young spinner as the reference, sitting at a wooden spinning wheel and spinning thread, frame X of 2.` | ⬜ |
-| P3 | `pradiarka-usmev.png` | `Same young spinner as the reference, standing, relieved and smiling, holding out a paper sewing pattern of a bow tie.` | ⬜ |
-| P4 | `figurina-1.png` … `figurina-4.png` | `A living tailor's dress form (mannequin on a wooden stand) with pins stuck in it and a red tape measure, hopping on its one leg, funny and clumsy, not scary, frame X of 4.` | ⬜ |
+| P1 | `pradiarka-karta.png` | `Character sheet of the Young Spinner, a kind but tired young woman of about 20, long golden braid, purple dress with a patched apron, a thimble on her finger, gentle and a little sad, not scary. Three views: side facing right, front, back.` || ✅ |
+| P2 | `pradiarka-pradie-1.png`, `pradiarka-pradie-2.png` | `Same young spinner as the reference, sitting at a wooden spinning wheel and spinning thread, frame X of 2.` || ✅ |
+| P3 | `pradiarka-usmev.png` | `Same young spinner as the reference, standing, relieved and smiling, holding out a paper sewing pattern of a bow tie.` || ✅ |
+| P4 | `figurina-1.png` … `figurina-4.png` | `A living tailor's dress form (mannequin on a wooden stand) with pins stuck in it and a red tape measure, hopping on its one leg, funny and clumsy, not scary, frame X of 4.` || ✅ |
 
 ### Pozadia a predmety → priečinok `dom5/`
 | # | Súbor | Prompt | Stav |
 |---|---|---|---|
-| T1 | `dom5-dielna.png` | `Inside an old tailor's workshop at night, rolls of colourful fabric on shelves, a big cutting table, scissors and patterns on the walls, warm lamp light.` + [KONIEC-POZADIE] | ⬜ |
-| T2 | `dom5-povala.png` | `An attic spinning room under wooden roof beams, a spinning wheel by a round window, baskets of yarn balls, moonlight.` + [KONIEC-POZADIE] | ⬜ |
-| T3 | `sijaci-stroj.png` | `An old black cast-iron sewing machine with golden ornaments on a treadle table.` + [KONIEC-PREDMET] | ⬜ |
-| T4 | `kolovrat.png` | `An old wooden spinning wheel, side view.` + [KONIEC-PREDMET] | ⬜ |
-| T5 | `cievka.png`, `ihla.png`, `klbko-cervene.png`, `klbko-zlate.png`, `klbko-modre.png` | `A big wooden thread spool with red thread` / `A large silver sewing needle with a pink thread` / `A ball of red / golden / blue yarn` + [KONIEC-PREDMET] | ⬜ |
-| T6 | `spomienka-mama.png` | `Warm nostalgic memory scene, soft painterly 3D cartoon style, golden light with a dreamy vignette: a mother with a kind face sewing a small dark-blue velvet bow tie by a window, her 9-year-old son (messy chestnut hair, white shirt, suspenders) watching happily beside her. Wide 16:9, no text.` (referencia: karta chlapca Tora) | ⬜ |
+| T1 | `dom5-dielna.png` | `Inside an old tailor's workshop at night, rolls of colourful fabric on shelves, a big cutting table, scissors and patterns on the walls, warm lamp light.` + [KONIEC-POZADIE] || ✅ |
+| T2 | `dom5-povala.png` | `An attic spinning room under wooden roof beams, a spinning wheel by a round window, baskets of yarn balls, moonlight.` + [KONIEC-POZADIE] || ✅ |
+| T3 | `sijaci-stroj.png` | `An old black cast-iron sewing machine with golden ornaments on a treadle table.` + [KONIEC-PREDMET] || ✅ |
+| T4 | `kolovrat.png` | `An old wooden spinning wheel, side view.` + [KONIEC-PREDMET] || ✅ |
+| T5 | `cievka.png`, `ihla.png`, `klbko-cervene.png`, `klbko-zlate.png`, `klbko-modre.png` | `A big wooden thread spool with red thread` / `A large silver sewing needle with a pink thread` / `A ball of red / golden / blue yarn` + [KONIEC-PREDMET] || ✅ |
+| T6 | `spomienka-mama.png` | `Warm nostalgic memory scene, soft painterly 3D cartoon style, golden light with a dreamy vignette: a mother with a kind face sewing a small dark-blue velvet bow tie by a window, her 9-year-old son (messy chestnut hair, white shirt, suspenders) watching happily beside her. Wide 16:9, no text.` (referencia: karta chlapca Tora) || ✅ |
 
 ---
 
@@ -216,20 +216,20 @@ Zasnežená stanica, vlak stojí a ani sneh nepadá. **Ručičkár** ukradol sta
 ### Postavy → priečinok `dom6/` (rovnaké plátno, nohy na spodnej čiare)
 | # | Súbor | Prompt (+ [KONIEC-POSTAVA]) | Stav |
 |---|---|---|---|
-| Z1 | `ruckar-karta.png` | `Character sheet of the Hand-Man, a tall thin sneaky but funny thief, his head is a round white clock face with a mischievous smile, a tall black top hat, a long purple coat with brass buttons, arms and legs thin like golden clock hands, a little sack of glowing golden minutes on his belt, a big golden minute hand strapped on his back. Not scary. Three views: side facing right, front, back.` | ⬜ |
-| Z2 | `ruckar-chodi-1.png` … `ruckar-chodi-4.png` | `Same Hand-Man as the reference, sneaking on tiptoes, frame X of 4.` | ⬜ |
-| Z3 | `ruckar-nahana.png`, `ruckar-zamrznuty.png` | `Same Hand-Man as the reference, running and grabbing forward / frozen mid-step, covered in a thin blue frost.` | ⬜ |
-| Z4 | `sprievodca.png`, `strojvodca.png` | `A friendly old train conductor in a blue uniform and cap holding out a golden pocket watch, frozen and covered with frost / a train driver in a sooty cap holding a lever, frozen and covered with frost.` | ⬜ |
+| Z1 | `ruckar-karta.png` | `Character sheet of the Hand-Man, a tall thin sneaky but funny thief, his head is a round white clock face with a mischievous smile, a tall black top hat, a long purple coat with brass buttons, arms and legs thin like golden clock hands, a little sack of glowing golden minutes on his belt, a big golden minute hand strapped on his back. Not scary. Three views: side facing right, front, back.` || ✅ |
+| Z2 | `ruckar-chodi-1.png` … `ruckar-chodi-4.png` | `Same Hand-Man as the reference, sneaking on tiptoes, frame X of 4.` || ✅ |
+| Z3 | `ruckar-nahana.png`, `ruckar-zamrznuty.png` | `Same Hand-Man as the reference, running and grabbing forward / frozen mid-step, covered in a thin blue frost.` || ✅ |
+| Z4 | `sprievodca.png`, `strojvodca.png` | `A friendly old train conductor in a blue uniform and cap holding out a golden pocket watch, frozen and covered with frost / a train driver in a sooty cap holding a lever, frozen and covered with frost.` || ✅ |
 
 ### Pozadia a predmety → priečinok `dom6/`
 | # | Súbor | Prompt | Stav |
 |---|---|---|---|
-| V1 | `dom6-stanica.png` | `A small snowy railway station at night, an old steam train standing still, a footbridge over the tracks with a big round station clock without hands, pine trees, full moon.` + [KONIEC-POZADIE] | ⬜ |
-| V2 | `dom6-vozen.png` | `Inside an old wooden train dining car at night, tables with white cloths and frozen cups, frosted windows, everything covered with thin ice.` + [KONIEC-POZADIE] | ⬜ |
-| V3 | `stanicne-hodiny.png`, `vreckove-hodinky.png` | `A big round railway station clock without hands` / `An open golden pocket watch` + [KONIEC-PREDMET] | ⬜ |
-| V4 | `minutova-rucicka.png`, `hodinova-rucicka.png`, `natahovaci-klucik.png` | `A large ornate golden clock minute hand` / `A shorter ornate golden hour hand` / `A brass clock winding key` + [KONIEC-PREDMET] | ⬜ |
-| V5 | `semafor.png`, `cencul.png` | `An old railway semaphore signal with a red-and-white arm` / `A sharp icicle` + [KONIEC-PREDMET] | ⬜ |
-| V6 | `spomienka-hodiny.png` | `Warm but sad nostalgic memory scene, soft painterly 3D cartoon style, dim golden lamp light with a dreamy vignette: a clockmaker father sitting late at night in his workshop full of stopped clocks, his head in his hands, his 9-year-old son (messy chestnut hair, white shirt, suspenders) standing in the doorway. Wide 16:9, no text.` (referencia: karta chlapca Tora) | ⬜ |
+| V1 | `dom6-stanica.png` | `A small snowy railway station at night, an old steam train standing still, a footbridge over the tracks with a big round station clock without hands, pine trees, full moon.` + [KONIEC-POZADIE] || ✅ |
+| V2 | `dom6-vozen.png` | `Inside an old wooden train dining car at night, tables with white cloths and frozen cups, frosted windows, everything covered with thin ice.` + [KONIEC-POZADIE] || ✅ |
+| V3 | `stanicne-hodiny.png`, `vreckove-hodinky.png` | `A big round railway station clock without hands` / `An open golden pocket watch` + [KONIEC-PREDMET] || ✅ |
+| V4 | `minutova-rucicka.png`, `hodinova-rucicka.png`, `natahovaci-klucik.png` | `A large ornate golden clock minute hand` / `A shorter ornate golden hour hand` / `A brass clock winding key` + [KONIEC-PREDMET] || ✅ |
+| V5 | `semafor.png`, `cencul.png` | `An old railway semaphore signal with a red-and-white arm` / `A sharp icicle` + [KONIEC-PREDMET] || ✅ |
+| V6 | `spomienka-hodiny.png` | `Warm but sad nostalgic memory scene, soft painterly 3D cartoon style, dim golden lamp light with a dreamy vignette: a clockmaker father sitting late at night in his workshop full of stopped clocks, his head in his hands, his 9-year-old son (messy chestnut hair, white shirt, suspenders) standing in the doorway. Wide 16:9, no text.` (referencia: karta chlapca Tora) || ✅ |
 
 ---
 
@@ -240,19 +240,19 @@ Staré divadlo, kde masky ožili a kradnú cudzie tváre. Tor si v šatni nasadz
 ### Postavy a masky → priečinok `dom7/`
 | # | Súbor | Prompt (+ [KONIEC-POSTAVA] alebo [KONIEC-PREDMET]) | Stav |
 |---|---|---|---|
-| M1 | `maska-kral.png`, `maska-sasko.png`, `maska-duch.png` | `A theatre mask, front view: a golden king mask with a small crown / a red jester mask with a blue two-pointed hat with bells / a white ghost mask with a round "oo" mouth. Cute, not scary.` + [KONIEC-PREDMET] | ⬜ |
-| M2 | `maska-kral-leti.png`, `maska-duch-leti.png` | `A living floating golden king mask with a flowing red velvet cape below it instead of a body / a living floating white ghost mask with a translucent sheet below it, flying, playful, not scary.` + [KONIEC-POSTAVA] | ⬜ |
-| M3 | `sasko-1.png`, `sasko-2.png` | `A living flying red jester mask with a blue bell hat and thin arms, juggling three colourful balls and holding a theatre script, frame X of 2.` + [KONIEC-POSTAVA] | ⬜ |
-| M4 | `reziser.png` | `A small nervous old theatre director with a beret, round glasses, a red scarf and a script in his hand, waving his arms, friendly.` + [KONIEC-POSTAVA] | ⬜ |
-| M5 | `tor-maska-kral.png`, `tor-maska-sasko.png`, `tor-maska-duch.png` | `The same friendly skeleton boy with blue glass eyes and dark-blue bow tie (reference), standing, wearing a golden king mask / red jester mask / white ghost mask over his skull.` + [KONIEC-POSTAVA] → priečinok `tor-kostlivec/` | ⬜ |
+| M1 | `maska-kral.png`, `maska-sasko.png`, `maska-duch.png` | `A theatre mask, front view: a golden king mask with a small crown / a red jester mask with a blue two-pointed hat with bells / a white ghost mask with a round "oo" mouth. Cute, not scary.` + [KONIEC-PREDMET] || ✅ |
+| M2 | `maska-kral-leti.png`, `maska-duch-leti.png` | `A living floating golden king mask with a flowing red velvet cape below it instead of a body / a living floating white ghost mask with a translucent sheet below it, flying, playful, not scary.` + [KONIEC-POSTAVA] || ✅ |
+| M3 | `sasko-1.png`, `sasko-2.png` | `A living flying red jester mask with a blue bell hat and thin arms, juggling three colourful balls and holding a theatre script, frame X of 2.` + [KONIEC-POSTAVA] || ✅ |
+| M4 | `reziser.png` | `A small nervous old theatre director with a beret, round glasses, a red scarf and a script in his hand, waving his arms, friendly.` + [KONIEC-POSTAVA] || ✅ |
+| M5 | `tor-maska-kral.png`, `tor-maska-sasko.png`, `tor-maska-duch.png` | `The same friendly skeleton boy with blue glass eyes and dark-blue bow tie (reference), standing, wearing a golden king mask / red jester mask / white ghost mask over his skull.` + [KONIEC-POSTAVA] → priečinok `tor-kostlivec/` || ✅ |
 
 ### Pozadia a predmety → priečinok `dom7/`
 | # | Súbor | Prompt | Stav |
 |---|---|---|---|
-| L1 | `dom7-javisko.png` | `An old theatre stage at night seen from the audience, red velvet curtains, a painted backdrop with a moon and stars, golden ornaments, a prompter's box.` + [KONIEC-POZADIE] | ⬜ |
-| L2 | `dom7-satna.png` | `An old theatre dressing room, mirrors with light bulbs, costumes on racks, a stand with masks.` + [KONIEC-POZADIE] | ⬜ |
-| L3 | `reflektor.png`, `sosovka.png`, `kluka.png`, `scenar.png` | `An old theatre spotlight` / `A round glass spotlight lens` / `A curtain winch crank handle` / `A bound theatre script with a red cover` + [KONIEC-PREDMET] | ⬜ |
-| L4 | `spomienka-tvar.png` | `Warm nostalgic memory scene, soft painterly 3D cartoon style, golden light with a dreamy vignette: a 9-year-old boy with messy chestnut hair, freckles, blue eyes and a dark-blue velvet bow tie looking at himself in an old oval mirror and smiling. Wide 16:9, no text.` (referencia: karta chlapca Tora) | ⬜ |
+| L1 | `dom7-javisko.png` | `An old theatre stage at night seen from the audience, red velvet curtains, a painted backdrop with a moon and stars, golden ornaments, a prompter's box.` + [KONIEC-POZADIE] || ✅ |
+| L2 | `dom7-satna.png` | `An old theatre dressing room, mirrors with light bulbs, costumes on racks, a stand with masks.` + [KONIEC-POZADIE] || ✅ |
+| L3 | `reflektor.png`, `sosovka.png`, `kluka.png`, `scenar.png` | `An old theatre spotlight` / `A round glass spotlight lens` / `A curtain winch crank handle` / `A bound theatre script with a red cover` + [KONIEC-PREDMET] || ✅ |
+| L4 | `spomienka-tvar.png` | `Warm nostalgic memory scene, soft painterly 3D cartoon style, golden light with a dreamy vignette: a 9-year-old boy with messy chestnut hair, freckles, blue eyes and a dark-blue velvet bow tie looking at himself in an old oval mirror and smiling. Wide 16:9, no text.` (referencia: karta chlapca Tora) || ✅ |
 
 ---
 
@@ -263,17 +263,17 @@ Dom plný zrkadiel. V zrkadlových stenách žije Torov odraz, modrý duch Tor, 
 ### Postavy → priečinok `dom8/`
 | # | Súbor | Prompt (+ [KONIEC-POSTAVA]) | Stav |
 |---|---|---|---|
-| Z1 | `odraz-stoji.png`, `odraz-chodi-1.png` … `odraz-chodi-4.png` | `The same friendly skeleton boy with blue glass eyes and dark-blue bow tie (reference), but as a glowing translucent pale-blue mirror reflection, standing / walking frame X of 4.` | ⬜ |
-| Z2 | `duch-chlapec.png` | `A glowing translucent pale-blue ghost of a 9-year-old boy with messy hair and a dark-blue bow tie (same boy as the Tor boy reference), floating, gentle and a little sad, not scary.` | ⬜ |
-| Z3 | `ozvena.png` | `A wispy dark-blue echo shadow shaped like the skeleton boy, made of smoke and tiny stars, a bit spooky but cute.` | ⬜ |
+| Z1 | `odraz-stoji.png`, `odraz-chodi-1.png` … `odraz-chodi-4.png` | `The same friendly skeleton boy with blue glass eyes and dark-blue bow tie (reference), but as a glowing translucent pale-blue mirror reflection, standing / walking frame X of 4.` || ✅ |
+| Z2 | `duch-chlapec.png` | `A glowing translucent pale-blue ghost of a 9-year-old boy with messy hair and a dark-blue bow tie (same boy as the Tor boy reference), floating, gentle and a little sad, not scary.` || ✅ |
+| Z3 | `ozvena.png` | `A wispy dark-blue echo shadow shaped like the skeleton boy, made of smoke and tiny stars, a bit spooky but cute.` || ✅ |
 
 ### Pozadia a predmety → priečinok `dom8/`
 | # | Súbor | Prompt | Stav |
 |---|---|---|---|
-| R1 | `dom8-galeria.png` | `A long gallery inside an old mansion of mirrors at night, tall mirrors with golden frames on the back wall, a checkered floor, blue moonlight.` + [KONIEC-POZADIE] | ⬜ |
-| R2 | `dom8-veza.png` | `A round tower room with one huge oval mirror with an ornate golden frame, cracked with three missing pieces, round windows with the moon.` + [KONIEC-POZADIE] | ⬜ |
-| R3 | `velke-zrkadlo.png`, `crep.png` | `A huge oval mirror with an ornate golden frame, front view` / `A sharp glittering shard of a magic mirror` + [KONIEC-PREDMET] | ⬜ |
-| R4 | `spomienka-duch.png` | `Bittersweet memory scene, soft painterly 3D cartoon style, cold blue moonlight with a dreamy vignette: two glowing translucent ghost children, a 9-year-old boy with a dark-blue bow tie and his little sister with pigtails and a bow, holding hands inside a silver mirror world. Wide 16:9, no text.` (referencia: karta chlapca Tora) | ⬜ |
+| R1 | `dom8-galeria.png` | `A long gallery inside an old mansion of mirrors at night, tall mirrors with golden frames on the back wall, a checkered floor, blue moonlight.` + [KONIEC-POZADIE] || ✅ |
+| R2 | `dom8-veza.png` | `A round tower room with one huge oval mirror with an ornate golden frame, cracked with three missing pieces, round windows with the moon.` + [KONIEC-POZADIE] || ✅ |
+| R3 | `velke-zrkadlo.png`, `crep.png` | `A huge oval mirror with an ornate golden frame, front view` / `A sharp glittering shard of a magic mirror` + [KONIEC-PREDMET] || ✅ |
+| R4 | `spomienka-duch.png` | `Bittersweet memory scene, soft painterly 3D cartoon style, cold blue moonlight with a dreamy vignette: two glowing translucent ghost children, a 9-year-old boy with a dark-blue bow tie and his little sister with pigtails and a bow, holding hands inside a silver mirror world. Wide 16:9, no text.` (referencia: karta chlapca Tora) || ✅ |
 
 ---
 
@@ -284,19 +284,19 @@ Továreň na hračky. Hračkár zašíva všetko stratené a jeho zašívaní me
 ### Postavy → priečinok `dom9/`
 | # | Súbor | Prompt (+ [KONIEC-POSTAVA]) | Stav |
 |---|---|---|---|
-| T1 | `hrackar-karta.png` | `Character sheet of the Toymaker, a small old craftsman with round glasses, a white beard, a black top hat with pins and needles stuck in it, a leather apron full of threads and buttons, mysterious but not evil. Three views: side facing right, front, back.` | ⬜ |
-| T2 | `hrackar-sije.png` | `Same Toymaker as the reference, sitting at an old sewing machine and stitching a toy.` | ⬜ |
-| T3 | `medvedik-1.png` … `medvedik-4.png`, `medvedik-spi.png` | `A stitched patchwork teddy bear guard with one black button eye and one yellow button eye, a big needle like a spear, marching, frame X of 4 / sitting asleep. Cute, not scary.` | ⬜ |
-| T4 | `mys.png`, `mys-spi.png` | `A tin wind-up toy mouse with a golden key on its back, running / sleeping.` | ⬜ |
-| T5 | `gulkos.png` | `An old grey plush toy wolf with big glowing blue glass eyes, stitched patches, sitting, cute.` | ⬜ |
+| T1 | `hrackar-karta.png` | `Character sheet of the Toymaker, a small old craftsman with round glasses, a white beard, a black top hat with pins and needles stuck in it, a leather apron full of threads and buttons, mysterious but not evil. Three views: side facing right, front, back.` || ✅ |
+| T2 | `hrackar-sije.png` | `Same Toymaker as the reference, sitting at an old sewing machine and stitching a toy.` || ✅ |
+| T3 | `medvedik-1.png` … `medvedik-4.png`, `medvedik-spi.png` | `A stitched patchwork teddy bear guard with one black button eye and one yellow button eye, a big needle like a spear, marching, frame X of 4 / sitting asleep. Cute, not scary.` || ✅ |
+| T4 | `mys.png`, `mys-spi.png` | `A tin wind-up toy mouse with a golden key on its back, running / sleeping.` || ✅ |
+| T5 | `gulkos.png` | `An old grey plush toy wolf with big glowing blue glass eyes, stitched patches, sitting, cute.` || ✅ |
 
 ### Pozadia a predmety → priečinok `dom9/`
 | # | Súbor | Prompt | Stav |
 |---|---|---|---|
-| U1 | `dom9-dielna.png` | `Inside an old toy factory workshop at night, shelves full of colourful wooden toys, a conveyor belt, big scissors on the wall, hanging lamps.` + [KONIEC-POZADIE] | ⬜ |
-| U2 | `dom9-potme.png` | `The same toy factory in complete darkness, only glow-in-the-dark green paint shows a ladder, arrows and a secret door on the walls.` + [KONIEC-POZADIE] | ⬜ |
-| U3 | `gombikove-oko.png`, `skatula-pajac.png`, `pasca.png`, `vypinac.png` | `A big yellow button eye` / `A red jack-in-the-box with a clown` / `A wooden mousetrap with cheese` / `An old brass light switch` + [KONIEC-PREDMET] | ⬜ |
-| U4 | `spomienka-oci.png` | `Bittersweet memory scene, soft painterly 3D cartoon style, warm dim light with a dreamy vignette: an old toymaker with glasses sewing two glowing blue glass eyes onto a grey plush wolf, a glowing pale-blue ghost boy with a bow tie watching quietly. Wide 16:9, no text.` (referencia: karta chlapca Tora) | ⬜ |
+| U1 | `dom9-dielna.png` | `Inside an old toy factory workshop at night, shelves full of colourful wooden toys, a conveyor belt, big scissors on the wall, hanging lamps.` + [KONIEC-POZADIE] || ✅ |
+| U2 | `dom9-potme.png` | `The same toy factory in complete darkness, only glow-in-the-dark green paint shows a ladder, arrows and a secret door on the walls.` + [KONIEC-POZADIE] || ✅ |
+| U3 | `gombikove-oko.png`, `skatula-pajac.png`, `pasca.png`, `vypinac.png` | `A big yellow button eye` / `A red jack-in-the-box with a clown` / `A wooden mousetrap with cheese` / `An old brass light switch` + [KONIEC-PREDMET] || ✅ |
+| U4 | `spomienka-oci.png` | `Bittersweet memory scene, soft painterly 3D cartoon style, warm dim light with a dreamy vignette: an old toymaker with glasses sewing two glowing blue glass eyes onto a grey plush wolf, a glowing pale-blue ghost boy with a bow tie watching quietly. Wide 16:9, no text.` (referencia: karta chlapca Tora) || ✅ |
 
 ---
 
@@ -310,7 +310,7 @@ Posledný dom. Hrá sa za Tora-chlapca a jeho sestru Elu (ducha) spolu, hráč m
 | E1 | `ela-duch-karta.png` | `Character sheet of Ela, a 6-year-old girl as a glowing translucent pale-blue ghost, brown pigtails, a pink bow, a simple nightgown fading into wisps at the bottom, sweet and brave, not scary. Three views: side facing right, front, back.` | ⬜ |
 | E2 | `ela-duch-leti-1.png` … `ela-duch-leti-4.png` | `Same ghost girl Ela as the reference, floating forward, frame X of 4.` | ⬜ |
 | E3 | `ela-duch-nesie.png`, `ela-duch-mava.png` | `Same ghost girl Ela as the reference, carrying a small glowing object in both hands / waving goodbye with a sad smile.` | ⬜ |
-| E4 | `mesiac.png` | `The Moon as a character: a huge pale full moon with a calm, cold, mysterious face, looking down, a little sad, not evil.` + [KONIEC-PREDMET] | ⬜ |
+| E4 | `mesiac.png` | `The Moon as a character: a huge pale full moon with a calm, cold, mysterious face, looking down, a little sad, not evil.` + [KONIEC-PREDMET] || ✅ |
 
 ### Pozadia a predmety → priečinok `dom10/`
 | # | Súbor | Prompt | Stav |

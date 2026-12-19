@@ -21,7 +21,7 @@ const H={
   toys:[{f:1,x:2200,k:'ribbon',msg:'Elina mašľa! Strácala ich všade.'},{f:2,x:450,k:'comb',msg:'Elin hrebienok s hviezdičkou.'},{f:0,x:1600,k:'marble',msg:'Elina sklenená guľôčka! Žiari ako mesiac.'}],
   names:{s1:'črep zrkadla',s2:'črep zrkadla',s3:'črep zrkadla'},
   pickMsg:{s2:'Druhý črep! Je v ňom kúsok hviezdy.',s3:'Tretí črep! Studený ako ľad.'},
-  images:{bg_galeria:'img/dom8/dom8-galeria.webp',bg_veza:'img/dom8/dom8-veza.webp',memory:'img/dom8/spomienka-duch.webp'},
+  images:{'crep':'img/dom8/crep.webp','duch-chlapec':'img/dom8/duch-chlapec.webp','velke-zrkadlo':'img/dom8/velke-zrkadlo.webp','ozvena':'img/dom8/ozvena.webp',bg_galeria:'img/dom8/dom8-galeria.webp',bg_veza:'img/dom8/dom8-veza.webp',memory:'img/dom8/spomienka-duch.webp'},
   intro:[[0,'Za zrkadlom bol dom plný zrkadiel.'],[1.4,'A v zrkadlách… Ela! Žiarila modro ako duch.'],[2.8,'Von nemohla. Ale mohla sa s Torom hrať na zrkadlo.'],[4.2,'Robila všetko naopak. A niekedy viedla ona.']],
   memory:{wait:7,lines:[[1.2,80,'Keď som skočil do zrkadla za Elou, stal som sa duchom ako ona.','700 24px "Cinzel Decorative",serif'],[3.6,560,'Svietil som na modro a nemal som tieň.','500 24px Fredoka'],[5.6,600,'Aj ja som bol duch. A spolu sme hľadali cestu domov.','600 25px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(3,4,10,.88)':'rgba(6,8,18,.72)'
@@ -102,7 +102,8 @@ function reflDraw(E,R,r){const g=E.g,S=E.S;if(!r.in)return;const t=S.time,y=FY[R
   g.save();g.globalAlpha=.2;g.fillStyle='#9fc8ff';g.beginPath();g.ellipse(r.x,y-60,34,70,0,0,E.TAU);g.fill();g.restore();
   elaDraw2(g,{mode:r.walk?'walk':'stand',anim:r.anim,carry:null,vy:0,inv:0},r.x,y,r.face>0?'R':'L',t,.95);
   if(S.h.ctrl==='ela'){g.fillStyle='rgba(207,232,255,.85)';const ay=y-150-Math.sin(t*4)*3;g.beginPath();g.moveTo(r.x-7,ay);g.lineTo(r.x+7,ay);g.lineTo(r.x,ay+9);g.fill()}}
-H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
+let IM={};
+H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;IM=E.IMG;
   {const x=MIRROR,bot=FY[1];g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,40,80,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,74);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,31,70,0,0,TAU);g.fill()}
   // črep v zrkadle galérie
   if(!h.s1){g.save();g.globalAlpha=.75;shard(g,SHARD_M,FY[1]-30+Math.sin(S.time*2)*3,1.1);g.restore();g.fillStyle='rgba(200,230,255,.5)';g.font='600 14px Fredoka';g.textAlign='center';g.fillText('(v zrkadle)',SHARD_M,FY[1]-60)}
@@ -116,18 +117,18 @@ H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
   // zrkadlové dvere v pivnici a chodbe
   for(const [x,f] of [[2720,0],[2800,1]]){g.fillStyle='#b88a3a';g.fillRect(x-30,FY[f]-170,60,170);g.fillStyle='rgba(170,200,255,.5)';g.fillRect(x-24,FY[f]-164,48,164)}
   // veľké zrkadlo
-  {const x=BIG,bot=FY[3];g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-110,70,104,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-110,6,x,bot-110,100);gr.addColorStop(0,h.done?'#e8f4ff':'#9ab0e0');gr.addColorStop(1,'#2a3070');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-110,60,94,0,0,TAU);g.fill();
+  {const x=BIG,bot=FY[3];if(E.IMG['velke-zrkadlo']){g.save();if(!h.done)g.filter='brightness(.8)';E.pic('velke-zrkadlo',x,bot+4,236);g.restore()}else{g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-110,70,104,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-110,6,x,bot-110,100);gr.addColorStop(0,h.done?'#e8f4ff':'#9ab0e0');gr.addColorStop(1,'#2a3070');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-110,60,94,0,0,TAU);g.fill()}
     // chýbajúce črepy
     g.fillStyle='#0a0a18';const holes=[[-26,-150,0],[22,-110,1],[-8,-60,2]];for(const [dx,dy,i] of holes){if(i<h.placed)continue;g.beginPath();g.moveTo(x+dx,bot+dy-18);g.lineTo(x+dx+18,bot+dy+6);g.lineTo(x+dx-14,bot+dy+14);g.fill()}
     if(h.shine>0){g.fillStyle='rgba(255,255,255,'+h.shine*.5+')';g.beginPath();g.ellipse(x,bot-110,60,94,0,0,TAU);g.fill()}
     if(h.boy){g.save();g.globalAlpha=.85;ghostBoy(g,x,bot-28,.82+Math.sin(S.time*2)*.02,S.time);g.restore()}}
   reflDraw(E,ROOMA,h.rA);reflDraw(E,ROOMB,h.rB);
   // ozvena
-  {const e=h.echo;if(e.on&&e.x!=null&&e.lost<=0){g.save();g.globalAlpha=.5+Math.sin(S.time*8)*.1;g.filter='hue-rotate(200deg) brightness(1.4)';E.sp('b:idle-L-'+(Math.floor(S.time*4)%4),e.x,e.y||FY[0],1);g.restore();
+  {const e=h.echo;if(e.on&&e.x!=null&&e.lost<=0&&E.IMG.ozvena){g.save();g.globalAlpha=.75+Math.sin(S.time*8)*.1;E.pic('ozvena',e.x,(e.y||FY[0])+4,175,S.p.x<e.x);g.restore()}else if(e.on&&e.x!=null&&e.lost<=0){g.save();g.globalAlpha=.5+Math.sin(S.time*8)*.1;g.filter='hue-rotate(200deg) brightness(1.4)';E.sp('b:idle-L-'+(Math.floor(S.time*4)%4),e.x,e.y||FY[0],1);g.restore();
     g.save();g.globalAlpha=.3;g.fillStyle='#8fb8ff';g.beginPath();g.ellipse(e.x,(e.y||FY[0])-70,40,84,0,0,TAU);g.fill();g.restore()}}
 };
-function shard(g,x,y,s){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle='#cfe4ff';g.beginPath();g.moveTo(-10,-14);g.lineTo(12,-6);g.lineTo(4,14);g.lineTo(-12,8);g.closePath();g.fill();g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.moveTo(-6,-8);g.lineTo(2,-6);g.lineTo(-4,2);g.fill();g.restore()}
-function ghostBoy(g,x,y,s,t){g.save();g.translate(x,y);g.scale(s,s);g.shadowColor='#9fd0ff';g.shadowBlur=24;g.fillStyle='rgba(160,210,255,.85)';
+function shard(g,x,y,s){g.save();g.translate(x,y);g.scale(s,s);if(IM.crep){const i=IM.crep,hh=30,ww=i.naturalWidth/i.naturalHeight*hh;g.drawImage(i,-ww/2,-hh/2,ww,hh);g.restore();return}g.fillStyle='#cfe4ff';g.beginPath();g.moveTo(-10,-14);g.lineTo(12,-6);g.lineTo(4,14);g.lineTo(-12,8);g.closePath();g.fill();g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.moveTo(-6,-8);g.lineTo(2,-6);g.lineTo(-4,2);g.fill();g.restore()}
+function ghostBoy(g,x,y,s,t){g.save();g.translate(x,y);g.scale(s,s);if(IM['duch-chlapec']){const i=IM['duch-chlapec'],hh=175,ww=i.naturalWidth/i.naturalHeight*hh;g.shadowColor='#9fd0ff';g.shadowBlur=24;g.drawImage(i,-ww/2,-hh,ww,hh);g.restore();return}g.shadowColor='#9fd0ff';g.shadowBlur=24;g.fillStyle='rgba(160,210,255,.85)';
   g.fillRect(-14,-60,10,56);g.fillRect(4,-60,10,56);g.beginPath();g.roundRect(-22,-130,44,76,10);g.fill();g.beginPath();g.arc(0,-150,22,0,Math.PI*2);g.fill();
   g.fillStyle='rgba(100,150,230,.9)';for(let i=-2;i<=2;i++){g.beginPath();g.ellipse(i*8,-168,7,9,i*.3,0,Math.PI*2);g.fill()}
   g.fillStyle='#22336e';g.beginPath();g.moveTo(0,-124);g.lineTo(-12,-130);g.lineTo(-12,-118);g.fill();g.beginPath();g.moveTo(0,-124);g.lineTo(12,-130);g.lineTo(12,-118);g.fill();

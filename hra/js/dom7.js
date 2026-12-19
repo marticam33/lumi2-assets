@@ -21,7 +21,7 @@ const H={
   toys:[{f:0,x:1000,k:'puppet',msg:'Elina bábka na nitkách! Hrali sme s ňou divadlo.'},{f:2,x:1400,k:'fan',msg:'Elin vejár! Ovievala sa ním ako princezná.'},{f:3,x:2000,k:'crown',msg:'Elina papierová korunka!'}],
   names:{lens:'šošovka reflektora',crank:'kľuka opony',script:'scenár'},
   pickMsg:{lens:'Šošovka reflektora! Ťažká a ligotavá.'},
-  images:{bg_javisko:'img/dom7/dom7-javisko.webp',bg_satna:'img/dom7/dom7-satna.webp',memory:'img/dom7/spomienka-tvar.webp'},
+  images:{'kluka':'img/dom7/kluka.webp','maska-duch-leti':'img/dom7/maska-duch-leti.webp','maska-duch':'img/dom7/maska-duch.webp','maska-kral-leti':'img/dom7/maska-kral-leti.webp','maska-kral':'img/dom7/maska-kral.webp','maska-sasko':'img/dom7/maska-sasko.webp','reflektor':'img/dom7/reflektor.webp','reziser':'img/dom7/reziser.webp','sasko-1':'img/dom7/sasko-1.webp','sasko-2':'img/dom7/sasko-2.webp','scenar':'img/dom7/scenar.webp','sosovka':'img/dom7/sosovka.webp','tor-maska-kral':'img/kost/tor-maska-kral.webp','tor-maska-sasko':'img/kost/tor-maska-sasko.webp','tor-maska-duch':'img/kost/tor-maska-duch.webp',bg_javisko:'img/dom7/dom7-javisko.webp',bg_satna:'img/dom7/dom7-satna.webp',memory:'img/dom7/spomienka-tvar.webp'},
   intro:[[0,'Za zrkadlom bolo staré divadlo.'],[1.4,'Hľadisko prázdne, opona zatiahnutá.'],[2.8,'Po divadle lietali masky s cudzími tvárami.'],[4.2,'Hovorí sa, že každá jednu tvár niekomu ukradla.']],
   memory:{wait:7,lines:[[1.2,80,'Gaštanové strapaté vlasy. Pehy. Modré oči.','700 28px "Cinzel Decorative",serif'],[3.4,560,'Tak som kedysi vyzeral. Tak ma videla Ela.','500 24px Fredoka'],[5.4,600,'Mama vravela, že mám otcov úsmev.','600 26px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(4,3,8,.86)':f===3?'rgba(6,4,10,.8)':'rgba(8,4,12,.7)'
@@ -102,7 +102,8 @@ H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#0a060a';b.fillR
   for(let f=0;f<4;f++){const ss=H.SEGS[f],a=ss[0][0],c=ss[ss.length-1][1],top=FY[f]-216;b.fillStyle='#0e080c';b.fillRect(a-40,top,40,240);b.fillRect(c,top,40,240)}
   for(const l of H.LADDERS){b.fillStyle='#06040a';b.fillRect(l.x-34,FY[l.to],68,24)}
   b.fillStyle='#06040a';b.fillRect(LIFT-40,FY[1],80,24)};
-H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
+let IM={};
+H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;IM=E.IMG;
   {const x=MIRROR,bot=FY[1];g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,40,80,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,74);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,31,70,0,0,TAU);g.fill()}
   // stojany s maskami
   for(const [rx,rf] of [[RACK1,1],[RACK2,0]]){const bot=FY[rf];g.fillStyle='#4a2a1a';g.fillRect(rx-50,bot-170,100,8);g.fillRect(rx-4,bot-170,8,170);g.fillRect(rx-30,bot-6,60,6);
@@ -115,17 +116,17 @@ H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
   // suflérska búdka
   g.fillStyle='#3a2416';g.beginPath();g.moveTo(1660,FY[1]);g.quadraticCurveTo(1700,FY[1]-50,1740,FY[1]);g.fill();
   // režisér
-  {const x=DIRECTOR,y=FY[1];g.fillStyle='#1a1a22';g.fillRect(x-12,y-60,9,60);g.fillRect(x+3,y-60,9,60);g.fillStyle='#3a2a4a';g.beginPath();g.roundRect(x-20,y-136,40,80,8);g.fill();g.fillStyle='#d84a4a';g.fillRect(x-20,y-110,40,6);
+  {const x=DIRECTOR,y=FY[1];if(E.pic('reziser',x,y+2,185,true)){}else{g.fillStyle='#1a1a22';g.fillRect(x-12,y-60,9,60);g.fillRect(x+3,y-60,9,60);g.fillStyle='#3a2a4a';g.beginPath();g.roundRect(x-20,y-136,40,80,8);g.fill();g.fillStyle='#d84a4a';g.fillRect(x-20,y-110,40,6);
     g.fillStyle='#e8d0b8';g.beginPath();g.arc(x,y-152,17,0,TAU);g.fill();g.fillStyle='#2a1a2a';g.beginPath();g.ellipse(x,y-168,22,7,0,0,TAU);g.fill();g.fillRect(x-12,y-174,24,8);g.fillStyle='#1a1a1a';g.fillRect(x-10,y-156,8,2);g.fillRect(x+2,y-156,8,2);
-    g.strokeStyle='#e8d0b8';g.lineWidth=5;g.beginPath();g.moveTo(x+18,y-120);g.lineTo(x+40,y-140+Math.sin(S.time*3)*6);g.stroke();g.fillStyle='#e8e0d0';g.fillRect(x+36,y-160,22,28)}
+    g.strokeStyle='#e8d0b8';g.lineWidth=5;g.beginPath();g.moveTo(x+18,y-120);g.lineTo(x+40,y-140+Math.sin(S.time*3)*6);g.stroke();g.fillStyle='#e8e0d0';g.fillRect(x+36,y-160,22,28)}}
   // reflektor na balkóne
-  {const x=1500,y=FY[2]-70;g.fillStyle='#2a2a30';g.fillRect(x-6,y,12,24);g.save();g.translate(x,y);g.rotate(.5);g.fillStyle='#3a3a44';g.fillRect(-18,-50,36,52);g.fillStyle=h.given.lens?'#fff4c0':'#111';g.beginPath();g.arc(0,-50,14,0,TAU);g.fill();g.restore()}
+  {const x=1500,y=FY[2]-70;if(E.IMG.reflektor){g.save();if(h.given.lens){g.shadowColor='#fff4c0';g.shadowBlur=30}else g.filter='brightness(.6)';E.pic('reflektor',x,y+26,78);g.restore()}else{g.fillStyle='#2a2a30';g.fillRect(x-6,y,12,24);g.save();g.translate(x,y);g.rotate(.5);g.fillStyle='#3a3a44';g.fillRect(-18,-50,36,52);g.fillStyle=h.given.lens?'#fff4c0':'#111';g.beginPath();g.arc(0,-50,14,0,TAU);g.fill();g.restore()}}
   // stroj s kľukou opony
-  {const x=CRANK,bot=FY[0];g.fillStyle='#3a3430';g.fillRect(x-40,bot-90,80,90);g.fillStyle='#5a5048';g.beginPath();g.arc(x,bot-60,24,0,TAU);g.fill();if(!h.crankTaken){g.fillStyle='#c0c0c8';g.fillRect(x,bot-64,36,8);g.fillStyle='#8a3a2a';g.fillRect(x+30,bot-80,10,24)}}
+  {const x=CRANK,bot=FY[0];if(E.IMG.kluka){g.save();if(h.crankTaken)g.filter='brightness(.45)';E.pic('kluka',x,bot+2,95);g.restore()}else{g.fillStyle='#3a3430';g.fillRect(x-40,bot-90,80,90);g.fillStyle='#5a5048';g.beginPath();g.arc(x,bot-60,24,0,TAU);g.fill();if(!h.crankTaken){g.fillStyle='#c0c0c8';g.fillRect(x,bot-64,36,8);g.fillStyle='#8a3a2a';g.fillRect(x+30,bot-80,10,24)}}}
   // vrecia s pieskom
   for(const bx of BAGS){const x=bagX(h,bx);g.strokeStyle='#8a7a5a';g.lineWidth=2;g.beginPath();g.moveTo(bx,FY[3]-216);g.lineTo(x,FY[3]-70);g.stroke();g.fillStyle='#8a6a3a';g.beginPath();g.ellipse(x,FY[3]-48,22,28,0,0,TAU);g.fill();g.fillStyle='#6a4a2a';g.fillRect(x-8,FY[3]-78,16,8)}
 };
-function drawMask(g,k,x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);const col=MASKS[k].col;g.fillStyle=col;g.beginPath();g.ellipse(0,0,20,24,0,0,Math.PI*2);g.fill();
+function drawMask(g,k,x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);const mi=IM['maska-'+k];if(mi){const hh=k==='sasko'?54:58,ww=mi.naturalWidth/mi.naturalHeight*hh;g.drawImage(mi,-ww/2,-hh*.6,ww,hh);g.restore();return}const col=MASKS[k].col;g.fillStyle=col;g.beginPath();g.ellipse(0,0,20,24,0,0,Math.PI*2);g.fill();
   g.fillStyle='#1a1014';g.beginPath();g.ellipse(-8,-4,5,4,0,0,Math.PI*2);g.ellipse(8,-4,5,4,0,0,Math.PI*2);g.fill();
   if(k==='kral'){g.fillStyle='#e8c25a';g.beginPath();g.moveTo(-18,-20);g.lineTo(-18,-38);g.lineTo(-9,-28);g.lineTo(0,-42);g.lineTo(9,-28);g.lineTo(18,-38);g.lineTo(18,-20);g.fill();g.fillStyle='#d84a4a';g.beginPath();g.arc(0,-30,3,0,Math.PI*2);g.fill();g.strokeStyle='#1a1014';g.lineWidth=2;g.beginPath();g.moveTo(-8,10);g.lineTo(8,10);g.stroke()}
   else if(k==='sasko'){g.fillStyle='#4a7ac8';g.beginPath();g.moveTo(-18,-14);g.lineTo(-32,-34);g.lineTo(0,-22);g.lineTo(32,-34);g.lineTo(18,-14);g.fill();g.fillStyle='#e8c25a';g.beginPath();g.arc(-32,-34,4,0,Math.PI*2);g.arc(32,-34,4,0,Math.PI*2);g.fill();g.strokeStyle='#1a1014';g.lineWidth=2;g.beginPath();g.arc(0,6,9,.2,Math.PI-.2);g.stroke()}
@@ -135,22 +136,25 @@ H.drawActors=(E,layer)=>{const g=E.g,S=E.S,h=S.h,p=S.p,TAU=E.TAU;
   if(layer==='back'){
     for(const m of h.kings)floatMask(E,m,'kral');for(const m of h.ghosts)floatMask(E,m,'duch');
     // šašo so scenárom
-    {const j=h.jester,x=j.x,y=FY[1]-j.y;drawMask(g,'sasko',x,y,1.2);g.strokeStyle='#d84a4a';g.lineWidth=3;g.beginPath();g.moveTo(x-10,y+26);g.lineTo(x-24,y+50);g.moveTo(x+10,y+26);g.lineTo(x+24,y+50);g.stroke();
+    {const j=h.jester,x=j.x,y=FY[1]-j.y;if(E.IMG['sasko-1']){E.pic('sasko-'+(1+Math.floor(S.time*2.5)%2),x,y+64,120)}else{drawMask(g,'sasko',x,y,1.2);g.strokeStyle='#d84a4a';g.lineWidth=3;g.beginPath();g.moveTo(x-10,y+26);g.lineTo(x-24,y+50);g.moveTo(x+10,y+26);g.lineTo(x+24,y+50);g.stroke();
       if(!h.scriptTaken){g.fillStyle='#f0e8d0';g.fillRect(x+16,y+36,22,28);g.fillStyle='#5a4a3a';for(let i=0;i<4;i++)g.fillRect(x+19,y+42+i*5,16,2)}
-      for(let i=0;i<3;i++){g.fillStyle=['#e8c25a','#4a7ac8','#d84a4a'][i];g.beginPath();g.arc(x+Math.cos(S.time*4+i*2.1)*30,y-50+Math.sin(S.time*4+i*2.1)*14,5,0,TAU);g.fill()}}
+      for(let i=0;i<3;i++){g.fillStyle=['#e8c25a','#4a7ac8','#d84a4a'][i];g.beginPath();g.arc(x+Math.cos(S.time*4+i*2.1)*30,y-50+Math.sin(S.time*4+i*2.1)*14,5,0,TAU);g.fill()}}}
     // predstavenie: masky na javisku
     if(h.show>2){const k=Math.min(1,(h.show-2)/2);['kral','sasko','duch','kral','duch'].forEach((m,i)=>drawMask(g,m,1250+i*120,FY[1]-120-Math.sin(S.time*2+i)*8,1.1*k));
       if(h.show>5.5&&!h.wear){const x=1500+60*Math.min(1,(h.show-5.5)),y=FY[1]-180;boyFace(g,x,y,1.2);g.fillStyle='rgba(255,240,180,.25)';g.beginPath();g.moveTo(1500,FY[2]-60);g.lineTo(x-60,FY[1]);g.lineTo(x+60,FY[1]);g.fill()}}
     return}
   // maska na Torovi
-  if(['stand','walk','jump'].includes(p.mode)){const hx=p.x+(p.face==='R'?8:-8),hy=p.y-122;if(h.wear)boyFace(g,hx,hy,.9);else if(h.mask)drawMask(g,h.mask,hx,hy,.78)}};
+  if(['stand','walk','jump'].includes(p.mode)&&!(h.mask&&!h.wear&&p.mode==='stand'&&!p.carry&&p.inv<=0&&E.IMG['tor-maska-'+h.mask])){const hx=p.x+(p.face==='R'?8:-8),hy=p.y-122;if(h.wear)boyFace(g,hx,hy,.9);else if(h.mask)drawMask(g,h.mask,hx,hy,.78)}};
 function boyFace(g,x,y,s){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle='#f2d4b8';g.beginPath();g.ellipse(0,0,20,24,0,0,Math.PI*2);g.fill();g.fillStyle='#6a3a1a';g.beginPath();g.ellipse(0,-18,22,12,0,Math.PI,0);g.fill();for(let i=-2;i<=2;i++){g.beginPath();g.ellipse(i*8,-24,6,8,i*.3,0,Math.PI*2);g.fill()}
   g.fillStyle='#3a6ac8';g.beginPath();g.arc(-7,-2,3.5,0,Math.PI*2);g.arc(7,-2,3.5,0,Math.PI*2);g.fill();g.fillStyle='#c88a6a';for(const [a,b] of [[-11,5],[-8,7],[8,7],[11,5]]){g.beginPath();g.arc(a,b,1.2,0,Math.PI*2);g.fill()}
   g.strokeStyle='#8a4a3a';g.lineWidth=2;g.beginPath();g.arc(0,8,6,.2,Math.PI-.2);g.stroke();g.fillStyle='#22336e';g.beginPath();g.moveTo(0,30);g.lineTo(-12,24);g.lineTo(-12,36);g.fill();g.beginPath();g.moveTo(0,30);g.lineTo(12,24);g.lineTo(12,36);g.fill();g.restore()}
 function floatMask(E,m,k){const g=E.g,S=E.S,y=FY[m.f]-120+Math.sin(S.time*2+m.x/80)*10;
+  if(E.IMG['maska-'+k+'-leti']){g.save();if(k==='duch')g.globalAlpha=.85;E.pic('maska-'+k+'-leti',m.x,y+90,k==='duch'?125:135,m.dir<0||m.face<0);g.restore();if(m.state==='chase'){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('!',m.x,y-50)}return}
   g.fillStyle=k==='duch'?'rgba(230,230,250,.35)':'rgba(120,20,40,.6)';g.beginPath();g.moveTo(m.x-26,y+10);g.quadraticCurveTo(m.x,y+120+Math.sin(S.time*5)*8,m.x+26,y+10);g.fill();
   drawMask(E.g,k,m.x,y,1.15);if(m.state==='chase'){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('!',m.x,y-50)}}
+H.drawPlayer=E=>{const S=E.S,h=S.h,p=S.p;if(!h.mask||h.wear||p.mode!=='stand'||p.carry||p.inv>0)return false;return E.pic('tor-maska-'+h.mask,p.x,p.y+3,150,p.face==='R')};
 H.drawItem=(E,id,x,y,s=1)=>{const g=E.g,TAU=E.TAU;g.save();g.translate(x,y);g.scale(s,s);
+  {const ik={lens:'sosovka',crank:'kluka',script:'scenar'}[id]||'scenar';if(E.pic(ik,0,16,32)){g.restore();return}}
   if(id==='lens'){g.fillStyle='#8a8a90';g.beginPath();g.arc(0,0,15,0,TAU);g.fill();g.fillStyle='#cfe8ff';g.beginPath();g.arc(0,0,11,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.arc(-4,-4,3,0,TAU);g.fill()}
   else if(id==='crank'){g.fillStyle='#c0c0c8';g.fillRect(-16,-3,30,6);g.fillStyle='#8a3a2a';g.fillRect(10,-14,8,20);g.fillStyle='#5a5048';g.beginPath();g.arc(-16,0,6,0,TAU);g.fill()}
   else{g.fillStyle='#f0e8d0';g.fillRect(-12,-15,24,30);g.fillStyle='#8a1a24';g.fillRect(-12,-15,5,30);g.fillStyle='#5a4a3a';for(let i=0;i<4;i++)g.fillRect(-4,-9+i*6,13,2)}
