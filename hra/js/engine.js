@@ -1,0 +1,268 @@
+// LUMI 2 – spoločný engine pre domy 2 až 10 (Tor ako kostlivec)
+// Dom sa opisuje objektom H (pozri js/dom2.js) a spustí sa cez LUMI2E.run(H).
+window.LUMI2E={run(H){
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const VW=1280,VH=720,Z=1.42,K=0.86,SLAB=24;
+const W=H.W,WH=H.WH||1230,FY=H.FY,SEGS=H.SEGS,LADDERS=H.LADDERS||[],PASS=H.PASS||[];
+const TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,rnd=(a,b)=>a+Math.random()*(b-a);
+const img=s=>{const i=new Image();i.src=s;return i};
+const TI=img('img/tor.webp'),PI_=img('img/props.webp');
+// obrázky domu (od Groka); kým nie sú, kreslí sa dočasná grafika kódom
+const IMG={};for(const [k,src] of Object.entries(H.images||{})){const i=img(src);i.onload=()=>{IMG[k]=i;BG=null};}
+
+// ================= zvuk =================
+let AC=null,muted=false;const BUF={};
+function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+  for(const n of ['tick1','tick2','gear',...(H.sounds||[])])fetch('img/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[n]=d).catch(()=>{})}
+function play(n,vol=1,rate=1){if(!AC||muted||!BUF[n])return;const s=AC.createBufferSource(),v=AC.createGain();s.buffer=BUF[n];s.playbackRate.value=rate;v.gain.value=vol;s.connect(v).connect(AC.destination);s.start()}
+function tone(f,d,type='sine',vol=.15,slide=0,delay=0){if(!AC||muted)return;const t=AC.currentTime+delay,o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+d+.02)}
+function noise(d,vol=.2,f=2000,delay=0){if(!AC||muted)return;const t=AC.currentTime+delay,n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**2;const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),v=AC.createGain();s.buffer=b;fl.type='bandpass';fl.frequency.value=f;fl.Q.value=3;v.gain.value=vol;s.connect(fl).connect(v).connect(AC.destination);s.start(t)}
+const sfx={
+  rattle(){for(let i=0;i<9;i++)noise(.05,.25,rnd(1500,3800),i*rnd(.03,.06))},
+  rattleUp(){for(let i=0;i<7;i++)noise(.04,.22,1800+i*280,i*.05)},
+  bone(){[660,880,1320].forEach((f,i)=>tone(f,.25,'triangle',.12,0,i*.08));noise(.05,.2,3000)},
+  toy(){[523,659,784,1046,1318].forEach((f,i)=>tone(f,.3,'triangle',.1,0,i*.07))},
+  pick(){tone(520,.12,'triangle',.12);tone(780,.16,'triangle',.1,0,.08)},
+  place(){tone(330,.2,'triangle',.14);noise(.08,.2,1200);tone(660,.3,'sine',.1,0,.1)},
+  jump(){tone(300,.18,'triangle',.1,240)},land(){noise(.06,.18,900)},step(){noise(.03,.05,2500)},
+  hit(){noise(.3,.3,700);tone(220,.4,'sawtooth',.08,-150)},
+  lever(){tone(180,.15,'square',.08,-60);noise(.2,.2,600,.05)},
+  secret(){noise(.5,.2,300);[392,494,587,784].forEach((f,i)=>tone(f,.4,'sine',.08,0,.2+i*.1))},
+  crash(){noise(.6,.45,300);tone(90,.6,'sawtooth',.12,-50)},
+  wrong(){tone(300,.25,'square',.06,-120)},
+  memory(){[262,330,392,523].forEach((f,i)=>tone(f,2.4,'sine',.07,0,i*.25))},
+  whistle(){tone(1800,.5,'sine',.12,300);tone(2200,.35,'sine',.08,-200,.5)},
+  bark(){noise(.12,.35,500);tone(260,.12,'sawtooth',.1,-80);noise(.12,.35,500,.22);tone(280,.12,'sawtooth',.1,-90,.22)},
+  woof(){noise(.2,.4,350);tone(170,.25,'sawtooth',.12,-60)},
+  whine(){tone(900,.6,'sine',.06,-300)},
+  caw(){tone(700,.18,'sawtooth',.08,-300);tone(650,.2,'sawtooth',.07,-300,.22)},
+  roll(){for(let i=0;i<6;i++)noise(.08,.12,250,i*.1)}
+};
+
+// ================= vstup =================
+const keys={},pressed={};
+function kd(k){if(!keys[k])pressed[k]=true;keys[k]=true;audioInit();if(AC&&AC.state==='suspended')AC.resume()}
+function ku(k){keys[k]=false}
+const MAP={ArrowLeft:'L',KeyA:'L',ArrowRight:'R',KeyD:'R',ArrowUp:'U',KeyW:'U',ArrowDown:'D',KeyS:'D',Space:'J',Enter:'E',KeyE:'D',KeyM:'M',Escape:'X'};
+addEventListener('keydown',e=>{const k=MAP[e.code];if(k){kd(k);e.preventDefault()}});
+addEventListener('keyup',e=>{const k=MAP[e.code];if(k)ku(k)});
+cv.addEventListener('pointerdown',()=>kd('E'));cv.addEventListener('pointerup',()=>ku('E'));
+for(const b of document.querySelectorAll('#touch button')){const k=MAP[b.dataset.k];
+  b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('on');kd(k)});
+  for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>{b.classList.remove('on');ku(k)})}
+const tap=k=>{const v=pressed[k];pressed[k]=false;return v};
+const anyTap=()=>['E','J','U','D','L','R'].some(k=>tap(k));
+
+// ================= stav =================
+let S;
+function newState(){
+  S={scene:'title',t:0,time:0,cut:0,bones:5,fly:[],got:0,falls:0,seen:{},open:{},done:{},
+    toys:(H.toys||[]).map(t=>({...t,on:true})),items:(H.items||[]).map(i=>({...i})),
+    p:{x:H.start.x,y:FY[H.start.f],f:H.start.f,vx:0,vy:0,face:'R',mode:'stand',mt:0,anim:0,turn:null,air:false,lad:null,pile:0,cool:0,bits:null,inv:0,carry:null},
+    cp:{...H.start},bubble:null,hint:null,hintT:0,npc:null,room:'',roomT:0,fade:0,shake:0,mem:0,intro:0};
+  S.cam=clamp(S.p.x-VW/Z/2,0,W-VW/Z);S.camY=clamp(S.p.y-VH/Z*.74,0,WH-VH/Z);
+  S.h=H.init?H.init(E):{};
+}
+const say=(text,dur=3.2)=>{S.bubble={text,t:dur}};
+const npcSay=(text,x,f,dur=2.4,col)=>{S.npc={text,x,f,t:dur,col}};
+function hint(id,text,dur=7){if(S.seen[id]||S.cut)return;S.seen[id]=1;S.hint=text;S.hintT=dur}
+function segOf(f,x){const ss=SEGS[f];let best=ss[0],bd=1e9;for(const s of ss){const d=x<s[0]?s[0]-x:x>s[1]?x-s[1]:0;if(d<bd){bd=d;best=s}}return best}
+const roomAt=(f,x)=>H.ROOMS.find(r=>r[0]===f&&x>=r[1]&&x<r[2]);
+
+// ================= rozpad na kôpku =================
+function makeBits(){const fr=TOR['b:turn-1'],bits=[];for(let r=0;r<6;r++)for(let c=0;c<3;c++)bits.push({c,r,d:rnd(0,.18),dx:rnd(-60,60),dy:rnd(4,26),rot:rnd(-3.5,3.5)});return {fr,bits}}
+function drawPile(p){const fr=TOR['b:pile'],k=1.05;g.drawImage(TI,fr[0],fr[1],fr[2],fr[3],p.x-fr[2]*k/2,p.y-fr[3]*k+6,fr[2]*k,fr[3]*k)}
+function drawBits(p,t){const {fr,bits}=p.bits,sw=fr[2]/3,sh=fr[3]/6,pa=clamp((t-.72)/.28,0,1);
+  if(pa<1){g.save();g.globalAlpha*=1-pa;for(const b of bits){const ti=clamp((t-b.d)/.82,0,1),x0=p.x+(b.c-1)*sw*K,y0=p.y-fr[3]*K+(b.r+.5)*sh*K,x1=p.x+b.dx,y1=p.y-b.dy;
+    const x=x0+(x1-x0)*(1-(1-ti)**2),y=y0+(y1-y0)*ti*ti,bo=ti>.85?-Math.sin((ti-.85)/.15*Math.PI)*10:0;
+    g.save();g.translate(x,y+bo);g.rotate(b.rot*ti);g.drawImage(TI,fr[0]+b.c*sw,fr[1]+b.r*sh,sw,sh,-sw*K/2,-sh*K/2,sw*K,sh*K);g.restore()}g.restore()}
+  if(pa>0){g.save();g.globalAlpha*=pa;drawPile(p);g.restore()}}
+const hidden=()=>{const p=S.p;return p.mode==='pile'||(p.mode==='collapse'&&p.mt>.3)||(p.mode==='assemble'&&p.mt<.45)};
+const canTouch=()=>!['pile','dead','collapse'].includes(S.p.mode);
+function dropCarry(){const p=S.p;if(!p.carry)return;S.items.push({id:p.carry,x:p.x+(p.face==='R'?-30:30),f:p.f});p.carry=null}
+function collapse(){const p=S.p;dropCarry();p.mode='collapse';p.mt=0;p.vx=0;p.bits=makeBits();p.pile=0;sfx.rattle()}
+function assemble(){const p=S.p;p.mode='assemble';p.mt=0;if(!p.bits)p.bits=makeBits();sfx.rattleUp()}
+// zásah: kosť odletí (dá sa chytiť), bez kostí sa Tor rozpadne a vráti na kontrolný bod
+function hurt(why,from){const p=S.p;if(p.inv>0||S.cut||['collapse','dead','assemble'].includes(p.mode)||S.scene!=='play')return false;
+  if(p.mode==='pile'){p.mode='stand'}
+  sfx.hit();S.falls++;const dir=from!=null?Math.sign(p.x-from)||1:(p.face==='R'?-1:1);dropCarry();
+  if(S.bones>0){S.bones--;const b={x:p.x,y:p.y-70,f:p.f,vx:dir*rnd(220,300),vy:-480,t:0};S.fly.push(b);p.inv=1.6;p.vy=-260;p.air=true;p.knock=dir*260;say(why+' Moja kosť! Chyť ju!',2.4);H.onBoneLost&&H.onBoneLost(E,b);return true}
+  p.mode='dead';p.mt=0;p.bits=makeBits();sfx.rattle();say(why,2);return true}
+function warp(f,x){const p=S.p;p.f=f;p.x=x;p.y=FY[f];p.air=false;p.vy=0;p.lad=null;p.mode='stand';S.camY=clamp(p.y-VH/Z*.74,0,WH-VH/Z);S.cam=clamp(p.x-VW/Z/2,0,W-VW/Z)}
+function respawn(){const p=S.p;warp(S.cp.f,S.cp.x);p.face='R';p.inv=1.2;S.bones=Math.max(S.bones,3);p.bits=makeBits();assemble();say('Poskladal som sa. Ešte raz!',2);H.onRespawn&&H.onRespawn(E)}
+function goPass(ps,side){const o=ps[side==='a'?'b':'a'],first=!S.open[ps.id];S.open[ps.id]=1;sfx.secret();S.fade=.5;
+  setTimeout(()=>{warp(o.f,o.x);S.cp={f:o.f,x:o.x};if(first&&ps.msg)say(ps.msg,3)},180)}
+
+// ================= interakcie (↓) =================
+function nearThing(){
+  const p=S.p,near=(o,r=60)=>o.f===p.f&&Math.abs(p.x-o.x)<r;
+  const own=H.interact&&H.interact(E,near);if(own)return own;
+  for(const ps of PASS)for(const side of ['a','b']){const e=ps[side];if(!near(e,30))continue;
+    if(ps.lock&&ps.lock(E))return{label:ps[side==='a'?'la':'lb'],act:()=>say(ps.lockMsg||'Zatiaľ to nejde.',3)};
+    return{label:ps[side==='a'?'la':'lb'],act:()=>goPass(ps,side)}}
+  const it=S.items.find(i=>near(i,36));
+  if(it&&p.carry)return{label:'↓ vymeniť za '+H.names[it.id],act:()=>{const old=p.carry;p.carry=it.id;it.id=old;sfx.pick()}};
+  return null;
+}
+
+// ================= update =================
+function update(dt){
+  S.time+=dt;S.t+=dt;if(tap('M'))muted=!muted;
+  if(S.bubble&&(S.bubble.t-=dt)<=0)S.bubble=null;if(S.hintT>0&&(S.hintT-=dt)<=0)S.hint=null;if(S.npc&&(S.npc.t-=dt)<=0)S.npc=null;
+  if(S.fade>0)S.fade-=dt;if(S.roomT>0)S.roomT-=dt;if(S.shake>0)S.shake-=dt;
+  if(S.scene==='title'){if(tap('X')){LUMI2HUB.go(0);return}if(anyTap()){S.scene='intro';S.intro=0}return}
+  if(S.scene==='intro'){S.intro+=dt;const last=H.intro[H.intro.length-1][0]+1.2;if(S.intro>last&&anyTap()){S.scene='play';H.onStart&&H.onStart(E)}return}
+  if(S.scene==='memory'){S.mem+=dt;if(S.mem>H.memory.wait&&!S.saved){S.saved=1;LUMI2HUB.done(H.n)}
+    if(S.mem>H.memory.wait){if(tap('X'))LUMI2HUB.go(0);else if(tap('E')||tap('J')||tap('R'))LUMI2HUB.go(H.next||0)}return}
+  if(tap('X')){S.paused=!S.paused}
+  if(S.paused){if(tap('D')||tap('J')||tap('E'))LUMI2HUB.go(0);if(tap('U'))S.paused=false;return}
+  if(S.ui){H.updUI&&H.updUI(E,dt);return}
+  const p=S.p;
+  if(S.cut){for(const k in pressed)pressed[k]=false;p.mt+=dt;p.anim+=dt;if(p.mode==='assemble'&&p.mt>=.7){p.mode='stand';p.mt=0}
+    if(p.air){p.vy+=1700*dt;p.y+=p.vy*dt;if(p.y>=FY[p.f]){p.y=FY[p.f];p.air=false}}H.update&&H.update(E,dt);cams(dt);return}
+  p.mt+=dt;p.anim+=dt;if(p.cool>0)p.cool-=dt;if(p.inv>0)p.inv-=dt;
+  if(p.mode==='collapse'){if(p.mt>=.7){p.mode='pile';p.mt=0}}
+  else if(p.mode==='dead'){if(p.mt>1.5&&!p.rs){p.rs=1;setTimeout(()=>{respawn();p.rs=0},300)}}
+  else if(p.mode==='pile'){p.pile+=dt;if((p.mt>.5&&(tap('D')||tap('U')||tap('J')||keys.L||keys.R))||p.pile>6)assemble()}
+  else if(p.mode==='assemble'){if(p.mt>=.7){p.mode='stand';p.mt=0;p.cool=.3}}
+  else if(p.mode==='climb'){const L=p.lad;let dy=keys.U?-1:keys.D?1:0;p.y+=dy*170*dt;p.anim+=dy?dt:0;
+    if(p.y<=FY[L.to]){p.y=FY[L.to];p.f=L.to;p.mode='stand';p.lad=null;p.lockU=true;pressed.U=false;S.cp={f:p.f,x:p.x}}
+    else if(p.y>=FY[L.from]){p.y=FY[L.from];p.f=L.from;p.mode='stand';p.lad=null;pressed.D=false;p.cool=.3;S.cp={f:p.f,x:p.x}}}
+  else move(dt);
+  // lietajúce kosti
+  for(const b of S.fly){b.t+=dt;if(b.held)continue;if(!b.land){b.vy+=1500*dt;const sg=segOf(b.f,b.x);b.x=clamp(b.x+b.vx*dt,sg[0],sg[1]);b.y+=b.vy*dt;
+      if(b.y>=FY[b.f]-22){b.y=FY[b.f]-22;if(Math.abs(b.vy)>200){b.vy*=-.4;b.vx*=.6}else b.land=true}}
+    if(b.t>.45&&b.f===p.f&&Math.abs(p.x-b.x)<40&&Math.abs(p.y-60-b.y)<90&&canTouch()){b.gone=true;S.bones=Math.min(5,S.bones+1);sfx.bone();if(!S.seen.fly1){S.seen.fly1=1;say('Mám ťa! Kosti treba držať pokope.',2.4)}}}
+  S.fly=S.fly.filter(b=>!b.gone);
+  // Eline veci (tajné bonusy)
+  for(const t of S.toys)if(t.on&&t.f===p.f&&Math.abs(p.x-t.x)<36&&canTouch()){t.on=false;S.got++;sfx.toy();say((t.msg||'Elin '+t.n+'! Schovám ho pre ňu.')+' ('+S.got+'/'+S.toys.length+')',3)}
+  // veci na zemi: Tor nesie vždy len jednu
+  if(!p.carry&&canTouch())for(const it of S.items)if(it.f===p.f&&Math.abs(p.x-it.x)<34&&!it.fixed){p.carry=it.id;it.gone=true;sfx.pick();
+    const msg=H.pickMsg&&H.pickMsg[it.id];if(msg&&!S.seen['it'+it.id]){S.seen['it'+it.id]=1;say(msg,3)}break}
+  S.items=S.items.filter(i=>!i.gone);
+  const rm=roomAt(p.f,p.x);if(rm&&rm[3]!==S.room){S.room=rm[3];S.roomT=2.2}
+  H.update&&H.update(E,dt);cams(dt);
+}
+function cams(dt){const p=S.p,tx=clamp(p.x-VW/Z/2,0,W-VW/Z);S.cam+=(tx-S.cam)*Math.min(1,dt*5);const ty=clamp(p.y-VH/Z*.74,0,WH-VH/Z);S.camY+=(ty-S.camY)*Math.min(1,dt*4)}
+function move(dt){
+  const p=S.p;pressed.L=pressed.R=false;let dir=(keys.R?1:0)-(keys.L?1:0);if(p.lockU&&!keys.U)p.lockU=false;if(p.lockU)pressed.U=false;
+  if(p.slow)dir*=p.slow;
+  const lad=LADDERS.find(l=>!(l.off&&l.off(E))&&Math.abs(p.x-l.x)<34&&((l.from===p.f&&keys.U)||(l.to===p.f&&keys.D)));
+  if(lad&&!p.air){p.mode='climb';p.lad=lad;p.x=lad.x;if(lad.to===p.f)p.y=FY[p.f]+4;p.vx=0;p.anim=0;pressed.D=false;return}
+  if(tap('D')&&!p.air&&p.cool<=0){const th=nearThing();if(th){th.act();return}collapse();hint('pile1','Kôpka vydrží iba chvíľu. Šípkou sa poskladáš skôr.');return}
+  const nearLad=LADDERS.some(l=>Math.abs(p.x-l.x)<50&&l.from===p.f&&!(l.off&&l.off(E)));
+  if((tap('J')||(tap('U')&&!nearLad))&&!p.air){p.vy=-640;p.air=true;sfx.jump()}
+  if(dir){const f=dir>0?'R':'L';if(f!==p.face){p.turn={from:p.face,t:0};p.face=f}}
+  if(p.knock){p.x+=p.knock*dt;p.knock*=.9;if(Math.abs(p.knock)<20)p.knock=0}
+  const sg=segOf(p.f,p.x);p.x=clamp(p.x+dir*215*dt,sg[0],sg[1]);
+  if(p.air){p.vy+=1700*dt;p.y+=p.vy*dt;if(p.y>=FY[p.f]){p.y=FY[p.f];p.air=false;p.vy=0;sfx.land()}}
+  p.mode=p.air?'jump':dir?'walk':'stand';
+  if(p.mode==='walk'){p.stepT=(p.stepT||0)+dt;if(p.stepT>.33){p.stepT=0;sfx.step()}}
+  if(p.turn&&(p.turn.t+=dt)>.2)p.turn=null;
+}
+function finish(){S.scene='memory';S.mem=0;sfx.memory()}
+
+// ================= kreslenie =================
+let BG=null;
+function sp(n,x,y,k=K){const r=TOR[n];if(r)g.drawImage(TI,r[0],r[1],r[2],r[3],x-r[2]*k/2,y-r[3]*k,r[2]*k,r[3]*k)}
+function prop(n,x,f,s){const r=PROPS[n];if(r)g.drawImage(PI_,r[0],r[1],r[2],r[3],x-r[2]*s/2,FY[f]-r[3]*s+2,r[2]*s,r[3]*s)}
+// obrázok od Groka postavený na zem (x = stred, y = spodok), výška h; vráti false, ak ešte nie je
+function pic(k,x,y,h,flip=false,ctx=g){const i=IMG[k];if(!i)return false;const w=i.naturalWidth/i.naturalHeight*h;ctx.save();ctx.translate(x,y);if(flip)ctx.scale(-1,1);ctx.drawImage(i,-w/2,-h,w,h);ctx.restore();return true}
+function drawBone(x,y,s=1,glow=true){g.save();g.translate(x,y);g.rotate(-.35);g.scale(s,s);if(glow){g.shadowColor='#ffe9a8';g.shadowBlur=18}
+  g.fillStyle='#efe4c8';g.fillRect(-16,-4,32,8);for(const [a,b] of [[-17,-5],[-17,5],[17,-5],[17,5]]){g.beginPath();g.arc(a,b,6,0,TAU);g.fill()}g.restore()}
+function drawTor(){const p=S.p;
+  g.save();if(p.inv>0&&p.mode!=='assemble')g.globalAlpha=.45+.45*Math.sin(S.time*30);
+  if(p.mode==='collapse'||p.mode==='dead')drawBits(p,clamp(p.mt/.7,0,1));
+  else if(p.mode==='assemble')drawBits(p,1-clamp(p.mt/.7,0,1));
+  else if(p.mode==='pile'){drawPile(p);g.strokeStyle='rgba(240,220,170,.7)';g.lineWidth=4;g.beginPath();g.arc(p.x,p.y-120,12,-Math.PI/2,-Math.PI/2+TAU*(1-p.pile/6));g.stroke()}
+  else if(p.mode==='climb')sp('climb-'+(Math.floor(p.anim*8)%6),p.x,p.y+4);
+  else if(p.turn){const seq=p.turn.from==='R'?[2,1,0]:[0,1,2];sp('b:turn-'+seq[Math.min(2,Math.floor(p.turn.t/.2*3))],p.x,p.y)}
+  else if(p.mode==='walk')sp('b:walk-'+p.face+'-'+(Math.floor(p.anim*12)%8),p.x,p.y);
+  else if(p.mode==='jump'){g.translate(p.x,p.y);g.scale(1,p.vy<0?1.05:.97);sp('b:idle-'+p.face+'-0',0,0)}
+  else sp('b:idle-'+p.face+'-'+(Math.floor(p.anim*4)%4),p.x,p.y);
+  g.restore();
+  if(p.carry&&['stand','walk','jump'].includes(p.mode)){const x=p.x+(p.face==='R'?20:-20),y=p.y-78+Math.sin(p.anim*10)*1.5;g.save();g.shadowColor='#ffe3a3';g.shadowBlur=14;H.drawItem(E,p.carry,x,y,1.1);g.restore()}}
+function drawWorld(){
+  const cam=S.cam,cy=S.camY;let sx=0,sy=0;if(S.shake>0){sx=rnd(-6,6)*S.shake;sy=rnd(-6,6)*S.shake}
+  g.save();g.translate(sx,sy);g.scale(Z,Z);g.translate(-cam,-cy);
+  if(!BG){BG=document.createElement('canvas');BG.width=W;BG.height=WH;H.buildBG(E,BG.getContext('2d'))}
+  g.drawImage(BG,cam,cy,VW/Z,VH/Z,cam,cy,VW/Z,VH/Z);
+  for(const l of LADDERS){if(l.hide)continue;const top=FY[l.to]-6,bot=FY[l.from];g.fillStyle=l.col||'#6b4628';g.fillRect(l.x-26,top,7,bot-top);g.fillRect(l.x+19,top,7,bot-top);g.fillStyle=l.col2||'#8a5c34';
+    const broken=l.off&&l.off(E);for(let y=top+14;y<bot;y+=26){if(broken&&y<top+(bot-top)*.55)continue;g.fillRect(l.x-22,y,44,6)}}
+  for(const ps of PASS){if(!S.open[ps.id])continue;for(const e of [ps.a,ps.b]){g.fillStyle='rgba(255,230,160,'+(.35+.25*Math.sin(S.time*3+e.x))+')';g.beginPath();g.arc(e.x,FY[e.f]-150,4,0,TAU);g.fill()}}
+  H.drawBack&&H.drawBack(E);
+  for(const t of S.toys)if(t.on)H.drawToy(E,t,t.x,FY[t.f]-26+Math.sin(S.time*2+t.x)*3);
+  for(const b of S.fly)if(!b.held)drawBone(b.x,b.y,1,true);
+  for(const it of S.items){g.save();g.shadowColor='#ffe3a3';g.shadowBlur=16;H.drawItem(E,it.id,it.x,FY[it.f]-24+(it.fixed?0:Math.sin(S.time*3+it.x)*3),1.2);g.restore()}
+  H.drawActors&&H.drawActors(E,'back');drawTor();H.drawActors&&H.drawActors(E,'front');
+  H.drawFront&&H.drawFront(E);
+  const th=S.scene==='play'&&!S.cut&&canTouch()&&S.p.mode!=='climb'?nearThing():null;S.prompt=th?th.label:null;
+  g.restore();
+}
+let LC=null;
+function drawLight(){
+  if(!LC){LC=document.createElement('canvas');LC.width=VW/2;LC.height=VH/2}
+  const l=LC.getContext('2d'),cam=S.cam,cy=S.camY,s=.5*Z,p=S.p;
+  l.globalCompositeOperation='source-over';l.clearRect(0,0,LC.width,LC.height);l.fillStyle=H.dark(E,p.f);l.fillRect(0,0,LC.width,LC.height);
+  l.globalCompositeOperation='destination-out';
+  const hole=(x,y,r,a=1)=>{const X=(x-cam)*s,Y=(y-cy)*s;if(X<-r||X>LC.width+r||Y<-r||Y>LC.height+r)return;const gr=l.createRadialGradient(X,Y,0,X,Y,r*s);gr.addColorStop(0,'rgba(0,0,0,'+a+')');gr.addColorStop(1,'rgba(0,0,0,0)');l.fillStyle=gr;l.fillRect(0,0,LC.width,LC.height)};
+  hole(p.x,p.y-70,p.f===0?280:360,.95);
+  for(const b of S.fly)hole(b.x,b.y,90,.5);for(const it of S.items)hole(it.x,FY[it.f]-24,90,.55);for(const t of S.toys)if(t.on)hole(t.x,FY[t.f]-26,70,.5);
+  H.lights&&H.lights(E,hole);
+  g.drawImage(LC,0,0,VW,VH);
+}
+function bubble(text,x,y,bg='#f6ecd6',ink='#1f1622'){g.font='500 20px Fredoka';const words=text.split(' '),lines=[];let cur='';
+  for(const w of words){const t=cur?cur+' '+w:w;if(g.measureText(t).width>320&&cur){lines.push(cur);cur=w}else cur=t}lines.push(cur);
+  const w=Math.max(...lines.map(s=>g.measureText(s).width))+28,h=lines.length*26+16,bx=clamp(x-w/2,12,VW-w-12),by=clamp(y-h,80,VH-h-90),tx=clamp(x,bx+20,bx+w-20);
+  g.fillStyle=bg;g.beginPath();g.roundRect(bx,by,w,h,14);g.fill();if(y-h>=80){g.beginPath();g.moveTo(tx-9,by+h-1);g.lineTo(tx+9,by+h-1);g.lineTo(tx,by+h+12);g.fill()}
+  g.fillStyle=ink;g.textAlign='left';g.textBaseline='top';lines.forEach((s,i)=>g.fillText(s,bx+14,by+9+i*26));g.textBaseline='alphabetic'}
+function drawHUD(){
+  g.fillStyle='rgba(12,8,20,.72)';g.beginPath();g.roundRect(16,14,286,52,16);g.fill();
+  for(let i=0;i<5;i++){g.globalAlpha=i<S.bones?1:.22;drawBone(46+i*52,40,.85,i<S.bones);g.globalAlpha=1}
+  const goals=H.goals(E);g.fillStyle='rgba(12,8,20,.72)';g.beginPath();g.roundRect(16,72,286,46+goals.list.length*22,16);g.fill();
+  g.font='600 17px Fredoka';g.textAlign='left';g.fillStyle='#ffe3a3';g.fillText(goals.title,32,98);
+  goals.list.forEach(([ok,n],i)=>{g.font='16px Fredoka';g.fillStyle=ok?'#9fe0a0':'#e9dcc0';g.fillText((ok?'✓ ':'○ ')+n,40,122+i*22)});
+  let y=124+goals.list.length*22;
+  if(S.p.carry){g.fillStyle='rgba(12,8,20,.72)';g.beginPath();g.roundRect(16,y,286,46,16);g.fill();H.drawItem(E,S.p.carry,48,y+23,.9);g.font='16px Fredoka';g.fillStyle='#e9dcc0';g.textAlign='left';g.fillText('Nesieš: '+H.names[S.p.carry],78,y+29)}
+  g.font='600 18px Fredoka';g.textAlign='right';g.fillStyle='#e9dcc0';g.fillText('Dom '+H.n+' · '+H.name,VW-22,40);
+  g.font='14px Fredoka';g.fillStyle='#a99bb8';g.fillText((muted?'zvuk vypnutý (M)':'M = zvuk')+' · Esc = pauza',VW-22,60);
+  if(S.toys.length){g.fillStyle='#e7b8d8';g.fillText('Eline veci '+S.got+'/'+S.toys.length,VW-22,80)}
+  if(S.roomT>0){g.globalAlpha=Math.min(1,S.roomT*2);g.font='700 26px "Cinzel Decorative",serif';g.textAlign='center';g.fillStyle='#f0e2bf';g.fillText(S.room,VW/2,52);g.globalAlpha=1}
+  if(S.prompt){g.font='600 20px Fredoka';const w=g.measureText(S.prompt).width+30,x=(S.p.x-S.cam)*Z,yy=(S.p.y-S.camY)*Z+24;g.fillStyle='rgba(217,164,65,.92)';g.beginPath();g.roundRect(clamp(x-w/2,10,VW-w-10),yy,w,34,17);g.fill();g.fillStyle='#1b1020';g.textAlign='center';g.fillText(S.prompt,clamp(x,w/2+10,VW-w/2-10),yy+24)}
+  if(S.hint){g.font='500 21px Fredoka';const w=g.measureText(S.hint).width+40;g.fillStyle='rgba(12,8,20,.85)';g.beginPath();g.roundRect(VW/2-w/2,VH-64,w,46,23);g.fill();g.fillStyle='#ffe3a3';g.textAlign='center';g.fillText(S.hint,VW/2,VH-34)}
+  if(S.bubble){const p=S.p;bubble(S.bubble.text,(p.x-S.cam)*Z,(p.y-(p.mode==='pile'?110:150)-S.camY)*Z)}
+  if(S.npc){const n=S.npc;bubble(n.text,(n.x-S.cam)*Z,(FY[n.f]-(n.h||200)-S.camY)*Z,n.col||'#e9d6c0','#2a160c')}
+  if(S.fade>0){g.fillStyle='rgba(0,0,0,'+Math.min(1,S.fade*2)+')';g.fillRect(0,0,VW,VH)}
+  if(S.paused){g.fillStyle='rgba(5,3,10,.8)';g.fillRect(0,0,VW,VH);g.textAlign='center';g.fillStyle='#f0e2bf';g.font='700 40px "Cinzel Decorative",serif';g.fillText('Pauza',VW/2,300);
+    g.font='500 22px Fredoka';g.fillStyle='#ffe3a3';g.fillText('↓ alebo Enter = späť na mapu domov',VW/2,370);g.fillText('Esc alebo ↑ = hrať ďalej',VW/2,410)}
+}
+function drawTitle(){g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);H.drawTitle&&H.drawTitle(E);
+  g.textAlign='center';g.fillStyle='#f0e2bf';g.font='700 64px "Cinzel Decorative",serif';g.fillText('LUMI 2',VW/2,120);g.font='600 26px Fredoka';g.fillStyle='#cdb9e6';g.fillText('Dom '+H.n+' · '+H.name,VW/2,162);
+  g.font='500 22px Fredoka';g.fillStyle='#ffe3a3';g.globalAlpha=.6+.4*Math.sin(S.time*3);g.fillText('Klikni alebo stlač medzerník',VW/2,VH-60);g.globalAlpha=1;
+  g.font='15px Fredoka';g.fillStyle='#8f82a3';g.fillText('Prototyp – grafika je zatiaľ dočasná · Esc = mapa domov',VW/2,VH-26)}
+function drawIntro(){const t=S.intro;g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);g.textAlign='center';g.font='500 28px Fredoka';
+  H.intro.forEach(([t0,s],i)=>{if(t<t0)return;g.globalAlpha=clamp(t-t0,0,1);g.fillStyle='#e9dcc0';g.fillText(s,VW/2,220+i*56)});g.globalAlpha=1;
+  if(t>H.intro[H.intro.length-1][0]+1.2){g.font='500 20px Fredoka';g.fillStyle='#ffe3a3';g.globalAlpha=.6+.4*Math.sin(S.time*3);g.fillText('Stlač ľubovoľnú klávesu',VW/2,VH-60);g.globalAlpha=1}}
+function drawMemory(){const m=S.mem;g.fillStyle='#120d1c';g.fillRect(0,0,VW,VH);g.globalAlpha=clamp(m/1.2,0,1);
+  if(!pic('memory',VW/2,600,460))H.memory.draw(E,m);g.globalAlpha=1;
+  const vg=g.createRadialGradient(VW/2,VH/2,200,VW/2,VH/2,760);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(10,6,20,.9)');g.fillStyle=vg;g.fillRect(0,0,VW,VH);
+  g.textAlign='center';for(const [t0,y,s,f] of H.memory.lines){if(m<t0)continue;g.globalAlpha=clamp(m-t0,0,1);g.font=f;g.fillStyle='#fff4dc';g.fillText(s,VW/2,y)}g.globalAlpha=1;
+  if(m>H.memory.wait){g.fillStyle='rgba(20,10,40,.85)';g.beginPath();g.roundRect(VW/2-340,642,680,56,28);g.fill();g.font='600 21px Fredoka';g.fillStyle='#ffe3a3';
+    g.fillText('Koniec Domu '+H.n+' · Eline veci: '+S.got+'/'+S.toys.length+' · Enter = '+(H.next?'Dom '+H.next:'mapa')+' · Esc = mapa',VW/2,678)}}
+function render(){
+  if(S.scene==='title'){drawTitle();return}
+  if(S.scene==='intro'){drawIntro();return}
+  if(S.scene==='memory'){drawMemory();return}
+  g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);drawWorld();drawLight();drawHUD();if(S.ui&&H.drawUI)H.drawUI(E);
+}
+const E={get S(){return S},g,H,VW,VH,Z,K,W,WH,FY,SEGS,SLAB,TAU,clamp,rnd,sfx,tone,noise,play,keys,tap,anyTap,pressed,IMG,
+  say,npcSay,hint,hurt,collapse,assemble,hidden,canTouch,warp,dropCarry,segOf,sp,prop,pic,drawBone,bubble,finish,
+  get PI(){return PI_},get TI(){return TI}};
+newState();
+function fit(){const s=Math.min(innerWidth/VW,innerHeight/VH);cv.style.width=VW*s+'px';cv.style.height=VH*s+'px'}
+addEventListener('resize',fit);fit();
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);render();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+window.LUMI2={get S(){return S},E};
+}};
