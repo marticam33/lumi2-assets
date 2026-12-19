@@ -80,6 +80,17 @@ if bk:
         im2=im.resize((round(im.width*sc),round(im.height*sc)),Image.LANCZOS);x0,y0,x1,y1=bbox(im2)
         fr.append((k,im2,(x0+x1)/2,y1))
     SPR['burka']=build('burka',fr,0.5)
+# Ela (hrateľná sestra): výšky normalizované podľa pózy, stojaca Ela 260 px v atlase = 130 vo svete
+el={os.path.basename(f)[:-4]:cutout(f) for f in sorted(glob.glob(SRC+'/ela/ela-*.png')) if 'karta' not in f}
+if el:
+    T=260;rel={'ela-plazenie':.5,'ela-zasah':.8,'ela-zasah-3':.62,'ela-skok-1':.8,'ela-skok-6':.85,'ela-strach':.92,'ela-radost':1.12,'ela-tahanie':.92}
+    fr=[]
+    for k,im in el.items():
+        x0,y0,x1,y1=bbox(im);base=k.rsplit('-',1)[0] if k[-1].isdigit() else k
+        sc=T*rel.get(k,rel.get(base,1))/(y1-y0)
+        im2=im.resize((max(1,round(im.width*sc)),max(1,round(im.height*sc))),Image.LANCZOS);x0,y0,x1,y1=bbox(im2)
+        fr.append((k,im2,(x0+x1)/2 if base in('ela-plazenie','ela-zasah','ela-skok') else feetx(im2),y1))
+    SPR['ela']=build('ela',fr,0.5)
 with open(OUT+'/js/sprites.js','w') as f:
     f.write('// Sprity od Groka (vygenerované nástrojom mkatlas.py): [x,y,šírka,výška,posun x,posun y] v px atlasu, s = svet na px\nconst SPR='+json.dumps(SPR,separators=(',',':'))+';\nfor(const s in SPR)if(typeof sprReady==="function")sprReady(s);\n')
 for k,v in SPR.items():

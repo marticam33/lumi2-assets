@@ -95,17 +95,13 @@ H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#070818';b.fillR
   for(let f=0;f<4;f++)for(const [a,c] of H.SEGS[f]){const y=FY[f];b.fillStyle=f===0?'#1e3040':'#3a3a60';b.fillRect(a-20,y,c-a+40,24);b.fillStyle=f===0?'#3a5a6a':'#5a5a8a';b.fillRect(a-20,y,c-a+40,4)}
   for(let f=1;f<4;f++){const ss=H.SEGS[f],a=ss[0][0],c=ss[ss.length-1][1],top=FY[f]-216;b.fillStyle='#0c0c22';b.fillRect(a-40,top,40,240);b.fillRect(c,top,40,240)}
   for(const l of H.LADDERS){b.fillStyle='#05060e';b.fillRect(l.x-34,FY[l.to],68,24)}};
-function elaDraw(g,x,y,face,t,a=1){g.save();g.translate(x,y-8-Math.sin(t*3)*5);if(face==='L')g.scale(-1,1);g.globalAlpha=a*.88;g.shadowColor='#9fd0ff';g.shadowBlur=22;
-  g.fillStyle='rgba(190,225,255,.9)';g.beginPath();g.moveTo(-24,0);g.quadraticCurveTo(-20,-50,-14,-80);g.lineTo(14,-80);g.quadraticCurveTo(20,-50,24,0);g.quadraticCurveTo(12,-8,0,0);g.quadraticCurveTo(-12,-8,-24,0);g.fill();
-  g.beginPath();g.arc(0,-98,20,0,Math.PI*2);g.fill();g.fillStyle='rgba(120,150,220,.95)';g.beginPath();g.arc(-20,-100,8,0,Math.PI*2);g.arc(20,-100,8,0,Math.PI*2);g.fill();g.beginPath();g.ellipse(0,-112,20,10,0,Math.PI,0);g.fill();
-  g.fillStyle='rgba(255,170,210,.95)';g.beginPath();g.moveTo(8,-118);g.lineTo(20,-126);g.lineTo(20,-110);g.fill();g.beginPath();g.moveTo(8,-118);g.lineTo(-2,-128);g.lineTo(-2,-110);g.fill();
-  g.shadowBlur=0;g.fillStyle='#2a3a70';g.beginPath();g.arc(6,-98,2.5,0,Math.PI*2);g.arc(-6,-98,2.5,0,Math.PI*2);g.fill();g.strokeStyle='#2a3a70';g.lineWidth=1.5;g.beginPath();g.arc(0,-92,5,.3,Math.PI-.3);g.stroke();g.restore()}
+function elaDraw(g,x,y,face,t,a=1,p=null){elaDraw2(g,p,x,y,face,t,a)}
 function boyDraw(E,p,x,y,face){const g=E.g;let k='tor-stoji-'+(1+Math.floor(E.S.time*3)%4);
   if(p){if(p.mode==='climb')k='tor-rebrik-'+(1+Math.floor(p.anim*8)%6);else if(p.mode==='jump')k='tor-skok-'+(p.vy<-300?2:p.vy<0?3:p.vy<300?4:5);
     else if(p.mode==='walk')k=(p.carry?'tor-nesenie-':'tor-chodza-')+(1+Math.floor(p.anim*10)%8);else if(p.inv>.5)k='tor-strach-1'}
   if(!sprDraw(g,'boy',k,x,y+2,face==='L'))E.sp('b:idle-'+face+'-0',x,y)}
 H.drawPlayer=E=>{const S=E.S,h=S.h,p=S.p,g=E.g;g.save();if(p.inv>0)g.globalAlpha=.5+.4*Math.sin(S.time*30);
-  if(h.who==='ela')elaDraw(g,p.x,p.y,p.face,S.time);else boyDraw(E,p,p.x,p.y,p.face);g.restore();
+  if(h.who==='ela')elaDraw(g,p.x,p.y,p.face,S.time,1,p);else boyDraw(E,p,p.x,p.y,p.face);g.restore();
   if(p.carry&&p.mode!=='climb'){const x=p.x+(p.face==='R'?22:-22),y=p.y-(h.who==='ela'?84:80);g.save();g.shadowColor='#ffe3a3';g.shadowBlur=14;H.drawItem(E,p.carry,x,y,1.1);g.restore()}
   // šípka nad ovládanou postavou
   g.fillStyle='rgba(255,230,160,.8)';g.beginPath();const ay=p.y-(h.who==='ela'?150:170)-Math.sin(S.time*4)*3;g.moveTo(p.x-7,ay);g.lineTo(p.x+7,ay);g.lineTo(p.x,ay+9);g.fill();

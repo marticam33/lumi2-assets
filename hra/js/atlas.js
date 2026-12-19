@@ -5,3 +5,18 @@ const SPRI={};
 function sprReady(set){if(typeof SPR==='undefined'||!SPR[set])return false;let i=SPRI[set];if(!i){i=SPRI[set]=new Image();i.src=SPR[set].img}return i.complete&&i.naturalWidth>0}
 function sprDraw(g,set,key,x,y,flip=false,k=1){if(!sprReady(set))return false;const S_=SPR[set],f=S_.fr[key];if(!f)return false;const s=S_.s*k;
   g.save();g.translate(x,y);if(flip)g.scale(-1,1);g.drawImage(SPRI[set],f[0],f[1],f[2],f[3],f[4]*s,f[5]*s,f[2]*s,f[3]*s);g.restore();return true}
+// Ela (hrateľná sestra): sprity od Groka, ak už sú (SPR.ela); vracia false, keď nie sú a treba kresliť kódom
+function elaKey(p,t){let k='ela-stoji-'+(1+Math.floor(t*3)%4);if(!p)return k;
+  if(p.mode==='climb')k='ela-rebrik-'+(1+Math.floor(p.anim*8)%6);else if(p.mode==='jump')k='ela-skok-'+(p.vy<-300?2:p.vy<0?3:p.vy<300?4:5);
+  else if(p.mode==='walk')k=(p.carry?'ela-nesenie-':'ela-chodza-')+(1+Math.floor(p.anim*10)%8);else if(p.inv>.5)k='ela-strach-1';
+  else if(p.carry)k='ela-nesenie-1';return k}
+function elaSprite(g,p,x,y,face,t,a=1,ghost=true){if(typeof SPR==='undefined'||!SPR.ela||!sprReady('ela'))return false;
+  let k=elaKey(p,t);if(!SPR.ela.fr[k])k='ela-stoji-1';if(!SPR.ela.fr[k])return false;
+  g.save();g.globalAlpha*=a;if(ghost){g.shadowColor='#9fd0ff';g.shadowBlur=20}const ok=sprDraw(g,'ela',k,x,y+2,face==='L');g.restore();return ok}
+// Ela kreslená kódom (kým nie sú sprity): žiariaci duch s chvostíkmi a ružovou mašľou
+function elaCode(g,x,y,face,t,a=1){g.save();g.translate(x,y-8-Math.sin(t*3)*5);if(face==='L')g.scale(-1,1);g.globalAlpha=a*.88;g.shadowColor='#9fd0ff';g.shadowBlur=22;
+  g.fillStyle='rgba(190,225,255,.9)';g.beginPath();g.moveTo(-24,0);g.quadraticCurveTo(-20,-50,-14,-80);g.lineTo(14,-80);g.quadraticCurveTo(20,-50,24,0);g.quadraticCurveTo(12,-8,0,0);g.quadraticCurveTo(-12,-8,-24,0);g.fill();
+  g.beginPath();g.arc(0,-98,20,0,Math.PI*2);g.fill();g.fillStyle='rgba(120,150,220,.95)';g.beginPath();g.arc(-20,-100,8,0,Math.PI*2);g.arc(20,-100,8,0,Math.PI*2);g.fill();g.beginPath();g.ellipse(0,-112,20,10,0,Math.PI,0);g.fill();
+  g.fillStyle='rgba(255,170,210,.95)';g.beginPath();g.moveTo(8,-118);g.lineTo(20,-126);g.lineTo(20,-110);g.fill();g.beginPath();g.moveTo(8,-118);g.lineTo(-2,-128);g.lineTo(-2,-110);g.fill();
+  g.shadowBlur=0;g.fillStyle='#2a3a70';g.beginPath();g.arc(6,-98,2.5,0,Math.PI*2);g.arc(-6,-98,2.5,0,Math.PI*2);g.fill();g.strokeStyle='#2a3a70';g.lineWidth=1.5;g.beginPath();g.arc(0,-92,5,.3,Math.PI-.3);g.stroke();g.restore()}
+function elaDraw2(g,p,x,y,face,t,a=1){if(!elaSprite(g,p,x,y,face,t,a*.92))elaCode(g,x,y,face,t,a)}

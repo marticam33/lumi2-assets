@@ -1,7 +1,7 @@
 // LUMI 2 – Dom 8: Dom zrkadiel
-// Dom plný zrkadiel. V každom zrkadle žije Torov odraz – duch Tor – a robí všetko naopak.
-// Nová schopnosť: hranie s odrazom. Odraz v zrkadlovej stene sa hýbe zrkadlovo; vie vziať veci zo zrkadla
-// a stúpiť na zrkadlové tlačidlá. Zasekne sa o veci v zrkadle, tak sa dá posunúť.
+// Dom plný zrkadiel. V zrkadlových stenách je Ela (duch) a hrá sa s Torom na zrkadlo: robí všetko naopak.
+// Nová schopnosť: ↓ v zrkadlovej miestnosti prepne, za koho sa hrá. Kto nie je ovládaný, hýbe sa zrkadlovo.
+// Ela vie vziať veci zo zrkadla a stúpiť na zrkadlové tlačidlá. Zasekne sa o veci v zrkadle, tak sa dá posunúť.
 // V pivnici ozvien chodí ozvena: ide presne Torovými krokmi o dve sekundy neskôr.
 // Úloha: tri črepy veľkého zrkadla vo veži → spomienka „Aj ja som bol duch“.
 {
@@ -22,17 +22,17 @@ const H={
   names:{s1:'črep zrkadla',s2:'črep zrkadla',s3:'črep zrkadla'},
   pickMsg:{s2:'Druhý črep! Je v ňom kúsok hviezdy.',s3:'Tretí črep! Studený ako ľad.'},
   images:{memory:'img/dom8/spomienka-duch.webp'},
-  intro:[[0,'Za zrkadlom bol dom plný zrkadiel.'],[1.4,'V každom zrkadle bol Tor. A predsa nie celkom on.'],[2.8,'Jeho odraz žiaril modro ako duch.'],[4.2,'A robil všetko naopak.']],
+  intro:[[0,'Za zrkadlom bol dom plný zrkadiel.'],[1.4,'A v zrkadlách… Ela! Žiarila modro ako duch.'],[2.8,'Von nemohla. Ale mohla sa s Torom hrať na zrkadlo.'],[4.2,'Robila všetko naopak. A niekedy viedla ona.']],
   memory:{wait:7,lines:[[1.2,80,'Keď som skočil do zrkadla za Elou, stal som sa duchom ako ona.','700 24px "Cinzel Decorative",serif'],[3.6,560,'Svietil som na modro a nemal som tieň.','500 24px Fredoka'],[5.6,600,'Aj ja som bol duch. A spolu sme hľadali cestu domov.','600 25px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(3,4,10,.88)':'rgba(6,8,18,.72)'
 };
 H.init=E=>({placed:0,done:false,s1:false,door:false,
-  rA:{x:ROOMA.c,face:-1,walk:0,in:false},rB:{x:ROOMB.c,face:-1,walk:0,in:false},
+  ctrl:'tor',rA:{x:ROOMA.c,face:-1,walk:0,in:false,anim:0},rB:{x:ROOMB.c,face:-1,walk:0,in:false,anim:0},
   echo:{on:false,trail:[],x:0,lost:0,t:0},lastX:240,shine:0});
 H.onStart=E=>{setTimeout(()=>E.say('Všade zrkadlá… a v každom som ja.',3),400);
   setTimeout(()=>E.hint('goal','Hore vo veži je rozbité veľké zrkadlo. Nájdi tri črepy.',8),3800)};
 H.goals=E=>{const n=E.S.h.placed;return{title:'Tri črepy veľkého zrkadla',list:[[n>0,'prvý črep'],[n>1,'druhý črep'],[n>2,'tretí črep']]}};
-H.blocks=[{f:2,x:DOOR,open:E=>E.S.h.door,msg:'Zamknuté dvere. Na tlačidlo treba stúpiť naraz: ja tu a môj odraz v zrkadle.'}];
+H.blocks=[{f:2,x:DOOR,open:E=>E.S.h.door,msg:'Zamknuté dvere. Na tlačidlá treba stúpiť naraz: ja tu a Ela v zrkadle.'}];
 const inRoom=(R,p)=>p.f===R.f&&p.x>=R.a&&p.x<=R.c;
 
 H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry;
@@ -40,7 +40,9 @@ H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry;
       E.say(['Prvý črep sedí!','Druhý! Zrkadlo sa začína ligotať.','Posledný…'][h.placed-1],2.4);if(h.placed===3)setTimeout(()=>finale(E),1400)}};
     return{label:'↓ veľké zrkadlo',act:()=>E.say('Veľké zrkadlo je rozbité. Chýbajú mu tri črepy.',2.6)}}
   if(p.f===1&&Math.abs(p.x-MIRROR)<60)return{label:'↓ zrkadlo',act:()=>E.say('Zrkadlo, ktorým som prišiel. Ela je ďalej.',2.4)};
-  if(p.f===2&&Math.abs(p.x-PLATE_R)<40&&!h.door)return{label:'↓ tlačidlo',act:()=>E.say('Tlačidlo cvaká, ale samo nestačí. V zrkadle je druhé – pre môj odraz.',2.8)};
+  if(p.f===2&&Math.abs(p.x-PLATE_R)<40&&!h.door&&h.ctrl==='tor')return{label:'↓ tlačidlo',act:()=>E.say('Tlačidlo cvaká, ale samo nestačí. V zrkadle je druhé – pre Elu.',2.8)};
+  if((inRoom(ROOMA,p)||inRoom(ROOMB,p))&&!S.cut&&!h.done)return{label:h.ctrl==='tor'?'↓ hrať sa za Elu':'↓ späť za Tora',act:()=>{h.ctrl=h.ctrl==='tor'?'ela':'tor';E.tone(h.ctrl==='ela'?880:520,.25,'sine',.08,h.ctrl==='ela'?200:-100);
+    if(h.ctrl==='ela'&&!S.seen.elaCtrl){S.seen.elaCtrl=1;const R=inRoom(ROOMA,p)?ROOMA:ROOMB,r=R===ROOMA?h.rA:h.rB;E.npcSay('Teraz vediem ja! Ty robíš všetko naopak.',r.x,R.f,2.6,'#cfe8ff')}}};
   return null};
 function finale(E){const S=E.S,h=S.h;h.done=true;S.cut=1;S.p.x=BIG+130;S.p.face='L';E.sfx.secret();
   E.say('Zrkadlo je celé…',2);
@@ -48,22 +50,23 @@ function finale(E){const S=E.S,h=S.h;h.done=true;S.cut=1;S.p.x=BIG+130;S.p.face=
   setTimeout(()=>{E.say('Ja som bol duch. Ako Ela.',2.6);E.sfx.memory()},6200);
   setTimeout(()=>{S.fade=1.2;setTimeout(()=>E.finish(),900)},9200)}
 
-function updRefl(E,R,r,dx){const S=E.S,p=S.p;const inside=inRoom(R,p);
+function updRefl(E,R,r,dx,dt){const S=E.S,p=S.p,h=S.h;const inside=inRoom(R,p);
   if(inside&&!r.in){r.x=E.clamp(R.a+R.c-p.x,R.a,R.c);for(const s of R.stops)if((r.x-s)*((R.a+R.c-p.x)-s)<0)r.x=s}
   r.in=inside;if(!inside){r.walk=0;return}
+  const ela=h.ctrl==='ela';if(ela){p.x=E.clamp(p.x-2*dx,R.a+10,R.c-10);if(dx)p.face=dx>0?'L':'R';dx=-dx}
   let nx=r.x-dx;for(const s of R.stops){if(r.x<=s&&nx>s-16)nx=Math.min(nx,s-16);if(r.x>=s&&nx<s+16)nx=Math.max(nx,s+16)}
-  nx=E.clamp(nx,R.a+10,R.c-10);r.walk=Math.abs(nx-r.x)>.5?1:0;if(dx)r.face=dx>0?-1:1;r.x=nx}
+  nx=E.clamp(nx,R.a+10,R.c-10);r.walk=Math.abs(nx-r.x)>.5?1:0;if(r.walk)r.anim+=dt;if(dx)r.face=dx>0?-1:1;r.x=nx}
 H.update=(E,dt)=>{const S=E.S,h=S.h,p=S.p;const dx=p.mode==='climb'?0:p.x-h.lastX;h.lastX=p.x;if(h.shine>0)h.shine-=dt*.5;
-  updRefl(E,ROOMA,h.rA,Math.abs(dx)>40?0:dx);updRefl(E,ROOMB,h.rB,Math.abs(dx)>40?0:dx);
+  updRefl(E,ROOMA,h.rA,Math.abs(dx)>40?0:dx,dt);updRefl(E,ROOMB,h.rB,Math.abs(dx)>40?0:dx,dt);if(!h.rA.in&&!h.rB.in)h.ctrl='tor';h.lastX=p.x;
   // galéria: odraz vezme črep zo zrkadla
-  if(!h.s1&&h.rA.in&&Math.abs(h.rA.x-SHARD_M)<26&&!S.cut){if(p.carry){if(!S.seen.s1full){S.seen.s1full=1;E.say('Odraz drží črep, ale ja mám plné ruky.',2.4)}}
-    else{h.s1=true;p.carry='s1';E.sfx.toy();E.say('Môj odraz vzal črep v zrkadle… a podal mi ho cez sklo!',3)}}
+  if(!h.s1&&h.rA.in&&Math.abs(h.rA.x-SHARD_M)<26&&!S.cut){if(p.carry){if(!S.seen.s1full){S.seen.s1full=1;E.say('Ela drží črep, ale ja mám plné ruky.',2.4)}}
+    else{h.s1=true;p.carry='s1';E.sfx.toy();E.say('Ela vzala črep v zrkadle… a podala mi ho cez sklo!',3)}}
   // sála: obe tlačidlá naraz
   if(!h.door&&p.f===2&&Math.abs(p.x-PLATE_R)<36&&h.rB.in&&Math.abs(h.rB.x-PLATE_M)<36&&!p.air){h.door=true;E.sfx.secret();E.say('Cvak-cvak! Obe tlačidlá naraz. Dvere sa otvorili!',3)}
   updEcho(E,dt);
   if(S.cut)return;
-  if(inRoom(ROOMA,p))E.hint('refl','Môj odraz v zrkadle robí všetko naopak. V zrkadle leží črep – priveď k nemu odraz.',9);
-  if(inRoom(ROOMB,p))E.hint('plates','Stúp na tlačidlo a dostaň odraz na tlačidlo v zrkadle. Odraz sa zasekáva o stoličku v zrkadle.',10);
+  if(inRoom(ROOMA,p))E.hint('refl','Ela v zrkadle robí všetko naopak. V zrkadle leží črep – priveď k nemu Elu. Šípkou ↓ môžeš hrať aj za ňu.',10);
+  if(inRoom(ROOMB,p))E.hint('plates','Stúp na tlačidlo a dostaň Elu na tlačidlo v zrkadle. Ela sa zasekáva o stoličku v zrkadle.',10);
   if(p.f===0)E.hint('echo','Ozvena ide presne mojimi krokmi o chvíľu neskôr. Nezastavuj sa!',8)};
 function updEcho(E,dt){const S=E.S,h=S.h,e=h.echo,p=S.p;
   if(p.f!==0||h.done){e.on=false;e.trail=[];return}
@@ -94,9 +97,10 @@ H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#06070c';b.fillR
     for(let x=a;x<c;x+=48){b.fillStyle=((x/48|0)%2)?'#2a2638':'#4a4460';b.fillRect(x,y+4,48,8)}}
   for(let f=0;f<4;f++){const ss=H.SEGS[f],a=ss[0][0],c=ss[ss.length-1][1],top=FY[f]-216;b.fillStyle='#0a0a12';b.fillRect(a-40,top,40,240);b.fillRect(c,top,40,240)}
   for(const l of H.LADDERS){b.fillStyle='#05060a';b.fillRect(l.x-34,FY[l.to],68,24)}};
-function reflDraw(E,R,r){const g=E.g,S=E.S;if(!r.in)return;const t=S.time;g.save();g.globalAlpha=.55;g.filter='hue-rotate(180deg) brightness(1.2)';
-  const f=r.face>0?'R':'L';E.sp(r.walk?'b:walk-'+f+'-'+(Math.floor(S.p.anim*12)%8):'b:idle-'+f+'-'+(Math.floor(t*4)%4),r.x,FY[R.f]-4,.9);g.restore();
-  g.save();g.globalAlpha=.25;g.fillStyle='#9fc8ff';g.beginPath();g.ellipse(r.x,FY[R.f]-70,36,80,0,0,E.TAU);g.fill();g.restore()}
+function reflDraw(E,R,r){const g=E.g,S=E.S;if(!r.in)return;const t=S.time,y=FY[R.f]-4;
+  g.save();g.globalAlpha=.2;g.fillStyle='#9fc8ff';g.beginPath();g.ellipse(r.x,y-60,34,70,0,0,E.TAU);g.fill();g.restore();
+  elaDraw2(g,{mode:r.walk?'walk':'stand',anim:r.anim,carry:null,vy:0,inv:0},r.x,y,r.face>0?'R':'L',t,.95);
+  if(S.h.ctrl==='ela'){g.fillStyle='rgba(207,232,255,.85)';const ay=y-150-Math.sin(t*4)*3;g.beginPath();g.moveTo(r.x-7,ay);g.lineTo(r.x+7,ay);g.lineTo(r.x,ay+9);g.fill()}}
 H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
   {const x=MIRROR,bot=FY[1];g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,40,80,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,74);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,31,70,0,0,TAU);g.fill()}
   // črep v zrkadle galérie
