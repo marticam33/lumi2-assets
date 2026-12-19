@@ -19,7 +19,7 @@ const H={
   toys:[{f:0,x:900,k:'balloon',msg:'Elin balónik! Ešte stále lieta.'},{f:2,x:1600,k:'ticket',msg:'Elin lístok na kolotoč! Schovám ho.'},{f:0,x:2550,k:'bear',msg:'Elin plyšový macko z púte!'}],
   names:{klucka:'kľučka flašinetu',valec:'valec s melódiou',mech:'mech flašinetu'},
   pickMsg:{valec:'Valec s melódiou! Má na sebe malé kovové hroty.',mech:'Mech flašinetu! Fúka, keď ho stlačím.',klucka:'Kľučka od flašinetu! Výhra zo strelnice.'},
-  images:{memory:'img/dom4/spomienka-smiech.webp'},
+  images:{ruka:'img/kost/ruka.webp',hlava:'img/kost/hlava-1.webp','flasinet':'img/dom4/flasinet.webp','kacicka':'img/dom4/kacicka.webp','strasidlo':'img/dom4/strasidlo.webp','konik-hnedy':'img/dom4/konik-hnedy.webp','konik-zlty':'img/dom4/konik-zlty.webp','konik-skok':'img/dom4/konik-skok.webp','konik-cval-1':'img/dom4/konik-cval-1.webp','konik-cval-2':'img/dom4/konik-cval-2.webp','konik-cval-3':'img/dom4/konik-cval-3.webp','konik-cval-4':'img/dom4/konik-cval-4.webp','konik-cval-5':'img/dom4/konik-cval-5.webp','konik-cval-6':'img/dom4/konik-cval-6.webp','dom4-put':'img/dom4/dom4-put.webp','dom4-vlacik':'img/dom4/dom4-vlacik.webp',memory:'img/dom4/spomienka-smiech.webp'},
   intro:[[0,'Za zrkadlom bola púť.'],[1.4,'Svetielka, cukrová vata… a ticho.'],[2.8,'Flašinet prestal hrať a drevené koníky zoskočili z kolotoča.'],[4.2,'Teraz cválajú po púti a nikoho nepustia ďalej.']],
   memory:{wait:7,lines:[[1.2,80,'Púť pri rieke, kedysi dávno.','700 30px "Cinzel Decorative",serif'],[3.4,560,'Ela sedela na bielom koníkovi a smiala sa tak, že sa smial celý kolotoč.','500 23px Fredoka'],[5.4,600,'Tor si ten smiech pamätá. Je ako svetlo.','600 26px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(4,3,8,.88)':'rgba(10,6,24,.5)'
@@ -98,12 +98,14 @@ H.buildBG=(E,b)=>{const W=3200,TAU=E.TAU,rnd=E.rnd;
   const sky=b.createLinearGradient(0,0,0,FY[1]);sky.addColorStop(0,'#0c0626');sky.addColorStop(1,'#2a1848');b.fillStyle=sky;b.fillRect(0,0,W,FY[1]+24);
   b.fillStyle='#fff6d8';for(let i=0;i<220;i++){b.globalAlpha=rnd(.2,.85);b.fillRect(rnd(0,W),rnd(0,FY[1]-180),2,2)}b.globalAlpha=1;
   b.fillStyle='#f4ecc8';b.beginPath();b.arc(700,130,42,0,TAU);b.fill();
+  if(E.IMG['dom4-put']){const im=E.IMG['dom4-put'],hh=420;for(let i=0;i<4;i++)E.cover(b,im,i*800,FY[1]-hh,800,hh,.75,i%2===1);const fg=b.createLinearGradient(0,FY[1]-hh,0,FY[1]);fg.addColorStop(0,'rgba(12,6,38,1)');fg.addColorStop(.35,'rgba(12,6,38,.55)');fg.addColorStop(1,'rgba(12,6,38,.5)');b.fillStyle=fg;b.fillRect(0,FY[1]-hh,3200,hh)}
   b.fillStyle='#160e2a';b.beginPath();b.moveTo(0,FY[1]);for(let x=0;x<=W;x+=60)b.lineTo(x,FY[1]-120-Math.sin(x/300)*40);b.lineTo(W,FY[1]);b.fill();
   // girlandy so žiarovkami
   for(let x=0;x<W;x+=400){for(let i=0;i<=10;i++){const xx=x+i*40,yy=FY[1]-260+Math.sin(i/10*Math.PI)*40;b.fillStyle=['#ffd27a','#ff7a8a','#7ad0ff','#a0ff9a'][i%4];b.beginPath();b.arc(xx,yy,4,0,TAU);b.fill()}}
   // zem
   b.fillStyle='#1e140c';b.fillRect(0,FY[1]+14,W,1230-FY[1]);
   for(const [a,c] of H.SEGS[0]){b.fillStyle=a<1500?'#0e0c10':'#140a1a';b.beginPath();b.roundRect(a-40,FY[0]-190,c-a+80,214,a<1500?40:20);b.fill()}
+  if(E.IMG['dom4-vlacik']){for(let i=0;i<2;i++)E.cover(b,E.IMG['dom4-vlacik'],1800+i*600,FY[0]-190,600,190,.55,i===1);b.fillStyle='rgba(8,4,16,.35)';b.fillRect(1800,FY[0]-190,1200,190)}
   // rúry pod pódiom
   b.strokeStyle='#4a4a52';b.lineWidth=16;b.beginPath();b.moveTo(300,FY[0]-150);b.lineTo(1200,FY[0]-150);b.stroke();b.lineWidth=10;for(let x=360;x<1200;x+=180){b.beginPath();b.moveTo(x,FY[0]-150);b.lineTo(x,FY[0]-40);b.stroke()}
   b.fillStyle='#0e0c10';b.fillRect(HOLE-14,FY[1],28,FY[0]-FY[1]-190);
@@ -145,20 +147,25 @@ H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
     for(let i=0;i<14;i++){g.fillStyle=['#ffd27a','#ff7a8a','#7ad0ff'][(i+Math.floor(S.time*4))%3];g.beginPath();g.arc(x-325+i*50,FY[2]+86,4,0,TAU);g.fill()}
     for(const px of [-250,-150,0,150,250]){const xx=x+px+(h.music?Math.sin(sp+px)*10:0);g.fillStyle='#d8a040';g.fillRect(xx-3,FY[2]+86,6,bot-28-FY[2]-86)}}
   // flašinet
-  {const x=ORGAN,bot=FY[1];g.fillStyle='#6a3a1a';g.beginPath();g.roundRect(x-40,bot-100,80,76,8);g.fill();g.fillStyle='#d8a040';for(let i=0;i<5;i++)g.fillRect(x-30+i*14,bot-94,8,30);
+  {const x=ORGAN,bot=FY[1];if(E.IMG.flasinet){g.save();if(!h.music)g.filter='grayscale(.7) brightness(.8)';E.pic('flasinet',x,bot+2,112);g.restore();const q=h.parts,n=(q.klucka?1:0)+(q.valec?1:0)+(q.mech?1:0);
+    if(!h.music){g.fillStyle='rgba(255,230,160,.85)';g.font='600 14px Fredoka';g.textAlign='center';g.fillText(n+'/3',x,bot-120)}
+    if(h.music){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';for(let i=0;i<3;i++){const t=(S.time*.8+i/3)%1;g.globalAlpha=1-t;g.fillText('♪',x-20+i*20+Math.sin(t*6)*8,bot-120-t*60)}g.globalAlpha=1}}
+  else{g.fillStyle='#6a3a1a';g.beginPath();g.roundRect(x-40,bot-100,80,76,8);g.fill();g.fillStyle='#d8a040';for(let i=0;i<5;i++)g.fillRect(x-30+i*14,bot-94,8,30);
     g.fillStyle='#3a2414';g.fillRect(x-30,bot-24,8,24);g.fillRect(x+22,bot-24,8,24);
     const q=h.parts;if(q.klucka){g.save();g.translate(x+44,bot-60);g.rotate(h.music?S.time*6:0);g.fillStyle='#aaa';g.fillRect(-3,-3,22,6);g.fillStyle='#6a3a1a';g.fillRect(16,-3,6,14);g.restore()}
     if(q.valec){g.fillStyle='#c0c0c8';g.fillRect(x-24,bot-60,48,14)}if(q.mech){g.fillStyle='#8a4a3a';g.fillRect(x-44,bot-50,10,26)}
-    if(h.music){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';for(let i=0;i<3;i++){const t=(S.time*.8+i/3)%1;g.globalAlpha=1-t;g.fillText('♪',x-20+i*20+Math.sin(t*6)*8,bot-110-t*60)}g.globalAlpha=1}}
+    if(h.music){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';for(let i=0;i<3;i++){const t=(S.time*.8+i/3)%1;g.globalAlpha=1-t;g.fillText('♪',x-20+i*20+Math.sin(t*6)*8,bot-110-t*60)}g.globalAlpha=1}}}
   // kačičky na strelnici
-  for(const d of h.ducks){const y=FY[1]-170;g.save();g.translate(d.x,y);if(d.down){g.scale(1,.25)}g.fillStyle='#f4d03a';g.beginPath();g.ellipse(0,0,20,13,0,0,TAU);g.fill();g.beginPath();g.arc(12,-12,9,0,TAU);g.fill();g.fillStyle='#e07a2a';g.beginPath();g.moveTo(20,-12);g.lineTo(30,-9);g.lineTo(20,-6);g.fill();g.fillStyle='#111';g.beginPath();g.arc(14,-14,2,0,TAU);g.fill();g.restore()}
+  for(const d of h.ducks){const y=FY[1]-170;g.save();g.translate(d.x,y);if(d.down){g.scale(1,.25)}if(E.pic('kacicka',0,14,40)){g.restore();continue}g.fillStyle='#f4d03a';g.beginPath();g.ellipse(0,0,20,13,0,0,TAU);g.fill();g.beginPath();g.arc(12,-12,9,0,TAU);g.fill();g.fillStyle='#e07a2a';g.beginPath();g.moveTo(20,-12);g.lineTo(30,-9);g.lineTo(20,-6);g.fill();g.fillStyle='#111';g.beginPath();g.arc(14,-14,2,0,TAU);g.fill();g.restore()}
   {g.fillStyle='rgba(255,230,150,.5)';g.fillRect(STAND-2,FY[1]-200,4,14)}
   // vypínač v rúrach
   {const x=SWITCH,y=FY[0]-50;g.fillStyle='#3a3a42';g.fillRect(x-16,y-30,32,40);g.fillStyle=h.gate?'#4ae07a':'#e04a4a';g.fillRect(x-6,y-24+(h.gate?0:12),12,12)}
   // brána vláčika
   if(!h.gate){g.fillStyle='#5a4a3a';for(let i=0;i<6;i++)g.fillRect(GATE-60+i*22,FY[1]-140,8,140);g.fillRect(GATE-64,FY[1]-120,130,8);g.fillStyle='#d9ad45';g.fillRect(GATE-8,FY[1]-90,16,16)}
   // strašidlá
-  for(const gh of h.ghosts){const u=ghostUp(gh,S.time);if(u<=0&&Math.abs(S.p.x-gh.x)>600)continue;const y=FY[0]-10-u*110;g.save();g.globalAlpha=.3+.7*u;g.fillStyle='#f0f0f8';g.beginPath();g.arc(gh.x,y-40,24,Math.PI,0);g.lineTo(gh.x+24,y);for(let i=0;i<4;i++)g.lineTo(gh.x+24-i*16-8,y-(i%2?0:10));g.lineTo(gh.x-24,y);g.fill();g.fillStyle='#222';g.beginPath();g.arc(gh.x-8,y-44,4,0,TAU);g.arc(gh.x+8,y-44,4,0,TAU);g.fill();g.beginPath();g.ellipse(gh.x,y-30,5,7,0,0,TAU);g.fill();g.restore();
+  for(const gh of h.ghosts){const u=ghostUp(gh,S.time);if(u<=0&&Math.abs(S.p.x-gh.x)>600)continue;const y=FY[0]-10-u*110;if(E.IMG.strasidlo){g.save();g.beginPath();g.rect(gh.x-60,FY[0]-260,120,262);g.clip();E.pic('strasidlo',gh.x,FY[0]+2+(1-u)*70,120);g.restore();
+      if(u>0&&u<.7&&Math.abs(S.p.x-gh.x)<300){g.fillStyle='#ffe08a';g.font='600 20px Fredoka';g.textAlign='center';g.fillText('!',gh.x,FY[0]-170)}continue}
+    g.save();g.globalAlpha=.3+.7*u;g.fillStyle='#f0f0f8';g.beginPath();g.arc(gh.x,y-40,24,Math.PI,0);g.lineTo(gh.x+24,y);for(let i=0;i<4;i++)g.lineTo(gh.x+24-i*16-8,y-(i%2?0:10));g.lineTo(gh.x-24,y);g.fill();g.fillStyle='#222';g.beginPath();g.arc(gh.x-8,y-44,4,0,TAU);g.arc(gh.x+8,y-44,4,0,TAU);g.fill();g.beginPath();g.ellipse(gh.x,y-30,5,7,0,0,TAU);g.fill();g.restore();
     if(u>0&&u<.7&&Math.abs(S.p.x-gh.x)<300){g.fillStyle='#ffe08a';g.font='600 20px Fredoka';g.textAlign='center';g.fillText('!',gh.x,FY[0]-170)}}
   // hojdajúca sa sedačka
   {const x=seatX(E),y=FY[3]-60;g.strokeStyle='#aaa';g.lineWidth=2;g.beginPath();g.moveTo(2580,FY[3]-240);g.lineTo(x,y);g.stroke();g.fillStyle='#5ab0e0';g.beginPath();g.roundRect(x-22,y,44,26,6);g.fill()}
@@ -166,6 +173,9 @@ H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
   if(h.head){g.save();g.globalAlpha=.9;E.sp('b:pile',h.head.x,FY[h.head.f]+4,.9);g.restore()}
 };
 function drawHorse(E,hr){const g=E.g,TAU=E.TAU,ride=hr.state==='ride',bob=ride?Math.sin(E.S.h.spin*2+hr.base)*14:-Math.abs(Math.sin(hr.ph))*16,x=ride?hr.x+Math.sin(E.S.h.spin+hr.base)*12:hr.x,y=FY[1]-(ride?60:0)+bob;
+  if(E.IMG['konik-cval-1']){const white=hr.col==='#f4f0e8',k=white?(hr.jumped?'konik-skok':ride?'konik-cval-2':'konik-cval-'+(1+Math.floor(hr.ph/1.2)%6)):(hr.col==='#e8c070'?'konik-zlty':'konik-hnedy');
+    g.save();g.translate(x,y+(white?0:4));if(!white&&!ride)g.rotate(Math.sin(hr.ph)*.06*hr.dir);E.pic(k,0,0,white?130:140,hr.dir<0);g.restore();
+    if(hr.state==='charge'){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('!',x,y-150)}return}
   g.save();g.translate(x,y);if(hr.dir<0)g.scale(-1,1);const lg=ride?.3:Math.sin(hr.ph)*.6;
   g.fillStyle=hr.col;for(const [lx,a] of [[-30,lg],[-18,-lg],[26,-lg],[38,lg]]){g.save();g.translate(lx,-46);g.rotate(a);g.fillRect(-5,0,10,44);g.fillStyle='#3a2414';g.fillRect(-6,40,12,8);g.restore()}
   g.fillStyle=hr.col;g.beginPath();g.ellipse(4,-62,50,24,0,0,TAU);g.fill();
@@ -176,8 +186,9 @@ function drawHorse(E,hr){const g=E.g,TAU=E.TAU,ride=hr.state==='ride',bob=ride?M
   
   if(hr.state==='charge'){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('!',x,y-140)}}
 H.drawActors=(E,layer)=>{const g=E.g,h=E.S.h;if(layer==='back'){for(const hr of h.horses)drawHorse(E,hr);return}
-  if(h.hand){const a=h.hand,p=E.S.p,k=a.phase==='out'?a.t/.45:1-a.t/.45,sx=p.x,sy=p.y-90,x=sx+(a.tx-sx)*k,y=sy+(a.ty-sy)*k-Math.sin(k*Math.PI)*60;g.save();g.translate(x,y);g.rotate(E.S.time*16);g.fillStyle='#efe4c8';g.fillRect(-10,-4,20,8);for(let i=0;i<4;i++)g.fillRect(6,-8+i*4,12,2.5);g.restore()}};
+  if(h.hand){const a=h.hand,p=E.S.p,k=a.phase==='out'?a.t/.45:1-a.t/.45,sx=p.x,sy=p.y-90,x=sx+(a.tx-sx)*k,y=sy+(a.ty-sy)*k-Math.sin(k*Math.PI)*60;g.save();g.translate(x,y);g.rotate(E.S.time*16);if(E.IMG.ruka){const i=E.IMG.ruka,hh=30,ww=i.naturalWidth/i.naturalHeight*hh;g.drawImage(i,-ww/2,-hh/2,ww,hh);g.restore();return}g.fillStyle='#efe4c8';g.fillRect(-10,-4,20,8);for(let i=0;i<4;i++)g.fillRect(6,-8+i*4,12,2.5);g.restore()}};
 H.drawPlayer=E=>{const S=E.S,p=S.p,g=E.g;if(S.h.ride)return true;if(!p.isHead)return false;
+  if(E.IMG.hlava){g.save();g.translate(p.x,p.y-22);g.rotate(p.x/22);const i=E.IMG.hlava,hh=50,ww=i.naturalWidth/i.naturalHeight*hh;g.drawImage(i,-ww/2,-hh/2,ww,hh);g.restore();return true}
   const fr=TOR['b:idle-R-0'];g.save();g.translate(p.x,p.y-22);g.rotate(p.x/22);g.beginPath();g.arc(0,0,22,0,E.TAU);g.clip();g.drawImage(E.TI,fr[0]+28,fr[1]+2,46,46,-24,-24,48,48);g.restore();return true};
 H.drawItem=(E,id,x,y,s=1)=>{const g=E.g,TAU=E.TAU;g.save();g.translate(x,y);g.scale(s,s);
   if(id==='klucka'){g.fillStyle='#aaa';g.fillRect(-16,-3,28,6);g.fillStyle='#6a3a1a';g.fillRect(10,-3,8,18)}

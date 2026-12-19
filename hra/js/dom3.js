@@ -23,7 +23,7 @@ const H={
   toys:[{f:2,x:180,k:'pencil',msg:'Elina ceruzka! Schovám ju pre ňu.'},{f:3,x:2200,k:'bow',msg:'Elina mašľa! Ela tu bola.'},{f:0,x:2750,k:'book',msg:'Elin šlabikár! Schovám ho pre ňu.'}],
   names:{kluc:'kľúč od zborovne',vkluc:'kľúčik od vitríny'},
   pickMsg:{kluc:'Kľúč od zborovne! Zborovňa je hore na konci chodby.',vkluc:'Malý kľúčik so štítkom VITRÍNA.'},
-  images:{bg_chodba:'img/dom3/dom3-chodba.webp',bg_hala:'img/dom3/dom3-hala.webp',bg_kabinet:'img/dom3/dom3-kabinet.webp',bg_kotolna:'img/dom3/dom3-kotolna.webp',bg_telocvicna:'img/dom3/dom3-telocvicna.webp',memory:'img/dom3/spomienka-ela-lavica.webp'},
+  images:{ruka:'img/kost/ruka.webp','krieda-biela':'img/dom3/krieda-biela.webp','krieda-cervena':'img/dom3/krieda-cervena.webp','krieda-modra':'img/dom3/krieda-modra.webp','lampa':'img/dom3/lampa.webp','vitrina':'img/dom3/vitrina.webp','vypinac':'img/dom3/vypinac.webp','zvon':'img/dom3/zvon.webp','tien-svetlo':'img/dom3/tien-svetlo.webp','tien-chodi-1':'img/dom3/tien-chodi-1.webp','tien-chodi-2':'img/dom3/tien-chodi-2.webp','tien-chodi-3':'img/dom3/tien-chodi-3.webp','tien-chodi-4':'img/dom3/tien-chodi-4.webp','tien-chodi-5':'img/dom3/tien-chodi-5.webp','tien-chodi-6':'img/dom3/tien-chodi-6.webp','tien-nahana-1':'img/dom3/tien-nahana-1.webp','tien-nahana-2':'img/dom3/tien-nahana-2.webp','tien-nahana-3':'img/dom3/tien-nahana-3.webp','tien-nahana-4':'img/dom3/tien-nahana-4.webp',bg_chodba:'img/dom3/dom3-chodba.webp',bg_hala:'img/dom3/dom3-hala.webp',bg_kabinet:'img/dom3/dom3-kabinet.webp',bg_kotolna:'img/dom3/dom3-kotolna.webp',bg_telocvicna:'img/dom3/dom3-telocvicna.webp',memory:'img/dom3/spomienka-ela-lavica.webp'},
   intro:[[0,'Za zrkadlom bola škola.'],[1.4,'Prázdne chodby, tikajúce hodiny a vôňa kriedy.'],[2.8,'Všetko, čo sa tu nakreslí kriedou, ožije.'],[4.2,'Aj tieň starého učiteľa, ktorý ešte stále stráži chodby.']],
   memory:{wait:7,lines:[[1.2,80,'Ela sedela v tretej lavici pri okne.','700 30px "Cinzel Decorative",serif'],[3.4,560,'Tor si pamätá jej mašľu aj jej smiech… ale jej tvár nie.','500 24px Fredoka'],[5.4,600,'Mesiac mu ju vzal. Zatiaľ.','600 26px Fredoka']],
     draw(E,m){memScene(E,m)}},
@@ -174,13 +174,15 @@ H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
   // basketbalový kôš
   {const x=HOOP.x,y=FY[1]-HOOP.h;g.fillStyle='#e8e8e8';g.fillRect(x+30,y-70,10,90);g.fillStyle='#d8d0c0';g.fillRect(x+24,y-60,8,70);g.strokeStyle='#e0602a';g.lineWidth=4;g.beginPath();g.ellipse(x,y,30,7,0,0,TAU);g.stroke();g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=1.5;for(let i=-3;i<=3;i++){g.beginPath();g.moveTo(x+i*9,y+4);g.lineTo(x+i*6,y+40);g.stroke()}}
   // vitrína
-  {const x=VITRINA.x,bot=FY[3];g.fillStyle='#4a3a2a';g.fillRect(x-60,bot-150,120,150);g.fillStyle=h.vitrina?'rgba(170,210,230,.08)':'rgba(170,210,230,.25)';g.fillRect(x-52,bot-142,104,90);g.fillStyle='#3a2a1a';g.fillRect(x-52,bot-50,104,6);if(!h.vitrina){g.fillStyle='#d9ad45';g.fillRect(x+40,bot-100,6,10)}}
+  {const x=VITRINA.x,bot=FY[3];if(E.pic('vitrina',x,bot+2,160)){if(h.vitrina){g.fillStyle='rgba(10,8,6,.45)';g.fillRect(x-30,bot-130,60,90)}}else{g.fillStyle='#4a3a2a';g.fillRect(x-60,bot-150,120,150);g.fillStyle=h.vitrina?'rgba(170,210,230,.08)':'rgba(170,210,230,.25)';g.fillRect(x-52,bot-142,104,90);g.fillStyle='#3a2a1a';g.fillRect(x-52,bot-50,104,6);if(!h.vitrina){g.fillStyle='#d9ad45';g.fillRect(x+40,bot-100,6,10)}}}
   // kostra-model v kabinete (vtip)
   E.sp('b:idle-L-0',1080,FY[3],.7);{g.fillStyle='#3a3a3a';g.fillRect(1074,FY[3]-4,12,4)}
   // zvon
-  {const x=BELL.x,y=FY[3]-180,sw=h.bell>20?Math.sin(S.time*10)*.4:0;g.save();g.translate(x,y);g.rotate(sw);g.fillStyle='#b88a3a';g.beginPath();g.moveTo(-34,60);g.quadraticCurveTo(-30,0,0,0);g.quadraticCurveTo(30,0,34,60);g.fill();g.fillStyle='#8a6420';g.beginPath();g.arc(0,62,6,0,TAU);g.fill();g.restore();g.strokeStyle='#a88a5a';g.lineWidth=3;g.beginPath();g.moveTo(x,y+60);g.lineTo(x+10,FY[3]-60);g.stroke()}
+  {const x=BELL.x,y=FY[3]-180,sw=h.bell>20?Math.sin(S.time*10)*.4:0;if(E.IMG.zvon){g.save();g.translate(x,y-20);g.rotate(sw);E.pic('zvon',0,110,110);g.restore()}else{g.save();g.translate(x,y);g.rotate(sw);g.fillStyle='#b88a3a';g.beginPath();g.moveTo(-34,60);g.quadraticCurveTo(-30,0,0,0);g.quadraticCurveTo(30,0,34,60);g.fill();g.fillStyle='#8a6420';g.beginPath();g.arc(0,62,6,0,TAU);g.fill();g.restore();g.strokeStyle='#a88a5a';g.lineWidth=3;g.beginPath();g.moveTo(x,y+60);g.lineTo(x+10,FY[3]-60);g.stroke()}}
   // vypínače a svetlá
-  SWITCHES.forEach((s,i)=>{const on=h.lights[i]>0;g.fillStyle='#d8d0c0';g.fillRect(s.x-8,FY[s.f]-124,16,24);g.fillStyle=on?'#4a8a4a':'#8a3a3a';g.fillRect(s.x-3,FY[s.f]-120+(on?0:10),6,8);
+  SWITCHES.forEach((s,i)=>{const on=h.lights[i]>0;if(E.IMG.vypinac&&E.IMG.lampa){E.pic('vypinac',s.x,FY[s.f]-98,26);g.save();if(on){g.shadowColor='#fff2c0';g.shadowBlur=36}E.pic('lampa',s.x,FY[s.f]-158,62);g.restore();
+      if(!on||(h.lights[i]<3&&Math.sin(S.time*20)>0)){g.fillStyle='rgba(0,0,0,.55)';g.beginPath();g.arc(s.x,FY[s.f]-168,9,0,TAU);g.fill()}return}
+    g.fillStyle='#d8d0c0';g.fillRect(s.x-8,FY[s.f]-124,16,24);g.fillStyle=on?'#4a8a4a':'#8a3a3a';g.fillRect(s.x-3,FY[s.f]-120+(on?0:10),6,8);
     g.fillStyle='#333';g.fillRect(s.x-1,FY[s.f]-216,2,20);g.fillStyle=on?'#fff2c0':'#4a4a4a';if(on){g.shadowColor='#fff2c0';g.shadowBlur=30}g.beginPath();g.arc(s.x,FY[s.f]-190,12,0,TAU);g.fill();g.shadowBlur=0;
     if(on&&h.lights[i]<3&&Math.sin(S.time*20)>0){g.fillStyle='rgba(0,0,0,.5)';g.beginPath();g.arc(s.x,FY[s.f]-190,12,0,TAU);g.fill()}});
   // kriedy
@@ -193,7 +195,11 @@ H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
 };
 H.drawActors=(E,layer)=>{const g=E.g,S=E.S,h=S.h;
   if(layer==='back'){const sh=h.shadow;if(sh.state==='gone')return;let a=sh.state==='fadeout'?1-sh.st:sh.state==='fadein'?sh.st:1;a=E.clamp(a,0,1);
-    const x=sh.x,y=FY[sh.f];g.save();g.globalAlpha=a*(.75+.15*Math.sin(sh.fl*3));g.translate(x,y);if(sh.face<0)g.scale(-1,1);
+    const x=sh.x,y=FY[sh.f];
+    if(E.IMG['tien-chodi-1']){const k=sh.state==='fadeout'||lit(E,sh.f,sh.x)?'tien-svetlo':sh.state==='chase'?'tien-nahana-'+(1+Math.floor(sh.fl*10)%4):'tien-chodi-'+(1+Math.floor(sh.fl*7)%6);
+      g.save();g.globalAlpha=a*(.85+.1*Math.sin(sh.fl*3));g.shadowColor='#c8d0ff';g.shadowBlur=14;E.pic(k,x,y+2,sh.state==='fadeout'?205:195,sh.face<0);g.restore();
+      if(sh.state==='chase'){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('!',x,y-220)}return}
+    g.save();g.globalAlpha=a*(.75+.15*Math.sin(sh.fl*3));g.translate(x,y);if(sh.face<0)g.scale(-1,1);
     g.strokeStyle='#f0f0ea';g.lineWidth=4;g.lineCap='round';g.lineJoin='round';g.fillStyle='rgba(20,24,40,.55)';
     const sw=sh.state==='chase'?Math.sin(sh.fl*12)*.5:Math.sin(sh.fl*5)*.3;
     g.beginPath();g.moveTo(-26,-60);g.lineTo(-20,-150);g.lineTo(22,-150);g.lineTo(28,-60);g.closePath();g.fill();g.stroke();
@@ -206,10 +212,11 @@ H.drawActors=(E,layer)=>{const g=E.g,S=E.S,h=S.h;
     if(sh.state==='chase'){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('!',x,y-220)}return}
   // letiaca ruka
   if(h.hand){const a=h.hand,p=S.p,k=a.phase==='out'?a.t/.45:1-a.t/.45,sx=p.x,sy=p.y-90,x=sx+(a.tx-sx)*k,y=sy+(a.ty-sy)*k-Math.sin(k*Math.PI)*60;
-    g.save();g.translate(x,y);g.rotate(S.time*16);g.fillStyle='#efe4c8';g.fillRect(-10,-4,20,8);for(let i=0;i<4;i++)g.fillRect(6,-8+i*4,12,2.5);g.restore()}};
+    g.save();g.translate(x,y);g.rotate(S.time*16);if(E.IMG.ruka){const i=E.IMG.ruka,hh=30,ww=i.naturalWidth/i.naturalHeight*hh;g.drawImage(i,-ww/2,-hh/2,ww,hh);g.restore();return}g.fillStyle='#efe4c8';g.fillRect(-10,-4,20,8);for(let i=0;i<4;i++)g.fillRect(6,-8+i*4,12,2.5);g.restore()}};
 H.drawItem=(E,id,x,y,s=1)=>{const g=E.g,TAU=E.TAU;g.save();g.translate(x,y);g.scale(s,s);
   if(id==='kluc'){g.strokeStyle='#d9ad45';g.fillStyle='#d9ad45';g.lineWidth=4;g.beginPath();g.arc(-10,0,7,0,TAU);g.stroke();g.fillRect(-3,-2,22,4);g.fillRect(13,0,4,8);g.fillRect(7,0,4,6)}
   else if(id==='vkluc'){g.strokeStyle='#c0c0c8';g.fillStyle='#c0c0c8';g.lineWidth=3;g.beginPath();g.arc(-8,0,5,0,TAU);g.stroke();g.fillRect(-3,-1.5,16,3);g.fillRect(9,0,3,6);g.fillStyle='#e8dcc0';g.fillRect(-20,4,10,8)}
+  else if(id[0]==='k'&&E.IMG['krieda-biela']){g.rotate(.35);E.pic({w:'krieda-biela',r:'krieda-cervena',b:'krieda-modra'}[id[1]],0,14,30)}
   else if(id[0]==='k'){const col={w:'#f4f2ea',r:'#e0504a',b:'#4a8ae0'}[id[1]];g.rotate(-.4);g.fillStyle=col;g.beginPath();g.roundRect(-14,-5,28,10,3);g.fill()}
   g.restore()};
 H.drawToy=(E,t,x,y)=>{const g=E.g,TAU=E.TAU;g.save();g.translate(x,y);g.shadowColor='#ffd6f0';g.shadowBlur=16;
