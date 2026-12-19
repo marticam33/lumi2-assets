@@ -7,37 +7,37 @@
 {
 const FY=[1200,960,720,480];
 const MIRROR=140,TOYMAKER=2650,SW=[[1,700],[1,2100],[0,1500],[2,1300],[3,900],[3,2440]];
-const TRAPS=[1050,1300,1550],POPS=[2150,2380];
+const TRAPS=[1050,1300,1550],POPS=[2150,2380],SPRING=190,THREAD=190;
 const H={
   n:9,name:'Výroba hračiek',next:10,W:3000,FY,
-  SEGS:[[[300,2800]],[[80,2900]],[[300,2700]],[[600,2650]]],
-  ROOMS:[[0,300,2800,'Sklad hračiek'],[1,80,2900,'Dielňa'],[2,300,2700,'Šijacia linka'],[3,600,1980,'Vysoká polica'],[3,1980,2650,'Tajná komôrka']],
+  SEGS:[[[80,2800]],[[80,2900]],[[300,2700]],[[600,2650]]],
+  ROOMS:[[0,80,330,'Lakovňa'],[0,330,2800,'Sklad hračiek'],[1,80,2900,'Dielňa'],[2,300,2700,'Šijacia linka'],[3,600,1980,'Vysoká polica'],[3,1980,2650,'Tajná komôrka']],
   LADDERS:[{x:450,from:0,to:1},{x:2300,from:1,to:2},{id:'glow',x:1800,from:2,to:3,hide:true,off:E=>!E.S.h.dark}],
   PASS:[{id:'glowdoor',a:{f:2,x:2500},b:{f:3,x:2560},la:'↓ prejsť svetielkujúcimi dverami',lb:'↓ späť svetielkujúcimi dverami',msg:'Dvere namaľované svetielkujúcou farbou! Vidno ich len potme.',lock:E=>!E.S.h.dark,lockMsg:'Iba stena. Ale je na nej zvláštna farba…'}],
   start:{f:1,x:240},
   items:[{id:'eye',x:700,f:3},{id:'jack',x:2250,f:3}],
   toys:[{f:0,x:2650,k:'doll',msg:'Elina handrová bábika! Hračkár ju zašil.'},{f:2,x:600,k:'bear',msg:'Elin malý medvedík! Mal jedno ucho.'},{f:1,x:1500,k:'top',msg:'Elin vĺčik! Krútil sa, až spieval.'}],
-  names:{mouse:'myš na kľúčik',eye:'gombíkové oko',jack:'škatuľa s pajácom'},
+  names:{thread:'zlatá niť',mouse:'myš na kľúčik',eye:'gombíkové oko',jack:'škatuľa s pajácom'},
   pickMsg:{eye:'Gombíkové oko! Niektorému medvedíkovi chýba.',jack:'Škatuľa s pajácom! Hlavne neotvárať…'},
   images:{'bg_komorka':'img/dom9/dom9-komorka.webp','vypinac':'img/dom9/vypinac.webp','pasca':'img/dom9/pasca.webp','skatula-pajac':'img/dom9/skatula-pajac.webp','hrackar-sije':'img/dom9/hrackar-sije.webp','mys':'img/dom9/mys.webp','mys-spi':'img/dom9/mys-spi.webp','medvedik-spi':'img/dom9/medvedik-spi.webp','gombikove-oko':'img/dom9/gombikove-oko.webp','medvedik-1':'img/dom9/medvedik-1.webp','medvedik-2':'img/dom9/medvedik-2.webp','medvedik-3':'img/dom9/medvedik-3.webp','medvedik-4':'img/dom9/medvedik-4.webp',bg_dielna:'img/dom9/dom9-dielna.webp',memory:'img/dom9/spomienka-oci.webp'},
   intro:[[0,'Za zrkadlom bola továreň na hračky.'],[1.4,'Pásy stáli, stroje spali. Iba šijací stroj Hračkára hrkotal.'],[2.8,'Hračkár zašíva všetko stratené.'],[4.2,'A jeho zašívaní medvedíci strážia dielňu, kým svieti svetlo.']],
   memory:{wait:7,lines:[[1.2,80,'„Cestu domov pre tvoju sestru ti ušijem. Ale za cenu.“','700 24px "Cinzel Decorative",serif'],[3.6,560,'Dal som mu svoje oči. Modré, sklenené.','500 24px Fredoka'],[5.6,600,'Hračkár ich prišil starému plyšovému vlkovi. Volal sa Guľkoš.','600 24px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>E.S.h.dark?'rgba(1,1,4,.97)':'rgba(20,14,10,.38)'
 };
-H.init=E=>({dark:false,given:{mouse:false,eye:false,jack:false},done:false,noEyes:false,
-  bears:[{f:1,x:1300,face:1,lo:900,hi:1950,st:0,state:'walk'},{f:2,x:1400,face:-1,lo:900,hi:2100,st:0,state:'walk'}],
+H.init=E=>({dark:false,given:{mouse:false,eye:false,jack:false,thread:false},thread:false,done:false,noEyes:false,
+  bears:[{f:1,x:1300,face:1,lo:900,hi:1950,st:0,state:'walk'},{f:2,x:1400,face:-1,lo:900,hi:2100,st:0,state:'walk'},{f:0,x:1000,face:-1,lo:700,hi:1300,st:0,state:'walk'}],
   mouse:{x:1800,vx:0,caught:false},pop:0});
 H.onStart=E=>{setTimeout(()=>E.say('Továreň na hračky… Všetko tu je zašité.',3),400);
   setTimeout(()=>E.npcSay('Kostlivec v mojej továrni? Utiekli mi tri hračky. Prines ich a niečo ti ušijem.',TOYMAKER,1,4,'#f0e4c8'),3400)};
-H.goals=E=>{const g=E.S.h.given;return{title:'Tri utečené hračky',list:[[g.mouse,'myš na kľúčik'],[g.eye,'gombíkové oko'],[g.jack,'škatuľa s pajácom']]}};
+H.goals=E=>{const g=E.S.h.given;return{title:'Štyri veci pre Hračkára',list:[[g.mouse,'myš na kľúčik'],[g.eye,'gombíkové oko'],[g.jack,'škatuľa s pajácom'],[g.thread,'zlatá niť z lakovne']]}};
 
 H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry;
   for(const [f,x] of SW)if(p.f===f&&Math.abs(p.x-x)<50)return{label:h.dark?'↓ rozsvietiť':'↓ zhasnúť svetlo',act:()=>{h.dark=!h.dark;E.sfx.lever();
     if(h.dark&&!S.seen.dark1){S.seen.dark1=1;E.say('Tma! Ale niečo svieti… farba na stenách!',2.6);setTimeout(()=>E.hint('darkh','Hra potme: medvedíci zaspia, myš zastane a objaví sa svetielkujúca farba. Pasce však nevidno.',9),2700)}}};
   if(p.f===1&&Math.abs(p.x-TOYMAKER)<80&&!h.done){
     if(c&&h.given[c]===false)return{label:'↓ dať Hračkárovi: '+H.names[c],act:()=>{h.given[c]=true;p.carry=null;E.sfx.place();const n=Object.values(h.given).filter(Boolean).length;
-      E.npcSay(['Hm, dobre. Ešte dve.','Šikovný kostlivec. Ešte jedna.','Všetky tri! Teraz sa porozprávame.'][n-1],TOYMAKER,1,3,'#f0e4c8');if(n===3)setTimeout(()=>E.mini(()=>finale(E)),2600)}};
-    return{label:'↓ Hračkár',act:()=>E.npcSay(h.dark?'Kto zhasol? Ja šijem aj potme, ale medvedíci spia!':'Myš uteká, keď svieti. Oko je na vysokej polici a pajác sa schoval za stenu. Potme vidno viac, než si myslíš.',TOYMAKER,1,4.4,'#f0e4c8')}}
+      E.npcSay(['Hm, dobre. Ešte tri.','Dobre. Ešte dve.','Šikovný kostlivec. Ešte jedna.','Všetko mám! Teraz sa porozprávame.'][n-1],TOYMAKER,1,3,'#f0e4c8');if(n===4)setTimeout(()=>E.mini(()=>finale(E)),2600)}};
+    return{label:'↓ Hračkár',act:()=>E.npcSay(h.dark?'Kto zhasol? Ja šijem aj potme, ale medvedíci spia!':'Myš uteká, keď svieti. Oko je na vysokej polici a pajác sa schoval za stenu. A zlatá niť visí v lakovni na žeriave, vysoko. Potme vidno viac, než si myslíš.',TOYMAKER,1,4.4,'#f0e4c8')}}
   if(p.f===1&&Math.abs(p.x-MIRROR)<60)return{label:'↓ zrkadlo',act:()=>E.say('Zrkadlo, ktorým som prišiel. Ela je ďalej.',2.4)};
   return null};
 function finale(E){const S=E.S,h=S.h;h.done=true;S.cut=1;h.dark=false;E.warp(1,TOYMAKER-140);S.p.face='R';
@@ -47,13 +47,17 @@ function finale(E){const S=E.S,h=S.h;h.done=true;S.cut=1;h.dark=false;E.warp(1,T
   setTimeout(()=>{h.noEyes=true;E.sfx.memory()},10200);
   setTimeout(()=>{S.fade=1.2;setTimeout(()=>E.finish(),900)},12400)}
 
+H.jumpV=E=>{const p=E.S.p;return p.f===0&&Math.abs(p.x-SPRING)<36?900:null};
 H.update=(E,dt)=>{const S=E.S,h=S.h,p=S.p;h.pop+=dt;if(h.done)return;
   for(const b of h.bears)updBear(E,b,dt);updMouse(E,dt);
   // pasce na myši na polici
   for(const tx of TRAPS)if(p.f===3&&!p.air&&!E.hidden()&&Math.abs(p.x-tx)<22&&p.mode!=='climb')E.hurt('Cvak! Pasca na myši!',tx);
   // pajáci v tajnej komôrke
   for(const px of POPS)if(p.f===3&&popUp(h,px)&&!E.hidden()&&Math.abs(p.x-px)<34)E.hurt('Bŕŕŕ! Vyskočil pajác!',px);
+  // lakovňa: zlatá niť na žeriave, dočiahne sa len z pružiny
+  if(!h.thread&&p.f===0&&Math.abs(p.x-THREAD)<44&&p.y<FY[0]-170){if(p.carry){if(!S.seen.thfull){S.seen.thfull=1;E.say('Niť by som chytil, ale mám plné ruky.',2.4)}}else{h.thread=true;p.carry='thread';E.sfx.pick();E.say('Zlatá niť! Hračkár ňou šije cesty.',2.6)}}
   if(S.cut)return;
+  if(p.f===0&&p.x<330)E.hint('spring','Niť visí príliš vysoko. Skús skočiť z pružiny.',8);
   if(!h.dark&&p.f===1&&p.x>800&&p.x<2050)E.hint('bear','Zašívaní medvedíci ťa vidia, keď svieti. Vypínač je pri stene.',8);
   if(p.f===0)E.hint('mouse','Myš na kľúčik uteká, keď svieti svetlo.',7);
   if(p.f===3&&p.x<1980&&!h.dark)E.hint('traps','Na polici sú pasce na myši. Preskoč ich!',7);
@@ -71,9 +75,9 @@ function updMouse(E,dt){const S=E.S,h=S.h,m=h.mouse,p=S.p;if(m.caught||S.items.s
   if(p.f===0&&Math.abs(p.x-m.x)<30&&E.canTouch()){if(p.carry){if(!S.seen.mfull){S.seen.mfull=1;E.say('Mám plné ruky.',2)}}else{m.caught=true;p.carry='mouse';E.sfx.pick();E.say(h.dark?'Mám ťa! Potme si zaspala.':'Mám ťa, myška!',2.4)}}}
 
 // ---------- kreslenie ----------
-const BGM={'Tajná komôrka':'bg_komorka','Sklad hračiek':'bg_dielna','Dielňa':'bg_dielna','Šijacia linka':'bg_dielna','Vysoká polica':'bg_dielna'};
+const BGM={'Lakovňa':'bg_dielna','Tajná komôrka':'bg_komorka','Sklad hračiek':'bg_dielna','Dielňa':'bg_dielna','Šijacia linka':'bg_dielna','Vysoká polica':'bg_dielna'};
 H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#0c0806';b.fillRect(0,0,W,1230);
-  const WALL={'Sklad hračiek':'#2a2018','Dielňa':'#3a2a1e','Šijacia linka':'#34261e','Vysoká polica':'#2a2018','Tajná komôrka':'#221a24'};
+  const WALL={'Lakovňa':'#2e1e24','Sklad hračiek':'#2a2018','Dielňa':'#3a2a1e','Šijacia linka':'#34261e','Vysoká polica':'#2a2018','Tajná komôrka':'#221a24'};
   for(const r of H.ROOMS){const [f,a,c,name]=r,top=FY[f]-216;b.fillStyle=WALL[name];b.fillRect(a,top,c-a,216);if(E.roomImg(b,r,BGM))continue;
     b.fillStyle='rgba(255,220,160,.05)';for(let x=a;x<c;x+=80)b.fillRect(x,top,40,216)}
   // police s hračkami
@@ -92,6 +96,11 @@ H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#0c0806';b.fillR
   for(const l of H.LADDERS){b.fillStyle='#050406';b.fillRect(l.x-34,FY[l.to],68,24)}};
 H.blocks=[{f:3,x:1980,open:()=>false,msg:'Stena. Za ňou niečo cvaká a hrkoce.'}];
 H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU,dk=h.dark;
+  // lakovňa: pružina a žeriav so zlatou niťou
+  {const bot=FY[0];g.fillStyle='#5a4a3a';g.fillRect(SPRING-30,bot-8,60,8);g.strokeStyle='#d8d8e0';g.lineWidth=4;g.beginPath();for(let k=0;k<4;k++){g.lineTo(SPRING-14,bot-8-k*5);g.lineTo(SPRING+14,bot-10-k*5)}g.stroke();g.fillStyle='#a03040';g.fillRect(SPRING-26,bot-30,52,8);
+    g.fillStyle='#4a3a30';g.fillRect(90,bot-236,250,10);g.fillRect(96,bot-236,10,236);g.strokeStyle='#8a7a5a';g.lineWidth=2;g.beginPath();g.moveTo(THREAD,bot-226);g.lineTo(THREAD,bot-212);g.stroke();
+    if(!h.thread)H.drawItem(E,'thread',THREAD,bot-196,1.2);
+    for(const [x,c] of [[130,'#e05050'],[270,'#4a8ae0'],[300,'#60b060']]){g.fillStyle=c;g.fillRect(x-12,bot-26,24,26);g.fillStyle='#ccc';g.fillRect(x-13,bot-28,26,4)}}
   {const x=MIRROR,bot=FY[1];g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,40,80,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,74);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,31,70,0,0,TAU);g.fill()}
   // vypínače
   for(const [f,x] of SW){if(E.IMG.vypinac){E.pic('vypinac',x,FY[f]-92,40);if(dk){g.fillStyle='rgba(140,255,170,.9)';g.beginPath();g.arc(x,FY[f]-140,4,0,TAU);g.fill()}continue}g.fillStyle='#e8e0d0';g.fillRect(x-12,FY[f]-130,24,36);g.fillStyle=dk?'#4a4a4a':'#e8c25a';g.fillRect(x-4,FY[f]-124+(dk?16:0),8,10);if(dk){g.fillStyle='rgba(140,255,170,.9)';g.beginPath();g.arc(x,FY[f]-140,4,0,TAU);g.fill()}}
@@ -139,6 +148,7 @@ function bearDraw(E,b){const g=E.g,S=E.S,TAU=E.TAU,x=b.x,y=FY[b.f],sl=b.state===
   g.restore();if(sl){g.fillStyle='rgba(233,220,192,.8)';g.font='600 18px Fredoka';g.textAlign='center';const k=(S.time*.7)%1;g.globalAlpha=1-k;g.fillText('Z',x+20+k*14,y-160-k*30);g.globalAlpha=1}
   else if(b.state==='chase'){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('!',x,y-170)}}
 H.drawItem=(E,id,x,y,s=1)=>{const g=E.g,TAU=E.TAU;g.save();g.translate(x,y);g.scale(s,s);
+  if(id==='thread'){g.fillStyle='#c8a070';g.fillRect(-12,-16,24,5);g.fillRect(-12,11,24,5);g.fillStyle='#f0c840';g.shadowColor='#ffe080';g.shadowBlur=12;g.fillRect(-9,-11,18,22);g.restore();return}
   {const ik={eye:'gombikove-oko',jack:'skatula-pajac'}[id]||'mys-spi';if(E.pic(ik,0,15,id==='eye'?28:32)){g.restore();return}}
   if(id==='eye'){g.fillStyle='#2a2028';g.beginPath();g.arc(0,0,12,0,TAU);g.fill();g.fillStyle='#e8c040';g.beginPath();g.arc(0,0,9,0,TAU);g.fill();g.fillStyle='#2a2028';for(const [a,c] of [[-3,-3],[3,-3],[-3,3],[3,3]]){g.beginPath();g.arc(a,c,1.6,0,TAU);g.fill()}}
   else if(id==='jack'){g.fillStyle='#c84a4a';g.fillRect(-14,-14,28,28);g.fillStyle='#e8c040';g.fillRect(-14,-14,28,5);g.fillStyle='#4a7ac8';g.beginPath();g.arc(0,2,6,0,TAU);g.fill();g.fillStyle='#ccc';g.fillRect(14,-2,8,3)}
@@ -149,7 +159,7 @@ H.drawToy=(E,t,x,y)=>{const g=E.g,TAU=E.TAU;g.save();g.translate(x,y);g.shadowCo
   else if(t.k==='bear'){g.fillStyle='#c8905a';g.beginPath();g.arc(0,2,9,0,TAU);g.fill();g.beginPath();g.arc(0,-10,7,0,TAU);g.fill();g.beginPath();g.arc(-6,-16,3,0,TAU);g.fill()}
   else{g.fillStyle='#4a7ac8';g.beginPath();g.moveTo(-14,-4);g.lineTo(14,-4);g.lineTo(0,14);g.fill();g.fillStyle='#e8c040';g.fillRect(-2,-14,4,10)}
   g.restore()};
-H.lights=(E,hole)=>{const h=E.S.h,dk=h.dark;hole(MIRROR,FY[1]-100,150,.7);hole(TOYMAKER,FY[1]-120,180,.6);
+H.lights=(E,hole)=>{const h=E.S.h,dk=h.dark;hole(THREAD,FY[0]-150,140,.6);hole(MIRROR,FY[1]-100,150,.7);hole(TOYMAKER,FY[1]-120,180,.6);
   for(const [f,x] of SW)hole(x,FY[f]-120,dk?50:90,.5);
   if(dk){hole(1800,(FY[2]+FY[3])/2,200,.7);hole(2500,FY[2]-90,110,.7);hole(2300,FY[2]-150,40,.6);hole(1800,FY[2]-230,40,.6);hole(1200,FY[0]-170,50,.6)}
   else{for(const b of h.bears)hole(b.x,FY[b.f]-80,110,.45);hole(h.mouse.x,FY[0]-20,80,.5)}};

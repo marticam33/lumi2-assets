@@ -6,30 +6,31 @@
 {
 const FY=[1200,960,720,480];
 const LEVER=700,URN=1400,GRATE=1900,CRYSTAL=2250,STAND=2500,DOOR=1200,PLATE=1300,ALTAR=1500;
+const SCOPE=720,PEND=330;
 const BEAMS=[{f:1,c:1300,w:380,sp:.55},{f:2,c:2250,w:250,sp:.7}];
 const H={
   n:10,name:'Mesačná veža',next:0,W:3000,FY,
-  SEGS:[[[250,2800]],[[200,2800]],[[200,2800]],[[900,2100]]],
-  ROOMS:[[0,250,2800,'Mesačná záhrada'],[1,200,GRATE,'Sieň zastavených hodín'],[1,GRATE,2800,'Za mrežou'],[2,200,DOOR,'Komnata banky'],[2,DOOR,2800,'Schodisková galéria'],[3,900,2100,'Vrchol veže']],
-  LADDERS:[{x:420,from:0,to:1},{x:1750,from:1,to:2},{x:2550,from:2,to:3}],
+  SEGS:[[[250,2800]],[[200,2800]],[[200,2800]],[[200,2100]]],
+  ROOMS:[[0,250,2800,'Mesačná záhrada'],[1,200,GRATE,'Sieň zastavených hodín'],[1,GRATE,2800,'Za mrežou'],[2,200,DOOR,'Komnata banky'],[2,DOOR,2800,'Schodisková galéria'],[3,200,900,'Hvezdáreň'],[3,900,2100,'Vrchol veže']],
+  LADDERS:[{x:420,from:0,to:1},{x:1750,from:1,to:2},{x:2550,from:2,to:3},{x:560,from:2,to:3}],
   PASS:[{id:'luc',a:{f:0,x:2150},b:{f:2,x:2700},la:'↓ vyviezť sa mesačným lúčom',lb:'↓ zniesť sa mesačným lúčom',msg:'Mesačný lúč ma vyniesol hore ako pierko.',lock:E=>E.S.h.who!=='ela',lockMsg:'Mesačný lúč unesie len ducha. Ela by sa ním vyviezla.'}],
   start:{f:0,x:380},
   items:[{id:'stand',x:STAND,f:1},{id:'bulb',x:420,f:2}],
   toys:[],
-  names:{stand:'stojan hodín',bulb:'sklenená banka',sand:'mesačný piesok'},
+  names:{pend:'strieborné kyvadlo',stand:'stojan hodín',bulb:'sklenená banka',sand:'mesačný piesok'},
   pickMsg:{stand:'Stojan čarovných hodín. Je ťažký!',bulb:'Sklenená banka! Opatrne…',sand:'Mesačný piesok! Studený a ligotavý.'},
   images:{'dom10-sien':'img/dom10/dom10-sien.webp','banka':'img/dom10/banka.webp','carovne-hodiny':'img/dom10/carovne-hodiny.webp','dom10-veza':'img/dom10/dom10-veza.webp','dom10-vrchol':'img/dom10/dom10-vrchol.webp','ela-duch-leti-1':'img/dom10/ela-duch-leti-1.webp','ela-duch-leti-2':'img/dom10/ela-duch-leti-2.webp','ela-duch-leti-3':'img/dom10/ela-duch-leti-3.webp','ela-duch-leti-4':'img/dom10/ela-duch-leti-4.webp','ela-duch-mava':'img/dom10/ela-duch-mava.webp','ela-duch-nesie':'img/dom10/ela-duch-nesie.webp','mesacny-krystal':'img/dom10/mesacny-krystal.webp','mesacny-piesok':'img/dom10/mesacny-piesok.webp','mesiac':'img/dom10/mesiac.webp','mreza':'img/dom10/mreza.webp','stojan':'img/dom10/stojan.webp','urna':'img/dom10/urna.webp',memory:'img/dom10/spomienka-pravda.webp'},
   intro:[[0,'Tor si spomenul na všetko.'],[1.4,'Na noc, keď skočil do zrkadla za Elou.'],[2.8,'Na Mesačnú vežu, kde boli zasa spolu.'],[4.2,'Brat a sestra. Chlapec a duch.']],
   memory:{wait:8,lines:[[1.2,80,'Spolu sme poskladali čarovné hodiny. Piesku bolo len pre jedného.','700 24px "Cinzel Decorative",serif'],[3.6,540,'Poslal som Elu domov. Ja som ostal do úsvitu.','500 24px Fredoka'],[5.6,580,'Svetlo ducha zo mňa vyprchalo. Ostali kosti a motýlik.','600 24px Fredoka'],[7.4,630,'Ale Ela je doma. A to stačí.','600 26px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(10,14,34,.55)':'rgba(8,10,26,.7)'
 };
-H.init=E=>({who:'tor',other:{f:0,x:470,face:'L',carry:null,who:'ela'},placed:{stand:false,bulb:false,sand:false},done:false,
+H.init=E=>({who:'tor',other:{f:0,x:470,face:'L',carry:null,who:'ela'},placed:{stand:false,bulb:false,sand:false,pend:false},scope:false,pendGot:false,done:false,
   grateOpen:false,sandT:0,sandSpawn:0,beamT:0,end:0,lastHint:0});
 H.onStart=E=>{setTimeout(()=>E.npcSay('Tor! Konečne si tu!',470,0,2.4,'#dfefff'),300);
   setTimeout(()=>E.say('Ela! Neboj sa, dostanem ťa domov.',2.6),2800);
   setTimeout(()=>E.hint('switch','↓ (keď nič iné nie je blízko) prepína medzi Torom a Elou. Druhý počká na mieste.',9),5600);
   setTimeout(()=>E.hint('goal','Hore na vrchole veže treba poskladať čarovné hodiny: stojan, banku a mesačný piesok.',8),15000)};
-H.goals=E=>{drawPair(E);const g=E.S.h.placed;return{title:'Čarovné hodiny',list:[[g.stand,'stojan hodín'],[g.bulb,'sklenená banka'],[g.sand,'mesačný piesok']]}};
+H.goals=E=>{drawPair(E);const g=E.S.h.placed;return{title:'Čarovné hodiny',list:[[g.stand,'stojan hodín'],[g.bulb,'sklenená banka'],[g.sand,'mesačný piesok'],[g.pend,'strieborné kyvadlo']]}};
 H.jumpV=E=>E.S.h.who==='ela'?780:640;
 H.speed=E=>E.S.h.who==='ela'?235:215;
 const isEla=E=>E.S.h.who==='ela';
@@ -49,8 +50,10 @@ H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry,ela=isEla(E),o=h.other;
     if(h.sandT>0){E.say('Urna sa ešte vracia.',1.6);return}E.sfx.lever();h.sandT=7;h.sandSpawn=.6;E.say('Urna sa nakláňa… piesok padá! Rýchlo, Ela ho musí chytiť!',3)}};
   if(p.f===1&&Math.abs(p.x-CRYSTAL)<50&&!h.grateOpen)return{label:'↓ mesačný kryštál',act:()=>{if(!ela){E.say('Kryštál je studený ako ľad. Moja ruka sa ho nemôže dotknúť.',2.6);return}h.grateOpen=true;E.sfx.secret();E.npcSay('Kryštál sa rozsvietil… a mreža sa zdvihla!',p.x,1,2.6,'#dfefff')}};
   if(p.f===3&&Math.abs(p.x-ALTAR)<90&&!h.done){if(c&&h.placed[c]===false)return{label:'↓ vložiť: '+H.names[c],act:()=>{h.placed[c]=true;p.carry=null;E.sfx.place();const n=Object.values(h.placed).filter(Boolean).length;
-      E.say(['Jedna časť je na mieste.','Ešte jedna!','Hodiny sú celé…'][n-1],2.2);if(n===3)setTimeout(()=>E.mini(()=>finale(E)),1400)}};
+      E.say(['Jedna časť je na mieste.','Ešte dve!','Ešte jedna!','Hodiny sú celé…'][n-1],2.2);if(n===4)setTimeout(()=>E.mini(()=>finale(E)),1400)}};
     return{label:'↓ oltár hodín',act:()=>E.say('Tu poskladáme čarovné hodiny: stojan, banka a mesačný piesok.',2.6)}}
+  if(p.f===3&&Math.abs(p.x-SCOPE)<50&&!h.scope)return{label:'↓ otočiť ďalekohľad',act:()=>{if(ela){E.npcSay('Kľuka je priťažká. Tor ju otočí.',p.x,3,2.4,'#dfefff');return}
+    h.scope=true;E.sfx.lever();E.say('Ďalekohľad sa otočil k Mesiacu… a hviezdne svetlo ukázalo kyvadlo pod stropom!',3.4);setTimeout(()=>E.hint('pend','Kyvadlo visí vysoko. Ela skáče vyššie ako Tor.',8),3600)}};
   // prepnutie postáv
   if(!S.cut&&p.mode!=='climb'){const ps=E.H.PASS.some(q=>[q.a,q.b].some(e=>e.f===p.f&&Math.abs(p.x-e.x)<30)),it=S.items.some(i=>i.f===p.f&&Math.abs(p.x-i.x)<36);
     if(!ps&&!(it&&c))return{label:ela?'↓ prepnúť na Tora':'↓ prepnúť na Elu',act:()=>swap(E)}}
@@ -66,6 +69,9 @@ function finale(E){const S=E.S,h=S.h,p=S.p;h.done=true;S.cut=1;
   setTimeout(()=>{S.fade=1.2;setTimeout(()=>E.finish(),900)},16600)}
 
 H.update=(E,dt)=>{const S=E.S,h=S.h,p=S.p;h.beamT+=dt;if(h.end>0)h.end+=dt;if(h.done)return;
+  // hvezdáreň: kyvadlo pod stropom, vidno ho až po otočení ďalekohľadu, dočiahne len Ela
+  if(h.scope&&!h.pendGot&&p.f===3&&Math.abs(p.x-PEND)<44&&p.y<FY[3]-150){if(p.carry){if(!S.seen.pfull){S.seen.pfull=1;E.say('Mám plné ruky.',2)}}else{h.pendGot=true;p.carry='pend';E.sfx.pick();E.npcSay('Mám ho! Strieborné kyvadlo!',p.x,3,2.4,'#dfefff')}}
+  if(!S.cut&&p.f===3&&p.x<900&&!h.scope)E.hint('scope','Hvezdáreň. Veľký ďalekohľad sa dá otočiť kľukou.',7);
   // urna a piesok
   if(h.sandT>0){h.sandT-=dt;if(h.sandSpawn>0){h.sandSpawn-=dt;if(h.sandSpawn<=0&&!h.placed.sand&&p.carry!=='sand'&&h.other.carry!=='sand')S.items.push({id:'sand',x:URN,f:0})}
     if(h.sandT<=0){const i=S.items.findIndex(i=>i.id==='sand');if(i>=0){S.items.splice(i,1);E.say('Piesok sa rozsypal a zmizol. Skúsime znova.',2.4)}}}
@@ -82,7 +88,7 @@ const beamX=(h,b)=>b.c+Math.sin(h.beamT*b.sp)*b.w;
 H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#070818';b.fillRect(0,0,W,1230);
   const sky=b.createLinearGradient(0,0,0,1230);sky.addColorStop(0,'#0a0c30');sky.addColorStop(1,'#1c1c4a');b.fillStyle=sky;b.fillRect(0,0,W,1230);
   b.fillStyle='#fff';for(let i=0;i<300;i++){b.globalAlpha=rnd(.2,.9);b.fillRect(rnd(0,W),rnd(0,1230),2,2)}b.globalAlpha=1;
-  const WALL={'Mesačná záhrada':null,'Sieň zastavených hodín':'#22264a','Za mrežou':'#1e2244','Komnata banky':'#262a52','Schodisková galéria':'#22264a','Vrchol veže':'#2a2e5a'};
+  const WALL={'Hvezdáreň':'#1c2046','Mesačná záhrada':null,'Sieň zastavených hodín':'#22264a','Za mrežou':'#1e2244','Komnata banky':'#262a52','Schodisková galéria':'#22264a','Vrchol veže':'#2a2e5a'};
   if(E.IMG['dom10-veza']){const hh=380;for(let i=0;i<3;i++)E.cover(b,E.IMG['dom10-veza'],250+i*850,FY[0]-hh,850,hh,.7,i===1);b.fillStyle='rgba(8,10,30,.35)';b.fillRect(250,FY[0]-hh,2550,hh)}
   for(const r of H.ROOMS){const [f,a,c,name]=r,top=FY[f]-216;if(!WALL[name])continue;b.fillStyle=WALL[name];b.fillRect(a,top,c-a,216);if(E.roomImg(b,r,{'Vrchol veže':'dom10-vrchol','Sieň zastavených hodín':'dom10-sien','Za mrežou':'dom10-sien'},.25))continue;
     b.fillStyle='rgba(220,230,255,.05)';for(let x=a+40;x<c;x+=120){b.beginPath();b.arc(x,top+60,18,0,TAU);b.fill()}}
@@ -110,6 +116,12 @@ H.drawPlayer=E=>{const S=E.S,h=S.h,p=S.p,g=E.g;g.save();if(p.inv>0)g.globalAlpha
   g.fillStyle='rgba(255,230,160,.8)';g.beginPath();const ay=p.y-(h.who==='ela'?150:170)-Math.sin(S.time*4)*3;g.moveTo(p.x-7,ay);g.lineTo(p.x+7,ay);g.lineTo(p.x,ay+9);g.fill();
   return true};
 H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;IM=E.IMG;
+  // hvezdáreň: ďalekohľad, kupola s hviezdami, kyvadlo
+  {const bot=FY[3];for(let k=0;k<26;k++){g.fillStyle='rgba(255,250,220,'+(.25+.3*Math.abs(Math.sin(k*3.1+S.time)))+')';g.fillRect(230+(k*173)%640,bot-205+(k*61)%90,2,2)}
+    g.save();g.translate(SCOPE,bot-70);g.fillStyle='#5a4a3a';g.fillRect(-6,0,12,70);g.fillRect(-30,62,60,8);g.rotate(h.scope?-1.0:-.35);g.fillStyle='#b8a060';g.fillRect(-20,-12,110,24);g.fillStyle='#8a7440';g.fillRect(80,-15,16,30);g.restore();
+    g.fillStyle='#8a7440';g.beginPath();g.arc(SCOPE-24,bot-50,9,0,TAU);g.fill();
+    if(h.scope){g.save();g.globalAlpha=.25;g.fillStyle='#cfe0ff';g.beginPath();g.moveTo(SCOPE+40,bot-140);g.lineTo(PEND-30,bot-215);g.lineTo(PEND+30,bot-215);g.fill();g.restore()}
+    if(!h.pendGot){g.save();g.globalAlpha=h.scope?1:.12;const sw=Math.sin(S.time*2)*.25;g.translate(PEND,bot-214);g.rotate(sw);g.strokeStyle='#d8dce8';g.lineWidth=2;g.beginPath();g.moveTo(0,0);g.lineTo(0,40);g.stroke();H.drawItem(E,'pend',0,48,1.3);g.restore()}}
   // páka a urna
   {g.fillStyle='#3a3a5a';g.fillRect(LEVER-16,FY[0]-40,32,40);g.save();g.translate(LEVER,FY[0]-36);g.rotate(h.sandT>0?.7:-.5);g.fillStyle='#8a8aa8';g.fillRect(-3,-44,6,44);g.fillStyle='#c0c0e0';g.beginPath();g.arc(0,-46,7,0,TAU);g.fill();g.restore();
     const ux=URN,uy=FY[0]-200;g.strokeStyle='#5a5a8a';g.lineWidth=4;g.beginPath();g.moveTo(ux,FY[0]-260+40);g.lineTo(ux,uy-40);g.stroke();g.save();g.translate(ux,uy);g.rotate(h.sandT>5?1.2:h.sandT>0?.4:0);if(E.IMG.urna){E.pic('urna',0,40,100);g.restore()}else{g.fillStyle='#4a4a7a';g.beginPath();g.moveTo(-26,-30);g.lineTo(26,-30);g.lineTo(18,20);g.lineTo(-18,20);g.fill();g.fillStyle='#cfe8ff';g.fillRect(-20,-30,40,8);g.restore()}
@@ -144,12 +156,13 @@ function drawPair(E){const g=E.g,h=E.S.h;g.fillStyle='#120c1c';g.beginPath();g.r
   g.font='600 17px Fredoka';g.textAlign='left';g.fillStyle=h.who==='tor'?'#ffe3a3':'#8a8098';g.fillText('Tor',38,46);g.fillStyle='#8a8098';g.fillText('⇄',82,46);g.fillStyle=h.who==='ela'?'#cfe8ff':'#8a8098';g.fillText('Ela',112,46);
   g.font='14px Fredoka';g.fillStyle='#a99bb8';g.fillText('↓ prepnúť',180,45)}
 H.drawItem=(E,id,x,y,s=1)=>{const g=E.g,TAU=E.TAU;g.save();g.translate(x,y);g.scale(s,s);
+  if(id==='pend'){g.strokeStyle='#d8dce8';g.lineWidth=3;g.beginPath();g.moveTo(0,-20);g.lineTo(0,8);g.stroke();g.fillStyle='#e8ecf8';g.shadowColor='#cfe0ff';g.shadowBlur=12;g.beginPath();g.arc(0,12,8,0,TAU);g.fill();g.restore();return}
   {const ik={stand:'stojan',bulb:'banka',sand:'mesacny-piesok'}[id];if(ik&&E.pic(ik,0,id==='sand'?10:18,id==='sand'?22:36)){g.restore();return}}
   if(id==='stand'){g.fillStyle='#c8a050';g.fillRect(-16,10,32,4);g.fillRect(-16,-16,32,4);g.fillRect(-15,-16,3,30);g.fillRect(12,-16,3,30)}
   else if(id==='bulb'){g.fillStyle='rgba(200,230,255,.8)';g.beginPath();g.moveTo(-10,-14);g.lineTo(10,-14);g.lineTo(2,0);g.lineTo(10,14);g.lineTo(-10,14);g.lineTo(-2,0);g.fill()}
   else{g.shadowColor='#fff6c0';g.shadowBlur=14;g.fillStyle='#fff6c0';g.beginPath();g.ellipse(0,6,14,7,0,0,TAU);g.fill();for(let i=0;i<5;i++){g.fillRect(-8+i*4,-4-((i*7)%8),2,2)}}
   g.restore()};
-H.lights=(E,hole)=>{const h=E.S.h,o=h.other;hole(ALTAR,FY[3]-120,320,.7);hole(CRYSTAL,FY[1]-50,140,.6);hole(2150,FY[1],220,.5);hole(URN,FY[0]-160,160,.5);
+H.lights=(E,hole)=>{const h=E.S.h,o=h.other;hole(SCOPE,FY[3]-80,120,.5);if(h.scope)hole(PEND,FY[3]-160,140,.6);hole(ALTAR,FY[3]-120,320,.7);hole(CRYSTAL,FY[1]-50,140,.6);hole(2150,FY[1],220,.5);hole(URN,FY[0]-160,160,.5);
   for(const b of BEAMS)hole(beamX(h,b),FY[b.f]-60,120,.6);hole(o.x,FY[o.f]-80,o.who==='ela'?200:150,.6)};
 H.drawTitle=E=>{IM=E.IMG;const g=E.g,VW=E.VW,VH=E.VH,TAU=E.TAU,t=E.S.time;const rg=g.createRadialGradient(VW/2,VH*.4,10,VW/2,VH*.4,600);rg.addColorStop(0,'#2a2e60');rg.addColorStop(1,'#04050c');g.fillStyle=rg;g.fillRect(0,0,VW,VH);
   g.fillStyle='#f6f0d8';g.beginPath();g.arc(VW/2,VH*.42,120,0,TAU);g.fill();g.fillStyle='rgba(200,190,160,.5)';for(const [dx,dy,r] of [[-40,-30,22],[30,20,16],[-10,50,12]]){g.beginPath();g.arc(VW/2+dx,VH*.42+dy,r,0,TAU);g.fill()}

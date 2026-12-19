@@ -12,32 +12,36 @@ const ROOMA={f:1,a:700,c:1500,stops:[]},ROOMB={f:2,a:1300,c:2300,stops:[1650]};
 const SHARD_M=950,PLATE_R=1900,PLATE_M=1560,DOOR=1150;
 const H={
   n:8,name:'Dom zrkadiel',next:9,W:3000,FY,
-  SEGS:[[[300,2800]],[[80,2900]],[[300,2700]],[[900,2100]]],
-  ROOMS:[[0,300,2800,'Pivnica ozvien'],[1,80,700,'Vstupná hala'],[1,700,1500,'Zrkadlová galéria'],[1,1500,2900,'Chodba'],[2,300,DOOR,'Komnata za dverami'],[2,DOOR,2700,'Sála dvojníkov'],[3,900,2100,'Veža s veľkým zrkadlom']],
-  LADDERS:[{x:420,from:0,to:1},{x:2600,from:1,to:2},{x:2250,from:2,to:3}],
-  PASS:[{id:'zrkdvere',a:{f:0,x:2720},b:{f:1,x:2800},la:'↓ prejsť zrkadlovými dverami',lb:'↓ prejsť zrkadlovými dverami do pivnice',msg:'Zrkadlové dvere! Vyšiel som v chodbe.'}],
+  SEGS:[[[300,2800]],[[80,2900]],[[300,2700]],[[300,2100]]],
+  ROOMS:[[0,300,2800,'Pivnica ozvien'],[1,80,700,'Vstupná hala'],[1,700,1500,'Zrkadlová galéria'],[1,1500,2900,'Chodba'],[2,300,DOOR,'Komnata za dverami'],[2,DOOR,2700,'Sála dvojníkov'],[3,300,900,'Bludisko zrkadiel'],[3,900,2100,'Veža s veľkým zrkadlom']],
+  LADDERS:[{x:420,from:0,to:1},{x:2600,from:1,to:2},{x:2250,from:2,to:3},{x:380,from:2,to:3}],
+  PASS:[{id:'zrkdvere',a:{f:0,x:2720},b:{f:1,x:2800},la:'↓ prejsť zrkadlovými dverami',lb:'↓ prejsť zrkadlovými dverami do pivnice',msg:'Zrkadlové dvere! Vyšiel som v chodbe.'},
+    {id:'mz1',a:{f:3,x:470},b:{f:0,x:2000},la:'↓ vstúpiť do zrkadla',lb:'↓ zrkadlo späť do bludiska',msg:'Brr, pivnica ozvien! Toto bolo zlé zrkadlo.'},
+    {id:'mz2',a:{f:3,x:580},b:{f:3,x:780},la:'↓ vstúpiť do zrkadla',lb:'↓ zrkadlo späť',msg:'Mesiac v zrkadle ukázal správnu cestu!'},
+    {id:'mz3',a:{f:3,x:660},b:{f:1,x:360},la:'↓ vstúpiť do zrkadla',lb:'↓ zrkadlo do bludiska',msg:'Vstupná hala… Zase na začiatku!'}],
   start:{f:1,x:240},
-  items:[{id:'s2',x:620,f:2},{id:'s3',x:2600,f:0}],
+  items:[{id:'s2',x:620,f:2},{id:'s3',x:2600,f:0},{id:'lamp',x:860,f:3}],
   toys:[{f:1,x:2200,k:'ribbon',msg:'Elina mašľa! Strácala ich všade.'},{f:2,x:450,k:'comb',msg:'Elin hrebienok s hviezdičkou.'},{f:0,x:1600,k:'marble',msg:'Elina sklenená guľôčka! Žiari ako mesiac.'}],
-  names:{s1:'črep zrkadla',s2:'črep zrkadla',s3:'črep zrkadla'},
-  pickMsg:{s2:'Druhý črep! Je v ňom kúsok hviezdy.',s3:'Tretí črep! Studený ako ľad.'},
+  names:{lamp:'mesačná lampa',s1:'črep zrkadla',s2:'črep zrkadla',s3:'črep zrkadla'},
+  pickMsg:{lamp:'Mesačná lampa! Svieti studeným strieborným svetlom.',s2:'Druhý črep! Je v ňom kúsok hviezdy.',s3:'Tretí črep! Studený ako ľad.'},
   images:{'bg_pivnica':'img/dom8/dom8-pivnica.webp','crep':'img/dom8/crep.webp','duch-chlapec':'img/dom8/duch-chlapec.webp','velke-zrkadlo':'img/dom8/velke-zrkadlo.webp','ozvena':'img/dom8/ozvena.webp',bg_galeria:'img/dom8/dom8-galeria.webp',bg_veza:'img/dom8/dom8-veza.webp',memory:'img/dom8/spomienka-duch.webp'},
   intro:[[0,'Za zrkadlom bol dom plný zrkadiel.'],[1.4,'A v zrkadlách… Ela! Žiarila modro ako duch.'],[2.8,'Von nemohla. Ale mohla sa s Torom hrať na zrkadlo.'],[4.2,'Robila všetko naopak. A niekedy viedla ona.']],
   memory:{wait:7,lines:[[1.2,80,'Keď som skočil do zrkadla za Elou, stal som sa duchom ako ona.','700 24px "Cinzel Decorative",serif'],[3.6,560,'Svietil som na modro a nemal som tieň.','500 24px Fredoka'],[5.6,600,'Aj ja som bol duch. A spolu sme hľadali cestu domov.','600 25px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(3,4,10,.88)':'rgba(6,8,18,.72)'
 };
-H.init=E=>({placed:0,done:false,s1:false,door:false,
+H.init=E=>({placed:0,lamp:false,done:false,s1:false,door:false,
   ctrl:'tor',rA:{x:ROOMA.c,face:-1,walk:0,in:false,anim:0},rB:{x:ROOMB.c,face:-1,walk:0,in:false,anim:0},
   echo:{on:false,trail:[],x:0,lost:0,t:0},lastX:240,shine:0});
 H.onStart=E=>{setTimeout(()=>E.say('Všade zrkadlá… a v každom som ja.',3),400);
   setTimeout(()=>E.hint('goal','Hore vo veži je rozbité veľké zrkadlo. Nájdi tri črepy.',8),3800)};
-H.goals=E=>{const n=E.S.h.placed;return{title:'Tri črepy veľkého zrkadla',list:[[n>0,'prvý črep'],[n>1,'druhý črep'],[n>2,'tretí črep']]}};
-H.blocks=[{f:2,x:DOOR,open:E=>E.S.h.door,msg:'Zamknuté dvere. Na tlačidlá treba stúpiť naraz: ja tu a Ela v zrkadle.'}];
+H.goals=E=>{const n=E.S.h.placed;return{title:'Tri črepy veľkého zrkadla',list:[[n>0,'prvý črep'],[n>1,'druhý črep'],[n>2,'tretí črep'],[E.S.h.lamp,'mesačná lampa do veže']]}};
+H.blocks=[{f:3,x:700,open:()=>false,msg:'Stena zo zrkadiel. Prejsť sa dá len cez zrkadlo.'},{f:3,x:900,open:()=>false,msg:'Stena zo zrkadiel. Späť sa dá len zrkadlom.'},{f:2,x:DOOR,open:E=>E.S.h.door,msg:'Zamknuté dvere. Na tlačidlá treba stúpiť naraz: ja tu a Ela v zrkadle.'}];
 const inRoom=(R,p)=>p.f===R.f&&p.x>=R.a&&p.x<=R.c;
 
 H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry;
-  if(p.f===3&&Math.abs(p.x-BIG)<90&&!h.done){if(c&&c[0]==='s')return{label:'↓ vložiť črep do zrkadla',act:()=>{p.carry=null;h.placed++;E.sfx.place();h.shine=1;
-      E.say(['Prvý črep sedí!','Druhý! Zrkadlo sa začína ligotať.','Posledný…'][h.placed-1],2.4);if(h.placed===3)setTimeout(()=>E.mini(()=>finale(E)),1400)}};
+  if(p.f===3&&Math.abs(p.x-BIG)<90&&!h.done){if(c==='lamp')return{label:'↓ zavesiť mesačnú lampu',act:()=>{p.carry=null;h.lamp=true;E.sfx.place();h.shine=1;E.say(h.placed<3?'Lampa svieti na zrkadlo. Ešte črepy!':'Svetlo dopadlo na celé zrkadlo…',2.4);if(h.placed===3)setTimeout(()=>E.mini(()=>finale(E)),1400)}};
+    if(c&&c[0]==='s')return{label:'↓ vložiť črep do zrkadla',act:()=>{p.carry=null;h.placed++;E.sfx.place();h.shine=1;
+      E.say(['Prvý črep sedí!','Druhý! Zrkadlo sa začína ligotať.',h.lamp?'Posledný…':'Zrkadlo je celé, ale tmavé. Potrebuje mesačné svetlo.'][h.placed-1],2.8);if(h.placed===3&&h.lamp)setTimeout(()=>E.mini(()=>finale(E)),1400);if(h.placed===3&&!h.lamp)setTimeout(()=>E.hint('lamp','Niekde v bludisku zrkadiel nad komnatou za dverami je mesačná lampa.',8),3000)}};
     return{label:'↓ veľké zrkadlo',act:()=>E.say('Veľké zrkadlo je rozbité. Chýbajú mu tri črepy.',2.6)}}
   if(p.f===1&&Math.abs(p.x-MIRROR)<60)return{label:'↓ zrkadlo',act:()=>E.say('Zrkadlo, ktorým som prišiel. Ela je ďalej.',2.4)};
   if(p.f===2&&Math.abs(p.x-PLATE_R)<40&&!h.door&&h.ctrl==='tor')return{label:'↓ tlačidlo',act:()=>E.say('Tlačidlo cvaká, ale samo nestačí. V zrkadle je druhé – pre Elu.',2.8)};
@@ -67,6 +71,7 @@ H.update=(E,dt)=>{const S=E.S,h=S.h,p=S.p;const dx=p.mode==='climb'?0:p.x-h.last
   if(S.cut)return;
   if(inRoom(ROOMA,p))E.hint('refl','Ela v zrkadle robí všetko naopak. V zrkadle leží črep – priveď k nemu Elu. Šípkou ↓ môžeš hrať aj za ňu.',10);
   if(inRoom(ROOMB,p))E.hint('plates','Stúp na tlačidlo a dostaň Elu na tlačidlo v zrkadle. Ela sa zasekáva o stoličku v zrkadle.',10);
+  if(p.f===3&&p.x<700)E.hint('maze','Tri zrkadlá. Ela šepká: „Choď do toho, v ktorom sa odráža mesiac.“',8);
   if(p.f===0)E.hint('echo','Ozvena ide presne mojimi krokmi o chvíľu neskôr. Nezastavuj sa!',8)};
 function updEcho(E,dt){const S=E.S,h=S.h,e=h.echo,p=S.p;
   if(p.f!==0||h.done){e.on=false;e.trail=[];return}
@@ -79,9 +84,9 @@ function updEcho(E,dt){const S=E.S,h=S.h,e=h.echo,p=S.p;
   if(!E.hidden()&&Math.abs(e.x-p.x)<30&&Math.abs((e.y||p.y)-p.y)<60){if(E.hurt('Brr! Ozvena ma dobehla!',e.x)){e.lost=2;}}}
 
 // ---------- kreslenie ----------
-const BGM={'Pivnica ozvien':'bg_pivnica','Vstupná hala':'bg_galeria','Zrkadlová galéria':'bg_galeria','Chodba':'bg_galeria','Komnata za dverami':'bg_galeria','Sála dvojníkov':'bg_galeria','Veža s veľkým zrkadlom':'bg_veza'};
+const BGM={'Bludisko zrkadiel':'bg_galeria','Pivnica ozvien':'bg_pivnica','Vstupná hala':'bg_galeria','Zrkadlová galéria':'bg_galeria','Chodba':'bg_galeria','Komnata za dverami':'bg_galeria','Sála dvojníkov':'bg_galeria','Veža s veľkým zrkadlom':'bg_veza'};
 H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#06070c';b.fillRect(0,0,W,1230);
-  const WALL={'Pivnica ozvien':'#141820','Vstupná hala':'#2a2438','Zrkadlová galéria':'#1e2234','Chodba':'#2a2438','Komnata za dverami':'#262a40','Sála dvojníkov':'#1e2234','Veža s veľkým zrkadlom':'#20243a'};
+  const WALL={'Bludisko zrkadiel':'#1a1e34','Pivnica ozvien':'#141820','Vstupná hala':'#2a2438','Zrkadlová galéria':'#1e2234','Chodba':'#2a2438','Komnata za dverami':'#262a40','Sála dvojníkov':'#1e2234','Veža s veľkým zrkadlom':'#20243a'};
   for(const r of H.ROOMS){const [f,a,c,name]=r,top=FY[f]-216;b.fillStyle=WALL[name];b.fillRect(a,top,c-a,216);if(E.roomImg(b,r,BGM))continue;
     b.fillStyle='rgba(200,220,255,.04)';for(let x=a+30;x<c;x+=60){b.beginPath();b.moveTo(x,top+20);b.lineTo(x+12,top+40);b.lineTo(x,top+60);b.lineTo(x-12,top+40);b.fill()}}
   // zrkadlové steny
@@ -122,6 +127,11 @@ H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;IM=E.IMG;
     g.fillStyle='#0a0a18';const holes=[[-26,-150,0],[22,-110,1],[-8,-60,2]];for(const [dx,dy,i] of holes){if(i<h.placed)continue;g.beginPath();g.moveTo(x+dx,bot+dy-18);g.lineTo(x+dx+18,bot+dy+6);g.lineTo(x+dx-14,bot+dy+14);g.fill()}
     if(h.shine>0){g.fillStyle='rgba(255,255,255,'+h.shine*.5+')';g.beginPath();g.ellipse(x,bot-110,60,94,0,0,TAU);g.fill()}
     if(h.boy){g.save();g.globalAlpha=.85;ghostBoy(g,x,bot-28,.82+Math.sin(S.time*2)*.02,S.time);g.restore()}}
+  // bludisko: tri zrkadlá, v správnom sa odráža mesiac; steny zo zrkadiel
+  for(const x of [470,580,660,780]){g.fillStyle='#b88a3a';g.fillRect(x-30,FY[3]-170,60,170);g.fillStyle='rgba(170,200,255,.5)';g.fillRect(x-24,FY[3]-164,48,164);
+    if(x===580||x===780){g.fillStyle='rgba(255,250,220,'+(.6+.3*Math.sin(S.time*2))+')';g.beginPath();g.arc(x,FY[3]-120,11,0,TAU);g.fill();g.fillStyle='rgba(170,200,255,.9)';g.beginPath();g.arc(x+5,FY[3]-124,9,0,TAU);g.fill()}}
+  for(const x of [700,900]){g.fillStyle='#8a9ac8';g.fillRect(x-10,FY[3]-216,20,216);g.fillStyle='rgba(220,235,255,.5)';g.fillRect(x-6,FY[3]-210,6,206)}
+  if(h.lamp){g.save();g.shadowColor='#e8f0ff';g.shadowBlur=30;lamp(g,BIG-150,FY[3]-190,1);g.restore()}
   reflDraw(E,ROOMA,h.rA);reflDraw(E,ROOMB,h.rB);
   // ozvena
   {const e=h.echo;if(e.on&&e.x!=null&&e.lost<=0&&E.IMG.ozvena){g.save();g.globalAlpha=.75+Math.sin(S.time*8)*.1;E.pic('ozvena',e.x,(e.y||FY[0])+4,175,S.p.x<e.x);g.restore()}else if(e.on&&e.x!=null&&e.lost<=0){g.save();g.globalAlpha=.5+Math.sin(S.time*8)*.1;g.filter='hue-rotate(200deg) brightness(1.4)';E.sp('b:idle-L-'+(Math.floor(S.time*4)%4),e.x,e.y||FY[0],1);g.restore();
@@ -133,7 +143,9 @@ function ghostBoy(g,x,y,s,t){g.save();g.translate(x,y);g.scale(s,s);if(IM['duch-
   g.fillStyle='rgba(100,150,230,.9)';for(let i=-2;i<=2;i++){g.beginPath();g.ellipse(i*8,-168,7,9,i*.3,0,Math.PI*2);g.fill()}
   g.fillStyle='#22336e';g.beginPath();g.moveTo(0,-124);g.lineTo(-12,-130);g.lineTo(-12,-118);g.fill();g.beginPath();g.moveTo(0,-124);g.lineTo(12,-130);g.lineTo(12,-118);g.fill();
   g.fillStyle='#fff';g.beginPath();g.arc(-7,-152,3,0,Math.PI*2);g.arc(7,-152,3,0,Math.PI*2);g.fill();g.restore()}
-H.drawItem=(E,id,x,y,s=1)=>shard(E.g,x,y,s*1.1);
+function lamp(g,x,y,s){g.save();g.translate(x,y);g.scale(s,s);g.strokeStyle='#c8b070';g.lineWidth=3;g.beginPath();g.arc(0,-22,8,Math.PI,0);g.stroke();g.fillStyle='#8a7440';g.fillRect(-12,-16,24,5);g.fillRect(-12,14,24,5);
+  const gr=g.createRadialGradient(0,0,2,0,0,16);gr.addColorStop(0,'#fff');gr.addColorStop(1,'#9ab8f0');g.fillStyle=gr;g.fillRect(-10,-11,20,25);g.fillStyle='#fffbe0';g.beginPath();g.arc(-2,2,5,0,Math.PI*2);g.fill();g.restore()}
+H.drawItem=(E,id,x,y,s=1)=>id==='lamp'?lamp(E.g,x,y,s):shard(E.g,x,y,s*1.1);
 H.drawToy=(E,t,x,y)=>{const g=E.g,TAU=E.TAU;g.save();g.translate(x,y);g.shadowColor='#ffd6f0';g.shadowBlur=16;
   if(t.k==='ribbon'){g.fillStyle='#e05a8a';g.beginPath();g.moveTo(0,0);g.lineTo(-16,-10);g.lineTo(-16,10);g.fill();g.beginPath();g.moveTo(0,0);g.lineTo(16,-10);g.lineTo(16,10);g.fill();g.beginPath();g.arc(0,0,4,0,TAU);g.fill()}
   else if(t.k==='comb'){g.fillStyle='#c8a0e0';g.fillRect(-16,-6,32,6);for(let i=0;i<8;i++)g.fillRect(-15+i*4,0,2,10);g.fillStyle='#ffe08a';g.beginPath();g.arc(0,-10,4,0,TAU);g.fill()}
@@ -141,7 +153,7 @@ H.drawToy=(E,t,x,y)=>{const g=E.g,TAU=E.TAU;g.save();g.translate(x,y);g.shadowCo
   g.restore()};
 H.lights=(E,hole)=>{const h=E.S.h;hole(MIRROR,FY[1]-100,150,.7);hole(BIG,FY[3]-110,260,.7);hole(DOOR,FY[2]-100,110,.45);hole(PLATE_R,FY[2]-30,90,.5);hole(PLATE_M,FY[2]-30,90,.5);
   for(const R of [ROOMA,ROOMB])for(let x=R.a+100;x<R.c;x+=200)hole(x,FY[R.f]-110,150,.35);if(h.rA.in)hole(h.rA.x,FY[1]-70,110,.5);if(h.rB.in)hole(h.rB.x,FY[2]-70,110,.5);
-  if(!h.s1)hole(SHARD_M,FY[1]-30,80,.6);const e=h.echo;if(e.on&&e.x!=null)hole(e.x,(e.y||FY[0])-70,130,.6);for(const [x,f] of [[2720,0],[2800,1]])hole(x,FY[f]-90,100,.45)};
+  if(!h.s1)hole(SHARD_M,FY[1]-30,80,.6);const e=h.echo;if(e.on&&e.x!=null)hole(e.x,(e.y||FY[0])-70,130,.6);for(const [x,f] of [[2720,0],[2800,1],[470,3],[580,3],[660,3],[780,3]])hole(x,FY[f]-90,100,.45);if(h.lamp)hole(BIG-150,FY[3]-190,160,.7)};
 H.drawTitle=E=>{const g=E.g,VW=E.VW,VH=E.VH,TAU=E.TAU,t=E.S.time;const rg=g.createRadialGradient(VW/2,VH*.5,10,VW/2,VH*.5,560);rg.addColorStop(0,'#2a3460');rg.addColorStop(1,'#05060c');g.fillStyle=rg;g.fillRect(0,0,VW,VH);
   g.fillStyle='#b88a3a';g.beginPath();g.ellipse(VW/2,VH*.56,150,210,0,0,TAU);g.fill();const gr=g.createRadialGradient(VW/2,VH*.56,10,VW/2,VH*.56,200);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(VW/2,VH*.56,134,194,0,0,TAU);g.fill();
   g.save();g.globalAlpha=.6;g.filter='hue-rotate(180deg) brightness(1.2)';E.sp('b:idle-R-'+(Math.floor(t*4)%4),VW/2,VH*.56+150,1.2);g.restore();
