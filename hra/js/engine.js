@@ -171,6 +171,12 @@ let BG=null;
 function sp(n,x,y,k=K){const r=TOR[n];if(r)g.drawImage(TI,r[0],r[1],r[2],r[3],x-r[2]*k/2,y-r[3]*k,r[2]*k,r[3]*k)}
 function prop(n,x,f,s){const r=PROPS[n];if(r)g.drawImage(PI_,r[0],r[1],r[2],r[3],x-r[2]*s/2,FY[f]-r[3]*s+2,r[2]*s,r[3]*s)}
 // obrázok od Groka postavený na zem (x = stred, y = spodok), výška h; vráti false, ak ešte nie je
+// Grokove pozadia miestností: map = {názov miestnosti: kľúč v H.images}; obrázok sa natiahne na miestnosť (široké sa delia na zrkadlené dlaždice)
+function cover(b,im,x,y,w,h,ay=.6,flip=false){const s=Math.max(w/im.naturalWidth,h/im.naturalHeight),sw=w/s,sh=h/s;b.save();if(flip){b.translate(x+w,0);b.scale(-1,1);x=0}b.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)*ay,sw,sh,x,y,w,h);b.restore()}
+function roomImg(b,r,map,dark=.32,hh=216){const [f,a,c,name]=r,k=map[name],im=k&&IMG[k];if(!im)return false;const top=FY[f]-hh,n=Math.max(1,Math.round((c-a)/1100));
+  for(let i=0;i<n;i++)cover(b,im,a+(c-a)*i/n,top,(c-a)/n,hh,.62,i%2===1);if(dark){b.fillStyle='rgba(6,6,14,'+dark+')';b.fillRect(a,top,c-a,hh)}return true}
+function roomBG(b,map,dark=.32,hh=216){let n0=0;for(const r of H.ROOMS){const [f,a,c,name]=r,k=map[name],im=k&&IMG[k];if(!im)continue;const top=FY[f]-hh,n=Math.max(1,Math.round((c-a)/1100));
+  for(let i=0;i<n;i++)cover(b,im,a+(c-a)*i/n,top,(c-a)/n,hh,.62,i%2===1);if(dark){b.fillStyle='rgba(6,6,14,'+dark+')';b.fillRect(a,top,c-a,hh)}n0++}return n0}
 function pic(k,x,y,h,flip=false,ctx=g){const i=IMG[k];if(!i)return false;const w=i.naturalWidth/i.naturalHeight*h;ctx.save();ctx.translate(x,y);if(flip)ctx.scale(-1,1);ctx.drawImage(i,-w/2,-h,w,h);ctx.restore();return true}
 function drawBone(x,y,s=1,glow=true){g.save();g.translate(x,y);g.rotate(-.35);g.scale(s,s);if(glow){g.shadowColor='#ffe9a8';g.shadowBlur=18}
   g.fillStyle='#efe4c8';g.fillRect(-16,-4,32,8);for(const [a,b] of [[-17,-5],[-17,5],[17,-5],[17,5]]){g.beginPath();g.arc(a,b,6,0,TAU);g.fill()}g.restore()}
@@ -263,7 +269,7 @@ function render(){
   if(S.scene==='memory'){drawMemory();return}
   g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);drawWorld();drawLight();drawHUD();if(S.ui&&H.drawUI)H.drawUI(E);
 }
-const E={get S(){return S},g,H,VW,VH,Z,K,W,WH,FY,SEGS,SLAB,TAU,clamp,rnd,sfx,tone,noise,play,keys,tap,anyTap,pressed,IMG,
+const E={get S(){return S},cover,roomBG,roomImg,g,H,VW,VH,Z,K,W,WH,FY,SEGS,SLAB,TAU,clamp,rnd,sfx,tone,noise,play,keys,tap,anyTap,pressed,IMG,
   say,npcSay,hint,hurt,collapse,assemble,hidden,canTouch,warp,dropCarry,segOf,sp,prop,pic,drawBone,bubble,finish,
   get PI(){return PI_},get TI(){return TI}};
 newState();

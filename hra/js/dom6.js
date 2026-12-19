@@ -19,7 +19,7 @@ const H={
   toys:[{f:0,x:1700,k:'train',msg:'Elin drevený vláčik! Vozila ho po celej dielni.'},{f:2,x:1050,k:'mitten',msg:'Elina rukavička! Vždy jednu stratila.'},{f:3,x:2930,k:'ticket',msg:'Lístok na vlak s Eliným menom!'}],
   names:{minute:'minútová ručička',hour:'hodinová ručička',key:'naťahovací kľúčik'},
   pickMsg:{hour:'Hodinová ručička! Krátka a ťažká.'},
-  images:{memory:'img/dom6/spomienka-hodiny.webp'},
+  images:{bg_vozen:'img/dom6/dom6-vozen.webp',memory:'img/dom6/spomienka-hodiny.webp'},
   intro:[[0,'Za zrkadlom bola zasnežená stanica.'],[1.4,'Na koľajach stál vlak a nehýbal sa. Ani sneh nepadal.'],[2.8,'Staničné hodiny nemali ručičky.'],[4.2,'Niekto ukradol čas. Hovorili mu Ručičkár.']],
   memory:{wait:7,lines:[[1.2,80,'Tú noc, keď Ela zmizla, sa zastavili všetky otcove hodiny.','700 26px "Cinzel Decorative",serif'],[3.6,560,'Otec sedel v dielni do rána a nevedel ich rozbehnúť.','500 24px Fredoka'],[5.6,600,'„Kým ju nenájdeme, Tor, čas nepôjde ďalej.“','600 26px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===1?'rgba(6,8,18,.74)':f===0?'rgba(3,4,10,.86)':'rgba(10,14,34,.5)'
@@ -92,6 +92,7 @@ function updWind(E,dt){const S=E.S,h=S.h,p=S.p;h.gust+=dt;const on=(h.gust%6)>3.
   if(p.f===2&&on&&!S.seen.gust1){S.seen.gust1=1;E.say('Fíha, to fúka! Odfúkne ma to!',2)}}
 
 // ---------- kreslenie ----------
+const BGM={'Osobný vozeň':'bg_vozen','Jedálny vozeň':'bg_vozen','Poštový vozeň':'bg_vozen'};
 H.buildBG=(E,b)=>{const W=3200,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#070a14';b.fillRect(0,0,W,1230);
   const sky=b.createLinearGradient(0,0,0,760);sky.addColorStop(0,'#0a1030');sky.addColorStop(1,'#243058');b.fillStyle=sky;b.fillRect(0,0,W,760);
   b.fillStyle='#fff';for(let i=0;i<160;i++){b.globalAlpha=rnd(.2,.8);b.fillRect(rnd(0,W),rnd(0,420),2,2)}b.globalAlpha=1;
@@ -110,7 +111,7 @@ H.buildBG=(E,b)=>{const W=3200,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#070a14';b.fillR
     b.fillStyle='#1a1418';b.fillRect(a+14,top+16,c-a-28,FY[1]-top-16)}
   // interiér
   const WALL={'Osobný vozeň':'#3a2a2e','Jedálny vozeň':'#2e3a30','Poštový vozeň':'#2a3040','Rušeň':'#2a2624'};
-  for(const r of H.ROOMS){const [f,a,c,name]=r;if(f!==1)continue;const top=FY[1]-214;b.fillStyle=WALL[name];b.fillRect(a+14,top,c-a-28,214);
+  for(const r of H.ROOMS){const [f,a,c,name]=r;if(f!==1)continue;const top=FY[1]-214;b.fillStyle=WALL[name];b.fillRect(a+14,top,c-a-28,214);if(E.roomImg(b,r,BGM))continue;
     b.fillStyle='rgba(255,255,255,.04)';for(let x=a+30;x<c-20;x+=24)b.fillRect(x,top,2,214)}
   // okná vozňov s mrazom
   for(let x=160;x<2400;x+=170){if(Math.abs(x-DOOR)<60||Math.abs(x-800)<60)continue;const y=FY[1]-180;b.fillStyle='#0e1426';b.fillRect(x-40,y,80,70);const gr=b.createLinearGradient(0,y,0,y+70);gr.addColorStop(0,'#3a4a80');gr.addColorStop(1,'#1c2448');b.fillStyle=gr;b.fillRect(x-36,y+4,72,62);

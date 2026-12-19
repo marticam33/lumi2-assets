@@ -21,7 +21,7 @@ const H={
   toys:[{f:0,x:1000,k:'puppet',msg:'Elina bábka na nitkách! Hrali sme s ňou divadlo.'},{f:2,x:1400,k:'fan',msg:'Elin vejár! Ovievala sa ním ako princezná.'},{f:3,x:2000,k:'crown',msg:'Elina papierová korunka!'}],
   names:{lens:'šošovka reflektora',crank:'kľuka opony',script:'scenár'},
   pickMsg:{lens:'Šošovka reflektora! Ťažká a ligotavá.'},
-  images:{memory:'img/dom7/spomienka-tvar.webp'},
+  images:{bg_javisko:'img/dom7/dom7-javisko.webp',bg_satna:'img/dom7/dom7-satna.webp',memory:'img/dom7/spomienka-tvar.webp'},
   intro:[[0,'Za zrkadlom bolo staré divadlo.'],[1.4,'Hľadisko prázdne, opona zatiahnutá.'],[2.8,'Po divadle lietali masky s cudzími tvárami.'],[4.2,'Hovorí sa, že každá jednu tvár niekomu ukradla.']],
   memory:{wait:7,lines:[[1.2,80,'Gaštanové strapaté vlasy. Pehy. Modré oči.','700 28px "Cinzel Decorative",serif'],[3.4,560,'Tak som kedysi vyzeral. Tak ma videla Ela.','500 24px Fredoka'],[5.4,600,'Mama vravela, že mám otcov úsmev.','600 26px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(4,3,8,.86)':f===3?'rgba(6,4,10,.8)':'rgba(8,4,12,.7)'
@@ -77,9 +77,10 @@ function updMask(E,m,dt,kind){const S=E.S,p=S.p;m.st+=dt;const same=p.f===m.f&&p
   if(same&&!friend&&!E.hidden()&&Math.abs(p.x-m.x)<40&&p.y>FY[m.f]-130)E.hurt(kind==='kral'?'Kráľovská maska ma zhodila!':'Duch ma prefúkol!',m.x)}
 
 // ---------- kreslenie ----------
+const BGM={'Šatňa':'bg_satna','Za oponou':'bg_satna','Javisko':'bg_javisko','Bočná scéna':'bg_satna'};
 H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#0a060a';b.fillRect(0,0,W,1230);
   const WALL={'Podjavisko':'#1e1816','Šatňa':'#3a2430','Za oponou':'#2a1a20','Javisko':'#1a1014','Bočná scéna':'#2a1a20','Balkón':'#34161e','Povrazisko':'#1a1614'};
-  for(const r of H.ROOMS){const [f,a,c,name]=r,top=FY[f]-216;b.fillStyle=WALL[name];b.fillRect(a,top,c-a,216)}
+  for(const r of H.ROOMS){const [f,a,c,name]=r,top=FY[f]-216;b.fillStyle=WALL[name];b.fillRect(a,top,c-a,216);if(E.roomImg(b,r,BGM))continue;}
   // javisko: zadný horizont s mesiacom a hviezdami (kulisa)
   {const a=1100,c=2300,top=FY[1]-216;const gr=b.createLinearGradient(0,top,0,FY[1]);gr.addColorStop(0,'#1a2050');gr.addColorStop(1,'#3a2a5a');b.fillStyle=gr;b.fillRect(a,top,c-a,216);
     b.fillStyle='#f0e8c0';b.beginPath();b.arc(1900,top+60,30,0,TAU);b.fill();b.fillStyle='#1a2050';b.beginPath();b.arc(1914,top+52,26,0,TAU);b.fill();

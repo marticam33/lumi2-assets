@@ -23,7 +23,7 @@ const H={
   toys:[{f:2,x:180,k:'pencil',msg:'Elina ceruzka! Schovám ju pre ňu.'},{f:3,x:2200,k:'bow',msg:'Elina mašľa! Ela tu bola.'},{f:0,x:2750,k:'book',msg:'Elin šlabikár! Schovám ho pre ňu.'}],
   names:{kluc:'kľúč od zborovne',vkluc:'kľúčik od vitríny'},
   pickMsg:{kluc:'Kľúč od zborovne! Zborovňa je hore na konci chodby.',vkluc:'Malý kľúčik so štítkom VITRÍNA.'},
-  images:{memory:'img/dom3/spomienka-ela-lavica.webp'},
+  images:{bg_chodba:'img/dom3/dom3-chodba.webp',bg_hala:'img/dom3/dom3-hala.webp',bg_kabinet:'img/dom3/dom3-kabinet.webp',bg_kotolna:'img/dom3/dom3-kotolna.webp',bg_telocvicna:'img/dom3/dom3-telocvicna.webp',memory:'img/dom3/spomienka-ela-lavica.webp'},
   intro:[[0,'Za zrkadlom bola škola.'],[1.4,'Prázdne chodby, tikajúce hodiny a vôňa kriedy.'],[2.8,'Všetko, čo sa tu nakreslí kriedou, ožije.'],[4.2,'Aj tieň starého učiteľa, ktorý ešte stále stráži chodby.']],
   memory:{wait:7,lines:[[1.2,80,'Ela sedela v tretej lavici pri okne.','700 30px "Cinzel Decorative",serif'],[3.4,560,'Tor si pamätá jej mašľu aj jej smiech… ale jej tvár nie.','500 24px Fredoka'],[5.4,600,'Mesiac mu ju vzal. Zatiaľ.','600 26px Fredoka']],
     draw(E,m){memScene(E,m)}},
@@ -114,6 +114,7 @@ function updBooks(E,dt){const S=E.S,h=S.h,p=S.p;if(p.f===2&&p.x>2520){h.bookT-=d
   h.books=h.books.filter(b=>!b.done)}
 
 // ---------- kreslenie ----------
+const BGM={'Kotolňa':'bg_kotolna','Šatňa':'bg_chodba','Hala s tabuľou':'bg_hala','Jedáleň':'bg_chodba','Telocvičňa':'bg_telocvicna','Trieda 1.A':'bg_hala','Chodba':'bg_chodba','Zborovňa':'bg_kabinet','Knižnica':'bg_kabinet','Kabinet prírodopisu':'bg_kabinet'};
 H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;
   b.fillStyle='#0c0a14';b.fillRect(0,0,W,1230);
   const sky=b.createLinearGradient(0,0,0,FY[3]-216);sky.addColorStop(0,'#090b24');sky.addColorStop(1,'#1c2048');b.fillStyle=sky;b.fillRect(0,0,W,FY[2]-216);
@@ -125,7 +126,7 @@ H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;
   // vežička so zvonom
   b.fillStyle='#2a1a22';b.beginPath();b.moveTo(1950,FY[3]-260);b.lineTo(2050,FY[3]-380);b.lineTo(2150,FY[3]-260);b.fill();
   const WALL={'Kotolňa':'#26201e','Šatňa':'#2a3038','Hala s tabuľou':'#2f2a3a','Jedáleň':'#2e2a26','Telocvičňa':'#30281e','Trieda 1.A':'#2a3530','Chodba':'#2c2840','Zborovňa':'#33282a','Knižnica':'#2a2220','Kabinet prírodopisu':'#24302a','Zvonica':'#2a2630'};
-  for(const r of H.ROOMS){const [f,a,c,name]=r,top=FY[f]-216,bot=FY[f];b.fillStyle=WALL[name];b.fillRect(a,top,c-a,bot-top);
+  for(const r of H.ROOMS){const [f,a,c,name]=r,top=FY[f]-216,bot=FY[f];b.fillStyle=WALL[name];b.fillRect(a,top,c-a,bot-top);if(E.roomImg(b,r,BGM))continue;
     if(f===1||f===2){b.fillStyle='rgba(0,0,0,.18)';b.fillRect(a,bot-80,c-a,80);b.fillStyle='rgba(255,255,255,.05)';b.fillRect(a,bot-82,c-a,4)}
     if(name==='Kotolňa'){b.fillStyle='rgba(0,0,0,.25)';for(let y=top;y<bot;y+=28)for(let x=a+((y/28)%2?0:30);x<c;x+=60)b.fillRect(x,y,56,24)}
     if(name==='Telocvičňa'){b.strokeStyle='rgba(255,230,180,.12)';b.lineWidth=3;for(let x=a+20;x<c;x+=40){b.beginPath();b.moveTo(x,top+30);b.lineTo(x,bot-90);b.stroke()}for(let y=top+40;y<bot-90;y+=30){b.beginPath();b.moveTo(a+20,y);b.lineTo(a+340,y);b.stroke()}}

@@ -19,7 +19,7 @@ const H={
   toys:[{f:0,x:620,k:'buttons',msg:'Elin náramok z gombíkov! Schovám ho.'},{f:2,x:1300,k:'thimble',msg:'Elin náprstok! Hrávala sa s ním na krajčírku.'},{f:3,x:2150,k:'scarf',msg:'Elin šálik! Mama jej ho uplietla.'}],
   names:{red:'červené klbko',gold:'zlaté klbko',blue:'modré klbko'},
   pickMsg:{red:'Červené klbko! Pradiarka ho určite hľadá.',gold:'Zlaté klbko! Ligoce sa ako slnko.',blue:'Mám ťa, ty utekajúce klbko!'},
-  images:{memory:'img/dom5/spomienka-mama.webp'},
+  images:{bg_dielna:'img/dom5/dom5-dielna.webp',bg_povala:'img/dom5/dom5-povala.webp',memory:'img/dom5/spomienka-mama.webp'},
   intro:[[0,'Za zrkadlom bol krajčírsky dom.'],[1.4,'Všade látky, nite a tikot šijacích strojov.'],[2.8,'Hore na povale pradie mladá Pradiarka a nevie prestať.'],[4.2,'Jej ihly lietajú po dome a šijú všetko, čo sa pohne.']],
   memory:{wait:7,lines:[[1.2,80,'Mama sedela pri okne a šila.','700 30px "Cinzel Decorative",serif'],[3.4,560,'„Modrý zamat, aby ti ladil s očami, Tor.“','500 24px Fredoka'],[5.4,600,'Motýlik nebol od otca. Ušila mu ho mama.','600 26px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(4,3,8,.86)':'rgba(8,5,16,.72)'
@@ -76,12 +76,13 @@ function updSpools(E,dt){const S=E.S,h=S.h,p=S.p;if(p.f===0){h.spoolT-=dt;if(h.s
   h.spools=h.spools.filter(s=>s.x>420)}
 
 // ---------- kreslenie ----------
+const BGM={'Sklad látok':'bg_dielna','Krajčírska dielňa':'bg_dielna','Šijacie stroje':'bg_dielna','Izba s gombíkmi':'bg_povala','Šijacia sála':'bg_dielna','Pradiareň na povale':'bg_povala'};
 H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#0c0a12';b.fillRect(0,0,W,1230);
   const sky=b.createLinearGradient(0,0,0,FY[3]-216);sky.addColorStop(0,'#0a0a26');sky.addColorStop(1,'#1e1c4a');b.fillStyle=sky;b.fillRect(0,0,W,FY[3]-200);
   b.fillStyle='#fff6d8';for(let i=0;i<120;i++){b.globalAlpha=rnd(.2,.8);b.fillRect(rnd(0,W),rnd(0,FY[3]-230),2,2)}b.globalAlpha=1;
   b.fillStyle='#2a1a2a';b.beginPath();b.moveTo(860,FY[3]-216);b.lineTo(1900,FY[3]-330);b.lineTo(2940,FY[3]-216);b.fill();
   const WALL={'Sklad látok':'#261e24','Krajčírska dielňa':'#3a2630','Šijacie stroje':'#30283a','Izba s gombíkmi':'#2e2a3e','Šijacia sála':'#36283a','Pradiareň na povale':'#2e2228'};
-  for(const r of H.ROOMS){const [f,a,c,name]=r,top=FY[f]-216,bot=FY[f];b.fillStyle=WALL[name];b.fillRect(a,top,c-a,bot-top);
+  for(const r of H.ROOMS){const [f,a,c,name]=r,top=FY[f]-216,bot=FY[f];b.fillStyle=WALL[name];b.fillRect(a,top,c-a,bot-top);if(E.roomImg(b,r,BGM))continue;
     // tapety s ornamentom
     b.fillStyle='rgba(255,220,240,.05)';for(let x=a+20;x<c;x+=50)for(let y=top+20;y<bot-60;y+=50){b.beginPath();b.arc(x,y,6,0,TAU);b.fill();b.fillRect(x-1,y+8,2,14)}
     if(a>80){b.fillStyle='#160e14';b.fillRect(a-8,top,16,46)}}

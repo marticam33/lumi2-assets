@@ -19,7 +19,7 @@ const H={
   toys:[{f:0,x:2650,k:'doll',msg:'Elina handrová bábika! Hračkár ju zašil.'},{f:2,x:600,k:'bear',msg:'Elin malý medvedík! Mal jedno ucho.'},{f:1,x:1500,k:'top',msg:'Elin vĺčik! Krútil sa, až spieval.'}],
   names:{mouse:'myš na kľúčik',eye:'gombíkové oko',jack:'škatuľa s pajácom'},
   pickMsg:{eye:'Gombíkové oko! Niektorému medvedíkovi chýba.',jack:'Škatuľa s pajácom! Hlavne neotvárať…'},
-  images:{memory:'img/dom9/spomienka-oci.webp'},
+  images:{bg_dielna:'img/dom9/dom9-dielna.webp',memory:'img/dom9/spomienka-oci.webp'},
   intro:[[0,'Za zrkadlom bola továreň na hračky.'],[1.4,'Pásy stáli, stroje spali. Iba šijací stroj Hračkára hrkotal.'],[2.8,'Hračkár zašíva všetko stratené.'],[4.2,'A jeho zašívaní medvedíci strážia dielňu, kým svieti svetlo.']],
   memory:{wait:7,lines:[[1.2,80,'„Cestu domov pre tvoju sestru ti ušijem. Ale za cenu.“','700 24px "Cinzel Decorative",serif'],[3.6,560,'Dal som mu svoje oči. Modré, sklenené.','500 24px Fredoka'],[5.6,600,'Hračkár ich prišil starému plyšovému vlkovi. Volal sa Guľkoš.','600 24px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>E.S.h.dark?'rgba(1,1,4,.97)':'rgba(20,14,10,.38)'
@@ -71,9 +71,10 @@ function updMouse(E,dt){const S=E.S,h=S.h,m=h.mouse,p=S.p;if(m.caught||S.items.s
   if(p.f===0&&Math.abs(p.x-m.x)<30&&E.canTouch()){if(p.carry){if(!S.seen.mfull){S.seen.mfull=1;E.say('Mám plné ruky.',2)}}else{m.caught=true;p.carry='mouse';E.sfx.pick();E.say(h.dark?'Mám ťa! Potme si zaspala.':'Mám ťa, myška!',2.4)}}}
 
 // ---------- kreslenie ----------
+const BGM={'Sklad hračiek':'bg_dielna','Dielňa':'bg_dielna','Šijacia linka':'bg_dielna','Vysoká polica':'bg_dielna'};
 H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#0c0806';b.fillRect(0,0,W,1230);
   const WALL={'Sklad hračiek':'#2a2018','Dielňa':'#3a2a1e','Šijacia linka':'#34261e','Vysoká polica':'#2a2018','Tajná komôrka':'#221a24'};
-  for(const r of H.ROOMS){const [f,a,c,name]=r,top=FY[f]-216;b.fillStyle=WALL[name];b.fillRect(a,top,c-a,216);
+  for(const r of H.ROOMS){const [f,a,c,name]=r,top=FY[f]-216;b.fillStyle=WALL[name];b.fillRect(a,top,c-a,216);if(E.roomImg(b,r,BGM))continue;
     b.fillStyle='rgba(255,220,160,.05)';for(let x=a;x<c;x+=80)b.fillRect(x,top,40,216)}
   // police s hračkami
   for(const [f,a,c] of [[0,350,2750],[2,350,2650]]){for(let x=a;x<c;x+=260){b.fillStyle='#5a3a24';b.fillRect(x,FY[f]-150,200,8);b.fillRect(x,FY[f]-80,200,8);

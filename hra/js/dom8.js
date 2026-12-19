@@ -21,7 +21,7 @@ const H={
   toys:[{f:1,x:2200,k:'ribbon',msg:'Elina mašľa! Strácala ich všade.'},{f:2,x:450,k:'comb',msg:'Elin hrebienok s hviezdičkou.'},{f:0,x:1600,k:'marble',msg:'Elina sklenená guľôčka! Žiari ako mesiac.'}],
   names:{s1:'črep zrkadla',s2:'črep zrkadla',s3:'črep zrkadla'},
   pickMsg:{s2:'Druhý črep! Je v ňom kúsok hviezdy.',s3:'Tretí črep! Studený ako ľad.'},
-  images:{memory:'img/dom8/spomienka-duch.webp'},
+  images:{bg_galeria:'img/dom8/dom8-galeria.webp',bg_veza:'img/dom8/dom8-veza.webp',memory:'img/dom8/spomienka-duch.webp'},
   intro:[[0,'Za zrkadlom bol dom plný zrkadiel.'],[1.4,'A v zrkadlách… Ela! Žiarila modro ako duch.'],[2.8,'Von nemohla. Ale mohla sa s Torom hrať na zrkadlo.'],[4.2,'Robila všetko naopak. A niekedy viedla ona.']],
   memory:{wait:7,lines:[[1.2,80,'Keď som skočil do zrkadla za Elou, stal som sa duchom ako ona.','700 24px "Cinzel Decorative",serif'],[3.6,560,'Svietil som na modro a nemal som tieň.','500 24px Fredoka'],[5.6,600,'Aj ja som bol duch. A spolu sme hľadali cestu domov.','600 25px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(3,4,10,.88)':'rgba(6,8,18,.72)'
@@ -79,9 +79,10 @@ function updEcho(E,dt){const S=E.S,h=S.h,e=h.echo,p=S.p;
   if(!E.hidden()&&Math.abs(e.x-p.x)<30&&Math.abs((e.y||p.y)-p.y)<60){if(E.hurt('Brr! Ozvena ma dobehla!',e.x)){e.lost=2;}}}
 
 // ---------- kreslenie ----------
+const BGM={'Vstupná hala':'bg_galeria','Zrkadlová galéria':'bg_galeria','Chodba':'bg_galeria','Komnata za dverami':'bg_galeria','Sála dvojníkov':'bg_galeria','Veža s veľkým zrkadlom':'bg_veza'};
 H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#06070c';b.fillRect(0,0,W,1230);
   const WALL={'Pivnica ozvien':'#141820','Vstupná hala':'#2a2438','Zrkadlová galéria':'#1e2234','Chodba':'#2a2438','Komnata za dverami':'#262a40','Sála dvojníkov':'#1e2234','Veža s veľkým zrkadlom':'#20243a'};
-  for(const r of H.ROOMS){const [f,a,c,name]=r,top=FY[f]-216;b.fillStyle=WALL[name];b.fillRect(a,top,c-a,216);
+  for(const r of H.ROOMS){const [f,a,c,name]=r,top=FY[f]-216;b.fillStyle=WALL[name];b.fillRect(a,top,c-a,216);if(E.roomImg(b,r,BGM))continue;
     b.fillStyle='rgba(200,220,255,.04)';for(let x=a+30;x<c;x+=60){b.beginPath();b.moveTo(x,top+20);b.lineTo(x+12,top+40);b.lineTo(x,top+60);b.lineTo(x-12,top+40);b.fill()}}
   // zrkadlové steny
   for(const R of [ROOMA,ROOMB]){const top=FY[R.f]-206;const gr=b.createLinearGradient(0,top,0,FY[R.f]);gr.addColorStop(0,'rgba(170,200,255,.22)');gr.addColorStop(1,'rgba(90,120,200,.12)');b.fillStyle=gr;b.fillRect(R.a,top,R.c-R.a,200);
