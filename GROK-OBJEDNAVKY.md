@@ -254,6 +254,29 @@ Dom plný zrkadiel. V zrkadlových stenách žije Torov odraz, modrý duch Tor, 
 
 ---
 
+## PRIORITA 2g – Dom 9: Výroba hračiek (už sa hrá s dočasnou grafikou)
+
+Továreň na hračky. Hračkár zašíva všetko stratené a jeho zašívaní medvedíci strážia dielňu, keď svieti. Tor zhasína svetlo: medvedíci zaspia, myš na kľúčik zastane a objaví sa svetielkujúca farba. Vráti Hračkárovi tri hračky a ten mu za Elinu cestu domov vezme oči. Oči skončia v plyšovom vlkovi Guľkošovi.
+
+### Postavy → priečinok `dom9/`
+| # | Súbor | Prompt (+ [KONIEC-POSTAVA]) | Stav |
+|---|---|---|---|
+| T1 | `hrackar-karta.png` | `Character sheet of the Toymaker, a small old craftsman with round glasses, a white beard, a black top hat with pins and needles stuck in it, a leather apron full of threads and buttons, mysterious but not evil. Three views: side facing right, front, back.` | ⬜ |
+| T2 | `hrackar-sije.png` | `Same Toymaker as the reference, sitting at an old sewing machine and stitching a toy.` | ⬜ |
+| T3 | `medvedik-1.png` … `medvedik-4.png`, `medvedik-spi.png` | `A stitched patchwork teddy bear guard with one black button eye and one yellow button eye, a big needle like a spear, marching, frame X of 4 / sitting asleep. Cute, not scary.` | ⬜ |
+| T4 | `mys.png`, `mys-spi.png` | `A tin wind-up toy mouse with a golden key on its back, running / sleeping.` | ⬜ |
+| T5 | `gulkos.png` | `An old grey plush toy wolf with big glowing blue glass eyes, stitched patches, sitting, cute.` | ⬜ |
+
+### Pozadia a predmety → priečinok `dom9/`
+| # | Súbor | Prompt | Stav |
+|---|---|---|---|
+| U1 | `dom9-dielna.png` | `Inside an old toy factory workshop at night, shelves full of colourful wooden toys, a conveyor belt, big scissors on the wall, hanging lamps.` + [KONIEC-POZADIE] | ⬜ |
+| U2 | `dom9-potme.png` | `The same toy factory in complete darkness, only glow-in-the-dark green paint shows a ladder, arrows and a secret door on the walls.` + [KONIEC-POZADIE] | ⬜ |
+| U3 | `gombikove-oko.png`, `skatula-pajac.png`, `pasca.png`, `vypinac.png` | `A big yellow button eye` / `A red jack-in-the-box with a clown` / `A wooden mousetrap with cheese` / `An old brass light switch` + [KONIEC-PREDMET] | ⬜ |
+| U4 | `spomienka-oci.png` | `Bittersweet memory scene, soft painterly 3D cartoon style, warm dim light with a dreamy vignette: an old toymaker with glasses sewing two glowing blue glass eyes onto a grey plush wolf, a glowing pale-blue ghost boy with a bow tie watching quietly. Wide 16:9, no text.` (referencia: karta chlapca Tora) | ⬜ |
+
+---
+
 ## PRIORITA 3 – Dom 1: pozadia a predmety (C1, C2 v `lumi2/grok-dom1-v2.md`)
 Postavy pre Dom 1 sú hotové. Chýbajú pozadia miestností a predmety: priečinok `dom1/`, názvy napr. `dom1-dielna.png`, `dom1-hala.png`, `otcove-hodiny.png`, `kukuckove-hodiny.png`, `zrkadlo-tmave.png`, `zrkadlo-svieti.png`. | ⬜
 

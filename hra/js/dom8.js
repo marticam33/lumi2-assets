@@ -11,7 +11,7 @@ const MIRROR=140,BIG=1500;
 const ROOMA={f:1,a:700,c:1500,stops:[]},ROOMB={f:2,a:1300,c:2300,stops:[1650]};
 const SHARD_M=950,PLATE_R=1900,PLATE_M=1560,DOOR=1150;
 const H={
-  n:8,name:'Dom zrkadiel',next:0,W:3000,FY,
+  n:8,name:'Dom zrkadiel',next:9,W:3000,FY,
   SEGS:[[[300,2800]],[[80,2900]],[[300,2700]],[[900,2100]]],
   ROOMS:[[0,300,2800,'Pivnica ozvien'],[1,80,700,'Vstupná hala'],[1,700,1500,'Zrkadlová galéria'],[1,1500,2900,'Chodba'],[2,300,DOOR,'Komnata za dverami'],[2,DOOR,2700,'Sála dvojníkov'],[3,900,2100,'Veža s veľkým zrkadlom']],
   LADDERS:[{x:420,from:0,to:1},{x:2600,from:1,to:2},{x:2250,from:2,to:3}],
