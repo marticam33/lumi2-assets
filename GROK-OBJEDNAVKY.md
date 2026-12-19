@@ -298,7 +298,7 @@ Posledný dom. Hrá sa za Tora-chlapca a jeho sestru Elu (ducha) spolu, hráč m
 ---
 
 ## PRIORITA 3 – Dom 1: pozadia a predmety (C1, C2 v `lumi2/grok-dom1-v2.md`)
-Postavy pre Dom 1 sú hotové. Chýbajú pozadia miestností a predmety: priečinok `dom1/`, názvy napr. `dom1-dielna.png`, `dom1-hala.png`, `otcove-hodiny.png`, `kukuckove-hodiny.png`, `zrkadlo-tmave.png`, `zrkadlo-svieti.png`. | ⬜
+Postavy pre Dom 1 sú hotové. Chýbajú pozadia miestností a predmety: priečinok `dom1/`, názvy napr. `dom1-dielna.png`, `dom1-hala.png`, `otcove-hodiny.png`, `kukuckove-hodiny.png`, `zrkadlo-tmave.png`, `zrkadlo-svieti.png`. | ✅ (hotové 19. 12., už v hre)
 
 ## Odkazy pre Clauda
 (Sem môže marti písať poznámky, čo Grok povedal, alebo čo sa mu nepodarilo.)

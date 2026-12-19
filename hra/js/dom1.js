@@ -290,6 +290,13 @@ function updUI(){const u=S.ui;
 
 // ================= kreslenie =================
 let BG=null;
+// pozadia miestností od Groka (img/dom1); kým sa nenačítajú, kreslí sa kódom
+const D1IMG={},D1BG={'Pivnica':'bg-pivnica','Otcova dielňa':'bg-dielna','Hala s hodinami':'bg-hala','Kuchyňa':'bg-kuchyna','Otcova pracovňa':'bg-pracovna','Chodba s hodinami':'bg-chodba','Izba Tora a Ely':'bg-detska-izba','Povala':'bg-povala','Hodinová veža':'bg-veza','Tajná komôrka':'bg-pracovna'};
+for(const k of new Set(Object.values(D1BG))){const i=img('img/dom1/'+k+'.webp');i.onload=()=>{D1IMG[k]=i;BG=null}}
+const P1={};for(const k of ['otcove-hodiny-zatvorene','kukuckove-hodiny','fotka-v-rame','kniznica-zatvorena','kniznica-pootocena','obraz-zatvoreny','obraz-otvoreny','paka-hore','paka-dole','zrkadlo-tmave','zrkadlo-svietiace','maly-klucik','velky-kluc','kyvadlo','zavazie']){const i=img('img/dom1/prop-'+k+'.webp');i.onload=()=>{P1[k]=i;BG=null}}
+function pim(c,k,x,bot,h,flip=false){const i=P1[k];if(!i)return false;const w=i.naturalWidth*h/i.naturalHeight;c.save();if(flip){c.translate(x,0);c.scale(-1,1);x=0}c.drawImage(i,x-w/2,bot-h,w,h);c.restore();return true}
+const winImg=(f,x)=>{const rr=roomAt(f,x);return rr&&D1IMG[D1BG[rr[3]]]};
+function coverImg(b,im,x,y,w,h,ay=.5,flip=false){const s=Math.max(w/im.naturalWidth,h/im.naturalHeight),sw=w/s,sh=h/s;b.save();if(flip){b.translate(x+w,0);b.scale(-1,1);x=0}b.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)*ay,sw,sh,x,y,w,h);b.restore()}
 const WALL={'Pivnica':'#24201f','Otcova dielňa':'#2e2219','Hala s hodinami':'#2b1f35','Kuchyňa':'#2a2420','Otcova pracovňa':'#261c2a','Chodba s hodinami':'#241b33','Izba Tora a Ely':'#1f2240','Tajná komôrka':'#2a2028','Povala':'#2a2028','Hodinová veža':'#26222a'};
 function buildBG(){
   BG=document.createElement('canvas');BG.width=W;BG.height=WH;const b=BG.getContext('2d');
@@ -300,17 +307,18 @@ function buildBG(){
   // strecha
   b.fillStyle='#1a0f0c';b.beginPath();b.moveTo(0,FY[3]-216);b.lineTo(1500,FY[3]-300);b.lineTo(W,FY[3]-216);b.lineTo(W,FY[3]-200);b.lineTo(0,FY[3]-200);b.fill();
   b.fillStyle='#120c0a';b.fillRect(0,FY[0]-216,W,240);
-  for(const r of ROOMS){const [f,a,c,name]=r,top=FY[f]-216,bot=FY[f];b.fillStyle=WALL[name];b.fillRect(a,top,c-a,bot-top);
-    if(name==='Pivnica'||name==='Hodinová veža'){b.fillStyle='rgba(0,0,0,.22)';for(let y=top;y<bot;y+=28)for(let x=a+((y/28)%2?0:30);x<c;x+=60)b.fillRect(x,y,56,24);b.fillStyle='rgba(255,230,200,.04)';for(let y=top;y<bot;y+=28)b.fillRect(a,y,c-a,2)}
+  for(const r of ROOMS){const [f,a,c,name]=r,top=FY[f]-216,bot=FY[f];b.fillStyle=WALL[name];b.fillRect(a,top,c-a,bot-top);const bi=D1IMG[D1BG[name]];
+    if(bi){const n=Math.max(1,Math.round((c-a)/1200));for(let i=0;i<n;i++)coverImg(b,bi,a+(c-a)*i/n,top,(c-a)/n,bot-top,name==='Hodinová veža'?.75:.62,i%2===1);b.fillStyle='rgba(8,5,12,.3)';b.fillRect(a,top,c-a,bot-top)}
+    else if(name==='Pivnica'||name==='Hodinová veža'){b.fillStyle='rgba(0,0,0,.22)';for(let y=top;y<bot;y+=28)for(let x=a+((y/28)%2?0:30);x<c;x+=60)b.fillRect(x,y,56,24);b.fillStyle='rgba(255,230,200,.04)';for(let y=top;y<bot;y+=28)b.fillRect(a,y,c-a,2)}
     else if(name==='Kuchyňa'){b.fillStyle='rgba(255,240,220,.05)';for(let y=bot-120;y<bot;y+=30)for(let x=a;x<c;x+=30)b.fillRect(x+2,y+2,26,26)}
     else if(name==='Izba Tora a Ely'){b.fillStyle='rgba(255,240,180,.25)';for(let i=0;i<40;i++){const x=a+((i*97)%(c-a)),y=top+20+((i*53)%150);b.fillRect(x,y,3,3)}}
     else if(f===3){b.fillStyle='rgba(255,220,170,.04)';for(let x=a;x<c;x+=34)b.fillRect(x,top,2,bot-top);b.strokeStyle='#1a120c';b.lineWidth=18;for(let x=a-200;x<c+200;x+=420){b.beginPath();b.moveTo(x,bot);b.lineTo(x+210,top);b.lineTo(x+420,bot);b.stroke()}}
     else{b.fillStyle='rgba(255,230,200,.035)';for(let x=a;x<c;x+=46)b.fillRect(x,top,18,bot-top);b.fillStyle='rgba(255,220,170,.05)';for(let x=a+23;x<c;x+=46)for(let y=top+20;y<bot-70;y+=44){b.beginPath();b.arc(x,y,3,0,TAU);b.fill()}}
-    if(f===1||f===2){b.fillStyle='#1d140f';b.fillRect(a,bot-64,c-a,64);b.fillStyle='#2c1e15';for(let x=a;x<c-110;x+=120)b.fillRect(x+6,bot-58,108,46);b.fillStyle='#3a271a';b.fillRect(a,bot-66,c-a,5)}
+    if(!bi&&(f===1||f===2)){b.fillStyle='#1d140f';b.fillRect(a,bot-64,c-a,64);b.fillStyle='#2c1e15';for(let x=a;x<c-110;x+=120)b.fillRect(x+6,bot-58,108,46);b.fillStyle='#3a271a';b.fillRect(a,bot-66,c-a,5)}
     // priečky medzi miestnosťami
     if(a>80&&!(f===3&&a===370)){b.fillStyle='#1a110c';b.fillRect(a-8,top,16,40)}}
   // okná
-  for(const [x,f] of WINDOWS){const bot=FY[f]-80,top=bot-110,ww=f===0?30:42;
+  for(const [x,f] of WINDOWS){if(winImg(f,x))continue;const bot=FY[f]-80,top=bot-110,ww=f===0?30:42;
     b.fillStyle='#120e22';b.beginPath();b.moveTo(x-ww-8,bot);b.lineTo(x-ww-8,top+40);b.arc(x,top+40,ww+8,Math.PI,0);b.lineTo(x+ww+8,bot);b.fill();
     const gr=b.createLinearGradient(0,top,0,bot);gr.addColorStop(0,'#2f3f78');gr.addColorStop(1,'#1a2148');b.fillStyle=gr;b.beginPath();b.moveTo(x-ww,bot-6);b.lineTo(x-ww,top+40);b.arc(x,top+40,ww,Math.PI,0);b.lineTo(x+ww,bot-6);b.fill();
     if(f===0){b.strokeStyle='#3a3a40';b.lineWidth=4;for(let i=-2;i<=2;i++){b.beginPath();b.moveTo(x+i*12,top+20);b.lineTo(x+i*12,bot);b.stroke()}}
@@ -322,9 +330,9 @@ function buildBG(){
   // komín na povale
   {const x=2420,bot=FY[3];b.fillStyle='#4a4440';b.fillRect(x-40,bot-216,80,216);b.fillStyle='#0c0808';b.fillRect(x-24,bot-70,48,70)}
   // knižnica (tajný prechod)
-  {const r=PROPS.bookshelf,s=1.8,x=560;b.drawImage(PI_,r[0],r[1],r[2],r[3],x-r[2]*s/2,FY[2]-r[3]*s+2,r[2]*s,r[3]*s);b.fillStyle='#c0392b';b.fillRect(x+12,FY[2]-150,7,22)}
+  if(!P1['kniznica-zatvorena']){const r=PROPS.bookshelf,s=1.8,x=560;b.drawImage(PI_,r[0],r[1],r[2],r[3],x-r[2]*s/2,FY[2]-r[3]*s+2,r[2]*s,r[3]*s);b.fillStyle='#c0392b';b.fillRect(x+12,FY[2]-150,7,22)}
   // obraz s tunelom
-  {const x=1950,y=FY[2]-190;b.fillStyle='#b88a3a';b.fillRect(x-48,y,96,74);b.fillStyle='#2a3a5a';b.fillRect(x-40,y+8,80,58);b.fillStyle='#3a5a3a';b.beginPath();b.moveTo(x-40,y+66);b.lineTo(x-10,y+30);b.lineTo(x+15,y+50);b.lineTo(x+40,y+28);b.lineTo(x+40,y+66);b.fill();b.fillStyle='#f4ecc8';b.beginPath();b.arc(x+20,y+20,6,0,TAU);b.fill()}
+  if(!P1['obraz-zatvoreny']){const x=1950,y=FY[2]-190;b.fillStyle='#b88a3a';b.fillRect(x-48,y,96,74);b.fillStyle='#2a3a5a';b.fillRect(x-40,y+8,80,58);b.fillStyle='#3a5a3a';b.beginPath();b.moveTo(x-40,y+66);b.lineTo(x-10,y+30);b.lineTo(x+15,y+50);b.lineTo(x+40,y+28);b.lineTo(x+40,y+66);b.fill();b.fillStyle='#f4ecc8';b.beginPath();b.arc(x+20,y+20,6,0,TAU);b.fill()}
   // postele v izbe
   for(const [x,w] of [[2560,120],[2760,90]]){const bot=FY[2];b.fillStyle='#4a2c18';b.fillRect(x-w/2,bot-50,w,40);b.fillRect(x-w/2,bot-80,10,80);b.fillStyle='#e8dcc8';b.fillRect(x-w/2+10,bot-60,w-14,14);b.fillStyle='#3a4a8a';b.fillRect(x-w/2+30,bot-58,w-34,22)}
   // zvony vo veži
@@ -337,7 +345,9 @@ function buildBG(){
   for(const l of LADDERS){b.fillStyle='#0a0608';b.fillRect(l.x-34,FY[l.to],68,SLAB)}
 }
 function sp(n,x,y,k=K){const r=TOR[n];if(r)g.drawImage(TI,r[0],r[1],r[2],r[3],x-r[2]*k/2,y-r[3]*k,r[2]*k,r[3]*k)}
+const ITEMIMG={kluc:['maly-klucik',34],tkey:['velky-kluc',40],kyv:['kyvadlo',62],w:['zavazie',52]};
 function drawItem(id,x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);
+  const ii=ITEMIMG[id];if(ii&&P1[ii[0]]){pim(g,ii[0],0,ii[1]/2+(id==='kyv'?-6:0),ii[1]);g.restore();return}
   if(id==='kluc'){g.strokeStyle='#e8c25a';g.fillStyle='#e8c25a';g.lineWidth=4;g.beginPath();g.arc(-10,0,7,0,TAU);g.stroke();g.fillRect(-3,-2,22,4);g.fillRect(13,0,4,8);g.fillRect(7,0,4,6)}
   else if(id==='tkey'){g.fillStyle='#d9ad45';g.fillRect(-2,-4,26,8);g.beginPath();g.ellipse(-12,-11,10,13,0,0,TAU);g.fill();g.beginPath();g.ellipse(-12,11,10,13,0,0,TAU);g.fill();g.fillStyle='#8a6420';g.beginPath();g.arc(-12,0,4,0,TAU);g.fill()}
   else if(id==='kyv'){g.fillStyle='#b8923f';g.fillRect(-2,-34,4,40);const rg=g.createRadialGradient(-4,6,2,0,10,16);rg.addColorStop(0,'#ffe7a0');rg.addColorStop(1,'#8a6420');g.fillStyle=rg;g.beginPath();g.arc(0,10,14,0,TAU);g.fill()}
@@ -353,6 +363,12 @@ function drawToy(t,x,y){g.save();g.translate(x,y);g.shadowColor='#ffd6f0';g.shad
   g.restore()}
 function drawFather(){
   const x=CLOCK.x,bot=FY[1],w=118,h=250,top=bot-h;
+  if(P1['otcove-hodiny-zatvorene']){const H=290;if(S.midnight){g.save();g.shadowColor='#9fc3ff';g.shadowBlur=24+10*Math.sin(S.time*4)}pim(g,'otcove-hodiny-zatvorene',x,bot+2,H);if(S.midnight)g.restore();
+    {const wy=bot-H*.62,wh=H*.36;g.fillStyle='#0d0907';g.beginPath();g.roundRect(x-26,wy,52,wh,[20,20,4,4]);g.fill();
+      if(S.placed.kyv)drawItem('kyv',x-4,wy+wh*.5,1.15);else{g.setLineDash([5,4]);g.strokeStyle='rgba(255,230,160,.45)';g.beginPath();g.arc(x-4,wy+wh*.66,13,0,TAU);g.stroke();g.setLineDash([])}
+      if(S.placed.w)drawItem('w',x+15,wy+wh*.42,.7);else{g.setLineDash([5,4]);g.strokeStyle='rgba(255,230,160,.45)';g.strokeRect(x+8,wy+14,14,34);g.setLineDash([])}
+      const ky=bot-H*.7;if(S.placed.tkey)drawItem('tkey',x+28,ky,.5);else{g.fillStyle='#0a0604';g.beginPath();g.arc(x+20,ky,4,0,TAU);g.fill()}}
+    g.fillStyle=PASS[0].lock?'#3a2010':'#120b07';g.fillRect(x+w/2-4,bot-110,22,110);g.strokeStyle='#6b4426';g.lineWidth=2;g.strokeRect(x+w/2-4,bot-110,22,110);return}
   g.fillStyle='#2a170c';g.beginPath();g.moveTo(x-w/2-8,top+40);g.lineTo(x,top-14);g.lineTo(x+w/2+8,top+40);g.fill();
   g.fillStyle='#4a2a16';g.fillRect(x-w/2,top+30,w,h-30);g.fillStyle='#5e3820';g.fillRect(x-w/2+8,top+40,w-16,h-50);
   const cy=top+84;g.fillStyle='#d9a441';g.beginPath();g.arc(x,cy,40,0,TAU);g.fill();g.fillStyle='#efe3c4';g.beginPath();g.arc(x,cy,34,0,TAU);g.fill();
@@ -367,12 +383,14 @@ function drawFather(){
   // bočné dvierka skrine (tajný prechod do pivnice)
   g.fillStyle=PASS[0].lock?'#3a2010':'#120b07';g.fillRect(x+w/2,bot-110,22,110);g.strokeStyle='#6b4426';g.lineWidth=2;g.strokeRect(x+w/2,bot-110,22,110);
 }
-function drawKuku(){const r=PROPS['p-cuckoo-cabinet'],s=1.3,x=KUKU.x,bot=FY[1];g.drawImage(PI_,r[0],r[1],r[2],r[3],x-r[2]*s/2,bot-r[3]*s+2,r[2]*s,r[3]*s);
+function drawKuku(){const x=KUKU.x,bot=FY[1];if(P1['kukuckove-hodiny']){const H=200,b2=bot-26;pim(g,'kukuckove-hodiny',x,b2,H);
+    if(S.kukuPop>0){const o=Math.sin(Math.min(1,(1.4-S.kukuPop)*4)*Math.PI/2)*22*(S.kukuPop>.3?1:S.kukuPop/.3),by=b2-H*.5;g.fillStyle='#f2c94c';g.beginPath();g.ellipse(x+o*.2,by-o,11,9,0,0,TAU);g.fill();g.fillStyle='#e07b39';g.beginPath();g.moveTo(x+9,by-o-2);g.lineTo(x+20,by-o+1);g.lineTo(x+9,by-o+4);g.fill();g.fillStyle='#111';g.beginPath();g.arc(x+4,by-o-4,2,0,TAU);g.fill()}return}
+  const r=PROPS['p-cuckoo-cabinet'],s=1.3;g.drawImage(PI_,r[0],r[1],r[2],r[3],x-r[2]*s/2,bot-r[3]*s+2,r[2]*s,r[3]*s);
   if(S.kukuPop>0){const o=Math.sin(Math.min(1,(1.4-S.kukuPop)*4)*Math.PI/2)*28*(S.kukuPop>.3?1:S.kukuPop/.3);const by=bot-r[3]*s+48;g.fillStyle='#f2c94c';g.beginPath();g.ellipse(x,by-o+20,11,9,0,0,TAU);g.fill();g.fillStyle='#e07b39';g.beginPath();g.moveTo(x+9,by-o+18);g.lineTo(x+20,by-o+21);g.lineTo(x+9,by-o+24);g.fill();g.fillStyle='#111';g.beginPath();g.arc(x+4,by-o+16,2,0,TAU);g.fill()}}
 function drawBench(){const r=PROPS['workbench-clockmaker'],s=1.4,x=BENCH.x,bot=FY[1];g.drawImage(PI_,r[0],r[1],r[2],r[3],x-r[2]*s/2,bot-r[3]*s+2,r[2]*s,r[3]*s);
   g.fillStyle=S.drawer?'#1a0f08':'#6b4426';g.fillRect(x-22,bot-96,44,16);g.fillStyle='#d6b05a';g.beginPath();g.arc(x,bot-88,3,0,TAU);g.fill()}
-function drawPhoto(){const r=PROPS['photo-family'],s=1.4,x=PHOTO.x,y=FY[PHOTO.f]-140;g.save();g.shadowColor='#ffe3a3';g.shadowBlur=10+6*Math.sin(S.time*2);g.drawImage(PI_,r[0],r[1],r[2],r[3],x-r[2]*s/2,y,r[2]*s,r[3]*s);g.restore()}
-function drawLever(o,on,has=true){const x=o.x,bot=FY[o.f];g.fillStyle='#2a2a30';g.fillRect(x-14,bot-50,28,50);if(!has)return;g.save();g.translate(x,bot-44);g.rotate(on?.7:-.7);g.fillStyle='#888';g.fillRect(-3,-46,6,46);g.fillStyle='#c0392b';g.beginPath();g.arc(0,-48,8,0,TAU);g.fill();g.restore()}
+function drawPhoto(){const r=PROPS['photo-family'],s=1.4,x=PHOTO.x,y=FY[PHOTO.f]-140;g.save();g.shadowColor='#ffe3a3';g.shadowBlur=10+6*Math.sin(S.time*2);if(P1['fotka-v-rame']){pim(g,'fotka-v-rame',x,y+70,72);g.restore();return}g.drawImage(PI_,r[0],r[1],r[2],r[3],x-r[2]*s/2,y,r[2]*s,r[3]*s);g.restore()}
+function drawLever(o,on,has=true){const x=o.x,bot=FY[o.f];if(has&&pim(g,on?'paka-dole':'paka-hore',x,bot+2,on?62:78))return;g.fillStyle='#2a2a30';g.fillRect(x-14,bot-50,28,50);if(!has)return;g.save();g.translate(x,bot-44);g.rotate(on?.7:-.7);g.fillStyle='#888';g.fillRect(-3,-46,6,46);g.fillStyle='#c0392b';g.beginPath();g.arc(0,-48,8,0,TAU);g.fill();g.restore()}
 function drawHatches(){for(const f of [2,3,4]){const y=FY[f];g.fillStyle='#0a0608';g.fillRect(HATCH-32,y,64,SLAB);
   if(!S.hatch){g.fillStyle='#6b4628';g.fillRect(HATCH-32,y,64,8);g.strokeStyle='#2e1d13';g.lineWidth=2;g.strokeRect(HATCH-32,y,64,8)}
   else{g.fillStyle='#6b4628';g.save();g.translate(HATCH-32,y);g.rotate(1.3);g.fillRect(0,-4,34,6);g.restore();g.save();g.translate(HATCH+32,y);g.rotate(-1.3);g.fillRect(-34,-4,34,6);g.restore()}}}
@@ -436,6 +454,8 @@ function drawBoy(p){
   g.restore();
   if(S.flash>0){g.save();g.globalAlpha=Math.min(1,S.flash);g.fillStyle='#dfe9ff';g.beginPath();g.ellipse(p.x,p.y-70,40,80,0,0,TAU);g.fill();g.restore()}}
 function drawMirror(){const x=MIRROR.x,bot=FY[MIRROR.f],w=96,h=190,top=bot-h-6;
+  if(P1['zrkadlo-tmave']){const o=S.mirror;pim(g,o&&P1['zrkadlo-svietiace']?'zrkadlo-svietiace':'zrkadlo-tmave',x,bot+2,215);
+    if(o){g.save();g.globalCompositeOperation='lighter';g.translate(x,bot-105);g.rotate(S.time);g.strokeStyle='rgba(180,210,255,.35)';g.lineWidth=3;for(let i=0;i<3;i++){g.beginPath();g.ellipse(0,0,32-i*9,70-i*18,0,i,i+3.5);g.stroke()}g.restore()}return}
   g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,top+h/2,w/2+12,h/2+12,0,0,TAU);g.fill();
   const o=S.mirror,gr=g.createRadialGradient(x,top+h/2,5,x,top+h/2,h/2);
   if(o){gr.addColorStop(0,'#ffffff');gr.addColorStop(.35,'#9fc3ff');gr.addColorStop(1,'#3a3f9a')}else{gr.addColorStop(0,'#3a4466');gr.addColorStop(1,'#141826')}
@@ -493,6 +513,7 @@ function drawWorld(){
     g.strokeStyle='#2a1a10';g.lineWidth=2.5;const a=S.time*TAU/60+x,b=S.time*TAU/720+x*.3;g.beginPath();g.moveTo(x,c);g.lineTo(x+Math.sin(a)*15,c-Math.cos(a)*15);g.moveTo(x,c);g.lineTo(x+Math.sin(b)*10,c-Math.cos(b)*10);g.stroke()}
   drawHatches();
   for(const l of LADDERS){const top=FY[l.to]-6,bot=FY[l.from];g.fillStyle='#6b4628';g.fillRect(l.x-26,top,7,bot-top);g.fillRect(l.x+19,top,7,bot-top);g.fillStyle='#8a5c34';for(let y=top+14;y<bot;y+=26)g.fillRect(l.x-22,y,44,6)}
+  pim(g,S.open.book&&P1['kniznica-pootocena']?'kniznica-pootocena':'kniznica-zatvorena',560,FY[2]+2,200);pim(g,S.open.paint&&P1['obraz-otvoreny']?'obraz-otvoreny':'obraz-zatvoreny',1950,FY[2]-70,118);
   drawFather();drawKuku();drawBench();drawPhoto();drawLever(LEVER,S.hatch,S.handle);drawLever(CLEVER,!PASS[0].lock);drawMirror();drawPassMarks();
   const gr=PROPS.gear;
   for(const q of GEARS){const h=gearH(q),y=FY[q.f];g.save();g.beginPath();g.rect(q.x-80,y-140,160,140);g.clip();g.translate(q.x,y+48-70*h);g.rotate(S.time*3);g.drawImage(PI_,gr[0],gr[1],gr[2],gr[3],-gr[2]*.55,-gr[3]*.55,gr[2]*1.1,gr[3]*1.1);g.restore();g.fillStyle='#120b08';g.fillRect(q.x-58,y,116,6)}
@@ -519,7 +540,7 @@ function drawLight(){
   hole(S.tik.x,FY[S.tik.f]-110,150,.45);if(!S.placed.w)hole(S.weight.x,FY[S.weight.f]-40,100,.4);for(const pd of PENDS)hole(pd.x,FY[pd.f]-120,160,.4);
   g.drawImage(c,0,0,VW,VH);
   g.save();g.globalCompositeOperation='lighter';g.scale(Z,Z);g.translate(0,-cy);
-  for(const [x,f] of WINDOWS){if(f===0)continue;const sx=x-cam;if(sx<-300||sx>VW+300)continue;const top=FY[f]-200,gr=g.createLinearGradient(0,top,0,FY[f]);gr.addColorStop(0,'rgba(110,140,255,.10)');gr.addColorStop(1,'rgba(110,140,255,0)');g.fillStyle=gr;
+  for(const [x,f] of WINDOWS){if(f===0||winImg(f,x))continue;const sx=x-cam;if(sx<-300||sx>VW+300)continue;const top=FY[f]-200,gr=g.createLinearGradient(0,top,0,FY[f]);gr.addColorStop(0,'rgba(110,140,255,.10)');gr.addColorStop(1,'rgba(110,140,255,0)');g.fillStyle=gr;
     g.beginPath();g.moveTo(sx-40,top+40);g.lineTo(sx+40,top+40);g.lineTo(sx+150,FY[f]);g.lineTo(sx+30,FY[f]);g.fill()}
   g.restore();
 }
