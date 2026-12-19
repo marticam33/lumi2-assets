@@ -35,6 +35,32 @@ Single object, game prop for a children's adventure game, soft 3D cartoon render
 
 ---
 
+## PRIORITA 0 – Ela, hrateľná sestra Tora (marti chce, 19. 12.)
+
+Ela je Torova mladšia sestra (prváčka, asi 6 rokov). V Dome 1 zmizla v zrkadle a v hre sa za ňu bude hrať: v Dome 10 už teraz (prepína sa ↓), ďalej v Dome 8 za zrkadlom a v ďalších domoch. Je menšia ako Tor, preto prelezie úzkymi otvormi a mrežami. Rovnaký štýl a mierka ako chlapec Tor v `tor-chlapec/` (prikladaj `tor-chlapec/tor-karta.png` ako referenciu štýlu, Ela má byť o hlavu menšia).
+
+### Ela → priečinok `ela/`
+Najprv **E0** (karta), vyber najlepšiu a prikladaj ju ku všetkým ďalším. Obrázky môžu ísť na `main` alebo na vetvu `claude/project-thread-2wmple`, Claude ich nájde na oboch.
+
+| # | Súbor | Prompt (+ [KONIEC-POSTAVA]) | Stav |
+|---|---|---|---|
+| E0 | `ela-karta.png` | `Character sheet of Ela, a cheerful 6-year-old girl, the little sister of the boy in the reference image (same family, same soft 3D cartoon style, a head shorter than him). Chestnut-brown hair in two short pigtails tied with big pink ribbon bows, big brown eyes, rosy cheeks, a light-blue pinafore dress over a white blouse with a round collar, white knee socks, red Mary Jane shoes. Three views side by side: side facing right, front, back.` | ⬜ |
+| E1 | `ela-stoji-1.png` … `ela-stoji-4.png` | `Same girl as the reference, standing idle, relaxed, breathing, frame X of 4 (tiny chest and pigtail movement).` | ⬜ |
+| E2 | `ela-chodza-1.png` … `ela-chodza-8.png` | `Same girl as the reference, cheerful walking cycle with a little skip, frame X of 8 (write which foot is forward).` | ⬜ |
+| E3 | `ela-skok-1.png` … `ela-skok-6.png` | `Same girl as the reference, jump, frame X of 6: 1 crouch, 2 take-off, 3 rising with arms up, 4 top, 5 falling, 6 landing.` | ⬜ |
+| E4 | `ela-rebrik-1.png` … `ela-rebrik-6.png` | `Same girl as the reference, climbing a ladder, seen from behind, frame X of 6 (hands and feet alternating), no ladder drawn.` | ⬜ |
+| E5 | `ela-plazenie-1.png` … `ela-plazenie-6.png` | `Same girl as the reference, crawling on hands and knees through a low tunnel, side view, frame X of 6.` | ⬜ |
+| E6 | `ela-nesenie-1.png` … `ela-nesenie-8.png` | `Same girl as the reference, walking while carrying something in both hands in front of her chest (hands cupped, nothing drawn in them), frame X of 8.` | ⬜ |
+| E7 | `ela-tahanie-1.png` … `ela-tahanie-3.png` | `Same girl as the reference, pulling a lever or a rope with both hands, leaning back, frame X of 3.` | ⬜ |
+| E8 | `ela-strach-1.png`, `ela-strach-2.png` | `Same girl as the reference, scared, hands over her mouth, knees together, frame X of 2.` | ⬜ |
+| E9 | `ela-zasah-1.png` … `ela-zasah-3.png` | `Same girl as the reference, knocked back and falling on her bottom, cartoon stars, frame X of 3 (3 = sitting up, dizzy).` | ⬜ |
+| E10 | `ela-otocka-1.png` … `ela-otocka-3.png` | `Same girl as the reference, turning around from facing right to facing left, frame X of 3.` | ⬜ |
+| E11 | `ela-mava.png`, `ela-radost.png` | `Same girl as the reference, waving happily with one hand` / `Same girl as the reference, jumping for joy with both arms up, big smile.` | ⬜ |
+
+Ako duch za zrkadlom bude Ela svietiť namodro. To urobí hra sama, netreba osobitné obrázky.
+
+---
+
 ## PRIORITA 1 – Dom 2: Búdny dvor (už sa hrá s dočasnou grafikou)
 
 Tor (už kostlivec) prejde zrkadlom na starý dvor plný psích búd. Stráži ho obrovské šteňa **Búrka**, ktoré miluje kosti… a Tor je samá kosť. Tor musí nájsť píšťalku, veľkú kosť a starú deku, aby sa Búrka upokojil. Potom si spomenie: Búrka bol jeho pes.
