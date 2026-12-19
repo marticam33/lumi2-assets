@@ -41,14 +41,14 @@ T.gears={
 // Dom 2: Búrka chytá kosti, šišky nie
 T.catch={
   init(st){st.x=640;st.items=[];st.t=0;st.got=0;st.next=.4;st.face=1;st.anim=0;st.bad=0},
-  help:'← → behaj s Búrkou. Chyť 10 kostí za 30 sekúnd, šišky nechaj tak!',
+  help:'← → behaj s Búrkou. Chyť 8 kostí za 35 sekúnd, šišky nechaj tak!',
   update(st,dt,i){st.t+=dt;st.anim+=dt;const d=(i.keys.R?1:0)-(i.keys.L?1:0);if(d)st.face=d;st.x=clamp(st.x+d*560*dt,220,1060);
     if((st.next-=dt)<=0){st.next=rnd(.35,.7)*(st.t>15?.8:1);st.items.push({x:rnd(240,1040),y:150,v:rnd(220,320)+st.t*6,bad:Math.random()<.28,r:rnd(-3,3)})}
     for(const it of st.items){it.y+=it.v*dt;it.r+=dt*3;
       if(!it.gone&&it.y>520&&it.y<600&&Math.abs(it.x-st.x)<80){it.gone=1;if(it.bad){st.got=Math.max(0,st.got-1);st.bad=.5;snd('bonk',.5)}else{st.got++;snd('pick',.5,1.1+st.got*.03)}}
       if(it.y>640)it.gone=1}
     st.items=st.items.filter(i=>!i.gone);if(st.bad>0)st.bad-=dt;
-    if(st.got>=10){snd('bark',.6);return 'win'}if(st.t>30)return 'fail';return null},
+    if(st.got>=8){snd('bark',.6);return 'win'}if(st.t>35+(M.fails||0)*8)return 'fail';return null},
   draw(g,st){const gr=g.createLinearGradient(0,140,0,620);gr.addColorStop(0,'#14203a');gr.addColorStop(1,'#2c3a24');g.fillStyle=gr;rr(g,180,140,920,480,24);g.fill();
     g.fillStyle='#3a4a2a';g.fillRect(180,580,920,40);
     for(const it of st.items){g.save();g.translate(it.x,it.y);g.rotate(it.r);if(it.bad){if(!pic(g,'siska',0,0,54)){g.fillStyle='#7a5230';g.beginPath();g.ellipse(0,0,14,22,0,0,TAU);g.fill();g.strokeStyle='#4a2e18';g.lineWidth=2;for(let k=-2;k<3;k++){g.beginPath();g.moveTo(-14,k*8);g.lineTo(14,k*8+4);g.stroke()}}}
@@ -56,7 +56,7 @@ T.catch={
     const y=590,k=st.bad>0?'burka-sedi':'burka-bezi-'+(1+Math.floor(st.anim*10)%6);
     if(window.sprReady&&sprReady('burka'))sprDraw(g,'burka',k,st.x,y,st.face<0,.55);
     else{g.fillStyle='#8a5a34';g.beginPath();g.ellipse(st.x,y-40,60,34,0,0,TAU);g.fill();g.beginPath();g.arc(st.x+st.face*50,y-74,30,0,TAU);g.fill()}
-    txt(g,'🦴 '+st.got+' / 10',220,186,'600 26px Fredoka','#ffe3a3','left');txt(g,Math.max(0,Math.ceil(30-st.t))+' s',1060,186,'600 26px Fredoka','#e9dcc0','right')}
+    txt(g,'🦴 '+st.got+' / 8',220,186,'600 26px Fredoka','#ffe3a3','left');txt(g,Math.max(0,Math.ceil(35+(M.fails||0)*8-st.t))+' s',1060,186,'600 26px Fredoka','#e9dcc0','right')}
 };
 
 // Dom 3: nakresli kriedou dvere podľa bodiek
@@ -66,25 +66,25 @@ T.trace={
     for(const p of [[566,552],[566,340],[714,340],[714,552],[566,552]])P.push([...p,R]);
     for(let k=0;k<=6;k++){const a=k/6*TAU;P.push([686+Math.cos(a)*14,446+Math.sin(a)*14,B])}
     st.P=P;st.i=1;st.x=P[0][0];st.y=P[0][1];st.t=0;st.trail=[]},
-  help:'Šípkami veď kriedu k ďalšej svietiacej bodke. Najprv rám, potom dvere a nakoniec kľučka. Máš 45 sekúnd.',
+  help:'Šípkami veď kriedu k ďalšej svietiacej bodke. Najprv rám, potom dvere a nakoniec kľučka. Máš 60 sekúnd.',
   update(st,dt,i){st.t+=dt;const dx=(i.keys.R?1:0)-(i.keys.L?1:0),dy=(i.keys.D?1:0)-(i.keys.U?1:0),l=Math.hypot(dx,dy)||1;
     st.x=clamp(st.x+dx/l*300*dt,200,1080);st.y=clamp(st.y+dy/l*300*dt,170,600);if(dx||dy){st.trail.push([st.x,st.y]);if(st.trail.length>40)st.trail.shift();if(Math.random()<dt*8)snd('chalk',.15,rnd(1.2,1.6))}
     const n=st.P[st.i];if(Math.hypot(st.x-n[0],st.y-n[1])<24){st.i++;tone(900+st.i*20,.06,'triangle',.06);if(st.i>=st.P.length){snd('secret',.4);return 'win'}}
-    if(st.t>45)return 'fail';return null},
+    if(st.t>60+(M.fails||0)*15)return 'fail';return null},
   draw(g,st){if(!pic(g,'tabula',640,392,520,0,960)){g.fillStyle='#1f3a2c';rr(g,190,150,900,470,18);g.fill();g.strokeStyle='#6b4628';g.lineWidth=14;g.stroke()}
     g.lineCap='round';g.lineJoin='round';
     for(let k=1;k<st.i;k++){const a=st.P[k-1],b=st.P[k];if(a[2]!==b[2]&&k!==1&&st.P[k-1][2]!==b[2]){}g.strokeStyle=b[2];g.lineWidth=7;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}
     g.strokeStyle='rgba(255,255,255,.15)';g.lineWidth=3;g.beginPath();st.trail.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();
     for(let k=st.i;k<st.P.length;k++){const p=st.P[k],nx=k===st.i;g.fillStyle=nx?p[2]:'rgba(255,255,255,.22)';g.beginPath();g.arc(p[0],p[1],nx?9+3*Math.sin(st.t*8):4,0,TAU);g.fill()}
     g.save();g.translate(st.x,st.y);g.rotate(-.6);const c=(st.P[st.i]||st.P[st.P.length-1])[2];g.fillStyle=c;g.fillRect(-6,-34,12,34);g.fillStyle='#fff';g.fillRect(-6,-4,12,4);g.restore();g.lineCap='butt';
-    txt(g,Math.max(0,Math.ceil(45-st.t))+' s',1060,190,'600 24px Fredoka','#e9dcc0','right')}
+    txt(g,Math.max(0,Math.ceil(60+(M.fails||0)*15-st.t))+' s',1060,190,'600 24px Fredoka','#e9dcc0','right')}
 };
 
 // Dom 4: rytmus na flašinete – stláčaj šípky, keď nota príde na čiaru
 T.rhythm={
   init(st,o){const mel=o.mel||[392,440,494,523,494,440,392,330,349,392,440,392,349,330,294,262,294,330,392,523];
-    st.notes=mel.map((f,k)=>({t:1.6+k*.55+(k>9?(k-9)*.06:0),lane:[0,1,2,1,0,2,1,0,2,1,0,1,2,0,2,1,0,2,1,1][k%20],f,hit:0,miss:0}));st.t=0;st.hits=0;st.miss=0;st.need=o.need||14;st.flash=[0,0,0]},
-  help:'Noty padajú do troch stĺpcov. Keď sa nota dotkne čiary, stlač ← ↑ alebo →. Treba trafiť aspoň 14 z 20.',
+    st.notes=mel.map((f,k)=>({t:1.6+k*.55+(k>9?(k-9)*.06:0),lane:[0,1,2,1,0,2,1,0,2,1,0,1,2,0,2,1,0,2,1,1][k%20],f,hit:0,miss:0}));st.t=0;st.hits=0;st.miss=0;st.need=Math.max(8,(o.need||12)-(M.fails||0)*2);st.flash=[0,0,0]},
+  help:'Noty padajú do troch stĺpcov. Keď sa nota dotkne čiary, stlač ← ↑ alebo →. Treba trafiť aspoň 12 z 20.',
   update(st,dt,i){st.t+=dt;const k=[i.tap('L'),i.tap('U')||i.tap('J')||i.tap('D')||i.tap('E'),i.tap('R')];
     for(let l=0;l<3;l++){if(st.flash[l]>0)st.flash[l]-=dt;if(!k[l])continue;st.flash[l]=.15;
       const n=st.notes.find(n=>!n.hit&&!n.miss&&n.lane===l&&Math.abs(n.t-st.t)<.2);
@@ -103,8 +103,8 @@ T.rhythm={
 // Dom 5 a 9: načasovanie – stlač, keď je cieľ presne v strede
 T.timing={
   init(st,o){st.t=0;st.ph=0;st.ok=0;st.bad=0;st.need=o.need||5;st.flash=0;st.msg=''},
-  update(st,dt,i,o){st.t+=dt;st.ph+=dt*(1.6+st.ok*.35);if(st.flash>0)st.flash-=dt;
-    if(ok(i)||i.tap('U')){const d=Math.abs(Math.sin(st.ph)-(o.tgt?o.tgt(st):0));if(d<(o.tol||.15)){st.ok++;st.flash=.4;st.msg='ok';snd(o.goodSnd||'pick',.5)}else{st.bad++;st.flash=.4;st.msg='bad';snd('bonk',.35)}}
+  update(st,dt,i,o){st.t+=dt;st.ph+=dt*(1.4+st.ok*.25)*Math.max(.6,1-(M.fails||0)*.15);if(st.flash>0)st.flash-=dt;
+    if(ok(i)||i.tap('U')){const d=Math.abs(Math.sin(st.ph)-(o.tgt?o.tgt(st):0));if(d<(o.tol||.15)*(1+(M.fails||0)*.3)){st.ok++;st.flash=.4;st.msg='ok';snd(o.goodSnd||'pick',.5)}else{st.bad++;st.flash=.4;st.msg='bad';snd('bonk',.35)}}
     if(st.ok>=st.need)return 'win';if(st.bad>=3)return 'fail';return null},
   draw(g,st,o){const off=Math.sin(st.ph);g.fillStyle=o.bg||'#2a1e30';rr(g,240,150,800,460,24);g.fill();g.save();rr(g,240,150,800,460,24);g.clip();o.drawT(g,st,off);g.restore();
     for(let k=0;k<st.need;k++){g.fillStyle=k<st.ok?'#9fe0a0':'rgba(255,255,255,.18)';g.beginPath();g.arc(560+k*40,190,12,0,TAU);g.fill()}
@@ -243,19 +243,19 @@ T.beam={
 // Dom 9: pás hračiek – roztrieď stratené veci do škatúľ, pasce nechaj prejsť
 T.sort={
   init(st){st.items=[];st.t=0;st.next=.2;st.got=0;st.bad=0;st.v=150;st.fly=[];st.flash=0;st.n=0},
-  help:'Po páse idú stratené veci. Keď je vec v zlatom okienku, pošli ju do škatule: ← gombíky, ↑ nite, → kľúčiky. Pružinu nechaj prejsť (↓). Treba 10.',
+  help:'Po páse idú stratené veci. Keď je vec v zlatom okienku, pošli ju do škatule: ← gombíky, ↑ nite, → kľúčiky. Pružinu nechaj prejsť (↓). Treba 8.',
   update(st,dt,i){st.t+=dt;st.v=150+st.t*3;if(st.flash>0)st.flash-=dt;
     if((st.next-=dt)<=0){st.next=1.5-Math.min(.5,st.t*.012);st.n++;const kinds=['btn','thr','key','btn','thr','key','trap'];let k=kinds[Math.floor(Math.random()*kinds.length)];if(st.n<3&&k==='trap')k='btn';st.items.push({x:220,k,c:Math.floor(rnd(0,4))})}
     for(const it of st.items)if(!it.done)it.x+=st.v*dt;
     const act=st.items.find(it=>!it.done&&it.x>575&&it.x<705);
     const want={btn:0,thr:1,key:2,trap:3};
     const pick=i.tap('L')?0:i.tap('U')?1:i.tap('R')?2:(i.tap('D')||i.tap('J')||i.tap('E'))?3:-1;
-    const err=()=>{st.bad++;st.flash=.4;snd('bonk',.5);if(st.bad>=4)return 1};
+    const err=()=>{st.bad++;st.flash=.4;snd('bonk',.5);if(st.bad>=5)return 1};
     if(pick>=0&&act){act.done=1;if(pick===want[act.k]){if(pick<3){st.got++;st.fly.push({it:act,b:pick,t:0});snd('pick',.5,1+st.got*.04)}else{act.pass=1;act.done=0;act.ok=1;tone(500,.1,'sine',.04)}}
       else{if(pick===3){act.done=0;act.pass=1}if(err())return 'fail'}}
     for(const it of st.items)if(!it.done&&!it.pass&&it.x>=705){it.pass=1;if(it.k!=='trap'&&err())return 'fail'}
     for(const f of st.fly)f.t+=dt*2.2;st.fly=st.fly.filter(f=>f.t<1);st.items=st.items.filter(it=>it.x<1100&&!(it.done&&!st.fly.some(f=>f.it===it)));
-    if(st.got>=10){snd('squeak',.6);return 'win'}return null},
+    if(st.got>=8){snd('squeak',.6);return 'win'}return null},
   item(g,k,c,x,y,s){g.save();g.translate(x,y);g.scale(s,s);
     {const ik={btn:'gombik',thr:'cievka',key:'klucik',trap:'pruzina'}[k],hh={btn:44,thr:40,key:26,trap:72}[k];if(k==='btn'&&c)g.filter='hue-rotate('+[0,200,50,110][c]+'deg)';if(pic(g,ik,0,k==='trap'?-18:0,hh)){g.restore();return}g.filter='none'}
     if(k==='btn'){g.fillStyle=['#e05050','#4a8ae0','#e8c040','#60b060'][c];g.beginPath();g.arc(0,0,22,0,TAU);g.fill();g.fillStyle='rgba(0,0,0,.35)';for(const [a,b] of [[-6,-6],[6,-6],[-6,6],[6,6]]){g.beginPath();g.arc(a,b,3.5,0,TAU);g.fill()}}
@@ -273,7 +273,7 @@ T.sort={
     for(let b=0;b<3;b++){if(!pic(g,'skatula',BX[b],530,110,0,190)){g.fillStyle='#8a6038';g.fillRect(BX[b]-80,470,160,110);g.fillStyle='#6a4628';g.fillRect(BX[b]-86,462,172,18)}T.sort.item(g,kk[b],0,BX[b],525,1);txt(g,lab[b],BX[b],608,'700 26px Fredoka','#ffe3a3')}
     txt(g,'↓ pustiť',985,300,'600 20px Fredoka','#cdb9e6');
     for(const f of st.fly){const a=f.t,x=f.it.x+(BX[f.b]-f.it.x)*a,y=312+(500-312)*a-Math.sin(a*Math.PI)*90;T.sort.item(g,f.it.k,f.it.c,x,y,1.3-.3*a)}
-    txt(g,'✓ '+st.got+' / 10',230,196,'600 26px Fredoka','#ffe3a3','left');txt(g,'✗ '+st.bad+' / 4',1050,196,'600 22px Fredoka','#f0b0a0','right')}
+    txt(g,'✓ '+st.got+' / 8',230,196,'600 26px Fredoka','#ffe3a3','left');txt(g,'✗ '+st.bad+' / 5',1050,196,'600 22px Fredoka','#f0b0a0','right')}
 };
 
 // ---------------- rámec ----------------
@@ -291,11 +291,11 @@ function draw(g){if(!M)return;g.save();g.fillStyle='rgba(6,4,12,.86)';g.fillRect
   g.save();(M.opt.draw||M.t.draw)(g,M.st,M.opt);g.restore();
   const help=M.opt.help||M.t.help||'';
   if(M.phase==='intro'){g.fillStyle='rgba(12,8,20,.9)';rr(g,VW/2-430,VH/2-90,860,180,28);g.fill();wrap(g,help,VW/2,VH/2-38,780,'500 23px Fredoka','#f3e9d2');
-    g.globalAlpha=.6+.4*Math.sin(M.pt*5);txt(g,'Stlač medzerník alebo šípku a začni',VW/2,VH/2+66,'600 21px Fredoka','#ffe3a3');g.globalAlpha=1}
+    g.globalAlpha=.6+.4*Math.sin(M.pt*5);txt(g,'Ťukni, stlač šípku alebo medzerník a začni',VW/2,VH/2+66,'600 21px Fredoka','#ffe3a3');g.globalAlpha=1}
   else txt(g,help.length>90?help.slice(0,help.indexOf('.')+1):help,VW/2,664,'500 19px Fredoka','#cdb9e6');
   if(M.phase==='win'){g.fillStyle='rgba(12,30,16,.85)';rr(g,VW/2-220,VH/2-50,440,100,30);g.fill();txt(g,'Výborne!',VW/2,VH/2+16,'700 46px Fredoka','#9fe0a0')}
   if(M.phase==='fail'){g.fillStyle='rgba(40,12,12,.9)';rr(g,VW/2-300,VH/2-70,600,140,30);g.fill();txt(g,'Skús to znova',VW/2,VH/2,'700 40px Fredoka','#f0b0a0');
-    txt(g,M.fails>=2?'Stlač šípku = znova · Esc = preskočiť':'Stlač šípku a skús znova',VW/2,VH/2+44,'500 20px Fredoka','#e9dcc0')}
+    txt(g,M.fails>=2?'Šípka = znova · Esc alebo ❚❚ = preskočiť':'Stlač šípku a skús znova',VW/2,VH/2+44,'500 20px Fredoka','#e9dcc0')}
   g.restore()}
 function wrap(g,s,x,y,w,f,c){g.font=f;const words=s.split(' '),lines=[];let cur='';for(const wd of words){const t=cur?cur+' '+wd:wd;if(g.measureText(t).width>w&&cur){lines.push(cur);cur=wd}else cur=t}lines.push(cur);lines.forEach((l,k)=>txt(g,l,x,y+k*32,f,c))}
 // hotové minihry pre jednotlivé domy

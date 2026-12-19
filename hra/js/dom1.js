@@ -54,7 +54,7 @@ const MAP={ArrowLeft:'L',KeyA:'L',ArrowRight:'R',KeyD:'R',ArrowUp:'U',KeyW:'U',A
 addEventListener('keydown',e=>{const k=MAP[e.code];if(k){kd(k);e.preventDefault()}});
 addEventListener('keyup',e=>{const k=MAP[e.code];if(k)ku(k)});
 cv.addEventListener('pointerdown',e=>{kd('E');ptr(e)});cv.addEventListener('pointerup',()=>ku('E'));
-for(const b of document.querySelectorAll('#touch button')){const k=MAP[b.dataset.k];
+for(const b of document.querySelectorAll('#touch button,#touch2 button')){const k=MAP[b.dataset.k];
   b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('on');kd(k)});
   for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>{b.classList.remove('on');ku(k)})}
 const tap=k=>{const v=pressed[k];pressed[k]=false;return v};

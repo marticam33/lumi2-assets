@@ -28,7 +28,7 @@ H.init=E=>({dark:false,given:{mouse:false,eye:false,jack:false,thread:false},thr
   bears:[{f:1,x:1300,face:1,lo:900,hi:1950,st:0,state:'walk'},{f:2,x:1400,face:-1,lo:900,hi:2100,st:0,state:'walk'},{f:0,x:1000,face:-1,lo:700,hi:1300,st:0,state:'walk'}],
   mouse:{x:1800,vx:0,caught:false},pop:0});
 H.onStart=E=>{setTimeout(()=>E.say('Továreň na hračky… Všetko tu je zašité.',3),400);
-  setTimeout(()=>E.npcSay('Kostlivec v mojej továrni? Utiekli mi tri hračky. Prines ich a niečo ti ušijem.',TOYMAKER,1,4,'#f0e4c8'),3400)};
+  setTimeout(()=>E.npcSay('Kostlivec v mojej továrni? Utiekli mi tri hračky a stratila sa zlatá niť. Prines ich a niečo ti ušijem.',TOYMAKER,1,4,'#f0e4c8'),3400)};
 H.goals=E=>{const g=E.S.h.given;return{title:'Štyri veci pre Hračkára',list:[[g.mouse,'myš na kľúčik'],[g.eye,'gombíkové oko'],[g.jack,'škatuľa s pajácom'],[g.thread,'zlatá niť z lakovne']]}};
 
 H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry;

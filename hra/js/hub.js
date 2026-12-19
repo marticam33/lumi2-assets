@@ -26,7 +26,7 @@ if(h){
   (async()=>{try{await load('js/atlas.js');await load('js/sprites.js');await load('js/mini.js');if(h.n===1)await load('js/dom1.js');else{await load('js/engine.js');await load('js/dom'+h.n+'.js')}}catch(e){document.getElementById('load').textContent='Dom sa nepodarilo načítať.';return}hideLoad()})();
 }else{hideLoad();mapScreen()}
 
-function mapScreen(){
+function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.visibility='hidden'}
   const cv=document.getElementById('c'),g=cv.getContext('2d'),VW=1280,VH=720,TAU=Math.PI*2;
   // hudba mapy (spustí sa po prvom dotyku / klávese, prehliadač inak nedovolí)
   const MUS=new Audio('snd/hudba-mapa.mp3');MUS.loop=true;MUS.volume=.32;let muted=false;const startMus=()=>{if(!muted)MUS.play().catch(()=>{})};

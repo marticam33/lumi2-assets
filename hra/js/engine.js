@@ -17,6 +17,11 @@ const SFILES=['rattle','bonk','lever','secret','memory','bark','pick','shard','w
 const MUS=new Audio('snd/hudba-dom'+H.n+'.mp3');MUS.loop=true;MUS.volume=.3;MUS.preload='auto';
 // hlas Tora v spomienke (ElevenLabs), len pre domy, ktoré ho majú
 const VOICE=(H.voice||[3,4,5,6,7,9].includes(H.n))?new Audio(H.voice||'snd/hlas-dom'+H.n+'.mp3'):null;if(VOICE){VOICE.preload='auto';VOICE.volume=.95}
+// hlášky postáv (ElevenLabs): presný text bubliny → súbor v snd/vo/
+const VO=Object.assign({'Priadem a priadem a neviem prestať… Stratila som tri klbká. Kým ich nemám, kolovrat sa nezastaví.':'p1','Kolovrat stojí! Ihly odpočívajú. Ďakujem, kostlivček.':'p2','Chi-chi! Ďalšia minúta do zbierky!':'r1','Nieee! Moje minúty!':'r2','Kostlivec v mojej továrni? Utiekli mi tri hračky a stratila sa zlatá niť. Prines ich a niečo ti ušijem.':'h1','Chcem tvoje oči. Tie modré, sklenené.':'h2','Tor! Konečne si tu!':'e1','Mám ho! Strieborné kyvadlo!':'e2','Tor… ten piesok stačí len pre jedného.':'e3','Kryštál sa rozsvietil… a mreža sa zdvihla!':'e4','Poskladal som sa. Ešte raz!':'t1','Ela! Neboj sa, dostanem ťa domov.':'t2'},H.vo||{});
+let VOP=null;
+function vo(text){const f=VO[text];if(!f||muted)return;if(VOP&&!VOP.ended&&!VOP.paused){if(VOP._f===f)return;VOP.pause()}
+  VOP=new Audio(f.includes('/')?f:'snd/vo/'+f+'.mp3');VOP._f=f;VOP.volume=.95;MUS.volume=.12;const back=()=>{MUS.volume=.3};VOP.onended=back;VOP.play().catch(back)}
 function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
   for(const n of ['tick1','tick2','gear',...(H.sounds||[])])fetch('img/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[n]=d).catch(()=>{});
   for(const n of SFILES)fetch('snd/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[n]=d).catch(()=>{});
@@ -57,7 +62,7 @@ const MAP={ArrowLeft:'L',KeyA:'L',ArrowRight:'R',KeyD:'R',ArrowUp:'U',KeyW:'U',A
 addEventListener('keydown',e=>{const k=MAP[e.code];if(k){kd(k);e.preventDefault()}});
 addEventListener('keyup',e=>{const k=MAP[e.code];if(k)ku(k)});
 cv.addEventListener('pointerdown',()=>kd('E'));cv.addEventListener('pointerup',()=>ku('E'));
-for(const b of document.querySelectorAll('#touch button')){const k=MAP[b.dataset.k];
+for(const b of document.querySelectorAll('#touch button,#touch2 button')){const k=MAP[b.dataset.k];
   b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('on');kd(k)});
   for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>{b.classList.remove('on');ku(k)})}
 const tap=k=>{const v=pressed[k];pressed[k]=false;return v};
@@ -73,8 +78,8 @@ function newState(){
   S.cam=clamp(S.p.x-VW/Z/2,0,W-VW/Z);S.camY=clamp(S.p.y-VH/Z*.74,0,WH-VH/Z);
   S.shards=shardInit();S.h=H.init?H.init(E):{};
 }
-const say=(text,dur=3.2)=>{S.bubble={text,t:dur}};
-const npcSay=(text,x,f,dur=2.4,col)=>{S.npc={text,x,f,t:dur,col}};
+const say=(text,dur=3.2)=>{S.bubble={text,t:dur};vo(text)};
+const npcSay=(text,x,f,dur=2.4,col)=>{S.npc={text,x,f,t:dur,col};vo(text)};
 function hint(id,text,dur=7){if(S.seen[id]||S.cut)return;S.seen[id]=1;S.hint=text;S.hintT=dur}
 function segOf(f,x){const ss=SEGS[f];let best=ss[0],bd=1e9;for(const s of ss){const d=x<s[0]?s[0]-x:x>s[1]?x-s[1]:0;if(d<bd){bd=d;best=s}}return best}
 const roomAt=(f,x)=>H.ROOMS.find(r=>r[0]===f&&x>=r[1]&&x<r[2]);
@@ -130,7 +135,7 @@ function nearThing(){
 
 // ================= update =================
 function update(dt){
-  S.time+=dt;S.t+=dt;if(tap('M')){muted=!muted;MUS.muted=muted;if(VOICE)VOICE.muted=muted}
+  S.time+=dt;S.t+=dt;if(tap('M')){muted=!muted;MUS.muted=muted;if(VOICE)VOICE.muted=muted;if(VOP)VOP.muted=muted}
   if(S.bubble&&(S.bubble.t-=dt)<=0)S.bubble=null;if(S.hintT>0&&(S.hintT-=dt)<=0)S.hint=null;if(S.npc&&(S.npc.t-=dt)<=0)S.npc=null;
   if(S.fade>0)S.fade-=dt;if(S.roomT>0)S.roomT-=dt;if(S.shake>0)S.shake-=dt;
   if(S.scene==='title'){if(tap('X')){LUMI2HUB.go(0);return}if(anyTap()){S.scene='intro';S.intro=0}return}
