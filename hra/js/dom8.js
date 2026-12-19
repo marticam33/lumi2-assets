@@ -21,7 +21,7 @@ const H={
   toys:[{f:1,x:2200,k:'ribbon',msg:'Elina mašľa! Strácala ich všade.'},{f:2,x:450,k:'comb',msg:'Elin hrebienok s hviezdičkou.'},{f:0,x:1600,k:'marble',msg:'Elina sklenená guľôčka! Žiari ako mesiac.'}],
   names:{s1:'črep zrkadla',s2:'črep zrkadla',s3:'črep zrkadla'},
   pickMsg:{s2:'Druhý črep! Je v ňom kúsok hviezdy.',s3:'Tretí črep! Studený ako ľad.'},
-  images:{'crep':'img/dom8/crep.webp','duch-chlapec':'img/dom8/duch-chlapec.webp','velke-zrkadlo':'img/dom8/velke-zrkadlo.webp','ozvena':'img/dom8/ozvena.webp',bg_galeria:'img/dom8/dom8-galeria.webp',bg_veza:'img/dom8/dom8-veza.webp',memory:'img/dom8/spomienka-duch.webp'},
+  images:{'bg_pivnica':'img/dom8/dom8-pivnica.webp','crep':'img/dom8/crep.webp','duch-chlapec':'img/dom8/duch-chlapec.webp','velke-zrkadlo':'img/dom8/velke-zrkadlo.webp','ozvena':'img/dom8/ozvena.webp',bg_galeria:'img/dom8/dom8-galeria.webp',bg_veza:'img/dom8/dom8-veza.webp',memory:'img/dom8/spomienka-duch.webp'},
   intro:[[0,'Za zrkadlom bol dom plný zrkadiel.'],[1.4,'A v zrkadlách… Ela! Žiarila modro ako duch.'],[2.8,'Von nemohla. Ale mohla sa s Torom hrať na zrkadlo.'],[4.2,'Robila všetko naopak. A niekedy viedla ona.']],
   memory:{wait:7,lines:[[1.2,80,'Keď som skočil do zrkadla za Elou, stal som sa duchom ako ona.','700 24px "Cinzel Decorative",serif'],[3.6,560,'Svietil som na modro a nemal som tieň.','500 24px Fredoka'],[5.6,600,'Aj ja som bol duch. A spolu sme hľadali cestu domov.','600 25px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(3,4,10,.88)':'rgba(6,8,18,.72)'
@@ -37,7 +37,7 @@ const inRoom=(R,p)=>p.f===R.f&&p.x>=R.a&&p.x<=R.c;
 
 H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry;
   if(p.f===3&&Math.abs(p.x-BIG)<90&&!h.done){if(c&&c[0]==='s')return{label:'↓ vložiť črep do zrkadla',act:()=>{p.carry=null;h.placed++;E.sfx.place();h.shine=1;
-      E.say(['Prvý črep sedí!','Druhý! Zrkadlo sa začína ligotať.','Posledný…'][h.placed-1],2.4);if(h.placed===3)setTimeout(()=>finale(E),1400)}};
+      E.say(['Prvý črep sedí!','Druhý! Zrkadlo sa začína ligotať.','Posledný…'][h.placed-1],2.4);if(h.placed===3)setTimeout(()=>E.mini(()=>finale(E)),1400)}};
     return{label:'↓ veľké zrkadlo',act:()=>E.say('Veľké zrkadlo je rozbité. Chýbajú mu tri črepy.',2.6)}}
   if(p.f===1&&Math.abs(p.x-MIRROR)<60)return{label:'↓ zrkadlo',act:()=>E.say('Zrkadlo, ktorým som prišiel. Ela je ďalej.',2.4)};
   if(p.f===2&&Math.abs(p.x-PLATE_R)<40&&!h.door&&h.ctrl==='tor')return{label:'↓ tlačidlo',act:()=>E.say('Tlačidlo cvaká, ale samo nestačí. V zrkadle je druhé – pre Elu.',2.8)};
@@ -79,7 +79,7 @@ function updEcho(E,dt){const S=E.S,h=S.h,e=h.echo,p=S.p;
   if(!E.hidden()&&Math.abs(e.x-p.x)<30&&Math.abs((e.y||p.y)-p.y)<60){if(E.hurt('Brr! Ozvena ma dobehla!',e.x)){e.lost=2;}}}
 
 // ---------- kreslenie ----------
-const BGM={'Vstupná hala':'bg_galeria','Zrkadlová galéria':'bg_galeria','Chodba':'bg_galeria','Komnata za dverami':'bg_galeria','Sála dvojníkov':'bg_galeria','Veža s veľkým zrkadlom':'bg_veza'};
+const BGM={'Pivnica ozvien':'bg_pivnica','Vstupná hala':'bg_galeria','Zrkadlová galéria':'bg_galeria','Chodba':'bg_galeria','Komnata za dverami':'bg_galeria','Sála dvojníkov':'bg_galeria','Veža s veľkým zrkadlom':'bg_veza'};
 H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#06070c';b.fillRect(0,0,W,1230);
   const WALL={'Pivnica ozvien':'#141820','Vstupná hala':'#2a2438','Zrkadlová galéria':'#1e2234','Chodba':'#2a2438','Komnata za dverami':'#262a40','Sála dvojníkov':'#1e2234','Veža s veľkým zrkadlom':'#20243a'};
   for(const r of H.ROOMS){const [f,a,c,name]=r,top=FY[f]-216;b.fillStyle=WALL[name];b.fillRect(a,top,c-a,216);if(E.roomImg(b,r,BGM))continue;

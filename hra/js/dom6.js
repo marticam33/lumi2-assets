@@ -19,7 +19,7 @@ const H={
   toys:[{f:0,x:1700,k:'train',msg:'Elin drevený vláčik! Vozila ho po celej dielni.'},{f:2,x:1050,k:'mitten',msg:'Elina rukavička! Vždy jednu stratila.'},{f:3,x:2930,k:'ticket',msg:'Lístok na vlak s Eliným menom!'}],
   names:{minute:'minútová ručička',hour:'hodinová ručička',key:'naťahovací kľúčik'},
   pickMsg:{hour:'Hodinová ručička! Krátka a ťažká.'},
-  images:{'cencul':'img/dom6/cencul.webp','hodinova-rucicka':'img/dom6/hodinova-rucicka.webp','minutova-rucicka':'img/dom6/minutova-rucicka.webp','natahovaci-klucik':'img/dom6/natahovaci-klucik.webp','sprievodca':'img/dom6/sprievodca.webp','strojvodca':'img/dom6/strojvodca.webp','stanicne-hodiny':'img/dom6/stanicne-hodiny.webp','ruckar-nahana':'img/dom6/ruckar-nahana.webp','ruckar-zamrznuty':'img/dom6/ruckar-zamrznuty.webp','ruckar-chodi-1':'img/dom6/ruckar-chodi-1.webp','ruckar-chodi-2':'img/dom6/ruckar-chodi-2.webp','ruckar-chodi-3':'img/dom6/ruckar-chodi-3.webp','ruckar-chodi-4':'img/dom6/ruckar-chodi-4.webp',bg_vozen:'img/dom6/dom6-vozen.webp',memory:'img/dom6/spomienka-hodiny.webp'},
+  images:{'bg_strechy':'img/dom6/dom6-strechy.webp','bg_podvlakom':'img/dom6/dom6-podvlakom.webp','cencul':'img/dom6/cencul.webp','hodinova-rucicka':'img/dom6/hodinova-rucicka.webp','minutova-rucicka':'img/dom6/minutova-rucicka.webp','natahovaci-klucik':'img/dom6/natahovaci-klucik.webp','sprievodca':'img/dom6/sprievodca.webp','strojvodca':'img/dom6/strojvodca.webp','stanicne-hodiny':'img/dom6/stanicne-hodiny.webp','ruckar-nahana':'img/dom6/ruckar-nahana.webp','ruckar-zamrznuty':'img/dom6/ruckar-zamrznuty.webp','ruckar-chodi-1':'img/dom6/ruckar-chodi-1.webp','ruckar-chodi-2':'img/dom6/ruckar-chodi-2.webp','ruckar-chodi-3':'img/dom6/ruckar-chodi-3.webp','ruckar-chodi-4':'img/dom6/ruckar-chodi-4.webp',bg_vozen:'img/dom6/dom6-vozen.webp',memory:'img/dom6/spomienka-hodiny.webp'},
   intro:[[0,'Za zrkadlom bola zasnežená stanica.'],[1.4,'Na koľajach stál vlak a nehýbal sa. Ani sneh nepadal.'],[2.8,'Staničné hodiny nemali ručičky.'],[4.2,'Niekto ukradol čas. Hovorili mu Ručičkár.']],
   memory:{wait:7,lines:[[1.2,80,'Tú noc, keď Ela zmizla, sa zastavili všetky otcove hodiny.','700 26px "Cinzel Decorative",serif'],[3.6,560,'Otec sedel v dielni do rána a nevedel ich rozbehnúť.','500 24px Fredoka'],[5.6,600,'„Kým ju nenájdeme, Tor, čas nepôjde ďalej.“','600 26px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===1?'rgba(6,8,18,.74)':f===0?'rgba(3,4,10,.86)':'rgba(10,14,34,.5)'
@@ -44,7 +44,7 @@ H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry;
   if(p.f===3&&Math.abs(p.x-SIGNAL)<70&&!h.keyTaken){if(sigDown(E))return{label:'↓ vziať kľúčik zo semafora',act:()=>{if(c){E.say('Mám plné ruky. Najprv musím odniesť, čo nesiem.',2.4);return}h.keyTaken=true;p.carry='key';E.sfx.pick();E.say('Naťahovací kľúčik! Visel na ramene semafora.',2.6)}};
     return{label:'↓ semafor',act:()=>E.say('Kľúčik visí na ramene semafora. Rameno je dole iba na chvíľku…',2.8)}}
   if(p.f===3&&Math.abs(p.x-CLOCK)<80&&!h.done){if(c&&h.placed[c]===false)return{label:'↓ vložiť: '+H.names[c],act:()=>{h.placed[c]=true;p.carry=null;E.sfx.place();const n=Object.values(h.placed).filter(Boolean).length;
-      E.say(['Jedna vec je na mieste.','Ešte jedna a hodiny pôjdu!','Všetko je na mieste…'][n-1],2.4);if(n===3)setTimeout(()=>finale(E),1400)}};
+      E.say(['Jedna vec je na mieste.','Ešte jedna a hodiny pôjdu!','Všetko je na mieste…'][n-1],2.4);if(n===3)setTimeout(()=>E.mini(()=>finale(E)),1400)}};
     return{label:'↓ staničné hodiny',act:()=>E.say('Hodiny bez ručičiek. Treba minútovú, hodinovú a kľúčik na natiahnutie.',3)}}
   if(p.f===1&&Math.abs(p.x-DRIVER)<70)return{label:'↓ strojvodca',act:()=>E.npcSay(h.done?'Ideme!':'(zamrznutý strojvodca drží páku a pozerá na staničné hodiny)',DRIVER,1,3,'#dfe8ff')};
   if(p.f===1&&Math.abs(p.x-MIRROR)<60)return{label:'↓ zrkadlo',act:()=>E.say('Zrkadlo, ktorým som prišiel. Ela je ďalej.',2.4)};
@@ -92,7 +92,7 @@ function updWind(E,dt){const S=E.S,h=S.h,p=S.p;h.gust+=dt;const on=(h.gust%6)>3.
   if(p.f===2&&on&&!S.seen.gust1){S.seen.gust1=1;E.say('Fíha, to fúka! Odfúkne ma to!',2)}}
 
 // ---------- kreslenie ----------
-const BGM={'Osobný vozeň':'bg_vozen','Jedálny vozeň':'bg_vozen','Poštový vozeň':'bg_vozen'};
+const BGM={'Strechy vozňov':'bg_strechy','Pod vlakom':'bg_podvlakom','Osobný vozeň':'bg_vozen','Jedálny vozeň':'bg_vozen','Poštový vozeň':'bg_vozen'};
 H.buildBG=(E,b)=>{const W=3200,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#070a14';b.fillRect(0,0,W,1230);
   const sky=b.createLinearGradient(0,0,0,760);sky.addColorStop(0,'#0a1030');sky.addColorStop(1,'#243058');b.fillStyle=sky;b.fillRect(0,0,W,760);
   b.fillStyle='#fff';for(let i=0;i<160;i++){b.globalAlpha=rnd(.2,.8);b.fillRect(rnd(0,W),rnd(0,420),2,2)}b.globalAlpha=1;
@@ -100,6 +100,7 @@ H.buildBG=(E,b)=>{const W=3200,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#070a14';b.fillR
   // zasnežené kopce a jedle
   b.fillStyle='#1c2648';b.beginPath();b.moveTo(0,700);for(let x=0;x<=W;x+=200)b.lineTo(x,560+Math.sin(x/340)*60);b.lineTo(W,760);b.lineTo(0,760);b.fill();
   for(let i=0;i<40;i++){const x=rnd(0,W),y=rnd(600,700),s=rnd(.6,1.2);b.fillStyle='#101a34';b.beginPath();b.moveTo(x,y-90*s);b.lineTo(x-30*s,y);b.lineTo(x+30*s,y);b.fill();b.fillStyle='#dfe8f4';b.beginPath();b.moveTo(x,y-90*s);b.lineTo(x-10*s,y-60*s);b.lineTo(x+10*s,y-60*s);b.fill()}
+  for(const r of H.ROOMS)if(r[0]===2)E.roomImg(b,r,BGM,.42);
   // lávka a stanica
   b.fillStyle='#2a2430';b.fillRect(1880,FY[3],1140,24);b.fillStyle='#e8eef6';b.fillRect(1880,FY[3]-4,1140,6);
   for(let x=1900;x<3000;x+=40){b.fillStyle='#3a3440';b.fillRect(x,FY[3]-50,4,50)}b.fillRect(1880,FY[3]-54,1140,5);
@@ -128,7 +129,7 @@ H.buildBG=(E,b)=>{const W=3200,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#070a14';b.fillR
   b.fillStyle='#3a3238';b.fillRect(60,FY[1],3060,24);b.fillStyle='#5a4a50';b.fillRect(60,FY[1],3060,4);
   b.fillStyle='#e8eef6';b.fillRect(190,FY[2]-6,2820,10);b.fillStyle='#3a3848';b.fillRect(190,FY[2]+4,2820,20);
   // pod vlakom: koľaje, kolesá, sneh
-  b.fillStyle='#0c1018';b.fillRect(280,FY[1]+24,2740,FY[0]-FY[1]-24);
+  b.fillStyle='#0c1018';b.fillRect(280,FY[1]+24,2740,FY[0]-FY[1]-24);E.roomImg(b,H.ROOMS[0],BGM,.45,FY[0]-FY[1]-24);
   for(let x=300;x<3000;x+=40){b.fillStyle='#2a2018';b.fillRect(x,FY[0]-10,26,10)}b.fillStyle='#6a6a70';b.fillRect(280,FY[0]-14,2740,5);
   for(let x=200;x<3100;x+=260){b.fillStyle='#1a1a20';b.beginPath();b.arc(x,FY[1]+60,34,0,TAU);b.fill();b.fillStyle='#3a3a44';b.beginPath();b.arc(x,FY[1]+60,10,0,TAU);b.fill()}
   b.fillStyle='#dfe8f4';b.fillRect(280,FY[0],2740,24);

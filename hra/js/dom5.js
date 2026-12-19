@@ -37,7 +37,7 @@ H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry;
   for(const sp of SPOOLS){if(!h.rope[sp.rope]&&near(sp,50))return{label:'↓ odvinúť cievku',act:()=>{h.rope[sp.rope]=true;E.sfx.secret();E.say(sp.txt,3);if(!S.seen.ropeh){S.seen.ropeh=1;E.hint('ropeh','Nová schopnosť: po niti sa dá liezť ako po rebríku (↑ ↓).',8)}}}}
   if(p.f===3&&Math.abs(p.x-WHEEL)<90&&!h.done){
     if(c&&h.given[c]===false)return{label:'↓ dať Pradiarke '+H.names[c],act:()=>{h.given[c]=true;p.carry=null;E.sfx.toy();const n=Object.values(h.given).filter(Boolean).length;
-      E.npcSay(['Moje červené klbko! Ďakujem…','Zlaté! Už sa mi chce menej priasť…','Modré… to posledné. Konečne!'][n-1],WHEEL-90,3,3,'#f4e0f0');if(n===3)setTimeout(()=>finale(E),2600)}};
+      E.npcSay(['Moje červené klbko! Ďakujem…','Zlaté! Už sa mi chce menej priasť…','Modré… to posledné. Konečne!'][n-1],WHEEL-90,3,3,'#f4e0f0');if(n===3)setTimeout(()=>E.mini(()=>finale(E)),2600)}};
     return{label:'↓ Pradiarka',act:()=>E.npcSay('Priadem a priadem a neviem prestať… Stratila som tri klbká. Kým ich nemám, kolovrat sa nezastaví.',WHEEL-90,3,4.4,'#f4e0f0')}}
   if(p.f===1&&Math.abs(p.x-MIRROR)<60)return{label:'↓ zrkadlo',act:()=>E.say('Zrkadlo, ktorým som prišiel. Ela je ďalej.',2.4)};
   return null};

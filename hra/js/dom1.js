@@ -4,6 +4,9 @@ const cv=document.getElementById('c'),g=cv.getContext('2d');
 const VW=1280,VH=720,W=3000,WH=1230;
 // úrovne: 0 pivnica, 1 prízemie, 2 poschodie, 3 povala, 4 veža
 const FY=[1200,960,720,480,240];
+const SHK='lumi2.shards',shGet=()=>{try{return JSON.parse(localStorage.getItem(SHK))||{}}catch(e){return{}}};
+const SHARDS=[{f:0,x:1500},{f:3,x:200},{f:4,x:1600}];
+
 const SLAB=24,K=0.86,Z=1.42;
 const TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,rnd=(a,b)=>a+Math.random()*(b-a);
 const img=s=>{const i=new Image();i.src=s;return i};
@@ -11,8 +14,12 @@ const TI=img('img/tor.webp'),PI_=img('img/props.webp');
 
 // ================= zvuk =================
 let AC=null,muted=false;const BUF={};
+const SFILES=['rattle','bonk','lever','secret','memory','pick','shard','win','fail','cuckoo','gong','door','mirror'];
+const MUS=new Audio('snd/hudba-dom1.mp3');MUS.loop=true;MUS.volume=.28;MUS.preload='auto';
 function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
-  for(const n of ['tick1','tick2','gear'])fetch('img/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[n]=d).catch(()=>{})}
+  for(const n of ['tick1','tick2','gear'])fetch('img/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[n]=d).catch(()=>{});
+  for(const n of SFILES)fetch('snd/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[n]=d).catch(()=>{});
+  MUS.muted=muted;MUS.play().catch(()=>{})}
 function play(n,vol=1,rate=1){if(!AC||muted||!BUF[n])return;const s=AC.createBufferSource(),v=AC.createGain();s.buffer=BUF[n];s.playbackRate.value=rate;v.gain.value=vol;s.connect(v).connect(AC.destination);s.start()}
 function tone(f,d,type='sine',vol=.15,slide=0,delay=0){if(!AC||muted)return;const t=AC.currentTime+delay,o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+d+.02)}
 function noise(d,vol=.2,f=2000,delay=0){if(!AC||muted)return;const t=AC.currentTime+delay,n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**2;const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),v=AC.createGain();s.buffer=b;fl.type='bandpass';fl.frequency.value=f;fl.Q.value=3;v.gain.value=vol;s.connect(fl).connect(v).connect(AC.destination);s.start(t)}
@@ -37,6 +44,8 @@ const sfx={
   memory(){[262,330,392,523].forEach((f,i)=>tone(f,2.4,'sine',.07,0,i*.25))}
 };
 
+{const SMAP={rattle:['rattle',.45],hit:['bonk',.6],lever:['lever',.45],secret:['secret',.4],memory:['memory',.6],pick:['pick',.45],kuku:['cuckoo',.5],toy:['shard',.45]};
+  for(const [k,[n,v,r]] of Object.entries(SMAP)){const syn=sfx[k];if(syn)sfx[k]=(...a)=>{if(BUF[n])play(n,v,r||1);else syn(...a)}}}
 // ================= vstup =================
 const keys={},pressed={};
 function kd(k){if(!keys[k])pressed[k]=true;keys[k]=true;audioInit();if(AC&&AC.state==='suspended')AC.resume()}
@@ -83,7 +92,7 @@ const NAMES={kluc:'kľúčik',kyv:'kyvadlo',tkey:'kľúč na naťahovanie',rukov
 let S;
 function newState(){
   S={scene:'title',t:0,time:0,cam:2780-VW/Z/2,camY:FY[2]-VH/Z*.74,
-    form:'boy',cut:0,bones:0,fly:[],toys:TOYS0.map(t=>({...t,on:true})),got:0,
+    form:'boy',cut:0,bones:0,fly:[],toys:TOYS0.map(t=>({...t,on:true})),got:0,shards:SHARDS.map((s,i)=>({...s,y:FY[s.f]-150,i,on:!(shGet()[1]||[]).includes(i)})),
     p:{x:2780,y:FY[2],f:2,vx:0,vy:0,face:'L',mode:'stand',mt:0,anim:0,turn:null,air:false,lad:null,pile:0,cool:0,bits:null,inv:0,carry:null},
     cp:{f:2,x:2780},
     tik:{x:1300,f:2,face:1,state:'walk',st:0,spring:9,ph:0,key:0,hasKey:true,hasBone:false,lo:600,hi:2400},
@@ -98,6 +107,13 @@ newState();
 function say(text,dur=3.2){S.bubble={text,t:dur}}
 function tikSay(text,dur=2.4){S.tikMsg={text,t:dur}}
 function hint(id,text,dur=7){if(S.seen[id]||S.cut)return;S.seen[id]=1;S.hint=text;S.hintT=dur}
+// mesačné úlomky (spoločné úložisko s ostatnými domami)
+function shardTake(sh){sh.on=false;const all=shGet(),a=all[1]||[];if(!a.includes(sh.i))a.push(sh.i);all[1]=a;try{localStorage.setItem(SHK,JSON.stringify(all))}catch(e){}
+  const k=S.shards.filter(s=>!s.on).length;if(BUF.shard)play('shard',.45);else sfx.toy();say(k===3?'Všetky tri mesačné úlomky z tohto domu!':'Mesačný úlomok! ('+k+'/3)',2.6)}
+function drawShard(x,y,t){g.save();g.translate(x,y+Math.sin(t*2+x)*4);g.rotate(Math.sin(t*1.3+x)*.2);g.shadowColor='#bfe0ff';g.shadowBlur=24;
+  const gr=g.createLinearGradient(0,-22,0,22);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#9cc4ff');g.fillStyle=gr;
+  g.beginPath();g.moveTo(0,-24);g.lineTo(12,-4);g.lineTo(7,20);g.lineTo(-8,16);g.lineTo(-12,-6);g.closePath();g.fill();
+  g.shadowBlur=0;g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.moveTo(-2,-18);g.lineTo(4,-4);g.lineTo(-4,8);g.closePath();g.fill();g.restore()}
 function segOf(f,x){const ss=SEGS[f];let best=ss[0],bd=1e9;for(const s of ss){const d=x<s[0]?s[0]-x:x>s[1]?x-s[1]:0;if(d<bd){bd=d;best=s}}return best}
 const roomAt=(f,x)=>ROOMS.find(r=>r[0]===f&&x>=r[1]&&x<r[2]);
 
@@ -158,7 +174,7 @@ function dialOK(){const u=S.ui,p=S.p;
     if(u.hour===S.photoH){S.kukuDone=true;S.items.push({id:'kluc',x:KUKU.x-70,f:1});setTimeout(()=>say('Kuku! Kukučka vyhodila malý kľúčik!',3),500)}
     else{setTimeout(sfx.wrong,500);setTimeout(()=>say(u.hour+' hodín? Kukučka sa mi len vysmiala. Kedy to len bolo…',3.2),500);
       if(!S.seen.photoHint){S.seen.photoHint=1;setTimeout(()=>say('Otec mal fotku, keď hodiny prvýkrát odbili. Kde len ju schoval? Vždy schovával veci za knižnicou…',4.4),4200)}}}
-  else{p.lastH=u.hour;if(u.hour===12){S.ui=null;startMidnight()}else{sfx.wrong();S.ui=null;say('Nie, otcove hodiny sa majú prebudiť o polnoci.',2.6)}}}
+  else{p.lastH=u.hour;if(u.hour===12){S.ui=null;LUMI2MINI.house(1,startMidnight,{play:(n,v,r)=>play(n,v||.5,r||1),tone})}else{sfx.wrong();S.ui=null;say('Nie, otcove hodiny sa majú prebudiť o polnoci.',2.6)}}}
 function startMidnight(){S.midnight=true;S.cut=1;for(let i=0;i<12;i++)sfx.bong(i);say('Bim… bam… Hodiny idú! Dvanásť úderov…',3);S.hint=null;
   const T=(ms,f)=>setTimeout(f,ms);
   T(3600,()=>{S.mirror=1;sfx.memory();say('Hore v izbe sa niečo rozsvietilo! Zrkadlo!',2.8)});
@@ -171,7 +187,7 @@ function startMidnight(){S.midnight=true;S.cut=1;for(let i=0;i<12;i++)sfx.bong(i
 
 // ================= update =================
 function update(dt){
-  S.time+=dt;S.t+=dt;if(tap('M'))muted=!muted;
+  S.time+=dt;S.t+=dt;if(tap('M')){muted=!muted;MUS.muted=muted}
   S.tick=(S.tick||0)+dt;if(S.tick>=1){S.tick-=1;S.tock=!S.tock;play(S.tock?'tick1':'tick2',S.scene==='title'?.15:.2)}
   if(S.bubble&&(S.bubble.t-=dt)<=0)S.bubble=null;if(S.hintT>0&&(S.hintT-=dt)<=0)S.hint=null;if(S.tikMsg&&(S.tikMsg.t-=dt)<=0)S.tikMsg=null;
   if(S.kukuPop>0)S.kukuPop-=dt;if(S.fade>0)S.fade-=dt;if(S.roomT>0)S.roomT-=dt;
@@ -182,6 +198,7 @@ function update(dt){
       setTimeout(()=>{if(S.midnight)return;say('Otec vravel, že jeho veľké hodiny dole v hale otvárajú cestu o polnoci. Ale stoja!',4);hint('goal','Rozbehni otcove hodiny! Chýba kyvadlo, kľúč na naťahovanie a závažie.',8)},3800);
       setTimeout(()=>hint('ctrl','← → chôdza · medzerník skok · ↑ ↓ rebrík · ↓ pri veciach = použiť',8),12800)}return}
   if(S.scene==='memory'){S.mem+=dt;if(S.mem>7&&!S.saved){S.saved=1;LUMI2HUB.done(1)}if(S.mem>7&&(tap('R')||tap('E')||tap('J'))){LUMI2HUB.go(2)}if(S.mem>7&&tap('X')){LUMI2HUB.go(0)}return}
+  if(LUMI2MINI.active()){LUMI2MINI.update(dt,{keys,tap});return}
   if(S.ui){updUI();return}
   const p=S.p;
   if(S.flash>0)S.flash-=dt*.8;if(S.trans)S.trans.t+=dt;if(S.moon&&(S.moon.t-=dt)<=0)S.moon=null;
@@ -203,6 +220,7 @@ function update(dt){
     if(b.t>.45&&b.f===p.f&&Math.abs(p.x-b.x)<40&&Math.abs(p.y-60-b.y)<90&&canTouch()){b.gone=true;S.bones++;sfx.bone();if(!S.seen.fly1){S.seen.fly1=1;say('Mám ťa! Kosti treba držať pokope.',2.4)}}}
   S.fly=S.fly.filter(b=>!b.gone);
   // Eline hračky (tajné bonusy)
+  for(const sh of S.shards)if(sh.on&&sh.f===p.f&&Math.abs(p.x-sh.x)<42&&Math.abs(p.y-62-sh.y)<64&&canTouch())shardTake(sh);
   for(const t of S.toys)if(t.on&&t.f===p.f&&Math.abs(p.x-t.x)<36&&canTouch()){t.on=false;S.got++;sfx.toy();say('Elin '+t.n+'! Schovám ho pre ňu. ('+S.got+'/3)',3)}
   // veci na zemi
   if(!p.carry&&canTouch())for(const it of S.items)if(it.f===p.f&&Math.abs(p.x-it.x)<34){p.carry=it.id;it.gone=true;sfx.pick();
@@ -521,6 +539,7 @@ function drawWorld(){
     g.strokeStyle='#b8923f';g.lineWidth=5;g.beginPath();g.moveTo(pd.x,top);g.lineTo(bx,by);g.stroke();const rg=g.createRadialGradient(bx-8,by-8,4,bx,by,30);rg.addColorStop(0,'#ffe7a0');rg.addColorStop(1,'#8a6420');g.fillStyle=rg;g.beginPath();g.arc(bx,by,28,0,TAU);g.fill();g.fillStyle='#5a3f18';g.fillRect(pd.x-12,top,24,10)}
   const w=S.weight;if(!S.placed.w){const wy=w.fall?w.y:FY[w.f];drawItem('w',w.x,wy-30,1.6);if(!w.fall){g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(w.x,FY[w.f]+2,26,5,0,0,TAU);g.fill()}}
   for(const t of S.toys)if(t.on)drawToy(t,t.x,FY[t.f]-26+Math.sin(S.time*2+t.x)*3);
+  for(const sh of S.shards)if(sh.on)drawShard(sh.x,sh.y,S.time);
   for(const b of S.fly)drawBone(b.x,b.y,1,true);
   for(const it of S.items){g.save();g.shadowColor='#ffe3a3';g.shadowBlur=16;drawItem(it.id,it.x,FY[it.f]-24+Math.sin(S.time*3+it.x)*3,1.3);g.restore()}
   drawTik();drawTor();drawBeam();
@@ -536,7 +555,7 @@ function drawLight(){
   hole(p.x,p.y-70,p.f===0?260:360,.95);hole(1500,FY[4]-500,700,.5);
   for(const [x,f] of WINDOWS)hole(x,FY[f]-150,170,.6);for(const [x,f] of CLOCKS)hole(x,FY[f]-170,60,.35);
   hole(CLOCK.x,FY[1]-140,190,.6);hole(MIRROR.x,FY[2]-100,S.mirror?340:120,S.mirror?.9:.4);hole(KUKU.x,FY[1]-120,120,.4);hole(PHOTO.x,FY[3]-110,110,.5);hole(LEVER.x,FY[2]-40,90,.4);hole(CLEVER.x,FY[0]-40,80,.4);hole(BENCH.x,FY[1]-70,110,.35);hole(2250,FY[1]-40,140,.5);
-  for(const b of S.fly)hole(b.x,b.y,90,.5);for(const it of S.items)hole(it.x,FY[it.f]-24,90,.55);for(const t of S.toys)if(t.on)hole(t.x,FY[t.f]-26,70,.5);
+  for(const b of S.fly)hole(b.x,b.y,90,.5);for(const it of S.items)hole(it.x,FY[it.f]-24,90,.55);for(const t of S.toys)if(t.on)hole(t.x,FY[t.f]-26,70,.5);for(const sh of S.shards)if(sh.on)hole(sh.x,sh.y,80,.55);
   hole(S.tik.x,FY[S.tik.f]-110,150,.45);if(!S.placed.w)hole(S.weight.x,FY[S.weight.f]-40,100,.4);for(const pd of PENDS)hole(pd.x,FY[pd.f]-120,160,.4);
   g.drawImage(c,0,0,VW,VH);
   g.save();g.globalCompositeOperation='lighter';g.scale(Z,Z);g.translate(0,-cy);
@@ -560,7 +579,7 @@ function drawHUD(){
     [['kyv','kyvadlo'],['tkey','kľúč na naťahovanie'],['w','závažie']].forEach(([id,n],i)=>{const ok=S.placed[id],y=122+i*22;g.font='16px Fredoka';g.fillStyle=ok?'#9fe0a0':'#e9dcc0';g.fillText((ok?'✓ ':'○ ')+n,40,y)})}
   if(S.p.carry){g.fillStyle='rgba(12,8,20,.72)';const y=S.midnight?132:198;g.beginPath();g.roundRect(16,y,286,46,16);g.fill();drawItem(S.p.carry,48,y+23,1);g.font='16px Fredoka';g.fillStyle='#e9dcc0';g.textAlign='left';g.fillText('Nesieš: '+NAMES[S.p.carry],78,y+29)}
   g.font='600 18px Fredoka';g.textAlign='right';g.fillStyle='#e9dcc0';g.fillText('Dom 1 · Stará hodináreň',VW-22,40);
-  g.font='14px Fredoka';g.fillStyle='#a99bb8';g.fillText(muted?'zvuk vypnutý (M)':'M = zvuk',VW-22,60);
+  g.font='14px Fredoka';g.fillStyle='#a99bb8';g.fillText(muted?'zvuk vypnutý (M)':'M = zvuk',VW-22,60);g.fillStyle='#bfe0ff';g.fillText('◆ mesačné úlomky '+S.shards.filter(s=>!s.on).length+'/3',VW-22,80);
   if(S.roomT>0){g.globalAlpha=Math.min(1,S.roomT*2);g.font='700 26px "Cinzel Decorative",serif';g.textAlign='center';g.fillStyle='#f0e2bf';g.fillText(S.room,VW/2,52);g.globalAlpha=1}
   if(S.prompt){g.font='600 20px Fredoka';const w=g.measureText(S.prompt).width+30,x=(S.p.x-S.cam)*Z,y=(S.p.y-S.camY)*Z+24;g.fillStyle='rgba(217,164,65,.92)';g.beginPath();g.roundRect(clamp(x-w/2,10,VW-w-10),y,w,34,17);g.fill();g.fillStyle='#1b1020';g.textAlign='center';g.fillText(S.prompt,clamp(x,w/2+10,VW-w/2-10),y+24)}
   if(S.hint){g.font='500 21px Fredoka';const w=g.measureText(S.hint).width+40;g.fillStyle='rgba(12,8,20,.85)';g.beginPath();g.roundRect(VW/2-w/2,VH-64,w,46,23);g.fill();g.fillStyle='#ffe3a3';g.textAlign='center';g.fillText(S.hint,VW/2,VH-34)}
@@ -615,7 +634,7 @@ function render(){
   if(S.scene==='wake'){drawIntro();return}
   if(S.scene==='memory'){drawMemory();return}
   if(!BG&&PI_.complete&&PI_.naturalWidth)buildBG();
-  g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);drawWorld();drawLight();drawHUD();if(S.ui)drawUI();
+  g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);drawWorld();drawLight();drawHUD();if(S.ui)drawUI();LUMI2MINI.draw(g);
 }
 function fit(){const s=Math.min(innerWidth/VW,innerHeight/VH);cv.style.width=VW*s+'px';cv.style.height=VH*s+'px'}
 addEventListener('resize',fit);fit();

@@ -21,7 +21,7 @@ const H={
   toys:[{f:0,x:1000,k:'puppet',msg:'Elina bábka na nitkách! Hrali sme s ňou divadlo.'},{f:2,x:1400,k:'fan',msg:'Elin vejár! Ovievala sa ním ako princezná.'},{f:3,x:2000,k:'crown',msg:'Elina papierová korunka!'}],
   names:{lens:'šošovka reflektora',crank:'kľuka opony',script:'scenár'},
   pickMsg:{lens:'Šošovka reflektora! Ťažká a ligotavá.'},
-  images:{'kluka':'img/dom7/kluka.webp','maska-duch-leti':'img/dom7/maska-duch-leti.webp','maska-duch':'img/dom7/maska-duch.webp','maska-kral-leti':'img/dom7/maska-kral-leti.webp','maska-kral':'img/dom7/maska-kral.webp','maska-sasko':'img/dom7/maska-sasko.webp','reflektor':'img/dom7/reflektor.webp','reziser':'img/dom7/reziser.webp','sasko-1':'img/dom7/sasko-1.webp','sasko-2':'img/dom7/sasko-2.webp','scenar':'img/dom7/scenar.webp','sosovka':'img/dom7/sosovka.webp','tor-maska-kral':'img/kost/tor-maska-kral.webp','tor-maska-sasko':'img/kost/tor-maska-sasko.webp','tor-maska-duch':'img/kost/tor-maska-duch.webp',bg_javisko:'img/dom7/dom7-javisko.webp',bg_satna:'img/dom7/dom7-satna.webp',memory:'img/dom7/spomienka-tvar.webp'},
+  images:{'bg_balkon':'img/dom7/dom7-balkon.webp','bg_podjavisko':'img/dom7/dom7-podjavisko.webp','bg_povrazisko':'img/dom7/dom7-povrazisko.webp','kluka':'img/dom7/kluka.webp','maska-duch-leti':'img/dom7/maska-duch-leti.webp','maska-duch':'img/dom7/maska-duch.webp','maska-kral-leti':'img/dom7/maska-kral-leti.webp','maska-kral':'img/dom7/maska-kral.webp','maska-sasko':'img/dom7/maska-sasko.webp','reflektor':'img/dom7/reflektor.webp','reziser':'img/dom7/reziser.webp','sasko-1':'img/dom7/sasko-1.webp','sasko-2':'img/dom7/sasko-2.webp','scenar':'img/dom7/scenar.webp','sosovka':'img/dom7/sosovka.webp','tor-maska-kral':'img/kost/tor-maska-kral.webp','tor-maska-sasko':'img/kost/tor-maska-sasko.webp','tor-maska-duch':'img/kost/tor-maska-duch.webp',bg_javisko:'img/dom7/dom7-javisko.webp',bg_satna:'img/dom7/dom7-satna.webp',memory:'img/dom7/spomienka-tvar.webp'},
   intro:[[0,'Za zrkadlom bolo staré divadlo.'],[1.4,'Hľadisko prázdne, opona zatiahnutá.'],[2.8,'Po divadle lietali masky s cudzími tvárami.'],[4.2,'Hovorí sa, že každá jednu tvár niekomu ukradla.']],
   memory:{wait:7,lines:[[1.2,80,'Gaštanové strapaté vlasy. Pehy. Modré oči.','700 28px "Cinzel Decorative",serif'],[3.4,560,'Tak som kedysi vyzeral. Tak ma videla Ela.','500 24px Fredoka'],[5.4,600,'Mama vravela, že mám otcov úsmev.','600 26px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(4,3,8,.86)':f===3?'rgba(6,4,10,.8)':'rgba(8,4,12,.7)'
@@ -42,7 +42,7 @@ H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry;
       if(!S.seen.maskh){S.seen.maskh=1;setTimeout(()=>E.hint('maskh','Prevlek: masky s rovnakou tvárou ťa nechajú na pokoji. Ďalším ↓ masku vymeníš.',9),2300)}}}}
   if(p.f===1&&Math.abs(p.x-DIRECTOR)<70&&!h.done){
     if(c&&h.given[c]===false)return{label:'↓ dať režisérovi: '+H.names[c],act:()=>{h.given[c]=true;p.carry=null;E.sfx.place();const n=Object.values(h.given).filter(Boolean).length;
-      E.npcSay(['Výborne! Ešte dve veci.','Skvelé! Už len jedna!','Všetko máme! Na miesta, predstavenie začína!'][n-1],DIRECTOR,1,3,'#f0e0c8');if(n===3)setTimeout(()=>finale(E),2600)}};
+      E.npcSay(['Výborne! Ešte dve veci.','Skvelé! Už len jedna!','Všetko máme! Na miesta, predstavenie začína!'][n-1],DIRECTOR,1,3,'#f0e0c8');if(n===3)setTimeout(()=>E.mini(()=>finale(E),{imgs:['maska-kral','maska-sasko','maska-duch'].map(k=>{const i=new Image();i.src='img/dom7/'+k+'.webp';return i})}),2600)}};
     return{label:'↓ režisér',act:()=>{E.npcSay('Masky ukradli, čo treba. Šošovka reflektora je hore na povrazisku, kľuka opony v podjavisku a scenár drží ten nezbedný šašo.',DIRECTOR,1,5,'#f0e0c8');
       setTimeout(()=>E.hint('dir','Na balkóne strážia masky kráľov, v podjavisku duchovia. Masky si nasadíš v šatni.',8),5200)}}}
   if(p.f===0&&Math.abs(p.x-CRANK)<60&&!h.crankTaken)return{label:'↓ odmontovať kľuku opony',act:()=>{if(c){E.say('Mám plné ruky. Najprv musím odniesť, čo nesiem.',2.4);return}h.crankTaken=true;p.carry='crank';E.sfx.lever();E.say('Kľuka opony! Bola priskrutkovaná k stroju.',2.6)}};
@@ -77,7 +77,7 @@ function updMask(E,m,dt,kind){const S=E.S,p=S.p;m.st+=dt;const same=p.f===m.f&&p
   if(same&&!friend&&!E.hidden()&&Math.abs(p.x-m.x)<40&&p.y>FY[m.f]-130)E.hurt(kind==='kral'?'Kráľovská maska ma zhodila!':'Duch ma prefúkol!',m.x)}
 
 // ---------- kreslenie ----------
-const BGM={'Šatňa':'bg_satna','Za oponou':'bg_satna','Javisko':'bg_javisko','Bočná scéna':'bg_satna'};
+const BGM={'Balkón':'bg_balkon','Podjavisko':'bg_podjavisko','Povrazisko':'bg_povrazisko','Šatňa':'bg_satna','Za oponou':'bg_satna','Javisko':'bg_javisko','Bočná scéna':'bg_satna'};
 H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#0a060a';b.fillRect(0,0,W,1230);
   const WALL={'Podjavisko':'#1e1816','Šatňa':'#3a2430','Za oponou':'#2a1a20','Javisko':'#1a1014','Bočná scéna':'#2a1a20','Balkón':'#34161e','Povrazisko':'#1a1614'};
   for(const r of H.ROOMS){const [f,a,c,name]=r,top=FY[f]-216;b.fillStyle=WALL[name];b.fillRect(a,top,c-a,216);if(E.roomImg(b,r,BGM))continue;}

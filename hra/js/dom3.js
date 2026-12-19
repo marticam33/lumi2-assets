@@ -23,7 +23,7 @@ const H={
   toys:[{f:2,x:180,k:'pencil',msg:'Elina ceruzka! Schovám ju pre ňu.'},{f:3,x:2200,k:'bow',msg:'Elina mašľa! Ela tu bola.'},{f:0,x:2750,k:'book',msg:'Elin šlabikár! Schovám ho pre ňu.'}],
   names:{kluc:'kľúč od zborovne',vkluc:'kľúčik od vitríny'},
   pickMsg:{kluc:'Kľúč od zborovne! Zborovňa je hore na konci chodby.',vkluc:'Malý kľúčik so štítkom VITRÍNA.'},
-  images:{ruka:'img/kost/ruka.webp','krieda-biela':'img/dom3/krieda-biela.webp','krieda-cervena':'img/dom3/krieda-cervena.webp','krieda-modra':'img/dom3/krieda-modra.webp','lampa':'img/dom3/lampa.webp','vitrina':'img/dom3/vitrina.webp','vypinac':'img/dom3/vypinac.webp','zvon':'img/dom3/zvon.webp','tien-svetlo':'img/dom3/tien-svetlo.webp','tien-chodi-1':'img/dom3/tien-chodi-1.webp','tien-chodi-2':'img/dom3/tien-chodi-2.webp','tien-chodi-3':'img/dom3/tien-chodi-3.webp','tien-chodi-4':'img/dom3/tien-chodi-4.webp','tien-chodi-5':'img/dom3/tien-chodi-5.webp','tien-chodi-6':'img/dom3/tien-chodi-6.webp','tien-nahana-1':'img/dom3/tien-nahana-1.webp','tien-nahana-2':'img/dom3/tien-nahana-2.webp','tien-nahana-3':'img/dom3/tien-nahana-3.webp','tien-nahana-4':'img/dom3/tien-nahana-4.webp',bg_chodba:'img/dom3/dom3-chodba.webp',bg_hala:'img/dom3/dom3-hala.webp',bg_kabinet:'img/dom3/dom3-kabinet.webp',bg_kotolna:'img/dom3/dom3-kotolna.webp',bg_telocvicna:'img/dom3/dom3-telocvicna.webp',memory:'img/dom3/spomienka-ela-lavica.webp'},
+  images:{'bg_zvonica':'img/dom3/dom3-zvonica.webp','bg_trieda':'img/dom3/dom3-trieda.webp',ruka:'img/kost/ruka.webp','krieda-biela':'img/dom3/krieda-biela.webp','krieda-cervena':'img/dom3/krieda-cervena.webp','krieda-modra':'img/dom3/krieda-modra.webp','lampa':'img/dom3/lampa.webp','vitrina':'img/dom3/vitrina.webp','vypinac':'img/dom3/vypinac.webp','zvon':'img/dom3/zvon.webp','tien-svetlo':'img/dom3/tien-svetlo.webp','tien-chodi-1':'img/dom3/tien-chodi-1.webp','tien-chodi-2':'img/dom3/tien-chodi-2.webp','tien-chodi-3':'img/dom3/tien-chodi-3.webp','tien-chodi-4':'img/dom3/tien-chodi-4.webp','tien-chodi-5':'img/dom3/tien-chodi-5.webp','tien-chodi-6':'img/dom3/tien-chodi-6.webp','tien-nahana-1':'img/dom3/tien-nahana-1.webp','tien-nahana-2':'img/dom3/tien-nahana-2.webp','tien-nahana-3':'img/dom3/tien-nahana-3.webp','tien-nahana-4':'img/dom3/tien-nahana-4.webp',bg_chodba:'img/dom3/dom3-chodba.webp',bg_hala:'img/dom3/dom3-hala.webp',bg_kabinet:'img/dom3/dom3-kabinet.webp',bg_kotolna:'img/dom3/dom3-kotolna.webp',bg_telocvicna:'img/dom3/dom3-telocvicna.webp',memory:'img/dom3/spomienka-ela-lavica.webp'},
   intro:[[0,'Za zrkadlom bola škola.'],[1.4,'Prázdne chodby, tikajúce hodiny a vôňa kriedy.'],[2.8,'Všetko, čo sa tu nakreslí kriedou, ožije.'],[4.2,'Aj tieň starého učiteľa, ktorý ešte stále stráži chodby.']],
   memory:{wait:7,lines:[[1.2,80,'Ela sedela v tretej lavici pri okne.','700 30px "Cinzel Decorative",serif'],[3.4,560,'Tor si pamätá jej mašľu aj jej smiech… ale jej tvár nie.','500 24px Fredoka'],[5.4,600,'Mesiac mu ju vzal. Zatiaľ.','600 26px Fredoka']],
     draw(E,m){memScene(E,m)}},
@@ -61,7 +61,7 @@ H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry;
   if(p.f===1&&Math.abs(p.x-BOARD)<130){
     if(h.drawn)return{label:'↓ vojsť nakreslenými dverami',act:()=>{S.cut=1;E.sfx.secret();S.fade=1.2;setTimeout(()=>E.finish(),900)}};
     const n=['w','r','b'].filter(k=>h.chalk[k]).length;
-    if(n===3)return{label:'↓ nakresliť dvere',act:()=>drawDoor(E)};
+    if(n===3)return{label:'↓ nakresliť dvere',act:()=>E.mini(()=>drawDoor(E))};
     return{label:'↓ tabuľa',act:()=>E.say(n?'Mám '+n+' z troch kried. S jednou farbou by dvere neožili.':'Veľká tabuľa. Je na nej napísané: „Dvere sa kreslia tromi farbami.“',3.4)}}
   if(p.f===1&&Math.abs(p.x-MIRROR)<60)return{label:'↓ zrkadlo',act:()=>E.say('Zrkadlo, ktorým som prišiel. Ela musí byť ďalej.',2.6)};
   // vypínače svetla
@@ -114,7 +114,7 @@ function updBooks(E,dt){const S=E.S,h=S.h,p=S.p;if(p.f===2&&p.x>2520){h.bookT-=d
   h.books=h.books.filter(b=>!b.done)}
 
 // ---------- kreslenie ----------
-const BGM={'Kotolňa':'bg_kotolna','Šatňa':'bg_chodba','Hala s tabuľou':'bg_hala','Jedáleň':'bg_chodba','Telocvičňa':'bg_telocvicna','Trieda 1.A':'bg_hala','Chodba':'bg_chodba','Zborovňa':'bg_kabinet','Knižnica':'bg_kabinet','Kabinet prírodopisu':'bg_kabinet'};
+const BGM={'Kotolňa':'bg_kotolna','Šatňa':'bg_chodba','Hala s tabuľou':'bg_hala','Jedáleň':'bg_chodba','Telocvičňa':'bg_telocvicna','Trieda 1.A':'bg_trieda','Zvonica':'bg_zvonica','Chodba':'bg_chodba','Zborovňa':'bg_kabinet','Knižnica':'bg_kabinet','Kabinet prírodopisu':'bg_kabinet'};
 H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;
   b.fillStyle='#0c0a14';b.fillRect(0,0,W,1230);
   const sky=b.createLinearGradient(0,0,0,FY[3]-216);sky.addColorStop(0,'#090b24');sky.addColorStop(1,'#1c2048');b.fillStyle=sky;b.fillRect(0,0,W,FY[2]-216);

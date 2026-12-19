@@ -49,7 +49,7 @@ H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry;
       else{E.sfx.wrong();E.say('Vedľa! Musím hodiť, keď je kačička presne predo mnou.',2.6)}})};
   if(p.f===1&&Math.abs(p.x-ORGAN)<70&&!h.music){
     if(c&&h.parts[c]===false)return{label:'↓ vložiť '+H.names[c],act:()=>{h.parts[c]=true;p.carry=null;E.sfx.place();const n=Object.values(h.parts).filter(Boolean).length;E.say(n<3?'Sedí! Ešte '+(3-n)+'.':'Flašinet je celý! Teraz zatočiť kľučkou.',2.6)}};
-    if(Object.values(h.parts).every(Boolean))return{label:'↓ zatočiť kľučkou',act:()=>playMusic(E)};
+    if(Object.values(h.parts).every(Boolean))return{label:'↓ zatočiť kľučkou',act:()=>E.mini(()=>playMusic(E))};
     return{label:'↓ flašinet',act:()=>{const m=Object.entries(h.parts).filter(([k,v])=>!v).map(([k])=>H.names[k]);E.say('Starý flašinet. Chýba: '+m.join(', ')+'.',3.4)}}}
   if(p.f===1&&Math.abs(p.x-WHEEL.x)<60)return{label:'↓ nastúpiť do gondoly',act:()=>{if(!wheelBottom(E)){E.say('Počkám, kým príde gondola dolu…',1.8);h.wantRide=1;return}ride(E,1)}};
   if(p.f===3&&Math.abs(p.x-WHEEL.x)<60)return{label:'↓ nastúpiť do gondoly',act:()=>ride(E,-1)};

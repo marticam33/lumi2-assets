@@ -71,7 +71,7 @@ H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry,bk=h.burka;
   return null};
 function whistle(E){const bk=E.S.h.burka;E.sfx.whistle();E.S.p.pose={k:'kost-piska',t:.9};if(bk.carry){dropBone(E,bk)}bk.state='sit';bk.st=0;bk.face=Math.sign(E.S.p.x-bk.x)||1;
   E.npcSay('Haf?',bk.x,1,1.4,'#f0e6d2');if(!E.S.seen.sit1){E.S.seen.sit1=1;E.say('Sadni, Búrka! …On ma počúva!',2.6)}}
-function check(E){const h=E.S.h;if(h.whistle&&h.bowl&&h.blanket&&!h.friend)setTimeout(()=>finale(E),1800)}
+function check(E){const h=E.S.h;if(h.whistle&&h.bowl&&h.blanket&&!h.friend)setTimeout(()=>E.mini(()=>finale(E)),1800)}
 function finale(E){const S=E.S,h=S.h,bk=h.burka,p=S.p;h.friend=true;S.cut=1;E.hint('x','',0.01);
   const T=(ms,f)=>setTimeout(f,ms);
   E.sfx.whistle();p.pose={k:'kost-piska',t:1.2};bk.state='come';bk.st=0;E.say('Búrka! Poď sem, chlapče!',2.6);

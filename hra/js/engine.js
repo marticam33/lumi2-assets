@@ -12,8 +12,13 @@ const IMG={};for(const [k,src] of Object.entries(H.images||{})){const i=img(src)
 
 // ================= zvuk =================
 let AC=null,muted=false;const BUF={};
+// zvuky a hudba od ElevenLabs (snd/), syntetické pípance zostávajú ako záloha
+const SFILES=['rattle','bonk','lever','secret','memory','bark','pick','shard','win','fail','bell','train','cuckoo','gong','chalk','ghost','mirror','jack','applause','squeak','sewing','ice','sand','door','organ'];
+const MUS=new Audio('snd/hudba-dom'+H.n+'.mp3');MUS.loop=true;MUS.volume=.3;MUS.preload='auto';
 function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
-  for(const n of ['tick1','tick2','gear',...(H.sounds||[])])fetch('img/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[n]=d).catch(()=>{})}
+  for(const n of ['tick1','tick2','gear',...(H.sounds||[])])fetch('img/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[n]=d).catch(()=>{});
+  for(const n of SFILES)fetch('snd/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[n]=d).catch(()=>{});
+  MUS.muted=muted;MUS.play().catch(()=>{})}
 function play(n,vol=1,rate=1){if(!AC||muted||!BUF[n])return;const s=AC.createBufferSource(),v=AC.createGain();s.buffer=BUF[n];s.playbackRate.value=rate;v.gain.value=vol;s.connect(v).connect(AC.destination);s.start()}
 function tone(f,d,type='sine',vol=.15,slide=0,delay=0){if(!AC||muted)return;const t=AC.currentTime+delay,o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+d+.02)}
 function noise(d,vol=.2,f=2000,delay=0){if(!AC||muted)return;const t=AC.currentTime+delay,n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**2;const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),v=AC.createGain();s.buffer=b;fl.type='bandpass';fl.frequency.value=f;fl.Q.value=3;v.gain.value=vol;s.connect(fl).connect(v).connect(AC.destination);s.start(t)}
@@ -38,6 +43,9 @@ const sfx={
   caw(){tone(700,.18,'sawtooth',.08,-300);tone(650,.2,'sawtooth',.07,-300,.22)},
   roll(){for(let i=0;i<6;i++)noise(.08,.12,250,i*.1)}
 };
+{const SMAP={rattle:['rattle',.45],hit:['bonk',.6],lever:['lever',.45],secret:['secret',.4],memory:['memory',.6],bark:['bark',.6],woof:['bark',.6,.85],pick:['pick',.45],bone:['pick',.45,1.3],toy:['shard',.45]};
+  for(const [k,[n,v,r]] of Object.entries(SMAP)){const syn=sfx[k];sfx[k]=()=>{if(BUF[n])play(n,v,r||1);else syn()}}
+  for(const n of SFILES)if(!sfx[n])sfx[n]=(v=.5,r=1)=>play(n,v,r)}
 
 // ================= vstup =================
 const keys={},pressed={};
@@ -61,13 +69,26 @@ function newState(){
     p:{x:H.start.x,y:FY[H.start.f],f:H.start.f,vx:0,vy:0,face:'R',mode:'stand',mt:0,anim:0,turn:null,air:false,lad:null,pile:0,cool:0,bits:null,inv:0,carry:null},
     cp:{...H.start},bubble:null,hint:null,hintT:0,npc:null,room:'',roomT:0,fade:0,shake:0,mem:0,intro:0};
   S.cam=clamp(S.p.x-VW/Z/2,0,W-VW/Z);S.camY=clamp(S.p.y-VH/Z*.74,0,WH-VH/Z);
-  S.h=H.init?H.init(E):{};
+  S.shards=shardInit();S.h=H.init?H.init(E):{};
 }
 const say=(text,dur=3.2)=>{S.bubble={text,t:dur}};
 const npcSay=(text,x,f,dur=2.4,col)=>{S.npc={text,x,f,t:dur,col}};
 function hint(id,text,dur=7){if(S.seen[id]||S.cut)return;S.seen[id]=1;S.hint=text;S.hintT=dur}
 function segOf(f,x){const ss=SEGS[f];let best=ss[0],bd=1e9;for(const s of ss){const d=x<s[0]?s[0]-x:x>s[1]?x-s[1]:0;if(d<bd){bd=d;best=s}}return best}
 const roomAt=(f,x)=>H.ROOMS.find(r=>r[0]===f&&x>=r[1]&&x<r[2]);
+// ================= mesačné úlomky (3 v každom dome, ostávajú zozbierané aj po odchode) =================
+const SHK='lumi2.shards',shGet=()=>{try{return JSON.parse(localStorage.getItem(SHK))||{}}catch(e){return{}}};
+function shardSpots(){if(H.shards)return H.shards;const R=H.ROOMS,n=R.length,out=[];
+  for(const q of [.17,.5,.83]){let r=R[Math.min(n-1,Math.floor(n*q))];if(out.some(o=>o.r===r))r=R[Math.min(n-1,Math.floor(n*q)+1)];
+    const [f,a,c]=r;let x=a+(c-a)*.62;const sg=segOf(f,x);x=clamp(x,sg[0]+50,sg[1]-50);out.push({f,x,r})}
+  return out.map(({f,x})=>({f,x}))}
+function shardInit(){const got=shGet()[H.n]||[];return shardSpots().map((s,i)=>({f:s.f,x:s.x,y:FY[s.f]-(s.h||150),i,on:!got.includes(i)}))}
+function shardTake(sh){sh.on=false;const all=shGet(),a=all[H.n]||[];if(!a.includes(sh.i))a.push(sh.i);all[H.n]=a;try{localStorage.setItem(SHK,JSON.stringify(all))}catch(e){}
+  const k=S.shards.filter(s=>!s.on).length;sfx.shard();say(k===3?'Všetky tri mesačné úlomky z tohto domu!':'Mesačný úlomok! ('+k+'/3)',2.6)}
+function drawShard(x,y,t){g.save();g.translate(x,y+Math.sin(t*2+x)*4);g.rotate(Math.sin(t*1.3+x)*.2);g.shadowColor='#bfe0ff';g.shadowBlur=24;
+  const gr=g.createLinearGradient(0,-22,0,22);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#9cc4ff');g.fillStyle=gr;
+  g.beginPath();g.moveTo(0,-24);g.lineTo(12,-4);g.lineTo(7,20);g.lineTo(-8,16);g.lineTo(-12,-6);g.closePath();g.fill();
+  g.shadowBlur=0;g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.moveTo(-2,-18);g.lineTo(4,-4);g.lineTo(-4,8);g.closePath();g.fill();g.restore()}
 
 // ================= rozpad na kôpku =================
 function makeBits(){const fr=TOR['b:turn-1'],bits=[];for(let r=0;r<6;r++)for(let c=0;c<3;c++)bits.push({c,r,d:rnd(0,.18),dx:rnd(-60,60),dy:rnd(4,26),rot:rnd(-3.5,3.5)});return {fr,bits}}
@@ -107,13 +128,14 @@ function nearThing(){
 
 // ================= update =================
 function update(dt){
-  S.time+=dt;S.t+=dt;if(tap('M'))muted=!muted;
+  S.time+=dt;S.t+=dt;if(tap('M')){muted=!muted;MUS.muted=muted}
   if(S.bubble&&(S.bubble.t-=dt)<=0)S.bubble=null;if(S.hintT>0&&(S.hintT-=dt)<=0)S.hint=null;if(S.npc&&(S.npc.t-=dt)<=0)S.npc=null;
   if(S.fade>0)S.fade-=dt;if(S.roomT>0)S.roomT-=dt;if(S.shake>0)S.shake-=dt;
   if(S.scene==='title'){if(tap('X')){LUMI2HUB.go(0);return}if(anyTap()){S.scene='intro';S.intro=0}return}
   if(S.scene==='intro'){S.intro+=dt;const last=H.intro[H.intro.length-1][0]+1.2;if(S.intro>last&&anyTap()){S.scene='play';H.onStart&&H.onStart(E)}return}
   if(S.scene==='memory'){S.mem+=dt;if(S.mem>H.memory.wait&&!S.saved){S.saved=1;LUMI2HUB.done(H.n)}
     if(S.mem>H.memory.wait){if(tap('X'))LUMI2HUB.go(0);else if(tap('E')||tap('J')||tap('R'))LUMI2HUB.go(H.next||0)}return}
+  if(LUMI2MINI.active()){LUMI2MINI.update(dt,{keys,tap});return}
   if(tap('X')){S.paused=!S.paused}
   if(S.paused){if(tap('D')||tap('J')||tap('E'))LUMI2HUB.go(0);if(tap('U'))S.paused=false;return}
   if(S.ui){H.updUI&&H.updUI(E,dt);return}
@@ -134,6 +156,7 @@ function update(dt){
       if(b.y>=FY[b.f]-22){b.y=FY[b.f]-22;if(Math.abs(b.vy)>200){b.vy*=-.4;b.vx*=.6}else b.land=true}}
     if(b.t>.45&&b.f===p.f&&Math.abs(p.x-b.x)<40&&Math.abs(p.y-60-b.y)<90&&canTouch()){b.gone=true;S.bones=Math.min(5,S.bones+1);sfx.bone();if(!S.seen.fly1){S.seen.fly1=1;say('Mám ťa! Kosti treba držať pokope.',2.4)}}}
   S.fly=S.fly.filter(b=>!b.gone);
+  for(const sh of S.shards)if(sh.on&&sh.f===p.f&&Math.abs(p.x-sh.x)<42&&Math.abs(p.y-62-sh.y)<64&&canTouch())shardTake(sh);
   // Eline veci (tajné bonusy)
   for(const t of S.toys)if(t.on&&t.f===p.f&&Math.abs(p.x-t.x)<36&&canTouch()){t.on=false;S.got++;sfx.toy();say((t.msg||'Elin '+t.n+'! Schovám ho pre ňu.')+' ('+S.got+'/'+S.toys.length+')',3)}
   // veci na zemi: Tor nesie vždy len jednu
@@ -206,6 +229,7 @@ function drawWorld(){
   for(const ps of PASS){if(!S.open[ps.id])continue;for(const e of [ps.a,ps.b]){g.fillStyle='rgba(255,230,160,'+(.35+.25*Math.sin(S.time*3+e.x))+')';g.beginPath();g.arc(e.x,FY[e.f]-150,4,0,TAU);g.fill()}}
   H.drawBack&&H.drawBack(E);
   for(const t of S.toys)if(t.on)H.drawToy(E,t,t.x,FY[t.f]-26+Math.sin(S.time*2+t.x)*3);
+  for(const sh of S.shards)if(sh.on)drawShard(sh.x,sh.y,S.time);
   for(const b of S.fly)if(!b.held)drawBone(b.x,b.y,1,true);
   for(const it of S.items){g.save();g.shadowColor='#ffe3a3';g.shadowBlur=16;H.drawItem(E,it.id,it.x,FY[it.f]-24+(it.fixed?0:Math.sin(S.time*3+it.x)*3),1.2);g.restore()}
   H.drawActors&&H.drawActors(E,'back');drawTor();H.drawActors&&H.drawActors(E,'front');
@@ -221,7 +245,7 @@ function drawLight(){
   l.globalCompositeOperation='destination-out';
   const hole=(x,y,r,a=1)=>{const X=(x-cam)*s,Y=(y-cy)*s;if(X<-r||X>LC.width+r||Y<-r||Y>LC.height+r)return;const gr=l.createRadialGradient(X,Y,0,X,Y,r*s);gr.addColorStop(0,'rgba(0,0,0,'+a+')');gr.addColorStop(1,'rgba(0,0,0,0)');l.fillStyle=gr;l.fillRect(0,0,LC.width,LC.height)};
   hole(p.x,p.y-70,p.f===0?280:360,.95);
-  for(const b of S.fly)hole(b.x,b.y,90,.5);for(const it of S.items)hole(it.x,FY[it.f]-24,90,.55);for(const t of S.toys)if(t.on)hole(t.x,FY[t.f]-26,70,.5);
+  for(const b of S.fly)hole(b.x,b.y,90,.5);for(const it of S.items)hole(it.x,FY[it.f]-24,90,.55);for(const t of S.toys)if(t.on)hole(t.x,FY[t.f]-26,70,.5);for(const sh of S.shards)if(sh.on)hole(sh.x,sh.y,80,.55);
   H.lights&&H.lights(E,hole);
   g.drawImage(LC,0,0,VW,VH);
 }
@@ -241,6 +265,7 @@ function drawHUD(){
   g.font='600 18px Fredoka';g.textAlign='right';g.fillStyle='#e9dcc0';g.fillText('Dom '+H.n+' · '+H.name,VW-22,40);
   g.font='14px Fredoka';g.fillStyle='#a99bb8';g.fillText((muted?'zvuk vypnutý (M)':'M = zvuk')+' · Esc = pauza',VW-22,60);
   if(S.toys.length){g.fillStyle='#e7b8d8';g.fillText('Eline veci '+S.got+'/'+S.toys.length,VW-22,80)}
+  g.fillStyle='#bfe0ff';g.fillText('◆ mesačné úlomky '+S.shards.filter(s=>!s.on).length+'/3',VW-22,S.toys.length?100:80);
   if(S.roomT>0){g.globalAlpha=Math.min(1,S.roomT*2);g.font='700 26px "Cinzel Decorative",serif';g.textAlign='center';g.fillStyle='#f0e2bf';g.fillText(S.room,VW/2,52);g.globalAlpha=1}
   if(S.prompt){g.font='600 20px Fredoka';const w=g.measureText(S.prompt).width+30,x=(S.p.x-S.cam)*Z,yy=(S.p.y-S.camY)*Z+24;g.fillStyle='rgba(217,164,65,.92)';g.beginPath();g.roundRect(clamp(x-w/2,10,VW-w-10),yy,w,34,17);g.fill();g.fillStyle='#1b1020';g.textAlign='center';g.fillText(S.prompt,clamp(x,w/2+10,VW-w/2-10),yy+24)}
   if(S.hint){g.font='500 21px Fredoka';const w=g.measureText(S.hint).width+40;g.fillStyle='rgba(12,8,20,.85)';g.beginPath();g.roundRect(VW/2-w/2,VH-64,w,46,23);g.fill();g.fillStyle='#ffe3a3';g.textAlign='center';g.fillText(S.hint,VW/2,VH-34)}
@@ -262,14 +287,15 @@ function drawMemory(){const m=S.mem;g.fillStyle='#120d1c';g.fillRect(0,0,VW,VH);
   const vg=g.createRadialGradient(VW/2,VH/2,200,VW/2,VH/2,760);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(10,6,20,.9)');g.fillStyle=vg;g.fillRect(0,0,VW,VH);
   g.textAlign='center';for(const [t0,y,s,f] of H.memory.lines){if(m<t0)continue;g.globalAlpha=clamp(m-t0,0,1);g.font=f;g.fillStyle='#fff4dc';g.fillText(s,VW/2,y)}g.globalAlpha=1;
   if(m>H.memory.wait){g.fillStyle='rgba(20,10,40,.85)';g.beginPath();g.roundRect(VW/2-340,642,680,56,28);g.fill();g.font='600 21px Fredoka';g.fillStyle='#ffe3a3';
-    g.fillText('Koniec Domu '+H.n+' · Eline veci: '+S.got+'/'+S.toys.length+' · Enter = '+(H.next?'Dom '+H.next:'mapa')+' · Esc = mapa',VW/2,678)}}
+    g.fillText('Koniec Domu '+H.n+' · Eline veci: '+S.got+'/'+S.toys.length+' · ◆ '+S.shards.filter(s=>!s.on).length+'/3 · Enter = '+(H.next?'Dom '+H.next:'mapa')+' · Esc = mapa',VW/2,678)}}
 function render(){
   if(S.scene==='title'){drawTitle();return}
   if(S.scene==='intro'){drawIntro();return}
   if(S.scene==='memory'){drawMemory();return}
-  g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);drawWorld();drawLight();drawHUD();if(S.ui&&H.drawUI)H.drawUI(E);
+  g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);drawWorld();drawLight();drawHUD();if(S.ui&&H.drawUI)H.drawUI(E);LUMI2MINI.draw(g);
 }
-const E={get S(){return S},cover,roomBG,roomImg,g,H,VW,VH,Z,K,W,WH,FY,SEGS,SLAB,TAU,clamp,rnd,sfx,tone,noise,play,keys,tap,anyTap,pressed,IMG,
+const mini=(onWin,extra)=>LUMI2MINI.house(H.n,onWin,{play:(n,v,r)=>play(n,v||.5,r||1),tone},extra);
+const E={get S(){return S},mini,cover,roomBG,roomImg,g,H,VW,VH,Z,K,W,WH,FY,SEGS,SLAB,TAU,clamp,rnd,sfx,tone,noise,play,keys,tap,anyTap,pressed,IMG,
   say,npcSay,hint,hurt,collapse,assemble,hidden,canTouch,warp,dropCarry,segOf,sp,prop,pic,drawBone,bubble,finish,
   get PI(){return PI_},get TI(){return TI}};
 newState();

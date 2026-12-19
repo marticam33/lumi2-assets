@@ -18,7 +18,7 @@ const H={
   toys:[],
   names:{stand:'stojan hodín',bulb:'sklenená banka',sand:'mesačný piesok'},
   pickMsg:{stand:'Stojan čarovných hodín. Je ťažký!',bulb:'Sklenená banka! Opatrne…',sand:'Mesačný piesok! Studený a ligotavý.'},
-  images:{'banka':'img/dom10/banka.webp','carovne-hodiny':'img/dom10/carovne-hodiny.webp','dom10-veza':'img/dom10/dom10-veza.webp','dom10-vrchol':'img/dom10/dom10-vrchol.webp','ela-duch-leti-1':'img/dom10/ela-duch-leti-1.webp','ela-duch-leti-2':'img/dom10/ela-duch-leti-2.webp','ela-duch-leti-3':'img/dom10/ela-duch-leti-3.webp','ela-duch-leti-4':'img/dom10/ela-duch-leti-4.webp','ela-duch-mava':'img/dom10/ela-duch-mava.webp','ela-duch-nesie':'img/dom10/ela-duch-nesie.webp','mesacny-krystal':'img/dom10/mesacny-krystal.webp','mesacny-piesok':'img/dom10/mesacny-piesok.webp','mesiac':'img/dom10/mesiac.webp','mreza':'img/dom10/mreza.webp','stojan':'img/dom10/stojan.webp','urna':'img/dom10/urna.webp',memory:'img/dom10/spomienka-pravda.webp'},
+  images:{'dom10-sien':'img/dom10/dom10-sien.webp','banka':'img/dom10/banka.webp','carovne-hodiny':'img/dom10/carovne-hodiny.webp','dom10-veza':'img/dom10/dom10-veza.webp','dom10-vrchol':'img/dom10/dom10-vrchol.webp','ela-duch-leti-1':'img/dom10/ela-duch-leti-1.webp','ela-duch-leti-2':'img/dom10/ela-duch-leti-2.webp','ela-duch-leti-3':'img/dom10/ela-duch-leti-3.webp','ela-duch-leti-4':'img/dom10/ela-duch-leti-4.webp','ela-duch-mava':'img/dom10/ela-duch-mava.webp','ela-duch-nesie':'img/dom10/ela-duch-nesie.webp','mesacny-krystal':'img/dom10/mesacny-krystal.webp','mesacny-piesok':'img/dom10/mesacny-piesok.webp','mesiac':'img/dom10/mesiac.webp','mreza':'img/dom10/mreza.webp','stojan':'img/dom10/stojan.webp','urna':'img/dom10/urna.webp',memory:'img/dom10/spomienka-pravda.webp'},
   intro:[[0,'Tor si spomenul na všetko.'],[1.4,'Na noc, keď skočil do zrkadla za Elou.'],[2.8,'Na Mesačnú vežu, kde boli zasa spolu.'],[4.2,'Brat a sestra. Chlapec a duch.']],
   memory:{wait:8,lines:[[1.2,80,'Spolu sme poskladali čarovné hodiny. Piesku bolo len pre jedného.','700 24px "Cinzel Decorative",serif'],[3.6,540,'Poslal som Elu domov. Ja som ostal do úsvitu.','500 24px Fredoka'],[5.6,580,'Svetlo ducha zo mňa vyprchalo. Ostali kosti a motýlik.','600 24px Fredoka'],[7.4,630,'Ale Ela je doma. A to stačí.','600 26px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(10,14,34,.55)':'rgba(8,10,26,.7)'
@@ -49,7 +49,7 @@ H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry,ela=isEla(E),o=h.other;
     if(h.sandT>0){E.say('Urna sa ešte vracia.',1.6);return}E.sfx.lever();h.sandT=7;h.sandSpawn=.6;E.say('Urna sa nakláňa… piesok padá! Rýchlo, Ela ho musí chytiť!',3)}};
   if(p.f===1&&Math.abs(p.x-CRYSTAL)<50&&!h.grateOpen)return{label:'↓ mesačný kryštál',act:()=>{if(!ela){E.say('Kryštál je studený ako ľad. Moja ruka sa ho nemôže dotknúť.',2.6);return}h.grateOpen=true;E.sfx.secret();E.npcSay('Kryštál sa rozsvietil… a mreža sa zdvihla!',p.x,1,2.6,'#dfefff')}};
   if(p.f===3&&Math.abs(p.x-ALTAR)<90&&!h.done){if(c&&h.placed[c]===false)return{label:'↓ vložiť: '+H.names[c],act:()=>{h.placed[c]=true;p.carry=null;E.sfx.place();const n=Object.values(h.placed).filter(Boolean).length;
-      E.say(['Jedna časť je na mieste.','Ešte jedna!','Hodiny sú celé…'][n-1],2.2);if(n===3)setTimeout(()=>finale(E),1400)}};
+      E.say(['Jedna časť je na mieste.','Ešte jedna!','Hodiny sú celé…'][n-1],2.2);if(n===3)setTimeout(()=>E.mini(()=>finale(E)),1400)}};
     return{label:'↓ oltár hodín',act:()=>E.say('Tu poskladáme čarovné hodiny: stojan, banka a mesačný piesok.',2.6)}}
   // prepnutie postáv
   if(!S.cut&&p.mode!=='climb'){const ps=E.H.PASS.some(q=>[q.a,q.b].some(e=>e.f===p.f&&Math.abs(p.x-e.x)<30)),it=S.items.some(i=>i.f===p.f&&Math.abs(p.x-i.x)<36);
@@ -84,7 +84,7 @@ H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#070818';b.fillR
   b.fillStyle='#fff';for(let i=0;i<300;i++){b.globalAlpha=rnd(.2,.9);b.fillRect(rnd(0,W),rnd(0,1230),2,2)}b.globalAlpha=1;
   const WALL={'Mesačná záhrada':null,'Sieň zastavených hodín':'#22264a','Za mrežou':'#1e2244','Komnata banky':'#262a52','Schodisková galéria':'#22264a','Vrchol veže':'#2a2e5a'};
   if(E.IMG['dom10-veza']){const hh=380;for(let i=0;i<3;i++)E.cover(b,E.IMG['dom10-veza'],250+i*850,FY[0]-hh,850,hh,.7,i===1);b.fillStyle='rgba(8,10,30,.35)';b.fillRect(250,FY[0]-hh,2550,hh)}
-  for(const r of H.ROOMS){const [f,a,c,name]=r,top=FY[f]-216;if(!WALL[name])continue;b.fillStyle=WALL[name];b.fillRect(a,top,c-a,216);if(name==='Vrchol veže'&&E.roomImg(b,r,{'Vrchol veže':'dom10-vrchol'},.25))continue;
+  for(const r of H.ROOMS){const [f,a,c,name]=r,top=FY[f]-216;if(!WALL[name])continue;b.fillStyle=WALL[name];b.fillRect(a,top,c-a,216);if(E.roomImg(b,r,{'Vrchol veže':'dom10-vrchol','Sieň zastavených hodín':'dom10-sien','Za mrežou':'dom10-sien'},.25))continue;
     b.fillStyle='rgba(220,230,255,.05)';for(let x=a+40;x<c;x+=120){b.beginPath();b.arc(x,top+60,18,0,TAU);b.fill()}}
   // záhrada: mesačné kvety
   for(let x=300;x<2800;x+=70){const h2=rnd(30,80);b.strokeStyle='#2a4a5a';b.lineWidth=3;b.beginPath();b.moveTo(x,FY[0]);b.lineTo(x+rnd(-8,8),FY[0]-h2);b.stroke();b.fillStyle='rgba(200,230,255,.8)';b.beginPath();b.arc(x,FY[0]-h2,6,0,TAU);b.fill()}
