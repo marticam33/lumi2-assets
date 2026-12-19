@@ -210,6 +210,29 @@ Zasnežená stanica, vlak stojí a ani sneh nepadá. **Ručičkár** ukradol sta
 
 ---
 
+## PRIORITA 2e – Dom 7: Divadlo masiek (už sa hrá s dočasnou grafikou)
+
+Staré divadlo, kde masky ožili a kradnú cudzie tváre. Tor si v šatni nasadzuje masky (kráľ, šašo, duch) a masky s rovnakou tvárou ho berú ako svojho. Prinesie režisérovi šošovku reflektora, kľuku opony a scenár. Pri predstavení nájde masku so svojou starou tvárou.
+
+### Postavy a masky → priečinok `dom7/`
+| # | Súbor | Prompt (+ [KONIEC-POSTAVA] alebo [KONIEC-PREDMET]) | Stav |
+|---|---|---|---|
+| M1 | `maska-kral.png`, `maska-sasko.png`, `maska-duch.png` | `A theatre mask, front view: a golden king mask with a small crown / a red jester mask with a blue two-pointed hat with bells / a white ghost mask with a round "oo" mouth. Cute, not scary.` + [KONIEC-PREDMET] | ⬜ |
+| M2 | `maska-kral-leti.png`, `maska-duch-leti.png` | `A living floating golden king mask with a flowing red velvet cape below it instead of a body / a living floating white ghost mask with a translucent sheet below it, flying, playful, not scary.` + [KONIEC-POSTAVA] | ⬜ |
+| M3 | `sasko-1.png`, `sasko-2.png` | `A living flying red jester mask with a blue bell hat and thin arms, juggling three colourful balls and holding a theatre script, frame X of 2.` + [KONIEC-POSTAVA] | ⬜ |
+| M4 | `reziser.png` | `A small nervous old theatre director with a beret, round glasses, a red scarf and a script in his hand, waving his arms, friendly.` + [KONIEC-POSTAVA] | ⬜ |
+| M5 | `tor-maska-kral.png`, `tor-maska-sasko.png`, `tor-maska-duch.png` | `The same friendly skeleton boy with blue glass eyes and dark-blue bow tie (reference), standing, wearing a golden king mask / red jester mask / white ghost mask over his skull.` + [KONIEC-POSTAVA] → priečinok `tor-kostlivec/` | ⬜ |
+
+### Pozadia a predmety → priečinok `dom7/`
+| # | Súbor | Prompt | Stav |
+|---|---|---|---|
+| L1 | `dom7-javisko.png` | `An old theatre stage at night seen from the audience, red velvet curtains, a painted backdrop with a moon and stars, golden ornaments, a prompter's box.` + [KONIEC-POZADIE] | ⬜ |
+| L2 | `dom7-satna.png` | `An old theatre dressing room, mirrors with light bulbs, costumes on racks, a stand with masks.` + [KONIEC-POZADIE] | ⬜ |
+| L3 | `reflektor.png`, `sosovka.png`, `kluka.png`, `scenar.png` | `An old theatre spotlight` / `A round glass spotlight lens` / `A curtain winch crank handle` / `A bound theatre script with a red cover` + [KONIEC-PREDMET] | ⬜ |
+| L4 | `spomienka-tvar.png` | `Warm nostalgic memory scene, soft painterly 3D cartoon style, golden light with a dreamy vignette: a 9-year-old boy with messy chestnut hair, freckles, blue eyes and a dark-blue velvet bow tie looking at himself in an old oval mirror and smiling. Wide 16:9, no text.` (referencia: karta chlapca Tora) | ⬜ |
+
+---
+
 ## PRIORITA 3 – Dom 1: pozadia a predmety (C1, C2 v `lumi2/grok-dom1-v2.md`)
 Postavy pre Dom 1 sú hotové. Chýbajú pozadia miestností a predmety: priečinok `dom1/`, názvy napr. `dom1-dielna.png`, `dom1-hala.png`, `otcove-hodiny.png`, `kukuckove-hodiny.png`, `zrkadlo-tmave.png`, `zrkadlo-svieti.png`. | ⬜
 

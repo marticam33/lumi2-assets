@@ -8,7 +8,7 @@ const FY=[1200,960,720,480];
 const MIRROR=130,COND=420,DOOR=1610,LADR=1500,SIGNAL=2100,CLOCK=2700,DRIVER=2800;
 const VENTS=[900,1400,2000],ICE=[1830,1900,1970,2050,2120];
 const H={
-  n:6,name:'Zamrznutý vlak',next:0,W:3200,FY,
+  n:6,name:'Zamrznutý vlak',next:7,W:3200,FY,
   SEGS:[[[300,3000]],[[80,3100]],[[200,3000]],[[1900,3000]]],
   ROOMS:[[0,300,3000,'Pod vlakom'],[1,80,800,'Osobný vozeň'],[1,800,DOOR,'Jedálny vozeň'],[1,DOOR,2420,'Poštový vozeň'],[1,2420,3100,'Rušeň'],[2,200,3000,'Strechy vozňov'],[3,1900,3000,'Lávka so staničnými hodinami']],
   LADDERS:[{x:560,from:0,to:1},{x:2950,from:0,to:1},{x:LADR,from:1,to:2},{x:2300,from:2,to:3}],
