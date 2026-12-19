@@ -233,6 +233,27 @@ Staré divadlo, kde masky ožili a kradnú cudzie tváre. Tor si v šatni nasadz
 
 ---
 
+## PRIORITA 2f – Dom 8: Dom zrkadiel (už sa hrá s dočasnou grafikou)
+
+Dom plný zrkadiel. V zrkadlových stenách žije Torov odraz, modrý duch Tor, a robí všetko naopak. Odraz vie vziať veci zo zrkadla a stúpiť na zrkadlové tlačidlá. V pivnici chodí ozvena Torovými krokmi. Tor nájde tri črepy veľkého zrkadla a v ňom uvidí, že aj on bol kedysi duch.
+
+### Postavy → priečinok `dom8/`
+| # | Súbor | Prompt (+ [KONIEC-POSTAVA]) | Stav |
+|---|---|---|---|
+| Z1 | `odraz-stoji.png`, `odraz-chodi-1.png` … `odraz-chodi-4.png` | `The same friendly skeleton boy with blue glass eyes and dark-blue bow tie (reference), but as a glowing translucent pale-blue mirror reflection, standing / walking frame X of 4.` | ⬜ |
+| Z2 | `duch-chlapec.png` | `A glowing translucent pale-blue ghost of a 9-year-old boy with messy hair and a dark-blue bow tie (same boy as the Tor boy reference), floating, gentle and a little sad, not scary.` | ⬜ |
+| Z3 | `ozvena.png` | `A wispy dark-blue echo shadow shaped like the skeleton boy, made of smoke and tiny stars, a bit spooky but cute.` | ⬜ |
+
+### Pozadia a predmety → priečinok `dom8/`
+| # | Súbor | Prompt | Stav |
+|---|---|---|---|
+| R1 | `dom8-galeria.png` | `A long gallery inside an old mansion of mirrors at night, tall mirrors with golden frames on the back wall, a checkered floor, blue moonlight.` + [KONIEC-POZADIE] | ⬜ |
+| R2 | `dom8-veza.png` | `A round tower room with one huge oval mirror with an ornate golden frame, cracked with three missing pieces, round windows with the moon.` + [KONIEC-POZADIE] | ⬜ |
+| R3 | `velke-zrkadlo.png`, `crep.png` | `A huge oval mirror with an ornate golden frame, front view` / `A sharp glittering shard of a magic mirror` + [KONIEC-PREDMET] | ⬜ |
+| R4 | `spomienka-duch.png` | `Bittersweet memory scene, soft painterly 3D cartoon style, cold blue moonlight with a dreamy vignette: two glowing translucent ghost children, a 9-year-old boy with a dark-blue bow tie and his little sister with pigtails and a bow, holding hands inside a silver mirror world. Wide 16:9, no text.` (referencia: karta chlapca Tora) | ⬜ |
+
+---
+
 ## PRIORITA 3 – Dom 1: pozadia a predmety (C1, C2 v `lumi2/grok-dom1-v2.md`)
 Postavy pre Dom 1 sú hotové. Chýbajú pozadia miestností a predmety: priečinok `dom1/`, názvy napr. `dom1-dielna.png`, `dom1-hala.png`, `otcove-hodiny.png`, `kukuckove-hodiny.png`, `zrkadlo-tmave.png`, `zrkadlo-svieti.png`. | ⬜
 

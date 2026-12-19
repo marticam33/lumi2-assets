@@ -8,7 +8,7 @@ const HOUSES=[
   {n:5,name:'Krajčírsky dom',ready:true},
   {n:6,name:'Zamrznutý vlak',ready:true},
   {n:7,name:'Divadlo masiek',ready:true},
-  {n:8,name:'Dom zrkadiel'},
+  {n:8,name:'Dom zrkadiel',ready:true},
   {n:9,name:'Výroba hračiek'},
   {n:10,name:'Mesačná veža'}];
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
