@@ -19,7 +19,7 @@ const H={
   toys:[{f:0,x:1700,k:'train',msg:'Elin drevený vláčik! Vozila ho po celej dielni.'},{f:2,x:1050,k:'mitten',msg:'Elina rukavička! Vždy jednu stratila.'},{f:3,x:2930,k:'ticket',msg:'Lístok na vlak s Eliným menom!'}],
   names:{minute:'minútová ručička',hour:'hodinová ručička',key:'naťahovací kľúčik'},
   pickMsg:{hour:'Hodinová ručička! Krátka a ťažká.'},
-  images:{bg_vozen:'img/dom6/dom6-vozen.webp',memory:'img/dom6/spomienka-hodiny.webp'},
+  images:{'cencul':'img/dom6/cencul.webp','hodinova-rucicka':'img/dom6/hodinova-rucicka.webp','minutova-rucicka':'img/dom6/minutova-rucicka.webp','natahovaci-klucik':'img/dom6/natahovaci-klucik.webp','sprievodca':'img/dom6/sprievodca.webp','strojvodca':'img/dom6/strojvodca.webp','stanicne-hodiny':'img/dom6/stanicne-hodiny.webp','ruckar-nahana':'img/dom6/ruckar-nahana.webp','ruckar-zamrznuty':'img/dom6/ruckar-zamrznuty.webp','ruckar-chodi-1':'img/dom6/ruckar-chodi-1.webp','ruckar-chodi-2':'img/dom6/ruckar-chodi-2.webp','ruckar-chodi-3':'img/dom6/ruckar-chodi-3.webp','ruckar-chodi-4':'img/dom6/ruckar-chodi-4.webp',bg_vozen:'img/dom6/dom6-vozen.webp',memory:'img/dom6/spomienka-hodiny.webp'},
   intro:[[0,'Za zrkadlom bola zasnežená stanica.'],[1.4,'Na koľajach stál vlak a nehýbal sa. Ani sneh nepadal.'],[2.8,'Staničné hodiny nemali ručičky.'],[4.2,'Niekto ukradol čas. Hovorili mu Ručičkár.']],
   memory:{wait:7,lines:[[1.2,80,'Tú noc, keď Ela zmizla, sa zastavili všetky otcove hodiny.','700 26px "Cinzel Decorative",serif'],[3.6,560,'Otec sedel v dielni do rána a nevedel ich rozbehnúť.','500 24px Fredoka'],[5.6,600,'„Kým ju nenájdeme, Tor, čas nepôjde ďalej.“','600 26px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===1?'rgba(6,8,18,.74)':f===0?'rgba(3,4,10,.86)':'rgba(10,14,34,.5)'
@@ -137,9 +137,9 @@ H.buildBG=(E,b)=>{const W=3200,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#070a14';b.fillR
 H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU,fz=frozen(E);
   {const x=MIRROR,bot=FY[1];g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,40,80,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,74);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,31,70,0,0,TAU);g.fill()}
   // sprievodca (zamrznutý)
-  person(g,COND,FY[1],'#2a3a6a',true,!h.watch);
+  if(!E.pic('sprievodca',COND,FY[1]+2,200,true))person(g,COND,FY[1],'#2a3a6a',true,!h.watch);
   // strojvodca
-  person(g,DRIVER,FY[1],'#3a3a3a',!h.done,false);
+  if(!E.pic('strojvodca',DRIVER,FY[1]+2,195,true))person(g,DRIVER,FY[1],'#3a3a3a',!h.done,false);
   // kachle
   g.fillStyle='#2a2a2e';g.fillRect(670,FY[1]-110,60,110);g.fillRect(690,FY[1]-214,20,104);g.fillStyle='#4a2a1a';g.fillRect(684,FY[1]-60,32,24);
   // komín na streche
@@ -152,15 +152,15 @@ H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU,fz=frozen(E);
   // para
   for(const vx of VENTS){g.fillStyle='#3a3a44';g.fillRect(vx-16,FY[0]-6,32,6);if(ventOn(h,vx)||(fz&&ventOn(h,vx))){for(let i=0;i<6;i++){const yy=FY[0]-20-i*22-(fz?0:(S.time*60)%22);g.fillStyle='rgba(230,235,245,'+(.5-i*.07)+')';g.beginPath();g.arc(vx+Math.sin(i*1.7+(fz?0:S.time*3))*8,yy,14+i*3,0,TAU);g.fill()}}}
   // cencúle
-  for(const c of h.ice){const y=FY[1]-210+c.y;g.fillStyle='#cfe4ff';if(c.state==='broke'){for(let i=-2;i<=2;i++)g.fillRect(c.x+i*9,FY[1]-6-Math.abs(i)*2,6,6)}else{g.beginPath();g.moveTo(c.x-9,y-24);g.lineTo(c.x+9,y-24);g.lineTo(c.x,y+8);g.fill()}
+  for(const c of h.ice){const y=FY[1]-210+c.y;g.fillStyle='#cfe4ff';if(c.state!=='broke'&&E.IMG.cencul){E.pic('cencul',c.x,y+10,48);continue}if(c.state==='broke'){for(let i=-2;i<=2;i++)g.fillRect(c.x+i*9,FY[1]-6-Math.abs(i)*2,6,6)}else{g.beginPath();g.moveTo(c.x-9,y-24);g.lineTo(c.x+9,y-24);g.lineTo(c.x,y+8);g.fill()}
     g.fillStyle='rgba(200,230,255,.5)';g.fillRect(c.x-12,FY[1]-216,24,6)}
   // semafor
   {const x=SIGNAL,bot=FY[3],down=sigDown(E),a=down?.1:-1.0+Math.sin(h.clk*1.85)*.25;g.fillStyle='#3a3a40';g.fillRect(x-60,bot-240,10,240);g.save();g.translate(x-55,bot-230);g.rotate(Math.PI/2-(down?.05:.9)+(down?0:Math.sin(h.clk*2)*.1));
     g.fillStyle='#c03a2a';g.fillRect(-6,0,12,110);g.fillStyle='#fff';g.fillRect(-6,40,12,14);
     if(!h.keyTaken){g.translate(0,116);g.fillStyle='#e8c25a';g.beginPath();g.arc(0,8,8,0,TAU);g.fill();g.fillRect(-2,14,4,20);g.fillRect(-2,30,10,4)}g.restore()}
   // staničné hodiny
-  {const x=CLOCK,y=FY[3]-150;g.fillStyle='#3a3440';g.fillRect(x-6,y+60,12,90);g.fillStyle='#1a1620';g.beginPath();g.arc(x,y,64,0,TAU);g.fill();g.fillStyle='#f0ead8';g.beginPath();g.arc(x,y,56,0,TAU);g.fill();
-    g.fillStyle='#2a2028';for(let i=0;i<12;i++){g.save();g.translate(x,y);g.rotate(i*TAU/12);g.fillRect(-2,-52,4,i%3?7:12);g.restore()}
+  {const x=CLOCK,y=FY[3]-150;g.fillStyle='#3a3440';g.fillRect(x-6,y+60,12,90);if(!E.pic('stanicne-hodiny',x,y+78,156)){g.fillStyle='#1a1620';g.beginPath();g.arc(x,y,64,0,TAU);g.fill();g.fillStyle='#f0ead8';g.beginPath();g.arc(x,y,56,0,TAU);g.fill();
+    g.fillStyle='#2a2028';for(let i=0;i<12;i++){g.save();g.translate(x,y);g.rotate(i*TAU/12);g.fillRect(-2,-52,4,i%3?7:12);g.restore()}}
     const t=h.done?S.time*.6:0,pl=h.placed;g.lineCap='round';
     if(pl.hour){g.strokeStyle='#2a2028';g.lineWidth=7;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.sin(t/12)*28,y-Math.cos(t/12)*28);g.stroke()}
     if(pl.minute){g.strokeStyle='#2a2028';g.lineWidth=4;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.sin(t)*44,y-Math.cos(t)*44);g.stroke()}
@@ -171,7 +171,10 @@ function person(g,x,y,col,frost,hold){g.save();g.translate(x,y);g.fillStyle='#1a
   g.fillStyle='#e8d0b8';g.fillRect(18,-120,24,8);if(hold){g.fillStyle='#e8c25a';g.beginPath();g.arc(46,-116,9,0,Math.PI*2);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(46,-116,6,0,Math.PI*2);g.fill()}
   if(frost){g.fillStyle='rgba(200,230,255,.35)';g.beginPath();g.roundRect(-30,-206,80,206,14);g.fill();g.strokeStyle='rgba(230,245,255,.7)';g.lineWidth=1.5;g.beginPath();g.moveTo(-20,-200);g.lineTo(-10,-150);g.lineTo(-24,-100);g.stroke()}g.restore()}
 H.drawActors=(E,layer)=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU,fz=frozen(E);
-  if(layer!=='back')return;const r=h.ruc;if(r.x<-100)return;const x=r.x,y=FY[1],t=fz?0:S.time;g.save();g.translate(x,y);if(r.face<0)g.scale(-1,1);
+  if(layer!=='back')return;const r=h.ruc;if(r.x<-100)return;const x=r.x,y=FY[1],t=fz?0:S.time;
+  if(E.IMG['ruckar-chodi-1']){const k=fz?'ruckar-zamrznuty':r.state==='chase'?'ruckar-nahana':'ruckar-chodi-'+(1+Math.floor(t*6)%4),bob=r.state==='chase'&&!fz?Math.abs(Math.sin(t*12))*6:0;
+    E.pic(k,x,y+2-bob,fz?235:240,r.face<0);if(!r.hand&&!fz){}if(r.state==='chase'&&!fz){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('!',x,y-262)}return}
+  g.save();g.translate(x,y);if(r.face<0)g.scale(-1,1);
   const bob=r.state==='chase'?Math.abs(Math.sin(t*12))*6:Math.abs(Math.sin(t*5))*3;g.translate(0,-bob);
   // nohy ako ručičky
   g.strokeStyle='#1a1620';g.lineWidth=6;const sw=Math.sin(t*(r.state==='chase'?12:6))*.4;for(const s of [sw,-sw]){g.save();g.translate(0,-80);g.rotate(s);g.beginPath();g.moveTo(0,0);g.lineTo(0,78);g.stroke();g.restore()}
@@ -201,6 +204,7 @@ function drawWatch(E){const g=E.g,h=E.S.h;if(!h.watch||E.S.scene!=='play')return
   g.strokeStyle='#2a2028';g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-18);g.stroke();
   g.font='600 14px Fredoka';g.textAlign='center';g.fillStyle='#e9dcc0';g.fillText(h.stop>0?'čas stojí':h.cool>0?'nabíja sa':'↓ zastaví čas',x,y+58)};
 H.drawItem=(E,id,x,y,s=1)=>{const g=E.g;g.save();g.translate(x,y);g.scale(s,s);
+  if(E.IMG['natahovaci-klucik']){if(id==='key')E.pic('natahovaci-klucik',0,16,32);else{g.rotate(Math.PI/2);E.pic(id==='minute'?'minutova-rucicka':'hodinova-rucicka',0,id==='minute'?28:20,id==='minute'?56:40)}g.restore();return}
   if(id==='key'){g.fillStyle='#e8c25a';g.beginPath();g.arc(-8,0,9,0,E.TAU);g.fill();g.fillStyle='#3a2a1a';g.beginPath();g.arc(-8,0,4,0,E.TAU);g.fill();g.fillStyle='#e8c25a';g.fillRect(0,-3,22,6);g.fillRect(16,0,4,10);g.fillRect(10,0,4,7)}
   else{const L=id==='minute'?26:17;g.fillStyle='#e8c25a';g.beginPath();g.moveTo(-L,-4);g.lineTo(L,0);g.lineTo(-L,4);g.fill();g.beginPath();g.arc(-L+4,0,6,0,E.TAU);g.fill()}
   g.restore()};
