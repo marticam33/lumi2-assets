@@ -3,14 +3,14 @@
 const HOUSES=[
   {n:1,name:'Stará hodináreň',ready:true},
   {n:2,name:'Búdny dvor',ready:true},
-  {n:3,name:'Škola po zvonení'},
-  {n:4,name:'Kolotoč'},
-  {n:5,name:'Krajčírsky dom'},
-  {n:6,name:'Zamrznutý vlak'},
-  {n:7,name:'Divadlo masiek'},
-  {n:8,name:'Dom zrkadiel'},
-  {n:9,name:'Výroba hračiek'},
-  {n:10,name:'Mesačná veža'}];
+  {n:3,name:'Škola po zvonení',ready:true},
+  {n:4,name:'Kolotoč',ready:true},
+  {n:5,name:'Krajčírsky dom',ready:true},
+  {n:6,name:'Zamrznutý vlak',ready:true},
+  {n:7,name:'Divadlo masiek',ready:true},
+  {n:8,name:'Dom zrkadiel',ready:true},
+  {n:9,name:'Výroba hračiek',ready:true},
+  {n:10,name:'Mesačná veža',ready:true}];
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 window.LUMI2HUB={
   houses:HOUSES,
@@ -22,7 +22,7 @@ const load=src=>new Promise((ok,err)=>{const s=document.createElement('script');
 const m=/^#dom(\d+)$/.exec(location.hash),h=m&&HOUSES.find(x=>x.n===+m[1]&&x.ready);
 const hideLoad=()=>{const l=document.getElementById('load');if(l)l.remove()};
 if(h){
-  (async()=>{try{await load('js/atlas.js');if(h.n===1)await load('js/dom1.js');else{await load('js/engine.js');await load('js/dom'+h.n+'.js')}}catch(e){document.getElementById('load').textContent='Dom sa nepodarilo načítať.';return}hideLoad()})();
+  (async()=>{try{await load('js/atlas.js');await load('js/sprites.js');if(h.n===1)await load('js/dom1.js');else{await load('js/engine.js');await load('js/dom'+h.n+'.js')}}catch(e){document.getElementById('load').textContent='Dom sa nepodarilo načítať.';return}hideLoad()})();
 }else{hideLoad();mapScreen()}
 
 function mapScreen(){
