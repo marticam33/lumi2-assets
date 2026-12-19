@@ -277,6 +277,29 @@ Továreň na hračky. Hračkár zašíva všetko stratené a jeho zašívaní me
 
 ---
 
+## PRIORITA 2h – Dom 10: Mesačná veža (už sa hrá s dočasnou grafikou)
+
+Posledný dom. Hrá sa za Tora-chlapca a jeho sestru Elu (ducha) spolu, hráč medzi nimi prepína. Spolu poskladajú čarovné hodiny, ale piesku je len pre jedného. Tor pošle Elu domov a sám ostane do úsvitu.
+
+### Postavy → priečinok `dom10/` (Tor-chlapec je už hotový v `tor-chlapec/`)
+| # | Súbor | Prompt (+ [KONIEC-POSTAVA]) | Stav |
+|---|---|---|---|
+| E1 | `ela-duch-karta.png` | `Character sheet of Ela, a 6-year-old girl as a glowing translucent pale-blue ghost, brown pigtails, a pink bow, a simple nightgown fading into wisps at the bottom, sweet and brave, not scary. Three views: side facing right, front, back.` | ⬜ |
+| E2 | `ela-duch-leti-1.png` … `ela-duch-leti-4.png` | `Same ghost girl Ela as the reference, floating forward, frame X of 4.` | ⬜ |
+| E3 | `ela-duch-nesie.png`, `ela-duch-mava.png` | `Same ghost girl Ela as the reference, carrying a small glowing object in both hands / waving goodbye with a sad smile.` | ⬜ |
+| E4 | `mesiac.png` | `The Moon as a character: a huge pale full moon with a calm, cold, mysterious face, looking down, a little sad, not evil.` + [KONIEC-PREDMET] | ⬜ |
+
+### Pozadia a predmety → priečinok `dom10/`
+| # | Súbor | Prompt | Stav |
+|---|---|---|---|
+| W1 | `dom10-veza.png` | `A tall slender silver tower reaching to a giant full moon, a garden of glowing white moon flowers at its base, starry night sky.` + [KONIEC-POZADIE] | ⬜ |
+| W2 | `dom10-vrchol.png` | `The top room of the moon tower, a huge round window filled with the full moon, a stone altar in the middle, silver light.` + [KONIEC-POZADIE] | ⬜ |
+| W3 | `carovne-hodiny.png`, `stojan.png`, `banka.png`, `mesacny-piesok.png` | `A magic hourglass with a golden stand and glowing silver moon sand` / `Its empty golden stand` / `Its empty glass bulb` / `A small heap of glowing silver moon sand` + [KONIEC-PREDMET] | ⬜ |
+| W4 | `mesacny-krystal.png`, `mreza.png`, `urna.png` | `A glowing pale-blue moon crystal` / `An ornate silver gate grille` / `A silver urn on a chain` + [KONIEC-PREDMET] | ⬜ |
+| W5 | `spomienka-pravda.png` | `Bittersweet final memory scene, soft painterly 3D cartoon style, the first warm light of dawn with a dreamy vignette: a glowing ghost girl with pigtails and a pink bow floating home towards a little house, waving; on a hill a small pile of bones with a dark-blue bow tie lies in the sunrise. Gentle, hopeful, not scary. Wide 16:9, no text.` | ⬜ |
+
+---
+
 ## PRIORITA 3 – Dom 1: pozadia a predmety (C1, C2 v `lumi2/grok-dom1-v2.md`)
 Postavy pre Dom 1 sú hotové. Chýbajú pozadia miestností a predmety: priečinok `dom1/`, názvy napr. `dom1-dielna.png`, `dom1-hala.png`, `otcove-hodiny.png`, `kukuckove-hodiny.png`, `zrkadlo-tmave.png`, `zrkadlo-svieti.png`. | ⬜
 

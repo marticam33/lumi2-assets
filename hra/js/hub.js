@@ -10,7 +10,7 @@ const HOUSES=[
   {n:7,name:'Divadlo masiek',ready:true},
   {n:8,name:'Dom zrkadiel',ready:true},
   {n:9,name:'Výroba hračiek',ready:true},
-  {n:10,name:'Mesačná veža'}];
+  {n:10,name:'Mesačná veža',ready:true}];
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 window.LUMI2HUB={
   houses:HOUSES,

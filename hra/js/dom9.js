@@ -9,7 +9,7 @@ const FY=[1200,960,720,480];
 const MIRROR=140,TOYMAKER=2650,SW=[[1,700],[1,2100],[0,1500],[2,1300],[3,900],[3,2440]];
 const TRAPS=[1050,1300,1550],POPS=[2150,2380];
 const H={
-  n:9,name:'Výroba hračiek',next:0,W:3000,FY,
+  n:9,name:'Výroba hračiek',next:10,W:3000,FY,
   SEGS:[[[300,2800]],[[80,2900]],[[300,2700]],[[600,2650]]],
   ROOMS:[[0,300,2800,'Sklad hračiek'],[1,80,2900,'Dielňa'],[2,300,2700,'Šijacia linka'],[3,600,1980,'Vysoká polica'],[3,1980,2650,'Tajná komôrka']],
   LADDERS:[{x:450,from:0,to:1},{x:2300,from:1,to:2},{id:'glow',x:1800,from:2,to:3,hide:true,off:E=>!E.S.h.dark}],
