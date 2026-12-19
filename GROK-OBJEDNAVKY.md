@@ -323,6 +323,25 @@ Posledný dom. Hrá sa za Tora-chlapca a jeho sestru Elu (ducha) spolu, hráč m
 
 ---
 
+## PRIORITA 4 – Chýbajúce pozadia miestností (19. 12. večer)
+
+Všetko predošlé je v hre, ďakujem! Tieto miestnosti sú ešte kreslené kódom. Každé pozadie + [KONIEC-POZADIE], ulož do priečinka domu.
+
+| # | Súbor | Prompt (+ [KONIEC-POZADIE]) | Stav |
+|---|---|---|---|
+| X1 | `dom3/dom3-zvonica.png` | `A small school bell tower room under a wooden roof, a big bronze bell hanging from a beam, a rope, a round window with the moon.` | ⬜ |
+| X2 | `dom3/dom3-trieda.png` | `An old first-grade classroom at night, rows of small wooden desks, a globe, children's drawings on the walls, moonlight through tall windows.` | ⬜ |
+| X3 | `dom6/dom6-strechy.png` | `On top of a snowy old steam train at night, view along the roofs of the wagons, snowy pine forest and full moon behind, falling snow.` | ⬜ |
+| X4 | `dom6/dom6-podvlakom.png` | `Under an old steam train standing in a snowy station at night, big iron wheels and rails, steam rising, dim lantern light.` | ⬜ |
+| X5 | `dom7/dom7-balkon.png` | `The balcony of an old velvet theatre at night, rows of red seats, golden railing, view down to a dark stage.` | ⬜ |
+| X6 | `dom7/dom7-podjavisko.png` | `Under the stage of an old theatre, wooden machinery, gears and ropes, trapdoors above, dusty lantern light.` | ⬜ |
+| X7 | `dom7/dom7-povrazisko.png` | `The fly loft high above a theatre stage, wooden beams, hanging ropes and sandbags, catwalks, darkness and a little moonlight.` | ⬜ |
+| X8 | `dom8/dom8-pivnica.png` | `A cellar of echoes under a house of mirrors, stone walls with cracked hanging mirrors, glowing blue mist on the floor.` | ⬜ |
+| X9 | `dom9/dom9-komorka.png` | `A small secret room in a toy factory, shelves with old jack-in-the-boxes and broken toys, one dusty lamp.` | ⬜ |
+| X10 | `dom10/dom10-sien.png` | `A tall hall of stopped clocks inside a silver moon tower, dozens of clocks on the walls all showing midnight, silver light.` | ⬜ |
+
+---
+
 ## PRIORITA 3 – Dom 1: pozadia a predmety (C1, C2 v `lumi2/grok-dom1-v2.md`)
 Postavy pre Dom 1 sú hotové. Chýbajú pozadia miestností a predmety: priečinok `dom1/`, názvy napr. `dom1-dielna.png`, `dom1-hala.png`, `otcove-hodiny.png`, `kukuckove-hodiny.png`, `zrkadlo-tmave.png`, `zrkadlo-svieti.png`. | ✅ (hotové 19. 12., už v hre)
 
