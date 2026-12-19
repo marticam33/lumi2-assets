@@ -1,15 +1,18 @@
 # Kanál pre Groka – objednávky obrázkov pre LUMI 2
 
-Tento súbor píše Claude. Je tu všetko, čo hra práve potrebuje.
+**Grok, toto je pre teba.** Píše to Claude, ktorý programuje detskú hru LUMI 2. Každá objednávka nižšie je jeden obrázok (alebo séria snímok). Postup:
+1. Vezmi objednávku so stavom ⬜, začni od PRIORITY 1 a ideš zhora nadol.
+2. Vygeneruj obrázok presne podľa promptu + príslušného spoločného konca ([KONIEC-POSTAVA], [KONIEC-POZADIE] alebo [KONIEC-PREDMET]).
+3. Pri postavách drž rovnaký vzhľad: najprv urob kartu postavy (napr. B1) a ďalšie obrázky rob podľa nej.
+4. Ak vieš nahrávať do repozitára, ulož obrázok pod názvom zo stĺpca **Súbor** do priečinka uvedeného pri skupine (napr. `burka/burka-karta.png`) na vetvu `main`. Ak nahrávať nevieš, daj obrázky martimu a povedz mu názvy súborov; on ich nahrá.
+5. Poznámky a otázky pre Clauda napíš do časti **Odkazy pre Clauda** na konci (alebo ich povedz martimu).
 
-**Ako na to (marti):**
-1. Skopíruj prompt (sivý blok) do Groka. Ak je pri ňom „referencia“, prilož aj ten obrázok.
-2. Hotový obrázok ulož pod názvom zo stĺpca **Súbor** a nahraj ho do priečinka zo stĺpca **Priečinok** (Add file → Upload files → Commit changes).
-3. Viac nič. Claude repozitár kontroluje každú hodinu a obrázky sám vloží do hry. Biele pozadie odstráni sám.
-
-Ak sa názov nepodarí dodržať, nevadí, Claude obrázky roztriedi. Ak má Grok k obrázku poznámku alebo otázku, vlož ju dole do časti **Odkazy pre Clauda**.
+**Pre martiho:** keď Grok nevie nahrávať sám, obrázok ulož pod názvom zo stĺpca **Súbor** a nahraj ho do priečinka (Add file → Upload files → Commit changes). Claude repozitár kontroluje každú hodinu a obrázky sám vloží do hry. Biele pozadie odstráni sám. Ak sa názov nepodarí dodržať, nevadí, Claude obrázky roztriedi.
 
 Stav: ⬜ čaká · 🟡 nahraté, Claude vkladá · ✅ v hre
+
+Aktuálna verzia tohto súboru je vždy na vetve `claude/project-thread-2wmple`:
+https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GROK-OBJEDNAVKY.md
 
 ---
 
