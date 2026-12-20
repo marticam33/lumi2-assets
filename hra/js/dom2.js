@@ -30,7 +30,7 @@ const H={
     hrable:'img/dom2/hrable.webp',brana:'img/dom2/brana.webp',branaO:'img/dom2/brana-otvorena.webp',sud:'img/dom2/sud.webp',kost:'img/dom2/velka-kost.webp',deka:'img/dom2/deka.webp',
     vrana1:'img/dom2/vrana-1.webp',vrana2:'img/dom2/vrana-2.webp',vrana3:'img/dom2/vrana-3.webp'},
   intro:[[0,'Tor skočil do zrkadla – ešte ako živý chlapec.'],[1.4,'Na druhej strane bola zima, noc a starý dvor plný psích búd.'],[2.8,'Z najväčšej búdy sa ozvalo: HAF!'],[4.2,'A na plote viala Elina stužka…']],
-  memory:{wait:7,lines:[[1.2,80,'Búrka… si to naozaj ty?','700 32px "Cinzel Decorative",serif'],[3.4,560,'Zrkadlový svet živým berie teplo.','500 24px Fredoka'],[5.4,600,'Tor mu to svoje dal sám – aby Ela nezamrzla.','600 26px Fredoka']],
+  memory:{wait:7,lines:[[1.2,80,'Búrka… si to naozaj ty?','700 32px "Cinzel Decorative",serif'],[3.4,560,'Zrkadlový svet živým berie teplo.','600 28px "EB Garamond"'],[5.4,600,'Tor mu to svoje dal sám – aby Ela nezamrzla.','600 31px "EB Garamond"']],
     draw(E,m){drawMemoryScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(4,3,8,.9)':f===2?'rgba(6,4,14,.74)':'rgba(8,10,30,.5)'
 };
@@ -208,10 +208,10 @@ H.buildBG=(E,b)=>{const W=3200,TAU=E.TAU,rnd=E.rnd;
   // malé búdy
   if(E.IMG.budaM){E.pic('budaM',1620,FY[1]+4,130,false,b);E.pic('budaM',2290,FY[1]+4,120,true,b)}else for(const [x,col] of [[1620,'#6a6a70'],[2290,'#5a4a3a']]){const bot=FY[1];b.fillStyle=col;b.fillRect(x-45,bot-70,90,70);b.fillStyle='#2a1a12';b.beginPath();b.moveTo(x-58,bot-66);b.lineTo(x,bot-110);b.lineTo(x+58,bot-66);b.fill();b.fillStyle='#0c0806';b.beginPath();b.arc(x,bot-26,20,Math.PI,0);b.fillRect(x-20,bot-26,40,26);b.fill()}
   // veľká Búrkova búda
-  if(E.IMG.budaV){const x=BUDA,bot=FY[1];E.pic('budaV',x,bot+6,270,false,b);b.fillStyle='#d9b070';b.fillRect(x-44,bot-200,88,26);b.fillStyle='#3a1610';b.font='700 18px Fredoka';b.textAlign='center';b.fillText('BÚRKA',x,bot-181)}else{const x=BUDA,bot=FY[1];b.fillStyle='#8a2a22';b.fillRect(x-110,bot-150,220,150);b.fillStyle='rgba(0,0,0,.18)';for(let xx=x-110;xx<x+110;xx+=22)b.fillRect(xx,bot-150,3,150);
+  if(E.IMG.budaV){const x=BUDA,bot=FY[1];E.pic('budaV',x,bot+6,270,false,b);b.fillStyle='#d9b070';b.fillRect(x-44,bot-200,88,26);b.fillStyle='#3a1610';b.font='700 21px "EB Garamond"';b.textAlign='center';b.fillText('BÚRKA',x,bot-181)}else{const x=BUDA,bot=FY[1];b.fillStyle='#8a2a22';b.fillRect(x-110,bot-150,220,150);b.fillStyle='rgba(0,0,0,.18)';for(let xx=x-110;xx<x+110;xx+=22)b.fillRect(xx,bot-150,3,150);
     b.fillStyle='#3a1610';b.beginPath();b.moveTo(x-135,bot-140);b.lineTo(x,bot-230);b.lineTo(x+135,bot-140);b.fill();
     b.fillStyle='#0c0806';b.beginPath();b.arc(x,bot-64,46,Math.PI,0);b.fill();b.fillRect(x-46,bot-64,92,64);
-    b.fillStyle='#d9b070';b.fillRect(x-44,bot-200,88,26);b.fillStyle='#3a1610';b.font='700 18px Fredoka';b.textAlign='center';b.fillText('BÚRKA',x,bot-181)}
+    b.fillStyle='#d9b070';b.fillRect(x-44,bot-200,88,26);b.fillStyle='#3a1610';b.font='700 21px "EB Garamond"';b.textAlign='center';b.fillText('BÚRKA',x,bot-181)}
   // strom a domček na strome
   {const x=2130;b.fillStyle='#2e1e12';b.beginPath();b.moveTo(x-40,FY[1]);b.lineTo(x-26,FY[3]-40);b.lineTo(x+26,FY[3]-40);b.lineTo(x+40,FY[1]);b.fill();
     b.fillStyle='#122014';for(const [dx,dy,r] of [[0,-300,170],[-140,-250,120],[150,-260,130],[-60,-380,130],[90,-390,120]]){b.beginPath();b.arc(x+dx,FY[3]+dy+120,r,0,TAU);b.fill()}
@@ -246,9 +246,9 @@ function burkaDraw(E,bk){const g=E.g,TAU=E.TAU,x=bk.x,y=E.FY[1],st=bk.state;
     else if(st==='sniff')k='burka-ovoniava';else if(st==='run'&&bk.st<.35)k='burka-skok';
     else if(moving)k=(fast?'burka-bezi-':'burka-chodi-')+(1+Math.floor(bk.ph/(2*Math.PI)*8)%8);else k='burka-chodi-1';
     if(sprDraw(g,'burka',k,0,0)){if(bk.carry)E.drawBone(fast?92:86,fast?-88:-96,.9,false);g.restore();
-      if(st==='nap'){g.fillStyle='#e9dcc0';g.font='600 22px Fredoka';g.textAlign='center';const q=(E.S.time*.7)%1;g.globalAlpha=1-q;g.fillText('z',x+(bk.face>0?60:-60)+q*20,y-90-q*40);g.fillText('Z',x+(bk.face>0?80:-80)+q*30,y-120-q*50);g.globalAlpha=1}
-      if(st==='eat'){g.fillStyle='#e9dcc0';g.font='600 18px Fredoka';g.textAlign='center';g.fillText('mňam mňam',x,y-130)}
-      if(st==='sit'){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('♪',x+(bk.face>0?40:-40),y-220-Math.sin(E.S.time*5)*4)}
+      if(st==='nap'){g.fillStyle='#e9dcc0';g.font='600 26px "EB Garamond"';g.textAlign='center';const q=(E.S.time*.7)%1;g.globalAlpha=1-q;g.fillText('z',x+(bk.face>0?60:-60)+q*20,y-90-q*40);g.fillText('Z',x+(bk.face>0?80:-80)+q*30,y-120-q*50);g.globalAlpha=1}
+      if(st==='eat'){g.fillStyle='#e9dcc0';g.font='600 21px "EB Garamond"';g.textAlign='center';g.fillText('mňam mňam',x,y-130)}
+      if(st==='sit'){g.fillStyle='#ffe08a';g.font='600 26px "EB Garamond"';g.textAlign='center';g.fillText('♪',x+(bk.face>0?40:-40),y-220-Math.sin(E.S.time*5)*4)}
       return}}
   const fur='#c8c8cc',fur2='#a8a8b0',white='#f2f0ea';
   if(st==='nap'){ // leží stočený
@@ -256,7 +256,7 @@ function burkaDraw(E,bk){const g=E.g,TAU=E.TAU,x=bk.x,y=E.FY[1],st=bk.state;
     g.fillStyle=fur;g.beginPath();g.arc(70,-34,30,0,TAU);g.fill();g.fillStyle=fur2;g.beginPath();g.ellipse(60,-58,12,22,-.6,0,TAU);g.fill();
     g.fillStyle='#222';g.fillRect(78,-40,12,2);g.beginPath();g.arc(98,-30,6,0,TAU);g.fill();
     g.fillStyle='#c0392b';g.fillRect(40,-50,10,30);
-    g.restore();g.fillStyle='#e9dcc0';g.font='600 22px Fredoka';g.textAlign='center';const k=(E.S.time*.7)%1;g.globalAlpha=1-k;g.fillText('z',x+(bk.face>0?60:-60)+k*20,y-90-k*40);g.fillText('Z',x+(bk.face>0?80:-80)+k*30,y-120-k*50);g.globalAlpha=1;return}
+    g.restore();g.fillStyle='#e9dcc0';g.font='600 26px "EB Garamond"';g.textAlign='center';const k=(E.S.time*.7)%1;g.globalAlpha=1-k;g.fillText('z',x+(bk.face>0?60:-60)+k*20,y-90-k*40);g.fillText('Z',x+(bk.face>0?80:-80)+k*30,y-120-k*50);g.globalAlpha=1;return}
   g.translate(0,bob);
   const sit=st==='sit'||st==='friend'||(st==='come'&&false);
   // chvost
@@ -281,8 +281,8 @@ function burkaDraw(E,bk){const g=E.g,TAU=E.TAU,x=bk.x,y=E.FY[1],st=bk.state;
   g.fillStyle=fur2;g.beginPath();g.ellipse(hx-18,hy-22,11,24,-.9+Math.sin(bk.wag*.5)*.1,0,TAU);g.fill(); // ovisnuté ucho
   g.beginPath();g.moveTo(hx+2,hy-28);g.lineTo(hx+10,hy-62);g.lineTo(hx+22,hy-26);g.fill(); // stojace ucho
   g.restore();
-  if(st==='eat'){g.fillStyle='#e9dcc0';g.font='600 18px Fredoka';g.textAlign='center';g.fillText('mňam mňam',x,y-150)}
-  if(st==='sit'){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('♪',x+(bk.face>0?40:-40),y-200-Math.sin(E.S.time*5)*4)}}
+  if(st==='eat'){g.fillStyle='#e9dcc0';g.font='600 21px "EB Garamond"';g.textAlign='center';g.fillText('mňam mňam',x,y-150)}
+  if(st==='sit'){g.fillStyle='#ffe08a';g.font='600 26px "EB Garamond"';g.textAlign='center';g.fillText('♪',x+(bk.face>0?40:-40),y-200-Math.sin(E.S.time*5)*4)}}
 H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
   // zrkadlo v stodole
   {const x=MIRROR,bot=FY[1];g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,46,86,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,80);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,36,76,0,0,TAU);g.fill();
@@ -310,7 +310,7 @@ H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
 // Tor ako živý chlapec (do premeny pri studni), potom kostlivec z enginu
 function boyDraw(E,p,x,y,face){const g=E.g;let k='tor-stoji-'+(1+Math.floor(E.S.time*4)%6);
   if(p.mode==='climb')k='tor-rebrik-'+(1+Math.floor(p.anim*8)%6);else if(p.mode==='jump')k='tor-skok-'+(p.vy<-300?2:p.vy<0?3:p.vy<300?4:5);
-  else if(p.mode==='walk'){const ph=(p.wd||0)/23;k=(p.carry?'tor-nesenie-':'tor-chodza-')+(1+Math.floor(ph)%8);SPRB.f=ph%1;SPRB.n=8}else if(p.mode==='pile')k='tor-plizenie-1';
+  else if(p.mode==='walk'){const ph=(p.wd||0)/16;k=(p.carry?'tor-nesenie-':'tor-chodza-')+(1+Math.floor(ph)%8);SPRB.f=ph%1;SPRB.n=8}else if(p.mode==='pile')k='tor-plizenie-1';
   else if(p.mode==='dead')k='tor-zasah-3';else if(p.inv>.5)k='tor-zasah-1';else if(E.S.h.well&&!E.S.h.skel&&E.S.h.well.moon)k='tor-strach-1';
   if(!sprDraw(g,'boy',k,x,y+2,face==='L'))E.sp('b:idle-'+face+'-0',x,y)}
 H.drawPlayer=E=>{const S=E.S,h=S.h,p=S.p,g=E.g;if(h.skel)return false;

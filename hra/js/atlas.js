@@ -4,7 +4,7 @@ const PROPS={"workbench-clockmaker":[0,0,106,110],"p-grandfather-case":[108,0,89
 const SPRI={};
 function sprReady(set){if(typeof SPR==='undefined'||!SPR[set])return false;let i=SPRI[set];if(!i){i=SPRI[set]=new Image();i.src=SPR[set].img}return i.complete&&i.naturalWidth>0}
 // postavy v hernom svete sú o niečo menšie, aby dom pôsobil väčší (ako v LUMI 1); k≠1 = scény na obrazovke
-const CHAR_K=.8;
+const CHAR_K=.52;
 function sprDraw(g,set,key,x,y,flip=false,k=1){if(!sprReady(set))return false;const S_=SPR[set],f=S_.fr[key];if(!f)return false;const s=S_.s*(k===1?CHAR_K:k);
   g.save();g.translate(x,y);if(flip)g.scale(-1,1);g.drawImage(SPRI[set],f[0],f[1],f[2],f[3],f[4]*s,f[5]*s,f[2]*s,f[3]*s);
   // prelínanie do ďalšej snímky (SPRB={f:0..1,n:počet}) – chôdza nepôsobí sekane

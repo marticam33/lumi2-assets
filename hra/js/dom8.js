@@ -26,7 +26,7 @@ const H={
   pickMsg:{lamp:'Mesačná lampa! Svieti studeným strieborným svetlom.',s2:'Druhý črep! Je v ňom kúsok hviezdy.',s3:'Tretí črep! Studený ako ľad.'},
   images:{rez:'img/dom8/rez-domu.webp','bg_pivnica':'img/dom8/dom8-pivnica.webp','crep':'img/dom8/crep.webp','duch-chlapec':'img/dom8/duch-chlapec.webp','velke-zrkadlo':'img/dom8/velke-zrkadlo.webp','ozvena':'img/dom8/ozvena.webp',bg_galeria:'img/dom8/dom8-galeria.webp',bg_veza:'img/dom8/dom8-veza.webp',memory:'img/dom8/spomienka-duch.webp'},
   intro:[[0,'Za zrkadlom bol dom plný zrkadiel.'],[1.4,'A v zrkadlách… Ela! Žiarila modro ako duch.'],[2.8,'Von nemohla. Ale mohla sa s Torom hrať na zrkadlo.'],[4.2,'Robila všetko naopak. A niekedy viedla ona.']],
-  memory:{wait:7,lines:[[1.2,80,'Ela sa so mnou hrala na zrkadlo, ako kedysi doma.','700 24px "Cinzel Decorative",serif'],[3.6,560,'Bola priesvitná, svietila na modro a nemala tieň.','500 24px Fredoka'],[5.6,600,'Aj ja som už bol trochu duch. Ale spolu nájdeme cestu domov.','600 25px Fredoka']],draw(E,m){memScene(E,m)}},
+  memory:{wait:7,lines:[[1.2,80,'Ela sa so mnou hrala na zrkadlo, ako kedysi doma.','700 24px "Cinzel Decorative",serif'],[3.6,560,'Bola priesvitná, svietila na modro a nemala tieň.','600 28px "EB Garamond"'],[5.6,600,'Aj ja som už bol trochu duch. Ale spolu nájdeme cestu domov.','600 30px "EB Garamond"']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(3,4,10,.88)':'rgba(6,8,18,.72)'
 };
 H.init=E=>({placed:0,lamp:false,done:false,s1:false,door:false,
@@ -111,12 +111,12 @@ let IM={};
 H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;IM=E.IMG;
   {const x=MIRROR,bot=FY[1];g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,40,80,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,74);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,31,70,0,0,TAU);g.fill()}
   // črep v zrkadle galérie
-  if(!h.s1){g.save();g.globalAlpha=.75;shard(g,SHARD_M,FY[1]-30+Math.sin(S.time*2)*3,1.1);g.restore();g.fillStyle='rgba(200,230,255,.5)';g.font='600 14px Fredoka';g.textAlign='center';g.fillText('(v zrkadle)',SHARD_M,FY[1]-60)}
+  if(!h.s1){g.save();g.globalAlpha=.75;shard(g,SHARD_M,FY[1]-30+Math.sin(S.time*2)*3,1.1);g.restore();g.fillStyle='rgba(200,230,255,.5)';g.font='600 17px "EB Garamond"';g.textAlign='center';g.fillText('(v zrkadle)',SHARD_M,FY[1]-60)}
   // stolička v zrkadle sály
   for(const s of ROOMB.stops){g.save();g.globalAlpha=.6;g.fillStyle='#6a7ab8';g.fillRect(s-18,FY[2]-50,36,8);g.fillRect(s-18,FY[2]-42,6,42);g.fillRect(s+12,FY[2]-42,6,42);g.fillRect(s+12,FY[2]-100,6,52);g.restore()}
   // tlačidlá
   {const on=h.door;g.fillStyle=on?'#8fe08f':'#c84a4a';g.fillRect(PLATE_R-26,FY[2]-6,52,6);g.save();g.globalAlpha=.6;g.fillStyle=on?'#8fe08f':'#6a8ae8';g.fillRect(PLATE_M-26,FY[2]-6,52,6);g.restore();
-    g.fillStyle='rgba(200,230,255,.6)';g.font='600 13px Fredoka';g.textAlign='center';g.fillText('(v zrkadle)',PLATE_M,FY[2]-14)}
+    g.fillStyle='rgba(200,230,255,.6)';g.font='600 15px "EB Garamond"';g.textAlign='center';g.fillText('(v zrkadle)',PLATE_M,FY[2]-14)}
   // dvere
   {const x=DOOR,bot=FY[2];g.fillStyle='#4a3a5a';g.fillRect(x-14,bot-200,28,200);if(!h.door){g.fillStyle='#6a5a8a';g.fillRect(x-12,bot-196,24,196);g.fillStyle='#d9ad45';g.beginPath();g.arc(x-6,bot-100,4,0,TAU);g.fill()}else{g.fillStyle='#0a0a12';g.fillRect(x-12,bot-196,24,196)}}
   // zrkadlové dvere v pivnici a chodbe

@@ -2,7 +2,7 @@
 // Dom sa opisuje objektom H (pozri js/dom2.js) a spustí sa cez LUMI2E.run(H).
 window.LUMI2E={run(H){
 const cv=document.getElementById('c'),g=cv.getContext('2d');
-const VW=1280,VH=720,Z=1.42,K=0.86,SLAB=24;
+const VW=1280,VH=720,Z=1.12,K=0.56,SLAB=24;
 const W=H.W,WH=H.WH||1230,FY=H.FY,SEGS=H.SEGS,LADDERS=H.LADDERS||[],PASS=H.PASS||[];
 const TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,rnd=(a,b)=>a+Math.random()*(b-a);
 const img=s=>{const i=new Image();i.src=s;return i};
@@ -268,7 +268,7 @@ function drawTor0(){const p=S.p;if(H.drawPlayer&&H.drawPlayer(E))return;
   else if(p.turn){const seq=p.turn.from==='R'?[2,1,0]:[0,1,2];sp('b:turn-'+seq[Math.min(2,Math.floor(p.turn.t/.2*3))],p.x,p.y)}
   else if(p.inv>1.1&&p.knock&&sprReady('kost'))sprDraw(g,'kost','kost-zasah',p.x,p.y+3,p.face==='R')
   else if(p.pose&&p.pose.t>0&&sprReady('kost'))sprDraw(g,'kost',p.pose.k,p.x,p.y+3,p.face==='L')
-  else if(p.mode==='walk'&&sprReady('kost')&&SPR.kost.fr['kost-chodza-1']){const ph=(p.wd||0)/21;SPRB.f=ph%1;SPRB.n=8;sprDraw(g,'kost',(p.carry?'kost-nesie-':'kost-chodza-')+(1+Math.floor(ph)%8),p.x,p.y+3,p.face==='L')}
+  else if(p.mode==='walk'&&sprReady('kost')&&SPR.kost.fr['kost-chodza-1']){const ph=(p.wd||0)/17;SPRB.f=ph%1;SPRB.n=8;sprDraw(g,'kost',(p.carry?'kost-nesie-':'kost-chodza-')+(1+Math.floor(ph)%8),p.x,p.y+3,p.face==='L')}
   else if(p.mode==='walk'&&p.carry&&sprReady('kost'))sprDraw(g,'kost','kost-nesie-'+(1+Math.floor(p.anim*8)%4),p.x,p.y+3,p.face==='L')
   else if(p.mode==='walk')sp('b:walk-'+p.face+'-'+(Math.floor(p.anim*12)%8),p.x,p.y);
   else if(p.mode==='jump'&&sprReady('kost'))sprDraw(g,'kost','kost-skok-'+(p.vy<-350?2:p.vy<-60?3:p.vy<250?4:5),p.x,p.y+3,p.face==='L')
@@ -276,7 +276,7 @@ function drawTor0(){const p=S.p;if(H.drawPlayer&&H.drawPlayer(E))return;
   else if(sprReady('kost')&&SPR.kost.fr['kost-stoji-1'])sprDraw(g,'kost','kost-stoji-'+(1+Math.floor(S.time*5)%6),p.x,p.y+3,p.face==='L');
   else sp('b:idle-'+p.face+'-'+(Math.floor(p.anim*4)%4),p.x,p.y);
   g.restore();
-  if(p.carry&&['stand','walk','jump'].includes(p.mode)){const x=p.x+(p.face==='R'?20:-20),y=p.y-78+Math.sin(p.anim*10)*1.5;g.save();g.shadowColor='#ffe3a3';g.shadowBlur=14;H.drawItem(E,p.carry,x,y,1.1);g.restore()}}
+  if(p.carry&&['stand','walk','jump'].includes(p.mode)){const x=p.x+(p.face==='R'?14:-14),y=p.y-50+Math.sin(p.anim*10)*1.2;g.save();g.shadowColor='#ffe3a3';g.shadowBlur=14;H.drawItem(E,p.carry,x,y,.8);g.restore()}}
 function drawWorld(){
   const cam=S.cam,cy=S.camY;let sx=0,sy=0;if(S.shake>0){sx=rnd(-6,6)*S.shake;sy=rnd(-6,6)*S.shake}
   g.save();g.translate(sx,sy);g.scale(Z,Z);g.translate(-cam,-cy);
@@ -309,45 +309,46 @@ function drawLight(){
   if(H.fg!==false&&typeof fgLayer==='function'){if(!H._fg){if(H.fgHouse&&typeof fgAuto2==='function'){fgHouse(H.n,H.fgHouse);H._fg=fgAuto2(H.ROOMS,FY,H.n,H.fgHouse)}else H._fg=Array.isArray(H.fg)?H.fg:fgAuto(H.ROOMS,FY,H.fgSet)}fgLayer(g,H._fg,cam,cy,Z,VW,VH)}
   if(typeof atmos==='function')atmos(g,(p.x-cam)*Z,(p.y-70-cy)*Z,cam,cy,S.time,VW,VH);
 }
-function bubble(text,x,y,bg='#f6ecd6',ink='#1f1622'){g.font='500 20px Fredoka';const words=text.split(' '),lines=[];let cur='';
+const BUBR=[];function bubble(text,x,y,bg='#f6ecd6',ink='#1f1622'){g.font='600 24px "EB Garamond"';const words=text.split(' '),lines=[];let cur='';
   for(const w of words){const t=cur?cur+' '+w:w;if(g.measureText(t).width>320&&cur){lines.push(cur);cur=w}else cur=t}lines.push(cur);
-  const w=Math.max(...lines.map(s=>g.measureText(s).width))+28,h=lines.length*26+16,bx=clamp(x-w/2,12,VW-w-12),by=clamp(y-h,80,VH-h-90),tx=clamp(x,bx+20,bx+w-20);
-  g.fillStyle=bg;g.beginPath();g.roundRect(bx,by,w,h,14);g.fill();if(y-h>=80){g.beginPath();g.moveTo(tx-9,by+h-1);g.lineTo(tx+9,by+h-1);g.lineTo(tx,by+h+12);g.fill()}
+  const w=Math.max(...lines.map(s=>g.measureText(s).width))+28,h=lines.length*26+16,bx=clamp(x-w/2,12,VW-w-12),by=clamp(y-h,80,VH-h-90),tx=clamp(x,bx+20,bx+w-20);let tail=y-h>=80;for(const r of BUBR){if(bx<r.x+r.w+6&&bx+w+6>r.x&&by<r.y+r.h+8&&by+h+8>r.y){by=r.y-h-12;tail=false;if(by<10){by=r.y+r.h+12}}}BUBR.push({x:bx,y:by,w,h});
+  g.fillStyle=bg;g.beginPath();g.roundRect(bx,by,w,h,14);g.fill();if(tail){g.beginPath();g.moveTo(tx-9,by+h-1);g.lineTo(tx+9,by+h-1);g.lineTo(tx,by+h+12);g.fill()}
   g.fillStyle=ink;g.textAlign='left';g.textBaseline='top';lines.forEach((s,i)=>g.fillText(s,bx+14,by+9+i*26));g.textBaseline='alphabetic'}
 function drawHeart(x,y,on){g.save();g.translate(x,y);g.fillStyle=on?'#ff6b7a':'#6a4a5a';g.beginPath();g.moveTo(0,10);g.bezierCurveTo(-22,-6,-12,-22,0,-10);g.bezierCurveTo(12,-22,22,-6,0,10);g.fill();g.restore()}
 function drawHUD(){
   g.fillStyle='rgba(12,8,20,.72)';g.beginPath();g.roundRect(16,14,286,52,16);g.fill();
   for(let i=0;i<5;i++){g.globalAlpha=i<S.bones?1:.22;if(isBoy())drawHeart(46+i*52,40,i<S.bones);else drawBone(46+i*52,40,.85,i<S.bones);g.globalAlpha=1}
   const goals=H.goals(E);g.fillStyle='rgba(12,8,20,.72)';g.beginPath();g.roundRect(16,72,286,46+goals.list.length*22,16);g.fill();
-  g.font='600 17px Fredoka';g.textAlign='left';g.fillStyle='#ffe3a3';g.fillText(goals.title,32,98);
-  goals.list.forEach(([ok,n],i)=>{g.font='16px Fredoka';g.fillStyle=ok?'#9fe0a0':'#e9dcc0';g.fillText((ok?'✓ ':'○ ')+n,40,122+i*22)});
+  g.font='600 20px "EB Garamond"';g.textAlign='left';g.fillStyle='#ffe3a3';g.fillText(goals.title,32,98);
+  goals.list.forEach(([ok,n],i)=>{g.font='600 19px "EB Garamond"';g.fillStyle=ok?'#9fe0a0':'#e9dcc0';g.fillText((ok?'✓ ':'○ ')+n,40,122+i*22)});
   let y=124+goals.list.length*22;
-  if(S.p.carry){g.fillStyle='rgba(12,8,20,.72)';g.beginPath();g.roundRect(16,y,286,46,16);g.fill();H.drawItem(E,S.p.carry,48,y+23,.9);g.font='16px Fredoka';g.fillStyle='#e9dcc0';g.textAlign='left';g.fillText('Nesieš: '+H.names[S.p.carry],78,y+29)}
-  g.font='600 18px Fredoka';g.textAlign='right';g.fillStyle='#e9dcc0';g.fillText('Dom '+H.n+' · '+H.name,VW-22,40);
-  g.font='14px Fredoka';g.fillStyle='#a99bb8';g.fillText((muted?'zvuk vypnutý (M)':'M = zvuk')+' · Esc = pauza',VW-22,60);
+  if(S.p.carry){g.fillStyle='rgba(12,8,20,.72)';g.beginPath();g.roundRect(16,y,286,46,16);g.fill();H.drawItem(E,S.p.carry,48,y+23,.9);g.font='600 19px "EB Garamond"';g.fillStyle='#e9dcc0';g.textAlign='left';g.fillText('Nesieš: '+H.names[S.p.carry],78,y+29)}
+  g.font='600 21px "EB Garamond"';g.textAlign='right';g.fillStyle='#e9dcc0';g.fillText('Dom '+H.n+' · '+H.name,VW-22,40);
+  g.font='600 17px "EB Garamond"';g.fillStyle='#a99bb8';g.fillText((muted?'zvuk vypnutý (M)':'M = zvuk')+' · Esc = pauza',VW-22,60);
   if(S.toys.length){g.fillStyle='#e7b8d8';g.fillText('Eline veci '+S.got+'/'+S.toys.length,VW-22,80)}
   g.fillStyle='#bfe0ff';g.fillText('◆ mesačné úlomky '+S.shards.filter(s=>!s.on).length+'/3',VW-22,S.toys.length?100:80);
   if(S.roomT>0){g.globalAlpha=Math.min(1,S.roomT*2);g.font='700 26px "Cinzel Decorative",serif';g.textAlign='center';g.fillStyle='#f0e2bf';g.fillText(S.room,VW/2,52);g.globalAlpha=1}
-  if(S.prompt){g.font='600 20px Fredoka';const w=g.measureText(S.prompt).width+30,x=(S.p.x-S.cam)*Z,yy=(S.p.y-S.camY)*Z+24;g.fillStyle='rgba(217,164,65,.92)';g.beginPath();g.roundRect(clamp(x-w/2,10,VW-w-10),yy,w,34,17);g.fill();g.fillStyle='#1b1020';g.textAlign='center';g.fillText(S.prompt,clamp(x,w/2+10,VW-w/2-10),yy+24)}
-  if(S.hint){g.font='500 21px Fredoka';const w=g.measureText(S.hint).width+40;g.fillStyle='rgba(12,8,20,.85)';g.beginPath();g.roundRect(VW/2-w/2,VH-64,w,46,23);g.fill();g.fillStyle='#ffe3a3';g.textAlign='center';g.fillText(S.hint,VW/2,VH-34)}
-  if(S.bubble){const p=S.p;bubble(S.bubble.text,(p.x-S.cam)*Z,(p.y-(p.mode==='pile'?110:150)-S.camY)*Z)}
+  if(S.prompt){g.font='600 24px "EB Garamond"';const w=g.measureText(S.prompt).width+30,x=(S.p.x-S.cam)*Z,yy=(S.p.y-S.camY)*Z+24;g.fillStyle='rgba(217,164,65,.92)';g.beginPath();g.roundRect(clamp(x-w/2,10,VW-w-10),yy,w,34,17);g.fill();g.fillStyle='#1b1020';g.textAlign='center';g.fillText(S.prompt,clamp(x,w/2+10,VW-w/2-10),yy+24)}
+  if(S.hint){g.font='600 24px "EB Garamond"';const L=[];let cur='';for(const wd of S.hint.split(' ')){const t=cur?cur+' '+wd:wd;if(g.measureText(t).width>VW-160&&cur){L.push(cur);cur=wd}else cur=t}L.push(cur);
+    const w=Math.max(...L.map(s=>g.measureText(s).width))+44,h=L.length*28+18;g.fillStyle='rgba(12,8,20,.85)';g.beginPath();g.roundRect(VW/2-w/2,VH-18-h,w,h,20);g.fill();g.fillStyle='#ffe3a3';g.textAlign='center';L.forEach((s,i)=>g.fillText(s,VW/2,VH-18-h+30+i*28))}
+  BUBR.length=0;if(S.bubble){const p=S.p;bubble(S.bubble.text,(p.x-S.cam)*Z,(p.y-(p.mode==='pile'?80:108)-S.camY)*Z)}
   if(S.npc){const n=S.npc;bubble(n.text,(n.x-S.cam)*Z,(FY[n.f]-(n.h||200)-S.camY)*Z,n.col||'#e9d6c0','#2a160c')}
   if(S.fade>0){g.fillStyle='rgba(0,0,0,'+Math.min(1,S.fade*2)+')';g.fillRect(0,0,VW,VH)}
   if(S.paused){g.fillStyle='rgba(5,3,10,.8)';g.fillRect(0,0,VW,VH);g.textAlign='center';g.fillStyle='#f0e2bf';g.font='700 40px "Cinzel Decorative",serif';g.fillText('Pauza',VW/2,300);
-    g.font='500 22px Fredoka';g.fillStyle='#ffe3a3';g.fillText('↓ alebo Enter = späť na mapu domov',VW/2,370);g.fillText('Esc alebo ↑ = hrať ďalej',VW/2,410)}
+    g.font='600 26px "EB Garamond"';g.fillStyle='#ffe3a3';g.fillText('↓ alebo Enter = späť na mapu domov',VW/2,370);g.fillText('Esc alebo ↑ = hrať ďalej',VW/2,410)}
 }
 function drawTitle(){g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);H.drawTitle&&H.drawTitle(E);
-  g.textAlign='center';g.fillStyle='#f0e2bf';g.font='700 64px "Cinzel Decorative",serif';g.fillText('LUMI 2',VW/2,120);g.font='600 26px Fredoka';g.fillStyle='#cdb9e6';g.fillText('Dom '+H.n+' · '+H.name,VW/2,162);
-  g.font='500 22px Fredoka';g.fillStyle='#ffe3a3';g.globalAlpha=.6+.4*Math.sin(S.time*3);g.fillText('Klikni alebo stlač medzerník',VW/2,VH-60);g.globalAlpha=1;
-  g.font='15px Fredoka';g.fillStyle='#8f82a3';g.fillText('Prototyp – grafika je zatiaľ dočasná · Esc = mapa domov',VW/2,VH-26)}
-function drawIntro(){const t=S.intro;g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);g.textAlign='center';g.font='500 28px Fredoka';
+  g.textAlign='center';g.fillStyle='#f0e2bf';g.font='700 64px "Cinzel Decorative",serif';g.fillText('LUMI 2',VW/2,120);g.font='600 31px "EB Garamond"';g.fillStyle='#cdb9e6';g.fillText('Dom '+H.n+' · '+H.name,VW/2,162);
+  g.font='600 26px "EB Garamond"';g.fillStyle='#ffe3a3';g.globalAlpha=.6+.4*Math.sin(S.time*3);g.fillText('Klikni alebo stlač medzerník',VW/2,VH-60);g.globalAlpha=1;
+  g.font='600 18px "EB Garamond"';g.fillStyle='#8f82a3';g.fillText('Prototyp – grafika je zatiaľ dočasná · Esc = mapa domov',VW/2,VH-26)}
+function drawIntro(){const t=S.intro;g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);g.textAlign='center';g.font='600 33px "EB Garamond"';
   H.intro.forEach(([t0,s],i)=>{if(t<t0)return;g.globalAlpha=clamp(t-t0,0,1);g.fillStyle='#e9dcc0';g.fillText(s,VW/2,220+i*56)});g.globalAlpha=1;
-  if(t>H.intro[H.intro.length-1][0]+1.2){g.font='500 20px Fredoka';g.fillStyle='#ffe3a3';g.globalAlpha=.6+.4*Math.sin(S.time*3);g.fillText('Stlač ľubovoľnú klávesu',VW/2,VH-60);g.globalAlpha=1}}
+  if(t>H.intro[H.intro.length-1][0]+1.2){g.font='600 24px "EB Garamond"';g.fillStyle='#ffe3a3';g.globalAlpha=.6+.4*Math.sin(S.time*3);g.fillText('Stlač ľubovoľnú klávesu',VW/2,VH-60);g.globalAlpha=1}}
 function drawMemory(){const m=S.mem;g.fillStyle='#120d1c';g.fillRect(0,0,VW,VH);g.globalAlpha=clamp(m/1.2,0,1);
   if(!pic('memory',VW/2,600,460))H.memory.draw(E,m);g.globalAlpha=1;
   const vg=g.createRadialGradient(VW/2,VH/2,200,VW/2,VH/2,760);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(10,6,20,.9)');g.fillStyle=vg;g.fillRect(0,0,VW,VH);
   g.textAlign='center';for(const [t0,y,s,f] of H.memory.lines){if(m<t0)continue;g.globalAlpha=clamp(m-t0,0,1);g.font=f;g.fillStyle='#fff4dc';g.fillText(s,VW/2,y)}g.globalAlpha=1;
-  if(m>H.memory.wait){g.fillStyle='rgba(20,10,40,.85)';g.beginPath();g.roundRect(VW/2-340,642,680,56,28);g.fill();g.font='600 21px Fredoka';g.fillStyle='#ffe3a3';
+  if(m>H.memory.wait){g.fillStyle='rgba(20,10,40,.85)';g.beginPath();g.roundRect(VW/2-340,642,680,56,28);g.fill();g.font='600 25px "EB Garamond"';g.fillStyle='#ffe3a3';
     g.fillText('Koniec Domu '+H.n+' · Eline veci: '+S.got+'/'+S.toys.length+' · ◆ '+S.shards.filter(s=>!s.on).length+'/3 · Enter = '+(H.next?'Dom '+H.next:'mapa')+' · Esc = mapa',VW/2,678)}}
 function render(){
   if(S.scene==='title'){drawTitle();return}

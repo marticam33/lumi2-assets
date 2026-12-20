@@ -23,7 +23,7 @@ const H={
   pickMsg:{lens:'Šošovka reflektora! Ťažká a ligotavá.'},
   images:{rez:'img/dom7/rez-domu.webp','bg_balkon':'img/dom7/dom7-balkon.webp','bg_podjavisko':'img/dom7/dom7-podjavisko.webp','bg_povrazisko':'img/dom7/dom7-povrazisko.webp','kluka':'img/dom7/kluka.webp','maska-duch-leti':'img/dom7/maska-duch-leti.webp','maska-duch':'img/dom7/maska-duch.webp','maska-kral-leti':'img/dom7/maska-kral-leti.webp','maska-kral':'img/dom7/maska-kral.webp','maska-sasko':'img/dom7/maska-sasko.webp','reflektor':'img/dom7/reflektor.webp','reziser':'img/dom7/reziser.webp','sasko-1':'img/dom7/sasko-1.webp','sasko-2':'img/dom7/sasko-2.webp','scenar':'img/dom7/scenar.webp','sosovka':'img/dom7/sosovka.webp','tor-maska-kral':'img/kost/tor-maska-kral.webp','tor-maska-sasko':'img/kost/tor-maska-sasko.webp','tor-maska-duch':'img/kost/tor-maska-duch.webp',bg_javisko:'img/dom7/dom7-javisko.webp',bg_satna:'img/dom7/dom7-satna.webp',memory:'img/dom7/spomienka-tvar.webp'},
   intro:[[0,'Za zrkadlom bolo staré divadlo.'],[1.4,'Hľadisko prázdne, opona zatiahnutá.'],[2.8,'Po divadle lietali masky s cudzími tvárami.'],[4.2,'Hovorí sa, že každá jednu tvár niekomu ukradla.']],
-  memory:{wait:7,lines:[[1.2,80,'Gaštanové strapaté vlasy. Pehy. Modré oči.','700 28px "Cinzel Decorative",serif'],[3.4,560,'Tak som kedysi vyzeral. Tak ma videla Ela.','500 24px Fredoka'],[5.4,600,'Mama vravela, že mám otcov úsmev.','600 26px Fredoka']],draw(E,m){memScene(E,m)}},
+  memory:{wait:7,lines:[[1.2,80,'Gaštanové strapaté vlasy. Pehy. Modré oči.','700 28px "Cinzel Decorative",serif'],[3.4,560,'Tak som kedysi vyzeral. Tak ma videla Ela.','600 28px "EB Garamond"'],[5.4,600,'Mama vravela, že mám otcov úsmev.','600 31px "EB Garamond"']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(4,3,8,.86)':f===3?'rgba(6,4,10,.8)':'rgba(8,4,12,.7)'
 };
 H.init=E=>({mask:null,given:{lens:false,crank:false,script:false},done:false,show:0,crankTaken:false,scriptTaken:false,
@@ -149,9 +149,9 @@ function boyFace(g,x,y,s){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle='#f
   g.fillStyle='#3a6ac8';g.beginPath();g.arc(-7,-2,3.5,0,Math.PI*2);g.arc(7,-2,3.5,0,Math.PI*2);g.fill();g.fillStyle='#c88a6a';for(const [a,b] of [[-11,5],[-8,7],[8,7],[11,5]]){g.beginPath();g.arc(a,b,1.2,0,Math.PI*2);g.fill()}
   g.strokeStyle='#8a4a3a';g.lineWidth=2;g.beginPath();g.arc(0,8,6,.2,Math.PI-.2);g.stroke();g.fillStyle='#22336e';g.beginPath();g.moveTo(0,30);g.lineTo(-12,24);g.lineTo(-12,36);g.fill();g.beginPath();g.moveTo(0,30);g.lineTo(12,24);g.lineTo(12,36);g.fill();g.restore()}
 function floatMask(E,m,k){const g=E.g,S=E.S,y=FY[m.f]-120+Math.sin(S.time*2+m.x/80)*10;
-  if(E.IMG['maska-'+k+'-leti']){g.save();if(k==='duch')g.globalAlpha=.85;E.pic('maska-'+k+'-leti',m.x,y+90,k==='duch'?125:135,m.dir<0||m.face<0);g.restore();if(m.state==='chase'){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('!',m.x,y-50)}return}
+  if(E.IMG['maska-'+k+'-leti']){g.save();if(k==='duch')g.globalAlpha=.85;E.pic('maska-'+k+'-leti',m.x,y+90,k==='duch'?125:135,m.dir<0||m.face<0);g.restore();if(m.state==='chase'){g.fillStyle='#ffe08a';g.font='600 26px "EB Garamond"';g.textAlign='center';g.fillText('!',m.x,y-50)}return}
   g.fillStyle=k==='duch'?'rgba(230,230,250,.35)':'rgba(120,20,40,.6)';g.beginPath();g.moveTo(m.x-26,y+10);g.quadraticCurveTo(m.x,y+120+Math.sin(S.time*5)*8,m.x+26,y+10);g.fill();
-  drawMask(E.g,k,m.x,y,1.15);if(m.state==='chase'){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('!',m.x,y-50)}}
+  drawMask(E.g,k,m.x,y,1.15);if(m.state==='chase'){g.fillStyle='#ffe08a';g.font='600 26px "EB Garamond"';g.textAlign='center';g.fillText('!',m.x,y-50)}}
 H.drawPlayer=E=>{const S=E.S,h=S.h,p=S.p;if(!h.mask||h.wear||p.mode!=='stand'||p.carry||p.inv>0)return false;return E.pic('tor-maska-'+h.mask,p.x,p.y+3,150,p.face==='R')};
 H.drawItem=(E,id,x,y,s=1)=>{const g=E.g,TAU=E.TAU;g.save();g.translate(x,y);g.scale(s,s);
   {const ik={lens:'sosovka',crank:'kluka',script:'scenar'}[id]||'scenar';if(E.pic(ik,0,16,32)){g.restore();return}}

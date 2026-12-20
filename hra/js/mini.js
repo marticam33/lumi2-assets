@@ -56,7 +56,7 @@ T.catch={
     const y=590,k=st.bad>0?'burka-sedi':'burka-bezi-'+(1+Math.floor(st.anim*12)%8);
     if(window.sprReady&&sprReady('burka'))sprDraw(g,'burka',k,st.x,y,st.face<0,.55);
     else{g.fillStyle='#8a5a34';g.beginPath();g.ellipse(st.x,y-40,60,34,0,0,TAU);g.fill();g.beginPath();g.arc(st.x+st.face*50,y-74,30,0,TAU);g.fill()}
-    txt(g,'🦴 '+st.got+' / 8',220,186,'600 26px Fredoka','#ffe3a3','left');txt(g,Math.max(0,Math.ceil(35+(M.fails||0)*8-st.t))+' s',1060,186,'600 26px Fredoka','#e9dcc0','right')}
+    txt(g,'🦴 '+st.got+' / 8',220,186,'600 31px "EB Garamond"','#ffe3a3','left');txt(g,Math.max(0,Math.ceil(35+(M.fails||0)*8-st.t))+' s',1060,186,'600 31px "EB Garamond"','#e9dcc0','right')}
 };
 
 // Dom 3: nakresli kriedou dvere podľa bodiek
@@ -77,7 +77,7 @@ T.trace={
     g.strokeStyle='rgba(255,255,255,.15)';g.lineWidth=3;g.beginPath();st.trail.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();
     for(let k=st.i;k<st.P.length;k++){const p=st.P[k],nx=k===st.i;g.fillStyle=nx?p[2]:'rgba(255,255,255,.22)';g.beginPath();g.arc(p[0],p[1],nx?9+3*Math.sin(st.t*8):4,0,TAU);g.fill()}
     g.save();g.translate(st.x,st.y);g.rotate(-.6);const c=(st.P[st.i]||st.P[st.P.length-1])[2];g.fillStyle=c;g.fillRect(-6,-34,12,34);g.fillStyle='#fff';g.fillRect(-6,-4,12,4);g.restore();g.lineCap='butt';
-    txt(g,Math.max(0,Math.ceil(60+(M.fails||0)*15-st.t))+' s',1060,190,'600 24px Fredoka','#e9dcc0','right')}
+    txt(g,Math.max(0,Math.ceil(60+(M.fails||0)*15-st.t))+' s',1060,190,'600 28px "EB Garamond"','#e9dcc0','right')}
 };
 
 // Dom 4: rytmus na flašinete – stláčaj šípky, keď nota príde na čiaru
@@ -94,10 +94,10 @@ T.rhythm={
     if(st.notes.every(n=>n.hit||n.miss))return st.hits>=st.need?'win':'fail';return null},
   draw(g,st){g.fillStyle='#3a1e2a';rr(g,340,140,600,480,24);g.fill();const X=[480,640,800],Y=560,sp=280;
     for(let l=0;l<3;l++){g.fillStyle='rgba(255,255,255,.05)';g.fillRect(X[l]-50,160,100,440);g.fillStyle=st.flash[l]>0?'#ffe3a3':'#8a6a7a';g.beginPath();g.arc(X[l],Y,40,0,TAU);g.fill();
-      txt(g,['←','↑','→'][l],X[l],Y+12,'700 34px Fredoka','#1b1020')}
+      txt(g,['←','↑','→'][l],X[l],Y+12,'700 40px "EB Garamond"','#1b1020')}
     g.strokeStyle='#ffe3a3';g.lineWidth=3;g.beginPath();g.moveTo(400,Y);g.lineTo(880,Y);g.stroke();
     for(const n of st.notes){if(n.hit)continue;const y=Y-(n.t-st.t)*sp;if(y<150||y>640)continue;g.globalAlpha=n.miss?.25:1;if(pic(g,['nota-cervena','nota-zlta','nota-modra'][n.lane],X[n.lane],y,62)){g.globalAlpha=1;continue}g.fillStyle=['#f08aa0','#ffd27a','#8ad0f0'][n.lane];g.beginPath();g.arc(X[n.lane],y,26,0,TAU);g.fill();g.fillStyle='#1b1020';g.beginPath();g.ellipse(X[n.lane]-4,y+4,9,7,-.4,0,TAU);g.fill();g.fillRect(X[n.lane]+3,y-22,4,26);g.globalAlpha=1}
-    txt(g,'♪ '+st.hits+' / '+st.need,360,186,'600 24px Fredoka','#ffe3a3','left')}
+    txt(g,'♪ '+st.hits+' / '+st.need,360,186,'600 28px "EB Garamond"','#ffe3a3','left')}
 };
 
 // Dom 5 a 9: načasovanie – stlač, keď je cieľ presne v strede
@@ -109,7 +109,7 @@ T.timing={
   draw(g,st,o){const off=Math.sin(st.ph);g.fillStyle=o.bg||'#2a1e30';rr(g,240,150,800,460,24);g.fill();g.save();rr(g,240,150,800,460,24);g.clip();o.drawT(g,st,off);g.restore();
     for(let k=0;k<st.need;k++){g.fillStyle=k<st.ok?'#9fe0a0':'rgba(255,255,255,.18)';g.beginPath();g.arc(560+k*40,190,12,0,TAU);g.fill()}
     for(let k=0;k<3;k++){g.fillStyle=k<st.bad?'#e86a5a':'rgba(255,255,255,.12)';g.beginPath();g.arc(990-k*30,190,9,0,TAU);g.fill()}
-    if(st.flash>0)txt(g,st.msg==='ok'?'Presne!':'Vedľa…',640,570,'600 30px Fredoka',st.msg==='ok'?'#9fe0a0':'#f0a090')}
+    if(st.flash>0)txt(g,st.msg==='ok'?'Presne!':'Vedľa…',640,570,'600 35px "EB Garamond"',st.msg==='ok'?'#9fe0a0':'#f0a090')}
 };
 const NEEDLE={help:'Ihla sa hojdá hore-dole. Keď je ucho ihly presne pri nitke, stlač medzerník alebo ↓. Treba 5-krát, smieš sa pomýliť dvakrát.',goodSnd:'sewing',bg:'#3a2430',
   drawT(g,st,off){const y=420+off*130;g.strokeStyle='#e8d0a0';g.lineWidth=3;g.beginPath();g.moveTo(260,380);for(let x=260;x<600;x+=20)g.lineTo(x,380+Math.sin(x/30+st.t*3)*4);g.stroke();
@@ -142,7 +142,7 @@ T.clock={
   draw(g,st){const cx=560,cy=390,R=190,[th,tm]=st.rounds[Math.min(st.r,st.rounds.length-1)];
     g.fillStyle='#1c2a3a';rr(g,200,150,880,470,24);g.fill();
     if(!pic(g,'cifernik',cx,cy+12,440)){g.fillStyle='#f4ecd8';g.beginPath();g.arc(cx,cy,R,0,TAU);g.fill();g.strokeStyle='#3a2a1a';g.lineWidth=12;g.stroke();
-    for(let k=1;k<=12;k++){const a=k/12*TAU-Math.PI/2;txt(g,''+k,cx+Math.cos(a)*(R-34),cy+Math.sin(a)*(R-34)+10,'600 28px Fredoka','#2a1a10')}}
+    for(let k=1;k<=12;k++){const a=k/12*TAU-Math.PI/2;txt(g,''+k,cx+Math.cos(a)*(R-34),cy+Math.sin(a)*(R-34)+10,'600 33px "EB Garamond"','#2a1a10')}}
     const hand=(a,l,w,c,on)=>{g.save();g.translate(cx,cy);g.rotate(a);g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';if(on){g.shadowColor='#ffd27a';g.shadowBlur=16}g.beginPath();g.moveTo(0,16);g.lineTo(0,-l);g.stroke();g.restore()};
     hand((st.h%12+st.m/60)/12*TAU,R*.5,14,st.sel===0?'#c0602a':'#2a1a10',st.sel===0);hand(st.m/60*TAU,R*.8,8,st.sel===1?'#c0602a':'#2a1a10',st.sel===1);
     g.fillStyle='#2a1a10';g.beginPath();g.arc(cx,cy,12,0,TAU);g.fill();g.lineCap='butt';
@@ -150,10 +150,10 @@ T.clock={
     const px=900,py=330;g.fillStyle='#c8a040';g.beginPath();g.arc(px,py,92,0,TAU);g.fill();g.fillStyle='#f8f0e0';g.beginPath();g.arc(px,py,78,0,TAU);g.fill();g.fillStyle='#c8a040';g.fillRect(px-8,py-112,16,22);
     const ph=(a,l,w)=>{g.save();g.translate(px,py);g.rotate(a);g.strokeStyle='#1a1010';g.lineWidth=w;g.beginPath();g.moveTo(0,0);g.lineTo(0,-l);g.stroke();g.restore()};
     ph((th%12+tm/60)/12*TAU,40,7);ph(tm/60*TAU,62,4);
-    txt(g,(th)+':'+String(tm).padStart(2,'0'),px,py+130,'600 30px Fredoka','#ffe3a3');
-    txt(g,'Kolo '+(Math.min(st.r,st.rounds.length-1)+1)+' / '+st.rounds.length,px,py+172,'500 20px Fredoka','#cdb9e6');
+    txt(g,(th)+':'+String(tm).padStart(2,'0'),px,py+130,'600 35px "EB Garamond"','#ffe3a3');
+    txt(g,'Kolo '+(Math.min(st.r,st.rounds.length-1)+1)+' / '+st.rounds.length,px,py+172,'600 24px "EB Garamond"','#cdb9e6');
     for(let k=0;k<3;k++){g.fillStyle=k<st.err?'#e86a5a':'rgba(255,255,255,.15)';g.beginPath();g.arc(870+k*30,560,9,0,TAU);g.fill()}
-    if(st.flash>0)txt(g,'Ešte nie…',cx,cy+R+40,'600 26px Fredoka','#f0a090');if(st.good>0)txt(g,'Sedí!',cx,cy+R+40,'600 28px Fredoka','#9fe0a0')}
+    if(st.flash>0)txt(g,'Ešte nie…',cx,cy+R+40,'600 31px "EB Garamond"','#f0a090');if(st.good>0)txt(g,'Sedí!',cx,cy+R+40,'600 33px "EB Garamond"','#9fe0a0')}
 };
 
 // Dom 7 a 8: zapamätaj si poradie (masky / zrkadlá)
@@ -167,8 +167,8 @@ T.simon={
     const key=[i.tap('L'),i.tap('U')||i.tap('D')||i.tap('J')||i.tap('E'),i.tap('R')];
     for(let l=0;l<3;l++)if(key[l]){st.press[l]=.3;if(l===st.seq[st.k]){o.beep(l);st.k++;if(st.k>=L){st.mode='pause';st.t=0;snd(o.roundSnd||'win',.35)}}else return 'fail'}return null},
   draw(g,st,o){o.drawS(g,st);const L=st.len[Math.min(st.r,st.len.length-1)];
-    txt(g,st.mode==='show'?'Dávaj pozor…':st.mode==='input'?'Teraz ty! ('+st.k+' / '+L+')':'Výborne!',640,200,'600 26px Fredoka','#ffe3a3');
-    txt(g,'Kolo '+(Math.min(st.r,st.len.length-1)+1)+' / '+st.len.length,1040,200,'500 20px Fredoka','#cdb9e6','right')}
+    txt(g,st.mode==='show'?'Dávaj pozor…':st.mode==='input'?'Teraz ty! ('+st.k+' / '+L+')':'Výborne!',640,200,'600 31px "EB Garamond"','#ffe3a3');
+    txt(g,'Kolo '+(Math.min(st.r,st.len.length-1)+1)+' / '+st.len.length,1040,200,'600 24px "EB Garamond"','#cdb9e6','right')}
 };
 const MASKS={help:'Na javisku sa rozsvietia masky v poradí. Zapamätaj si ho a zopakuj šípkami: ← kráľ, ↑ šašo, → duch.',roundSnd:'applause',
   beep(l){tone([392,523,659][l],.35,'triangle',.08);tone([196,262,330][l],.4,'sine',.05)},
@@ -180,14 +180,14 @@ const MASKS={help:'Na javisku sa rozsvietia masky v poradí. Zapamätaj si ho a 
       else{g.fillStyle=['#e8c040','#e86aa0','#dde4f0'][l];g.beginPath();g.ellipse(X[l],390,70,86,0,0,TAU);g.fill();g.fillStyle='#1b1020';g.beginPath();g.ellipse(X[l]-26,370,14,10,0,0,TAU);g.ellipse(X[l]+26,370,14,10,0,0,TAU);g.fill();
         if(l===0){g.fillStyle='#e8c040';g.beginPath();g.moveTo(X[l]-60,310);g.lineTo(X[l]-40,270);g.lineTo(X[l]-15,300);g.lineTo(X[l],260);g.lineTo(X[l]+15,300);g.lineTo(X[l]+40,270);g.lineTo(X[l]+60,310);g.fill()}
         if(l===1){g.fillStyle='#8a3ad0';g.beginPath();g.moveTo(X[l]-70,330);g.lineTo(X[l]-100,270);g.lineTo(X[l],310);g.lineTo(X[l]+100,270);g.lineTo(X[l]+70,330);g.fill()}}
-      g.globalAlpha=1;txt(g,['←','↑','→'][l],X[l],570,'700 30px Fredoka','#ffe3a3')}}};
+      g.globalAlpha=1;txt(g,['←','↑','→'][l],X[l],570,'700 35px "EB Garamond"','#ffe3a3')}}};
 const MIRRORS={help:'Ela sa objaví v zrkadlách v poradí. Zopakuj ho šípkami: ← ľavé, ↑ stredné, → pravé zrkadlo.',roundSnd:'mirror',
   beep(l){tone([523,659,784][l],.5,'sine',.08);tone([1046,1318,1568][l],.3,'sine',.03)},
   drawS(g,st){g.fillStyle='#141a2e';rr(g,200,150,880,470,24);g.fill();const X=[400,640,880];
     for(let l=0;l<3;l++){const on=st.lit===l||st.press[l]>0;g.fillStyle='#8a7a5a';rr(g,X[l]-90,250,180,290,90);g.fill();
       const gr=g.createLinearGradient(0,260,0,530);gr.addColorStop(0,on?'#cfe8ff':'#3a4a6a');gr.addColorStop(1,on?'#8ab0e0':'#1a2236');g.fillStyle=gr;rr(g,X[l]-76,264,152,262,76);g.fill();
       if(on){if(window.elaDraw2)elaDraw2(g,{},X[l],520,'R',st.t,.9);else{g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.arc(X[l],360,30,0,TAU);g.fill()}}
-      txt(g,['←','↑','→'][l],X[l],580,'700 30px Fredoka','#ffe3a3')}}};
+      txt(g,['←','↑','→'][l],X[l],580,'700 35px "EB Garamond"','#ffe3a3')}}};
 
 // Dom 10: Ela presýpa mesačný piesok – drž a pusti presne v pásme
 T.pour={
@@ -203,7 +203,7 @@ T.pour={
       g.fillStyle='rgba(200,220,255,.12)';rr(g,x-60,top,120,h,30);g.fill();g.strokeStyle=k===st.k?'#cfe0ff':'rgba(200,220,255,.4)';g.lineWidth=4;g.stroke();
       g.fillStyle='rgba(255,210,100,.25)';g.fillRect(x-60,top+h-b[1]*h,120,(b[1]-b[0])*h);g.strokeStyle='#ffd27a';g.lineWidth=2;g.strokeRect(x-60,top+h-b[1]*h,120,(b[1]-b[0])*h);
       const f=clamp(st.fill[k],0,1);const gr=g.createLinearGradient(0,top+h-f*h,0,top+h);gr.addColorStop(0,'#f4f0ff');gr.addColorStop(1,'#a8b8f0');g.fillStyle=gr;g.save();rr(g,x-60,top,120,h,30);g.clip();g.fillRect(x-60,top+h-f*h,120,f*h);g.restore();
-      if(k<st.k||(k===st.k&&st.msg>0))txt(g,'✓',x,top-20,'700 34px Fredoka','#9fe0a0')}
+      if(k<st.k||(k===st.k&&st.msg>0))txt(g,'✓',x,top-20,'700 40px "EB Garamond"','#9fe0a0')}
     const x=X[Math.min(st.k,2)];if(window.elaDraw2)elaDraw2(g,{carry:1},x-40,280,'R',st.t,.95);
     if(st.pouring){g.fillStyle='#e8ecff';for(let k=0;k<8;k++)g.fillRect(x-2+Math.sin(st.t*30+k)*2,240+k*8+(st.t*200%8),3,5)}}
 };
@@ -237,7 +237,7 @@ T.beam={
     // zrkadlá
     st.m.forEach((q,k)=>{const x=cx(q.x),y=cy(q.y);if(k===st.sel&&!st.hit){g.strokeStyle='#ffe3a3';g.lineWidth=3;g.beginPath();g.arc(x,y,44,0,TAU);g.stroke()}
       g.save();g.translate(x,y);g.rotate(q.s===0?-Math.PI/4:Math.PI/4);if(pic(g,'zrkadielko',0,0,18,0,90)){if(q.locked||q.blink>0){g.fillStyle=q.blink>0&&Math.sin(q.blink*20)>0?'rgba(255,244,192,.8)':'rgba(232,192,112,.5)';g.fillRect(-42,-6,84,12)}g.restore();return}g.fillStyle=q.locked?'#e8c070':'#9a8a6a';g.fillRect(-38,-7,76,14);g.fillStyle=q.blink>0&&Math.sin(q.blink*20)>0?'#fff4c0':'#cfe4ff';g.fillRect(-34,-4,68,6);g.restore()});
-    if(st.hit)txt(g,'Ela!',tx-8,ty-86,'700 26px Fredoka','#e6f2ff')}
+    if(st.hit)txt(g,'Ela!',tx-8,ty-86,'700 31px "EB Garamond"','#e6f2ff')}
 };
 
 // Dom 9: pás hračiek – roztrieď stratené veci do škatúľ, pasce nechaj prejsť
@@ -270,10 +270,10 @@ T.sort={
     for(const it of st.items){if(st.fly.some(f=>f.it===it))continue;T.sort.item(g,it.k,it.c,it.x,312,1.3)}
     // škatule
     const BX=[420,640,860],lab=['←','↑','→'],kk=['btn','thr','key'];
-    for(let b=0;b<3;b++){if(!pic(g,'skatula',BX[b],530,110,0,190)){g.fillStyle='#8a6038';g.fillRect(BX[b]-80,470,160,110);g.fillStyle='#6a4628';g.fillRect(BX[b]-86,462,172,18)}T.sort.item(g,kk[b],0,BX[b],525,1);txt(g,lab[b],BX[b],608,'700 26px Fredoka','#ffe3a3')}
-    txt(g,'↓ pustiť',985,300,'600 20px Fredoka','#cdb9e6');
+    for(let b=0;b<3;b++){if(!pic(g,'skatula',BX[b],530,110,0,190)){g.fillStyle='#8a6038';g.fillRect(BX[b]-80,470,160,110);g.fillStyle='#6a4628';g.fillRect(BX[b]-86,462,172,18)}T.sort.item(g,kk[b],0,BX[b],525,1);txt(g,lab[b],BX[b],608,'700 31px "EB Garamond"','#ffe3a3')}
+    txt(g,'↓ pustiť',985,300,'600 24px "EB Garamond"','#cdb9e6');
     for(const f of st.fly){const a=f.t,x=f.it.x+(BX[f.b]-f.it.x)*a,y=312+(500-312)*a-Math.sin(a*Math.PI)*90;T.sort.item(g,f.it.k,f.it.c,x,y,1.3-.3*a)}
-    txt(g,'✓ '+st.got+' / 8',230,196,'600 26px Fredoka','#ffe3a3','left');txt(g,'✗ '+st.bad+' / 5',1050,196,'600 22px Fredoka','#f0b0a0','right')}
+    txt(g,'✓ '+st.got+' / 8',230,196,'600 31px "EB Garamond"','#ffe3a3','left');txt(g,'✗ '+st.bad+' / 5',1050,196,'600 26px "EB Garamond"','#f0b0a0','right')}
 };
 
 // ---------------- rámec ----------------
@@ -290,12 +290,12 @@ function draw(g){if(!M)return;g.save();g.fillStyle='rgba(6,4,12,.86)';g.fillRect
   txt(g,M.opt.title||'Minihra',VW/2,104,'700 40px "Cinzel Decorative",serif','#f0e2bf');
   g.save();(M.opt.draw||M.t.draw)(g,M.st,M.opt);g.restore();
   const help=M.opt.help||M.t.help||'';
-  if(M.phase==='intro'){g.fillStyle='rgba(12,8,20,.9)';rr(g,VW/2-430,VH/2-90,860,180,28);g.fill();wrap(g,help,VW/2,VH/2-38,780,'500 23px Fredoka','#f3e9d2');
-    g.globalAlpha=.6+.4*Math.sin(M.pt*5);txt(g,'Ťukni, stlač šípku alebo medzerník a začni',VW/2,VH/2+66,'600 21px Fredoka','#ffe3a3');g.globalAlpha=1}
-  else txt(g,help.length>90?help.slice(0,help.indexOf('.')+1):help,VW/2,664,'500 19px Fredoka','#cdb9e6');
-  if(M.phase==='win'){g.fillStyle='rgba(12,30,16,.85)';rr(g,VW/2-220,VH/2-50,440,100,30);g.fill();txt(g,'Výborne!',VW/2,VH/2+16,'700 46px Fredoka','#9fe0a0')}
-  if(M.phase==='fail'){g.fillStyle='rgba(40,12,12,.9)';rr(g,VW/2-300,VH/2-70,600,140,30);g.fill();txt(g,'Skús to znova',VW/2,VH/2,'700 40px Fredoka','#f0b0a0');
-    txt(g,M.fails>=2?'Šípka = znova · Esc alebo ❚❚ = preskočiť':'Stlač šípku a skús znova',VW/2,VH/2+44,'500 20px Fredoka','#e9dcc0')}
+  if(M.phase==='intro'){g.fillStyle='rgba(12,8,20,.9)';rr(g,VW/2-430,VH/2-90,860,180,28);g.fill();wrap(g,help,VW/2,VH/2-38,780,'600 27px "EB Garamond"','#f3e9d2');
+    g.globalAlpha=.6+.4*Math.sin(M.pt*5);txt(g,'Ťukni, stlač šípku alebo medzerník a začni',VW/2,VH/2+66,'600 25px "EB Garamond"','#ffe3a3');g.globalAlpha=1}
+  else txt(g,help.length>90?help.slice(0,help.indexOf('.')+1):help,VW/2,664,'600 22px "EB Garamond"','#cdb9e6');
+  if(M.phase==='win'){g.fillStyle='rgba(12,30,16,.85)';rr(g,VW/2-220,VH/2-50,440,100,30);g.fill();txt(g,'Výborne!',VW/2,VH/2+16,'700 54px "EB Garamond"','#9fe0a0')}
+  if(M.phase==='fail'){g.fillStyle='rgba(40,12,12,.9)';rr(g,VW/2-300,VH/2-70,600,140,30);g.fill();txt(g,'Skús to znova',VW/2,VH/2,'700 47px "EB Garamond"','#f0b0a0');
+    txt(g,M.fails>=2?'Šípka = znova · Esc alebo ❚❚ = preskočiť':'Stlač šípku a skús znova',VW/2,VH/2+44,'600 24px "EB Garamond"','#e9dcc0')}
   g.restore()}
 function wrap(g,s,x,y,w,f,c){g.font=f;const words=s.split(' '),lines=[];let cur='';for(const wd of words){const t=cur?cur+' '+wd:wd;if(g.measureText(t).width>w&&cur){lines.push(cur);cur=wd}else cur=t}lines.push(cur);lines.forEach((l,k)=>txt(g,l,x,y+k*32,f,c))}
 // hotové minihry pre jednotlivé domy

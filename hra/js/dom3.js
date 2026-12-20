@@ -25,7 +25,7 @@ const H={
   pickMsg:{kluc:'Kľúč od zborovne! Zborovňa je hore na konci chodby.',vkluc:'Malý kľúčik so štítkom VITRÍNA.'},
   images:{rez:'img/dom3/rez-domu.webp','bg_zvonica':'img/dom3/dom3-zvonica.webp','bg_trieda':'img/dom3/dom3-trieda.webp',ruka:'img/kost/ruka.webp','krieda-biela':'img/dom3/krieda-biela.webp','krieda-cervena':'img/dom3/krieda-cervena.webp','krieda-modra':'img/dom3/krieda-modra.webp','lampa':'img/dom3/lampa.webp','vitrina':'img/dom3/vitrina.webp','vypinac':'img/dom3/vypinac.webp','zvon':'img/dom3/zvon.webp','tien-svetlo':'img/dom3/tien-svetlo.webp','tien-chodi-1':'img/dom3/tien-chodi-1.webp','tien-chodi-2':'img/dom3/tien-chodi-2.webp','tien-chodi-3':'img/dom3/tien-chodi-3.webp','tien-chodi-4':'img/dom3/tien-chodi-4.webp','tien-chodi-5':'img/dom3/tien-chodi-5.webp','tien-chodi-6':'img/dom3/tien-chodi-6.webp','tien-nahana-1':'img/dom3/tien-nahana-1.webp','tien-nahana-2':'img/dom3/tien-nahana-2.webp','tien-nahana-3':'img/dom3/tien-nahana-3.webp','tien-nahana-4':'img/dom3/tien-nahana-4.webp',bg_chodba:'img/dom3/dom3-chodba.webp',bg_hala:'img/dom3/dom3-hala.webp',bg_kabinet:'img/dom3/dom3-kabinet.webp',bg_kotolna:'img/dom3/dom3-kotolna.webp',bg_telocvicna:'img/dom3/dom3-telocvicna.webp',memory:'img/dom3/spomienka-ela-lavica.webp'},
   intro:[[0,'Za zrkadlom bola škola.'],[1.4,'Prázdne chodby, tikajúce hodiny a vôňa kriedy.'],[2.8,'Všetko, čo sa tu nakreslí kriedou, ožije.'],[4.2,'Aj tieň starého učiteľa, ktorý ešte stále stráži chodby.']],
-  memory:{wait:7,lines:[[1.2,80,'Ela sedela v tretej lavici pri okne.','700 30px "Cinzel Decorative",serif'],[3.4,560,'Tor si pamätá jej mašľu aj jej smiech… ale jej tvár nie.','500 24px Fredoka'],[5.4,600,'Mesiac mu ju vzal. Zatiaľ.','600 26px Fredoka']],
+  memory:{wait:7,lines:[[1.2,80,'Ela sedela v tretej lavici pri okne.','700 30px "Cinzel Decorative",serif'],[3.4,560,'Tor si pamätá jej mašľu aj jej smiech… ale jej tvár nie.','600 28px "EB Garamond"'],[5.4,600,'Mesiac mu ju vzal. Zatiaľ.','600 31px "EB Garamond"']],
     draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(4,3,8,.9)':'rgba(6,6,16,.78)'
 };
@@ -191,14 +191,14 @@ H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
   if(S.p.f===0||Math.abs(S.camY-FY[0])<400)for(const s of h.steam){const on=steamOn(s,S.time);g.fillStyle='rgba(230,230,240,'+(on?.55:.08)+')';for(let i=0;i<5;i++){const yy=FY[0]-40-i*22-(S.time*60%22);g.beginPath();g.arc(s.x+Math.sin(S.time*3+i)*6,yy,on?14+i*3:5,0,TAU);g.fill()}}
   // lopty a knihy
   for(const b of h.balls){g.fillStyle='#d8602a';g.beginPath();g.arc(b.x,b.y,20,0,TAU);g.fill();g.strokeStyle='#5a2a10';g.lineWidth=2;g.beginPath();g.moveTo(b.x-20,b.y);g.lineTo(b.x+20,b.y);g.moveTo(b.x,b.y-20);g.lineTo(b.x,b.y+20);g.stroke()}
-  for(const b of h.books){if(b.warn>0){g.fillStyle='rgba(255,220,120,.7)';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('!',b.x,FY[2]-210);continue}g.fillStyle='#7a2a2a';g.fillRect(b.x-14,b.y-20,28,20);g.fillStyle='#e8dcc0';g.fillRect(b.x-12,b.y-18,24,3)}
+  for(const b of h.books){if(b.warn>0){g.fillStyle='rgba(255,220,120,.7)';g.font='600 26px "EB Garamond"';g.textAlign='center';g.fillText('!',b.x,FY[2]-210);continue}g.fillStyle='#7a2a2a';g.fillRect(b.x-14,b.y-20,28,20);g.fillStyle='#e8dcc0';g.fillRect(b.x-12,b.y-18,24,3)}
 };
 H.drawActors=(E,layer)=>{const g=E.g,S=E.S,h=S.h;
   if(layer==='back'){const sh=h.shadow;if(sh.state==='gone')return;let a=sh.state==='fadeout'?1-sh.st:sh.state==='fadein'?sh.st:1;a=E.clamp(a,0,1);
     const x=sh.x,y=FY[sh.f];
     if(E.IMG['tien-chodi-1']){const k=sh.state==='fadeout'||lit(E,sh.f,sh.x)?'tien-svetlo':sh.state==='chase'?'tien-nahana-'+(1+Math.floor(sh.fl*10)%4):'tien-chodi-'+(1+Math.floor(sh.fl*7)%6);
       g.save();g.globalAlpha=a*(.85+.1*Math.sin(sh.fl*3));g.shadowColor='#c8d0ff';g.shadowBlur=14;E.pic(k,x,y+2,sh.state==='fadeout'?205:195,sh.face<0);g.restore();
-      if(sh.state==='chase'){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('!',x,y-220)}return}
+      if(sh.state==='chase'){g.fillStyle='#ffe08a';g.font='600 26px "EB Garamond"';g.textAlign='center';g.fillText('!',x,y-220)}return}
     g.save();g.globalAlpha=a*(.75+.15*Math.sin(sh.fl*3));g.translate(x,y);if(sh.face<0)g.scale(-1,1);
     g.strokeStyle='#f0f0ea';g.lineWidth=4;g.lineCap='round';g.lineJoin='round';g.fillStyle='rgba(20,24,40,.55)';
     const sw=sh.state==='chase'?Math.sin(sh.fl*12)*.5:Math.sin(sh.fl*5)*.3;
@@ -209,7 +209,7 @@ H.drawActors=(E,layer)=>{const g=E.g,S=E.S,h=S.h;
     g.beginPath();g.moveTo(-14,-160);g.quadraticCurveTo(0,-152,14,-160);g.stroke();
     g.save();g.translate(20,-140);g.rotate(sh.state==='chase'?-1.4+Math.sin(sh.fl*10)*.4:.3);g.beginPath();g.moveTo(0,0);g.lineTo(0,50);g.stroke();g.strokeStyle='#e8c25a';g.beginPath();g.moveTo(0,46);g.lineTo(0,110);g.stroke();g.restore();
     g.restore();
-    if(sh.state==='chase'){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('!',x,y-220)}return}
+    if(sh.state==='chase'){g.fillStyle='#ffe08a';g.font='600 26px "EB Garamond"';g.textAlign='center';g.fillText('!',x,y-220)}return}
   // letiaca ruka
   if(h.hand){const a=h.hand,p=S.p,k=a.phase==='out'?a.t/.45:1-a.t/.45,sx=p.x,sy=p.y-90,x=sx+(a.tx-sx)*k,y=sy+(a.ty-sy)*k-Math.sin(k*Math.PI)*60;
     g.save();g.translate(x,y);g.rotate(S.time*16);if(E.IMG.ruka){const i=E.IMG.ruka,hh=30,ww=i.naturalWidth/i.naturalHeight*hh;g.drawImage(i,-ww/2,-hh/2,ww,hh);g.restore();return}g.fillStyle='#efe4c8';g.fillRect(-10,-4,20,8);for(let i=0;i<4;i++)g.fillRect(6,-8+i*4,12,2.5);g.restore()}};
@@ -222,7 +222,7 @@ H.drawItem=(E,id,x,y,s=1)=>{const g=E.g,TAU=E.TAU;g.save();g.translate(x,y);g.sc
 H.drawToy=(E,t,x,y)=>{const g=E.g,TAU=E.TAU;g.save();g.translate(x,y);g.shadowColor='#ffd6f0';g.shadowBlur=16;
   if(t.k==='pencil'){g.rotate(-.6);g.fillStyle='#e8c23a';g.fillRect(-16,-4,28,8);g.fillStyle='#e8b8a0';g.beginPath();g.moveTo(12,-4);g.lineTo(20,0);g.lineTo(12,4);g.fill();g.fillStyle='#e05a8a';g.fillRect(-20,-4,4,8)}
   else if(t.k==='bow'){g.fillStyle='#e05a8a';g.beginPath();g.moveTo(0,0);g.lineTo(-16,-10);g.lineTo(-16,10);g.fill();g.beginPath();g.moveTo(0,0);g.lineTo(16,-10);g.lineTo(16,10);g.fill()}
-  else{g.fillStyle='#3a6ab0';g.fillRect(-14,-10,28,22);g.fillStyle='#f4ecd6';g.fillRect(-12,-8,4,18);g.fillStyle='#f4e04a';g.font='bold 12px Fredoka';g.fillText('A',0,6)}
+  else{g.fillStyle='#3a6ab0';g.fillRect(-14,-10,28,22);g.fillStyle='#f4ecd6';g.fillRect(-12,-8,4,18);g.fillStyle='#f4e04a';g.font='bold 600 14px "EB Garamond"';g.fillText('A',0,6)}
   g.restore()};
 H.lights=(E,hole)=>{const h=E.S.h;hole(MIRROR,FY[1]-100,150,.7);hole(BOARD,FY[1]-170,260,.5);hole(HOOK.x,FY[1]-HOOK.h,90,.5);hole(HOOP.x,FY[1]-HOOP.h,110,.5);hole(VITRINA.x,FY[3]-90,140,.5);hole(BELL.x,FY[3]-150,120,.45);hole(1960,FY[0]-60,200,.5);
   SWITCHES.forEach((s,i)=>{hole(s.x,FY[s.f]-120,50,.4);if(h.lights[i]>0)hole(s.x,FY[s.f]-120,300,.9)});

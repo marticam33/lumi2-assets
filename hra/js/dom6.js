@@ -21,7 +21,7 @@ const H={
   pickMsg:{hour:'Hodinová ručička! Krátka a ťažká.'},
   images:{rez:'img/dom6/rez-domu.webp','bg_strechy':'img/dom6/dom6-strechy.webp','bg_podvlakom':'img/dom6/dom6-podvlakom.webp','cencul':'img/dom6/cencul.webp','hodinova-rucicka':'img/dom6/hodinova-rucicka.webp','minutova-rucicka':'img/dom6/minutova-rucicka.webp','natahovaci-klucik':'img/dom6/natahovaci-klucik.webp','sprievodca':'img/dom6/sprievodca.webp','strojvodca':'img/dom6/strojvodca.webp','stanicne-hodiny':'img/dom6/stanicne-hodiny.webp','ruckar-nahana':'img/dom6/ruckar-nahana.webp','ruckar-zamrznuty':'img/dom6/ruckar-zamrznuty.webp','ruckar-chodi-1':'img/dom6/ruckar-chodi-1.webp','ruckar-chodi-2':'img/dom6/ruckar-chodi-2.webp','ruckar-chodi-3':'img/dom6/ruckar-chodi-3.webp','ruckar-chodi-4':'img/dom6/ruckar-chodi-4.webp',bg_vozen:'img/dom6/dom6-vozen.webp',memory:'img/dom6/spomienka-hodiny.webp'},
   intro:[[0,'Za zrkadlom bola zasnežená stanica.'],[1.4,'Na koľajach stál vlak a nehýbal sa. Ani sneh nepadal.'],[2.8,'Staničné hodiny nemali ručičky.'],[4.2,'Niekto ukradol čas. Hovorili mu Ručičkár.']],
-  memory:{wait:7,lines:[[1.2,80,'Tú noc, keď Ela zmizla, sa zastavili všetky otcove hodiny.','700 26px "Cinzel Decorative",serif'],[3.6,560,'Otec sedel v dielni do rána a nevedel ich rozbehnúť.','500 24px Fredoka'],[5.6,600,'„Kým ju nenájdeme, Tor, čas nepôjde ďalej.“','600 26px Fredoka']],draw(E,m){memScene(E,m)}},
+  memory:{wait:7,lines:[[1.2,80,'Tú noc, keď Ela zmizla, sa zastavili všetky otcove hodiny.','700 26px "Cinzel Decorative",serif'],[3.6,560,'Otec sedel v dielni do rána a nevedel ich rozbehnúť.','600 28px "EB Garamond"'],[5.6,600,'„Kým ju nenájdeme, Tor, čas nepôjde ďalej.“','600 31px "EB Garamond"']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===1?'rgba(6,8,18,.74)':f===0?'rgba(3,4,10,.86)':'rgba(10,14,34,.5)'
 };
 H.init=E=>({watch:false,stop:0,cool:0,clk:0,placed:{minute:false,hour:false,key:false},done:false,depart:0,
@@ -174,7 +174,7 @@ function person(g,x,y,col,frost,hold){g.save();g.translate(x,y);g.fillStyle='#1a
 H.drawActors=(E,layer)=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU,fz=frozen(E);
   if(layer!=='back')return;const r=h.ruc;if(r.x<-100)return;const x=r.x,y=FY[1],t=fz?0:S.time;
   if(E.IMG['ruckar-chodi-1']){const k=fz?'ruckar-zamrznuty':r.state==='chase'?'ruckar-nahana':'ruckar-chodi-'+(1+Math.floor(t*6)%4),bob=r.state==='chase'&&!fz?Math.abs(Math.sin(t*12))*6:0;
-    E.pic(k,x,y+2-bob,fz?235:240,r.face<0);if(!r.hand&&!fz){}if(r.state==='chase'&&!fz){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('!',x,y-262)}return}
+    E.pic(k,x,y+2-bob,fz?235:240,r.face<0);if(!r.hand&&!fz){}if(r.state==='chase'&&!fz){g.fillStyle='#ffe08a';g.font='600 26px "EB Garamond"';g.textAlign='center';g.fillText('!',x,y-262)}return}
   g.save();g.translate(x,y);if(r.face<0)g.scale(-1,1);
   const bob=r.state==='chase'?Math.abs(Math.sin(t*12))*6:Math.abs(Math.sin(t*5))*3;g.translate(0,-bob);
   // nohy ako ručičky
@@ -191,7 +191,7 @@ H.drawActors=(E,layer)=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU,fz=frozen(E);
   g.fillStyle='#f0ead8';g.beginPath();g.arc(0,-196,26,0,TAU);g.fill();g.strokeStyle='#1a1620';g.lineWidth=3;g.stroke();g.fillStyle='#1a1620';
   g.beginPath();g.arc(-8,-200,3,0,TAU);g.arc(9,-200,3,0,TAU);g.fill();g.beginPath();g.arc(0,-188,8,.2,Math.PI-.2);g.stroke();
   g.fillStyle='#1a1620';g.fillRect(-20,-232,40,10);g.fillRect(-13,-262,26,32);
-  if(r.state==='chase'&&!fz){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('!',0,-276)}
+  if(r.state==='chase'&&!fz){g.fillStyle='#ffe08a';g.font='600 26px "EB Garamond"';g.textAlign='center';g.fillText('!',0,-276)}
   g.restore()};
 H.drawFront=E=>{const g=E.g,S=E.S,h=S.h,fz=frozen(E);
   // sneh vonku
@@ -203,7 +203,7 @@ function drawWatch(E){const g=E.g,h=E.S.h;if(!h.watch||E.S.scene!=='play')return
   g.fillStyle='#e8c25a';g.beginPath();g.arc(x,y,30,0,E.TAU);g.fill();g.fillStyle='#f6f0e0';g.beginPath();g.arc(x,y,25,0,E.TAU);g.fill();
   const k=h.stop>0?h.stop/5:h.cool>0?1-h.cool/6:1;g.fillStyle=h.stop>0?'rgba(120,170,255,.8)':h.cool>0?'rgba(160,160,170,.6)':'rgba(140,220,140,.7)';g.beginPath();g.moveTo(x,y);g.arc(x,y,25,-Math.PI/2,-Math.PI/2+k*E.TAU);g.fill();
   g.strokeStyle='#2a2028';g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-18);g.stroke();
-  g.font='600 14px Fredoka';g.textAlign='center';g.fillStyle='#e9dcc0';g.fillText(h.stop>0?'čas stojí':h.cool>0?'nabíja sa':'↓ zastaví čas',x,y+58)};
+  g.font='600 17px "EB Garamond"';g.textAlign='center';g.fillStyle='#e9dcc0';g.fillText(h.stop>0?'čas stojí':h.cool>0?'nabíja sa':'↓ zastaví čas',x,y+58)};
 H.drawItem=(E,id,x,y,s=1)=>{const g=E.g;g.save();g.translate(x,y);g.scale(s,s);
   if(E.IMG['natahovaci-klucik']){if(id==='key')E.pic('natahovaci-klucik',0,16,32);else{g.rotate(Math.PI/2);E.pic(id==='minute'?'minutova-rucicka':'hodinova-rucicka',0,id==='minute'?28:20,id==='minute'?56:40)}g.restore();return}
   if(id==='key'){g.fillStyle='#e8c25a';g.beginPath();g.arc(-8,0,9,0,E.TAU);g.fill();g.fillStyle='#3a2a1a';g.beginPath();g.arc(-8,0,4,0,E.TAU);g.fill();g.fillStyle='#e8c25a';g.fillRect(0,-3,22,6);g.fillRect(16,0,4,10);g.fillRect(10,0,4,7)}
@@ -220,7 +220,7 @@ H.lights=(E,hole)=>{const h=E.S.h;hole(MIRROR,FY[1]-100,150,.7);hole(COND,FY[1]-
 H.drawTitle=E=>{const g=E.g,VW=E.VW,VH=E.VH,TAU=E.TAU,t=E.S.time;const rg=g.createRadialGradient(VW/2,VH*.5,10,VW/2,VH*.5,560);rg.addColorStop(0,'#24305a');rg.addColorStop(1,'#05060c');g.fillStyle=rg;g.fillRect(0,0,VW,VH);
   g.fillStyle='rgba(240,246,255,.8)';for(let i=0;i<80;i++)g.fillRect((i*157)%VW,(i*97)%VH,3,3);
   const x=VW/2,y=VH*.56;g.fillStyle='#1a1620';g.beginPath();g.arc(x,y,120,0,TAU);g.fill();g.fillStyle='#f0ead8';g.beginPath();g.arc(x,y,108,0,TAU);g.fill();g.fillStyle='#2a2028';for(let i=0;i<12;i++){g.save();g.translate(x,y);g.rotate(i*TAU/12);g.fillRect(-3,-100,6,i%3?12:22);g.restore()}
-  g.fillStyle='#c03a2a';g.beginPath();g.arc(x,y,8,0,TAU);g.fill();g.fillStyle='rgba(42,32,40,.5)';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('?',x,y-30+Math.sin(t*2)*4);
+  g.fillStyle='#c03a2a';g.beginPath();g.arc(x,y,8,0,TAU);g.fill();g.fillStyle='rgba(42,32,40,.5)';g.font='600 26px "EB Garamond"';g.textAlign='center';g.fillText('?',x,y-30+Math.sin(t*2)*4);
   E.sp('b:idle-L-'+(Math.floor(t*4)%4),VW/2+360,VH-70,1.1)};
 function memScene(E,m){const g=E.g,VW=E.VW,TAU=E.TAU,cx=VW/2,cy=330;const gr=g.createRadialGradient(cx,cy,20,cx,cy,380);gr.addColorStop(0,'#e8dcc8');gr.addColorStop(.6,'#6a5a70');gr.addColorStop(1,'rgba(20,20,40,0)');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,380,0,TAU);g.fill();
   for(let i=0;i<5;i++){const x=cx-200+i*100,y=cy-90+(i%2)*30;g.fillStyle='rgba(60,40,30,.8)';g.beginPath();g.arc(x,y,30,0,TAU);g.fill();g.fillStyle='rgba(240,230,210,.9)';g.beginPath();g.arc(x,y,24,0,TAU);g.fill();g.strokeStyle='#2a2028';g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-18);g.moveTo(x,y);g.lineTo(x+12,y);g.stroke()}

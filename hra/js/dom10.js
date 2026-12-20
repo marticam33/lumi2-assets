@@ -21,7 +21,7 @@ const H={
   pickMsg:{stand:'Stojan čarovných hodín. Je ťažký!',bulb:'Sklenená banka! Opatrne…',sand:'Mesačný piesok! Studený a ligotavý.'},
   images:{rez:'img/dom10/rez-domu.webp','dom10-sien':'img/dom10/dom10-sien.webp','banka':'img/dom10/banka.webp','carovne-hodiny':'img/dom10/carovne-hodiny.webp','dom10-veza':'img/dom10/dom10-veza.webp','dom10-vrchol':'img/dom10/dom10-vrchol.webp','ela-duch-leti-1':'img/dom10/ela-duch-leti-1.webp','ela-duch-leti-2':'img/dom10/ela-duch-leti-2.webp','ela-duch-leti-3':'img/dom10/ela-duch-leti-3.webp','ela-duch-leti-4':'img/dom10/ela-duch-leti-4.webp','ela-duch-mava':'img/dom10/ela-duch-mava.webp','ela-duch-nesie':'img/dom10/ela-duch-nesie.webp','mesacny-krystal':'img/dom10/mesacny-krystal.webp','mesacny-piesok':'img/dom10/mesacny-piesok.webp','mesiac':'img/dom10/mesiac.webp','mreza':'img/dom10/mreza.webp','stojan':'img/dom10/stojan.webp','urna':'img/dom10/urna.webp',memory:'img/dom10/spomienka-pravda.webp'},
   intro:[[0,'Tor si spomenul na všetko.'],[1.4,'Na noc, keď skočil do zrkadla za Elou.'],[2.8,'Na Mesačnú vežu, kde boli zasa spolu.'],[4.2,'Brat a sestra. Chlapec a duch.']],
-  memory:{wait:8,lines:[[1.2,80,'Spolu sme poskladali čarovné hodiny. Piesku bolo len pre jedného.','700 24px "Cinzel Decorative",serif'],[3.6,540,'Poslal som Elu domov. Ja som ostal do úsvitu.','500 24px Fredoka'],[5.6,580,'Teplo zo mňa znova vyprchalo. Ostali kosti a motýlik.','600 24px Fredoka'],[7.4,630,'Ale Ela je doma. A to stačí.','600 26px Fredoka']],draw(E,m){memScene(E,m)}},
+  memory:{wait:8,lines:[[1.2,80,'Spolu sme poskladali čarovné hodiny. Piesku bolo len pre jedného.','700 24px "Cinzel Decorative",serif'],[3.6,540,'Poslal som Elu domov. Ja som ostal do úsvitu.','600 28px "EB Garamond"'],[5.6,580,'Teplo zo mňa znova vyprchalo. Ostali kosti a motýlik.','600 28px "EB Garamond"'],[7.4,630,'Ale Ela je doma. A to stačí.','600 31px "EB Garamond"']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(10,14,34,.55)':'rgba(8,10,26,.7)'
 };
 H.init=E=>({who:'tor',other:{f:0,x:470,face:'L',carry:null,who:'ela'},placed:{stand:false,bulb:false,sand:false,pend:false},scope:false,pendGot:false,done:false,
@@ -108,7 +108,7 @@ function elaDraw(g,x,y,face,t,a=1,p=null){const k=p?(p.carry?'ela-duch-nesie':(p
   if(!i){elaDraw2(g,p,x,y,face,t,a);return}const hh=150,ww=i.naturalWidth/i.naturalHeight*hh;g.save();g.translate(x,y+4-Math.sin(t*3)*4);if(face==='L')g.scale(-1,1);g.globalAlpha*=a*.95;g.shadowColor='#9fd0ff';g.shadowBlur=18;g.drawImage(i,-ww/2,-hh,ww,hh);g.restore()}
 function boyDraw(E,p,x,y,face){const g=E.g;let k='tor-stoji-'+(1+Math.floor(E.S.time*3)%4);
   if(p){if(p.mode==='climb')k='tor-rebrik-'+(1+Math.floor(p.anim*8)%6);else if(p.mode==='jump')k='tor-skok-'+(p.vy<-300?2:p.vy<0?3:p.vy<300?4:5);
-    else if(p.mode==='walk'){const ph=(p.wd||0)/23;k=(p.carry?'tor-nesenie-':'tor-chodza-')+(1+Math.floor(ph)%8);SPRB.f=ph%1;SPRB.n=8}else if(p.inv>.5)k='tor-strach-1'}
+    else if(p.mode==='walk'){const ph=(p.wd||0)/16;k=(p.carry?'tor-nesenie-':'tor-chodza-')+(1+Math.floor(ph)%8);SPRB.f=ph%1;SPRB.n=8}else if(p.inv>.5)k='tor-strach-1'}
   if(!sprDraw(g,'boy',k,x,y+2,face==='L'))E.sp('b:idle-'+face+'-0',x,y)}
 H.drawPlayer=E=>{const S=E.S,h=S.h,p=S.p,g=E.g;g.save();if(p.inv>0)g.globalAlpha=.5+.4*Math.sin(S.time*30);
   if(h.who==='ela')elaDraw(g,p.x,p.y,p.face,S.time,1,p);else boyDraw(E,p,p.x,p.y,p.face);g.restore();
@@ -154,8 +154,8 @@ H.drawActors=(E,layer)=>{const S=E.S,h=S.h,o=h.other,g=E.g;if(layer!=='back')ret
   if(o.who==='ela')elaDraw(g,o.x,FY[o.f],o.face,S.time,.8);else{g.save();g.globalAlpha=.9;boyDraw(E,null,o.x,FY[o.f],o.face);g.restore()}
   if(o.carry){H.drawItem(E,o.carry,o.x+(o.face==='R'?22:-22),FY[o.f]-82,1)}};
 function drawPair(E){const g=E.g,h=E.S.h;g.fillStyle='#120c1c';g.beginPath();g.roundRect(16,14,286,52,16);g.fill();
-  g.font='600 17px Fredoka';g.textAlign='left';g.fillStyle=h.who==='tor'?'#ffe3a3':'#8a8098';g.fillText('Tor',38,46);g.fillStyle='#8a8098';g.fillText('⇄',82,46);g.fillStyle=h.who==='ela'?'#cfe8ff':'#8a8098';g.fillText('Ela',112,46);
-  g.font='14px Fredoka';g.fillStyle='#a99bb8';g.fillText('↓ prepnúť',180,45)}
+  g.font='600 20px "EB Garamond"';g.textAlign='left';g.fillStyle=h.who==='tor'?'#ffe3a3':'#8a8098';g.fillText('Tor',38,46);g.fillStyle='#8a8098';g.fillText('⇄',82,46);g.fillStyle=h.who==='ela'?'#cfe8ff':'#8a8098';g.fillText('Ela',112,46);
+  g.font='600 17px "EB Garamond"';g.fillStyle='#a99bb8';g.fillText('↓ prepnúť',180,45)}
 H.drawItem=(E,id,x,y,s=1)=>{const g=E.g,TAU=E.TAU;g.save();g.translate(x,y);g.scale(s,s);
   if(id==='pend'){g.strokeStyle='#d8dce8';g.lineWidth=3;g.beginPath();g.moveTo(0,-20);g.lineTo(0,8);g.stroke();g.fillStyle='#e8ecf8';g.shadowColor='#cfe0ff';g.shadowBlur=12;g.beginPath();g.arc(0,12,8,0,TAU);g.fill();g.restore();return}
   {const ik={stand:'stojan',bulb:'banka',sand:'mesacny-piesok'}[id];if(ik&&E.pic(ik,0,id==='sand'?10:18,id==='sand'?22:36)){g.restore();return}}
