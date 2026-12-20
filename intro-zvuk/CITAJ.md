@@ -26,3 +26,6 @@
 - Celý text naraz, Tibor, eleven_multilingual_v2, voice_settings speed 0.90, stability 0.40, similarity 0.75, style 0.55, speaker boost. V1 skrátené na „Za lesom… stál hodinársky dom.“
 - Nahrávka `tibor-pomaly/take1.mp3`, rozstrihané podľa časov slov bez zrýchlenia: V1 0,1 · V2 4,8 · V3a 7,1 · V3b 12,95 · V4 16,8 · V5 19,45 · V6 22,65 (končí 25,4, výkrik 26,05).
 - Hlas: EQ +3 dB pri 150 Hz, jemná ozvena (aecho 60/110 ms, 12 %/8 %), hlasitosť ×1,3. Stopa `tibor-pomaly/rozpravac.mp3`.
+
+## 20. 12. 23:27 – rozprávač je Torov hlas z LUMI 1 (marti „ok“)
+- Hlas GQ1BVeO07Qwt2bSZyoCs „Tor (LUMI)“, rovnaké voice_settings a mix ako Tibor pomaly. Nahrávka `tor-rozpravac-take.mp3`, rozstrih bez zrýchlenia: V1 0,1 · V2 4,8 · V3a 7,1 · V3b 12,95 · V4 16,8 · V5 19,45 · V6 22,65. Tibor je zamietnutý natrvalo.
