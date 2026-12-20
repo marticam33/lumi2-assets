@@ -29,4 +29,4 @@
 
 ## 20. 12. 23:27 – rozprávač je Torov hlas z LUMI 1 (marti „ok“)
 - Hlas GQ1BVeO07Qwt2bSZyoCs „Tor (LUMI)“, rovnaké voice_settings a mix ako Tibor pomaly. Nahrávka `tor-rozpravac-take.mp3`, rozstrih bez zrýchlenia: V1 0,1 · V2 4,8 · V3a 7,1 · V3b 12,95 · V4 16,8 · V5 19,45 · V6 22,65. Tibor je zamietnutý natrvalo.
-- 23:28: „Elaaa!“ na konci (38 s) kričí malý Tor mladým chlapčenským hlasom Valf loY1uopAz31XyhAEhNSa (eleven_v3, „[desperate shouting] Elaaaa!“), súbor `tor-maly-elaaa.mp3`. Starý výkrik nad 37,5 s je stlmený, Elin výkrik 26 s ostáva.
+- 23:33: „Elaaa!“ (38 s) kričí malý Tor hlasom Valf loY1uopAz31XyhAEhNSa so slovenskou výslovnosťou (eleven_multilingual_v2, language_code sk, text „Elaaa!“), súbor `tor-maly-elaaa.mp3`. Starý výkrik nad 37,5 s je stlmený.
