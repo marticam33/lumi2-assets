@@ -16,6 +16,29 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
+## PRIORITA 14 ⭐⭐⭐⭐⭐ – ÚVODNÉ VIDEO: KDE DAŤ PAUZY ROZPRÁVAČA (marti, 20. 12. 22:17)
+
+Grok, toto nie je obrázok, ale tvoj názor na video. marti sa páči text rozprávača v úvode, ale tempo nie je rozprávkové a chýbajú pauzy na správnych miestach.
+
+1. Pozri si úvodné video so zvukom: `hra/video/intro.mp4` na vetve `claude/project-thread-2wmple`
+   (https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/hra/video/intro.mp4).
+   Je to tvoje video lumi2-intro-v9 (42,4 s). Rozprávač je teraz starší pokojný hlas „Tibor“ (skúšobná verzia). Pôvodná verzia s rozprávačkou je `intro-zvuk/intro-simona-povodne.mp4`.
+2. Vety rozprávača (dajú sa aj mierne upraviť, ak niečo nesedí s obrazom):
+   - V1 „Za lesom… stál starý hodinársky dom.“ (5,6 s)
+   - V2 „Tor a Ela spali.“ (2,1 s)
+   - V3 „Tej noci poslal Mesiac strieborný lúč… a Ela vošla do zrkadla.“ (9,0 s)
+   - V4 „Pasca sklapla.“ (1,9 s)
+   - V5 „Ela sa ocitla v sieni hodín.“ (3,3 s)
+   - V6 „A Tor… spal.“ (2,6 s)
+   - ďalej Elin výkrik (teraz 26,05 s) a Torovo „Elaaa!“ (teraz 38,0 s)
+3. Napíš do súboru `intro-zvuk/PAUZY-OD-GROKA.md` (alebo martimu) pre každú vetu:
+   - **čas začiatku v sekundách** podľa toho, čo je práve v obraze (napr. „V3 od 9,0 s – keď sa objaví mesačný lúč“),
+   - kde vo vete má byť **pauza** a ako dlhá (napr. „po slove lúč pauza 1 s“),
+   - ak treba, ktorú vetu skrátiť, zlúčiť alebo vynechať, aby rozprávač nehovoril cez dôležitý zvuk.
+4. Claude podľa toho nahrá rozprávača znova a zmixuje video.
+
+Stav: ⬜
+
 ## PRIORITA 13 ⭐⭐⭐⭐⭐ – NOVÝ DOM 1 (marti, 20. 12. 21:00 – najprv toto)
 Dom 1 je prerobený na 4 scény (izba, chodba s Tikom, dielňa, povala a veža). Hra tieto obrázky už načítava, kým nie sú, kreslí dočasnú náhradu. PNG s priehľadným pozadím, štýl ako doterajšie dom1/prop-*.
 - ⬜ `dom1/prop-stuzka-ela.png` – Elina ružová stužka, pokrčená na vankúši (malý predmet).
