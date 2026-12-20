@@ -349,9 +349,10 @@ function update(dt){
   ({H:updH,izba:updIzba,prac:updPrac,diel:updDiel,veza:updVeza})[S.sc](dt);
   {const a=S.iz,t=S.tik;if(a.phase===2){if(t.sc==='izba')a.wasIn=1;if((a.wasIn&&t.sc!=='izba')||S.sc!=='izba'){a.phase=3;if(S.sc==='izba')setTimeout(()=>say('Uf… odišiel. Musím nájsť Elu… a rozbehnúť otcove hodiny.',3.2),600)}}}
   tikUpd(dt);updHeart(dt);cams(dt)}
-function startGame(){S.quiet=S.t+3;enterScene('izba',0,MIRX);S.p.air=true;S.p.y=470;S.p.vy=-200;S.iz.phase=0;S.cp={sc:'izba',x:900,f:0};
-  setTimeout(()=>{if(S.sc==='izba')say('Ela?! … Toto je náš dom. Ale je taký… tichý.',3.2)},1400);
-  setTimeout(()=>{if(S.sc==='izba'&&!S.iz.ribbon)thought('ribbon0','Na Elinej posteli sa niečo ružové leskne…',3)},6000)}
+function startGame(){S.quiet=S.t+3;enterScene('H',2,2560,-1);S.p.air=true;S.p.y=fy('H',2)-160;S.p.vy=-120;S.iz.phase=0;S.cp={sc:'H',x:2560,f:2};S.roomT=0;
+  fx('iskry',2560,fy('H',2)-80,{s:120,L:.6});play('mirror',.4);
+  setTimeout(()=>{if(S.scene==='play')say('Ela?! … Toto je náš dom. Ale je taký… tichý.',3.2)},1400);
+  setTimeout(()=>{if(S.scene==='play'&&!S.iz.ribbon)say('Pozriem sa do našej izby. Dvere sú hneď vedľa (↑).',3.4)},5200)}
 function cams(dt){const p=S.p,tx=clamp(p.x-viewW()/2,0,SCN.W-viewW()),ty=clamp(p.y-viewH()*.68,0,SCN.H-viewH());S.cam+=(tx-S.cam)*Math.min(1,dt*4);S.camY+=(ty-S.camY)*Math.min(1,dt*4)}
 const shardHave=i=>(shGet()[1]||[]).includes(i);
 function shardTake(sh){const all=shGet(),a=all[1]||[];if(!a.includes(sh.i))a.push(sh.i);all[1]=a;try{localStorage.setItem(SHK,JSON.stringify(all))}catch(e){}
@@ -462,7 +463,7 @@ function drawLight(){
   g.restore()}
 function goalText(){const I=S.inv,P=S.placed;
   if(S.chase)return 'Uteč do detskej izby k zrkadlu!';if(S.midnight)return 'Polnoc…';
-  if(!S.iz.ribbon)return 'Rozhliadni sa po izbe';
+  if(!S.iz.ribbon)return S.sc==='izba'?'Rozhliadni sa po izbe':'Vojdi do detskej izby (↑ pri dverách)';
   if(S.iz.phase===2)return 'Schovaj sa! Zhasni lampu';
   if(P.kyv&&P.tkey&&P.w)return 'Nastav na otcových hodinách polnoc';
   if(!S.seen.clock&&!S.seen.clockSee)return 'Nájdi otcove hodiny (hala, prízemie)';
