@@ -310,7 +310,7 @@ H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
 // Tor ako živý chlapec (do premeny pri studni), potom kostlivec z enginu
 function boyDraw(E,p,x,y,face){const g=E.g;let k='tor-stoji-'+(1+Math.floor(E.S.time*4)%6);
   if(p.mode==='climb')k='tor-rebrik-'+(1+Math.floor(p.anim*8)%6);else if(p.mode==='jump')k='tor-skok-'+(p.vy<-300?2:p.vy<0?3:p.vy<300?4:5);
-  else if(p.mode==='walk')k=(p.carry?'tor-nesenie-':'tor-chodza-')+(1+Math.floor(p.anim*10)%8);else if(p.mode==='pile')k='tor-plizenie-1';
+  else if(p.mode==='walk'){const ph=(p.wd||0)/23;k=(p.carry?'tor-nesenie-':'tor-chodza-')+(1+Math.floor(ph)%8);SPRB.f=ph%1;SPRB.n=8}else if(p.mode==='pile')k='tor-plizenie-1';
   else if(p.mode==='dead')k='tor-zasah-3';else if(p.inv>.5)k='tor-zasah-1';else if(E.S.h.well&&!E.S.h.skel&&E.S.h.well.moon)k='tor-strach-1';
   if(!sprDraw(g,'boy',k,x,y+2,face==='L'))E.sp('b:idle-'+face+'-0',x,y)}
 H.drawPlayer=E=>{const S=E.S,h=S.h,p=S.p,g=E.g;if(h.skel)return false;

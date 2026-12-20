@@ -13,8 +13,8 @@ const IMG={};for(const [k,src] of Object.entries(H.images||{})){const i=img(src)
 // ================= zvuk =================
 let AC=null,muted=false;const BUF={};
 // zvuky a hudba od ElevenLabs (snd/), syntetické pípance zostávajú ako záloha
-const SFILES=['rattle','bonk','lever','secret','memory','bark','pick','shard','win','fail','bell','train','cuckoo','gong','chalk','ghost','mirror','jack','applause','squeak','sewing','ice','sand','door','organ'];
-const MUS=new Audio('snd/hudba-dom'+H.n+'.mp3');MUS.loop=true;MUS.volume=.3;MUS.preload='auto';
+const SFILES=['s-jump','s-land','s-step','s-place','s-crash','s-wrong','s-whistle','s-whine','s-caw','s-roll','s-rattleup','s-toy','rattle','bonk','lever','secret','memory','bark','pick','shard','win','fail','bell','train','cuckoo','gong','chalk','ghost','mirror','jack','applause','squeak','sewing','ice','sand','door','organ'];
+const MUS=new Audio('snd/hudba-dom'+H.n+'.mp3?v=2012f');MUS.loop=true;MUS.volume=.3;MUS.preload='auto';
 // hlas Tora v spomienke (ElevenLabs), len pre domy, ktoré ho majú
 const VOICE=(H.voice||[2,3,4,5,6,7,8,9,10].includes(H.n))?new Audio(H.voice||'snd/hlas-dom'+H.n+'.mp3'):null;if(VOICE){VOICE.preload='auto';VOICE.volume=.95}
 // hlášky postáv (ElevenLabs): presný text bubliny → súbor v snd/vo/
@@ -50,8 +50,8 @@ const sfx={
   caw(){tone(700,.18,'sawtooth',.08,-300);tone(650,.2,'sawtooth',.07,-300,.22)},
   roll(){for(let i=0;i<6;i++)noise(.08,.12,250,i*.1)}
 };
-{const SMAP={rattle:['rattle',.45],hit:['bonk',.6],lever:['lever',.45],secret:['secret',.4],memory:['memory',.6],bark:['bark',.6],woof:['bark',.6,.85],pick:['pick',.45],bone:['pick',.45,1.3],toy:['shard',.45]};
-  for(const [k,[n,v,r]] of Object.entries(SMAP)){const syn=sfx[k];sfx[k]=()=>{if(BUF[n])play(n,v,r||1);else syn()}}
+{const SMAP={jump:['s-jump',.5],land:['s-land',.55],step:['s-step',.32,0],place:['s-place',.55],crash:['s-crash',.6],wrong:['s-wrong',.5],whistle:['s-whistle',.5],whine:['s-whine',.5],caw:['s-caw',.45],roll:['s-roll',.45],rattleUp:['s-rattleup',.5],toy:['s-toy',.5],rattle:['rattle',.45],hit:['bonk',.6],lever:['lever',.45],secret:['secret',.4],memory:['memory',.6],bark:['bark',.6],woof:['bark',.6,.85],pick:['pick',.45],bone:['pick',.45,1.3]};
+  for(const [k,[n,v,r]] of Object.entries(SMAP)){const syn=sfx[k];sfx[k]=()=>{if(BUF[n])play(n,v,r===0?.9+Math.random()*.2:(r||1));else syn()}}
   for(const n of SFILES)if(!sfx[n])sfx[n]=(v=.5,r=1)=>play(n,v,r)}
 
 // ================= vstup =================
@@ -192,7 +192,7 @@ function move(dt){
   const sg=segOf(p.f,p.x);let nx=clamp(p.x+p.hv*dt,sg[0],sg[1]);if(nx===sg[0]||nx===sg[1])p.hv=dir?p.hv:0;
   // zatvorené dvere (H.blocks): nedajú sa prejsť, kým nie sú otvorené
   for(const bl of H.blocks||[]){if(bl.f!==p.f||(bl.open&&bl.open(E)))continue;if(p.x<=bl.x&&nx>bl.x-18){nx=bl.x-18;p.hv=0;bump(bl)}else if(p.x>=bl.x&&nx<bl.x+18){nx=bl.x+18;p.hv=0;bump(bl)}}
-  p.x=nx;
+  p.wd=(p.wd||0)+Math.abs(nx-p.x);p.x=nx;
   if(p.air){p.vy+=1700*dt;p.y+=p.vy*dt;if(p.y>=FY[p.f]){p.y=FY[p.f];p.air=false;p.sq=Math.min(.22,.08+Math.abs(p.vy)/5000);if(p.vy>500)dust(p.x,FY[p.f],6);p.vy=0;sfx.land()}}
   p.mode=p.air?'jump':(dir||Math.abs(p.hv)>40)?'walk':'stand';
   if(p.mode==='walk'){p.stepT=(p.stepT||0)+dt;if(p.stepT>.33){p.stepT=0;sfx.step()}}

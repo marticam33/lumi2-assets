@@ -108,7 +108,7 @@ function elaDraw(g,x,y,face,t,a=1,p=null){const k=p?(p.carry?'ela-duch-nesie':(p
   if(!i){elaDraw2(g,p,x,y,face,t,a);return}const hh=150,ww=i.naturalWidth/i.naturalHeight*hh;g.save();g.translate(x,y+4-Math.sin(t*3)*4);if(face==='L')g.scale(-1,1);g.globalAlpha*=a*.95;g.shadowColor='#9fd0ff';g.shadowBlur=18;g.drawImage(i,-ww/2,-hh,ww,hh);g.restore()}
 function boyDraw(E,p,x,y,face){const g=E.g;let k='tor-stoji-'+(1+Math.floor(E.S.time*3)%4);
   if(p){if(p.mode==='climb')k='tor-rebrik-'+(1+Math.floor(p.anim*8)%6);else if(p.mode==='jump')k='tor-skok-'+(p.vy<-300?2:p.vy<0?3:p.vy<300?4:5);
-    else if(p.mode==='walk')k=(p.carry?'tor-nesenie-':'tor-chodza-')+(1+Math.floor(p.anim*10)%8);else if(p.inv>.5)k='tor-strach-1'}
+    else if(p.mode==='walk'){const ph=(p.wd||0)/23;k=(p.carry?'tor-nesenie-':'tor-chodza-')+(1+Math.floor(ph)%8);SPRB.f=ph%1;SPRB.n=8}else if(p.inv>.5)k='tor-strach-1'}
   if(!sprDraw(g,'boy',k,x,y+2,face==='L'))E.sp('b:idle-'+face+'-0',x,y)}
 H.drawPlayer=E=>{const S=E.S,h=S.h,p=S.p,g=E.g;g.save();if(p.inv>0)g.globalAlpha=.5+.4*Math.sin(S.time*30);
   if(h.who==='ela')elaDraw(g,p.x,p.y,p.face,S.time,1,p);else boyDraw(E,p,p.x,p.y,p.face);g.restore();

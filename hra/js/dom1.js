@@ -14,8 +14,8 @@ const LADI=img('img/prostredie/rebrik-drevo.webp');const TI=img('img/tor.webp'),
 
 // ================= zvuk =================
 let AC=null,muted=false;const BUF={};
-const SFILES=['rattle','bonk','lever','secret','memory','pick','shard','win','fail','cuckoo','gong','door','mirror'];
-const MUS=new Audio('snd/hudba-dom1.mp3');MUS.loop=true;MUS.volume=.28;MUS.preload='auto';
+const SFILES=['s-jump','s-land','s-step','s-place','s-crash','s-wrong','s-whistle','s-whine','s-caw','s-roll','s-rattleup','s-toy','rattle','bonk','lever','secret','memory','pick','shard','win','fail','cuckoo','gong','door','mirror'];
+const MUS=new Audio('snd/hudba-dom1.mp3?v=2012f');MUS.loop=true;MUS.volume=.28;MUS.preload='auto';
 function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
   for(const n of ['tick1','tick2','gear'])fetch('img/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[n]=d).catch(()=>{});
   for(const n of SFILES)fetch('snd/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[n]=d).catch(()=>{});
@@ -44,8 +44,8 @@ const sfx={
   memory(){[262,330,392,523].forEach((f,i)=>tone(f,2.4,'sine',.07,0,i*.25))}
 };
 
-{const SMAP={rattle:['rattle',.45],hit:['bonk',.6],lever:['lever',.45],secret:['secret',.4],memory:['memory',.6],pick:['pick',.45],kuku:['cuckoo',.5],toy:['shard',.45]};
-  for(const [k,[n,v,r]] of Object.entries(SMAP)){const syn=sfx[k];if(syn)sfx[k]=(...a)=>{if(BUF[n])play(n,v,r||1);else syn(...a)}}}
+{const SMAP={jump:['s-jump',.5],land:['s-land',.55],step:['s-step',.32,0],place:['s-place',.55],crash:['s-crash',.6],wrong:['s-wrong',.5],whistle:['s-whistle',.5],whine:['s-whine',.5],caw:['s-caw',.45],roll:['s-roll',.45],rattleUp:['s-rattleup',.5],toy:['s-toy',.5],rattle:['rattle',.45],hit:['bonk',.6],lever:['lever',.45],secret:['secret',.4],memory:['memory',.6],pick:['pick',.45],kuku:['cuckoo',.5]};
+  for(const [k,[n,v,r]] of Object.entries(SMAP)){const syn=sfx[k];if(syn)sfx[k]=(...a)=>{if(BUF[n])play(n,v,r===0?.9+Math.random()*.2:(r||1));else syn(...a)}}}
 // ================= vstup =================
 const keys={},pressed={};
 function kd(k){if(!keys[k])pressed[k]=true;keys[k]=true;audioInit();if(AC&&AC.state==='suspended')AC.resume()}
@@ -256,7 +256,7 @@ function move(dt){
   const hv0=p.hv||0;if(dir&&Math.sign(dir)!==Math.sign(hv0)&&Math.abs(hv0)>120&&!p.air)dust(p.x,FY[p.f],2);p.hv=hv0+clamp(dir*spd-hv0,-(dir?1500:1900)*dt,(dir?1500:1900)*dt);if(!dir&&Math.abs(p.hv)<8)p.hv=0;
   const sg=segOf(p.f,p.x);let nx=clamp(p.x+p.hv*dt,sg[0],sg[1]);if(!dir&&(nx===sg[0]||nx===sg[1]))p.hv=0;
   const w=S.weight;if(!w.fall&&!S.placed.w&&w.f===p.f&&dir&&p.y>FY[p.f]-60){const dx=w.x-nx;if(Math.sign(dx)===dir&&Math.abs(dx)<46){p.push=S.time;const ws=segOf(w.f,w.x);w.x=clamp(w.x+dir*80*dt,ws[0]+30,ws[1]-30);nx=w.x-dir*46}}
-  p.x=clamp(nx,sg[0],sg[1]);
+  {const nx2=clamp(nx,sg[0],sg[1]);p.wd=(p.wd||0)+Math.abs(nx2-p.x);p.x=nx2}
   if(S.hatch&&!p.air&&p.f>1&&Math.abs(p.x-HATCH)<24){leaveFloor(p.f,p.x,1,HATCH);p.air=true;p.vy=60;p.f=1;say('Hupsláá!',1.4)}
   if(p.air){p.vy+=1700*dt;p.y+=p.vy*dt;if(p.y>=FY[p.f]){p.y=FY[p.f];p.air=false;p.sq=Math.min(.22,.08+Math.abs(p.vy)/5000);if(p.vy>500)dust(p.x,FY[p.f],6);p.vy=0;sfx.land()}}
   p.mode=p.air?'jump':(dir||Math.abs(p.hv)>40)?'walk':'stand';
@@ -463,7 +463,7 @@ function boyFrame(p){
   if(S.beam)return 'tor-strach-'+(1+Math.floor(S.time*3)%2);
   if(p.mode==='jump')return 'tor-skok-'+(p.vy<-350?2:p.vy<-60?3:p.vy<250?4:5);
   if(p.turn)return 'tor-otocka-'+(p.turn.from==='R'?[3,2,1]:[1,2,3])[Math.min(2,Math.floor(p.turn.t/.2*3))];
-  if(p.mode==='walk'){if(S.time-(p.push||-9)<.15)return 'tor-tlacenie-'+(1+Math.floor(p.anim*8)%6);return (p.carry?'tor-nesenie-':'tor-chodza-')+(1+Math.floor(p.anim*11)%8)}
+  if(p.mode==='walk'){if(S.time-(p.push||-9)<.15)return 'tor-tlacenie-'+(1+Math.floor(p.anim*8)%6);const ph=(p.wd||0)/23;SPRB.f=ph%1;SPRB.n=8;return (p.carry?'tor-nesenie-':'tor-chodza-')+(1+Math.floor(ph)%8)}
   if(p.carry)return 'tor-nesenie-1';
   if(p.f===MIRROR.f&&Math.abs(p.x-MIRROR.x)<90&&!S.midnight)return 'tor-zrkadlo';
   return 'tor-stoji-'+(1+Math.floor(p.anim*4)%6)}
