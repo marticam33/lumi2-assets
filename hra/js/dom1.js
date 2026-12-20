@@ -245,19 +245,21 @@ function arrive(){const p=S.p;if(p.f===2&&!S.seen.tikSay&&p.x<2450){S.seen.tikSa
 function move(dt){
   const p=S.p;pressed.L=pressed.R=false;let dir=(keys.R?1:0)-(keys.L?1:0);if(p.lockU&&!keys.U)p.lockU=false;if(p.lockU)pressed.U=false;
   const lad=LADDERS.find(l=>Math.abs(p.x-l.x)<34&&((l.from===p.f&&keys.U)||(l.to===p.f&&keys.D)));
-  if(lad&&!p.air){p.mode='climb';p.lad=lad;p.x=lad.x;if(lad.to===p.f)p.y=FY[p.f]+4;p.vx=0;p.anim=0;pressed.D=false;return}
+  if(lad&&!p.air){p.mode='climb';p.lad=lad;p.x=lad.x;if(lad.to===p.f)p.y=FY[p.f]+4;p.vx=0;p.hv=0;p.anim=0;pressed.D=false;return}
   if(tap('D')&&!p.air&&p.cool<=0){const th=nearThing();if(th){th.act();return}if(S.form==='boy'){if(!S.seen.boyD){S.seen.boyD=1;say('Tu nie je čo použiť.',1.6)}return}collapse();hint('pile1','Kôpka vydrží iba chvíľu. Šípkou sa poskladáš skôr.');return}
   const nearLad=LADDERS.some(l=>Math.abs(p.x-l.x)<50&&l.from===p.f);
-  if((tap('J')||(tap('U')&&!nearLad))&&!p.air){p.vy=-640;p.air=true;sfx.jump()}
+  if(tap('J')||(tap('U')&&!nearLad))p.jb=.12;else if(p.jb>0)p.jb-=dt;
+  if(p.jb>0&&!p.air){p.jb=0;p.vy=-640;p.air=true;sfx.jump();dust(p.x,FY[p.f],4)}
   if(dir){const f=dir>0?'R':'L';if(f!==p.face){p.turn={from:p.face,t:0};p.face=f}}
   const spd=S.form==='skel'?215:200;
   if(p.knock){p.x+=p.knock*dt;p.knock*=.9;if(Math.abs(p.knock)<20)p.knock=0}
-  const sg=segOf(p.f,p.x);let nx=clamp(p.x+dir*spd*dt,sg[0],sg[1]);
+  const hv0=p.hv||0;if(dir&&Math.sign(dir)!==Math.sign(hv0)&&Math.abs(hv0)>120&&!p.air)dust(p.x,FY[p.f],2);p.hv=hv0+clamp(dir*spd-hv0,-(dir?1500:1900)*dt,(dir?1500:1900)*dt);if(!dir&&Math.abs(p.hv)<8)p.hv=0;
+  const sg=segOf(p.f,p.x);let nx=clamp(p.x+p.hv*dt,sg[0],sg[1]);if(!dir&&(nx===sg[0]||nx===sg[1]))p.hv=0;
   const w=S.weight;if(!w.fall&&!S.placed.w&&w.f===p.f&&dir&&p.y>FY[p.f]-60){const dx=w.x-nx;if(Math.sign(dx)===dir&&Math.abs(dx)<46){p.push=S.time;const ws=segOf(w.f,w.x);w.x=clamp(w.x+dir*80*dt,ws[0]+30,ws[1]-30);nx=w.x-dir*46}}
   p.x=clamp(nx,sg[0],sg[1]);
   if(S.hatch&&!p.air&&p.f>1&&Math.abs(p.x-HATCH)<24){leaveFloor(p.f,p.x,1,HATCH);p.air=true;p.vy=60;p.f=1;say('Hupsláá!',1.4)}
-  if(p.air){p.vy+=1700*dt;p.y+=p.vy*dt;if(p.y>=FY[p.f]){p.y=FY[p.f];p.air=false;p.vy=0;sfx.land()}}
-  p.mode=p.air?'jump':dir?'walk':'stand';
+  if(p.air){p.vy+=1700*dt;p.y+=p.vy*dt;if(p.y>=FY[p.f]){p.y=FY[p.f];p.air=false;p.sq=Math.min(.22,.08+Math.abs(p.vy)/5000);if(p.vy>500)dust(p.x,FY[p.f],6);p.vy=0;sfx.land()}}
+  p.mode=p.air?'jump':(dir||Math.abs(p.hv)>40)?'walk':'stand';
   if(p.mode==='walk'){p.stepT=(p.stepT||0)+dt;if(p.stepT>.33){p.stepT=0;sfx.step()}}
   if(p.turn&&(p.turn.t+=dt)>.2)p.turn=null;
 }
@@ -428,7 +430,13 @@ function drawHatches(){for(const f of [2,3,4]){const y=FY[f];g.fillStyle='#0a060
   else{g.fillStyle='#6b4628';g.save();g.translate(HATCH-32,y);g.rotate(1.3);g.fillRect(0,-4,34,6);g.restore();g.save();g.translate(HATCH+32,y);g.rotate(-1.3);g.fillRect(-34,-4,34,6);g.restore()}}}
 function drawPassMarks(){ // jemné iskričky pri tajných prechodoch, ktoré už poznáš
   for(const ps of PASS){if(!S.open[ps.id])continue;for(const e of [ps.a,ps.b]){g.fillStyle='rgba(255,230,160,'+(.35+.25*Math.sin(S.time*3+e.x))+')';g.beginPath();g.arc(e.x,FY[e.f]-150,4,0,TAU);g.fill()}}}
-function drawTor(){const p=S.p,pre=S.bow?'b:':'n:';if(S.form==='boy'){drawBoy(p);drawCarry(p);return}
+// tieň, pruženie, náklon a prach (ako v spoločnom engine)
+const DUST=[];function dust(x,y,n){for(let i=0;i<n;i++)DUST.push({x:x+rnd(-14,14),y:y-2,vx:rnd(-70,70),vy:rnd(-50,-10),t:0,L:rnd(.35,.6),r:rnd(4,8)})}
+function drawDust(){const dt=1/60;for(let i=DUST.length-1;i>=0;i--){const d=DUST[i];d.t+=dt;if(d.t>d.L){DUST.splice(i,1);continue}d.x+=d.vx*dt;d.y+=d.vy*dt;d.vx*=.94;const a=1-d.t/d.L;g.fillStyle='rgba(220,205,180,'+(.35*a)+')';g.beginPath();g.arc(d.x,d.y,d.r*(1+d.t*2),0,TAU);g.fill()}}
+function drawTor(){const p=S.p;if(p.mode!=='climb'){const h=Math.max(0,FY[p.f]-p.y),k=Math.max(.35,1-h/260);g.fillStyle='rgba(0,0,0,'+(.38*k)+')';g.beginPath();g.ellipse(p.x,FY[p.f]+1,30*k,6*k,0,0,TAU);g.fill()}
+  if(p.sq>0)p.sq=Math.max(0,p.sq-(1/60)*1.1);let sx=1,sy=1;if(p.air&&p.mode!=='climb'){const v=clamp(Math.abs(p.vy)/900,0,1);sy=1+.09*v;sx=1-.06*v}else if(p.sq>0){sy=1-.5*p.sq;sx=1+.45*p.sq}else if(p.mode==='stand')sy=1+.012*Math.sin(S.time*3.1);
+  const ln=p.mode==='walk'||p.mode==='jump'?clamp((p.hv||0)/200,-1,1)*.05:0;g.save();g.translate(p.x,p.y);g.rotate(ln);g.scale(sx,sy);g.translate(-p.x,-p.y);drawTor0();g.restore();drawDust()}
+function drawTor0(){const p=S.p,pre=S.bow?'b:':'n:';if(S.form==='boy'){drawBoy(p);drawCarry(p);return}
   g.save();if(p.inv>0&&p.mode!=='assemble')g.globalAlpha=.45+.45*Math.sin(S.time*30);
   if(p.mode==='collapse'||p.mode==='dead')drawBits(p,clamp(p.mt/.7,0,1));
   else if(p.mode==='assemble')drawBits(p,1-clamp(p.mt/.7,0,1));
