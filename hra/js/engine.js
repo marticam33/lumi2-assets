@@ -14,21 +14,21 @@ const IMG={};for(const [k,src] of Object.entries(H.images||{})){const i=img(src)
 let AC=null,muted=false;const BUF={};
 // zvuky a hudba od ElevenLabs (snd/), syntetické pípance zostávajú ako záloha
 const SFILES=['s-jump','s-land','s-step','s-place','s-crash','s-wrong','s-whistle','s-whine','s-caw','s-roll','s-rattleup','s-toy','rattle','bonk','lever','secret','memory','bark','pick','shard','win','fail','bell','train','cuckoo','gong','chalk','ghost','mirror','jack','applause','squeak','sewing','ice','sand','door','organ'];
-const MUS=new Audio('snd/hudba-dom'+H.n+'.mp3?v=2012f');MUS.loop=true;MUS.volume=.3;MUS.preload='auto';
+const MUS=new Audio('snd/hudba-dom'+H.n+'.mp3?v=2012f');MUS.loop=true;MUS.volume=.3*LSET.mus;MUS.preload='auto';
 // hlas Tora v spomienke (ElevenLabs), len pre domy, ktoré ho majú
 const VOICE=(H.voice||[2,3,4,5,6,7,8,9,10].includes(H.n))?new Audio(H.voice||'snd/hlas-dom'+H.n+'.mp3'):null;if(VOICE){VOICE.preload='auto';VOICE.volume=.95}
 // hlášky postáv (ElevenLabs): presný text bubliny → súbor v snd/vo/
 const VO=Object.assign({'Priadem a priadem a neviem prestať… Stratila som tri klbká. Kým ich nemám, kolovrat sa nezastaví.':'p1','Kolovrat stojí! Ihly odpočívajú. Ďakujem, kostlivček.':'p2','Chi-chi! Ďalšia minúta do zbierky!':'r1','Nieee! Moje minúty!':'r2','Kostlivec v mojej továrni? Utiekli mi tri hračky a stratila sa zlatá niť. Prines ich a niečo ti ušijem.':'h1','Chcem tvoje oči. Tie modré, sklenené.':'h2','Tor! Konečne si tu!':'e1','Mám ho! Strieborné kyvadlo!':'e2','Tor… ten piesok stačí len pre jedného.':'e3','Kryštál sa rozsvietil… a mreža sa zdvihla!':'e4','Poskladal som sa. Ešte raz!':'t1','Ela! Neboj sa, dostanem ťa domov.':'t2','Moje červené klbko! Ďakujem…':'p3','Zlaté! Už sa mi chce menej priasť…':'p4','Modré… to posledné. Konečne!':'p5','Toto mám pre teba. Strih na motýlik z modrého zamatu. Raz ho tu nechala jedna pani…':'p6','Aha, voľné minúty!':'r3','Daj mi svoj čas, kostlivček!':'r4','Tik-tak, mám ťa!':'r5','Chi-chi! Scenár je môj! Dám ho len inému šašovi!':'j1','Cha-cha! Kolega šašo! Tu máš, aj tak to čítať neviem!':'j2','Ty! Kostlivec! Potrebujem pomoc, inak predstavenie nezačne!':'d1','Masky ukradli, čo treba. Šošovka reflektora je hore na povrazisku, kľuka opony v podjavisku a scenár drží ten nezbedný šašo.':'d2','Všetko máme! Na miesta, predstavenie začína!':'d3','Masky, na javisko! Ukážte svoje tváre!':'d4','Výborne! Ešte dve veci.':'d5','Skvelé! Už len jedna!':'d6','Na kolená pred kráľom!':'k1','Tvoja tvár bude moja!':'k2','Búúú! Daj mi tvár!':'g1','Uuu, nová tvár!':'g2','Hm, dobre. Ešte tri.':'h3','Dobre. Ešte dve.':'h4','Šikovný kostlivec. Ešte jedna.':'h5','Všetko mám! Teraz sa porozprávame.':'h6','Stratená vec! Treba ju zašiť!':'h7','Stáť! Treba ťa premerať!':'f1','Ach, aké pekné kosti na šaty!':'f2','Ešte raz! Nevzdám sa.':'t3','Vezmi si ho. Len nech Ela nezamrzne.':'t4','Moje ruky… sú to kosti! …To nič. Ela, idem po teba.':'t5','Ela! Je tam dole v mesačnom odraze… mrzne a bledne!':'t6','Kosti… aspoň ruku môžem poslať tam, kam nedočiahnem.':'t7','Ak to Elu dostane domov… vezmi si ich.':'t8','Oči si vzal… ale modré svetlo v nich mi ostalo.':'t9','Mesačný piesok ma zohrial… zase som chlapec! Aspoň na chvíľu.':'t10','Ktože to chce za sestrou? Živý tu nevydrží. Dám ti cestu… ale tvoje teplo si nechám ja!':'m1'},H.vo||{});
 let VOP=null;
 function vo(text){const f=VO[text];if(!f||muted)return;if(VOP&&!VOP.ended&&!VOP.paused){if(VOP._f===f)return;VOP.pause()}
-  VOP=new Audio(f.includes('/')?f:'snd/vo/'+f+'.mp3');VOP._f=f;VOP.volume=.95;MUS.volume=.12;const back=()=>{MUS.volume=.3};VOP.onended=back;VOP.play().catch(back)}
+  VOP=new Audio(f.includes('/')?f:'snd/vo/'+f+'.mp3');VOP._f=f;VOP.volume=.95*Math.max(.3,LSET.sfx);MUS.volume=.12*LSET.mus;const back=()=>{MUS.volume=.3*LSET.mus};VOP.onended=back;VOP.play().catch(back)}
 function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
   for(const n of ['tick1','tick2','gear',...(H.sounds||[])])fetch('img/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[n]=d).catch(()=>{});
   for(const n of SFILES)fetch('snd/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[n]=d).catch(()=>{});
   MUS.muted=muted;MUS.play().catch(()=>{})}
-function play(n,vol=1,rate=1){if(!AC||muted||!BUF[n])return;const s=AC.createBufferSource(),v=AC.createGain();s.buffer=BUF[n];s.playbackRate.value=rate;v.gain.value=vol;s.connect(v).connect(AC.destination);s.start()}
-function tone(f,d,type='sine',vol=.15,slide=0,delay=0){if(!AC||muted)return;const t=AC.currentTime+delay,o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+d+.02)}
-function noise(d,vol=.2,f=2000,delay=0){if(!AC||muted)return;const t=AC.currentTime+delay,n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**2;const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),v=AC.createGain();s.buffer=b;fl.type='bandpass';fl.frequency.value=f;fl.Q.value=3;v.gain.value=vol;s.connect(fl).connect(v).connect(AC.destination);s.start(t)}
+function play(n,vol=1,rate=1){if(!AC||muted||!BUF[n])return;const s=AC.createBufferSource(),v=AC.createGain();s.buffer=BUF[n];s.playbackRate.value=rate;v.gain.value=vol*LSET.sfx;s.connect(v).connect(AC.destination);s.start()}
+function tone(f,d,type='sine',vol=.15,slide=0,delay=0){if(!AC||muted)return;vol*=LSET.sfx;const t=AC.currentTime+delay,o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+d+.02)}
+function noise(d,vol=.2,f=2000,delay=0){if(!AC||muted)return;vol*=LSET.sfx;const t=AC.currentTime+delay,n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**2;const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),v=AC.createGain();s.buffer=b;fl.type='bandpass';fl.frequency.value=f;fl.Q.value=3;v.gain.value=vol;s.connect(fl).connect(v).connect(AC.destination);s.start(t)}
 const sfx={
   rattle(){for(let i=0;i<9;i++)noise(.05,.25,rnd(1500,3800),i*rnd(.03,.06))},
   rattleUp(){for(let i=0;i<7;i++)noise(.04,.22,1800+i*280,i*.05)},
@@ -199,7 +199,7 @@ function move(dt){
   if(p.turn&&(p.turn.t+=dt)>.2)p.turn=null;
 }
 function bump(bl){if(!S.seen['bl'+bl.x+bl.f]||S.bumpT<S.time-4){S.seen['bl'+bl.x+bl.f]=1;S.bumpT=S.time;if(bl.msg)say(typeof bl.msg==='function'?bl.msg(E):bl.msg,2.8)}}
-function finish(){S.scene='memory';S.mem=0;sfx.memory();if(VOICE)setTimeout(()=>{if(muted)return;MUS.volume=.1;VOICE.onended=()=>{MUS.volume=.3};VOICE.play().catch(()=>{})},1000)}
+function finish(){S.scene='memory';S.mem=0;sfx.memory();if(VOICE)setTimeout(()=>{if(muted)return;MUS.volume=.1*LSET.mus;VOICE.onended=()=>{MUS.volume=.3*LSET.mus};VOICE.play().catch(()=>{})},1000)}
 
 // ================= kreslenie =================
 let BG=null;
@@ -263,17 +263,17 @@ function drawTor0(){const p=S.p;if(H.drawPlayer&&H.drawPlayer(E))return;
   if(p.mode==='collapse'||p.mode==='dead')drawBits(p,clamp(p.mt/.7,0,1));
   else if(p.mode==='assemble')drawBits(p,1-clamp(p.mt/.7,0,1));
   else if(p.mode==='pile'){drawPile(p);g.strokeStyle='rgba(240,220,170,.7)';g.lineWidth=4;g.beginPath();g.arc(p.x,p.y-120,12,-Math.PI/2,-Math.PI/2+TAU*(1-p.pile/6));g.stroke()}
-  else if(p.mode==='climb'&&sprReady('kost')&&SPR.kost.fr['kost-rebrik-1'])sprDraw(g,'kost','kost-rebrik-'+(1+Math.floor(p.anim*8)%6),p.x,p.y+4,false);
+  else if(p.mode==='climb'&&sprReady('kost')&&SPR.kost.fr['kost-rebrik-1'])sprDraw(g,'kost','kost-rebrik-'+(1+Math.floor(p.anim*9)%nfr('kost','kost-rebrik-')),p.x,p.y+4,false);
   else if(p.mode==='climb')sp('climb-'+(Math.floor(p.anim*8)%6),p.x,p.y+4);
   else if(p.turn){const seq=p.turn.from==='R'?[2,1,0]:[0,1,2];sp('b:turn-'+seq[Math.min(2,Math.floor(p.turn.t/.2*3))],p.x,p.y)}
   else if(p.inv>1.1&&p.knock&&sprReady('kost'))sprDraw(g,'kost','kost-zasah',p.x,p.y+3,p.face==='R')
   else if(p.pose&&p.pose.t>0&&sprReady('kost'))sprDraw(g,'kost',p.pose.k,p.x,p.y+3,p.face==='L')
-  else if(p.mode==='walk'&&sprReady('kost')&&SPR.kost.fr['kost-chodza-1']){const ph=(p.wd||0)/17;SPRB.f=ph%1;SPRB.n=8;sprDraw(g,'kost',(p.carry?'kost-nesie-':'kost-chodza-')+(1+Math.floor(ph)%8),p.x,p.y+3,p.face==='L')}
+  else if(p.mode==='walk'&&sprReady('kost')&&SPR.kost.fr['kost-chodza-1']){const b=p.carry?'kost-nesie-':'kost-chodza-',n=nfr('kost',b),ph=(p.wd||0)/17*n/8;SPRB.f=ph%1;SPRB.n=n;sprDraw(g,'kost',b+(1+Math.floor(ph)%n),p.x,p.y+3,p.face==='L')}
   else if(p.mode==='walk'&&p.carry&&sprReady('kost'))sprDraw(g,'kost','kost-nesie-'+(1+Math.floor(p.anim*8)%4),p.x,p.y+3,p.face==='L')
   else if(p.mode==='walk')sp('b:walk-'+p.face+'-'+(Math.floor(p.anim*12)%8),p.x,p.y);
   else if(p.mode==='jump'&&sprReady('kost'))sprDraw(g,'kost','kost-skok-'+(p.vy<-350?2:p.vy<-60?3:p.vy<250?4:5),p.x,p.y+3,p.face==='L')
   else if(p.mode==='jump'){g.translate(p.x,p.y);g.scale(1,p.vy<0?1.05:.97);sp('b:idle-'+p.face+'-0',0,0)}
-  else if(sprReady('kost')&&SPR.kost.fr['kost-stoji-1'])sprDraw(g,'kost','kost-stoji-'+(1+Math.floor(S.time*5)%6),p.x,p.y+3,p.face==='L');
+  else if(sprReady('kost')&&SPR.kost.fr['kost-stoji-1'])sprDraw(g,'kost','kost-stoji-'+(1+Math.floor(S.time*5)%nfr('kost','kost-stoji-')),p.x,p.y+3,p.face==='L');
   else sp('b:idle-'+p.face+'-'+(Math.floor(p.anim*4)%4),p.x,p.y);
   g.restore();
   if(p.carry&&['stand','walk','jump'].includes(p.mode)){const x=p.x+(p.face==='R'?14:-14),y=p.y-50+Math.sin(p.anim*10)*1.2;g.save();g.shadowColor='#ffe3a3';g.shadowBlur=14;H.drawItem(E,p.carry,x,y,.8);g.restore()}}
@@ -309,9 +309,9 @@ function drawLight(){
   if(H.fg!==false&&typeof fgLayer==='function'){if(!H._fg){if(H.fgHouse&&typeof fgAuto2==='function'){fgHouse(H.n,H.fgHouse);H._fg=fgAuto2(H.ROOMS,FY,H.n,H.fgHouse)}else H._fg=Array.isArray(H.fg)?H.fg:fgAuto(H.ROOMS,FY,H.fgSet)}fgLayer(g,H._fg,cam,cy,Z,VW,VH)}
   if(typeof atmos==='function')atmos(g,(p.x-cam)*Z,(p.y-70-cy)*Z,cam,cy,S.time,VW,VH);
 }
-const BUBR=[];function bubble(text,x,y,bg='#f6ecd6',ink='#1f1622'){g.font='600 24px "EB Garamond"';const words=text.split(' '),lines=[];let cur='';
+const BUBR=[];function bubble(text,x,y,bg='#f6ecd6',ink='#1f1622'){if(!LSET.sub)return;g.font='600 24px "EB Garamond"';const words=text.split(' '),lines=[];let cur='';
   for(const w of words){const t=cur?cur+' '+w:w;if(g.measureText(t).width>320&&cur){lines.push(cur);cur=w}else cur=t}lines.push(cur);
-  const w=Math.max(...lines.map(s=>g.measureText(s).width))+28,h=lines.length*26+16,bx=clamp(x-w/2,12,VW-w-12),by=clamp(y-h,80,VH-h-90),tx=clamp(x,bx+20,bx+w-20);let tail=y-h>=80;for(const r of BUBR){if(bx<r.x+r.w+6&&bx+w+6>r.x&&by<r.y+r.h+8&&by+h+8>r.y){by=r.y-h-12;tail=false;if(by<10){by=r.y+r.h+12}}}BUBR.push({x:bx,y:by,w,h});
+  let w=Math.max(...lines.map(s=>g.measureText(s).width))+28,h=lines.length*26+16,bx=clamp(x-w/2,12,VW-w-12),by=clamp(y-h,80,VH-h-90),tx=clamp(x,bx+20,bx+w-20);let tail=y-h>=80;for(const r of BUBR){if(bx<r.x+r.w+6&&bx+w+6>r.x&&by<r.y+r.h+8&&by+h+8>r.y){by=r.y-h-12;tail=false;if(by<10){by=r.y+r.h+12}}}BUBR.push({x:bx,y:by,w,h});
   g.fillStyle=bg;g.beginPath();g.roundRect(bx,by,w,h,14);g.fill();if(tail){g.beginPath();g.moveTo(tx-9,by+h-1);g.lineTo(tx+9,by+h-1);g.lineTo(tx,by+h+12);g.fill()}
   g.fillStyle=ink;g.textAlign='left';g.textBaseline='top';lines.forEach((s,i)=>g.fillText(s,bx+14,by+9+i*26));g.textBaseline='alphabetic'}
 function drawHeart(x,y,on){g.save();g.translate(x,y);g.fillStyle=on?'#ff6b7a':'#6a4a5a';g.beginPath();g.moveTo(0,10);g.bezierCurveTo(-22,-6,-12,-22,0,-10);g.bezierCurveTo(12,-22,22,-6,0,10);g.fill();g.restore()}

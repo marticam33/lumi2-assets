@@ -308,9 +308,9 @@ H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
   for(const b of h.barrels){g.save();g.translate(b.x,FY[2]-26);g.rotate(b.r);if(E.IMG.sud){g.drawImage(E.IMG.sud,-32,-27,64,54)}else{g.fillStyle='#7a4a24';g.beginPath();g.arc(0,0,26,0,TAU);g.fill();g.strokeStyle='#3a2414';g.lineWidth=4;g.beginPath();g.arc(0,0,20,0,TAU);g.stroke();g.beginPath();g.moveTo(-20,0);g.lineTo(20,0);g.stroke()}g.restore()}
 };
 // Tor ako živý chlapec (do premeny pri studni), potom kostlivec z enginu
-function boyDraw(E,p,x,y,face){const g=E.g;let k='tor-stoji-'+(1+Math.floor(E.S.time*4)%6);
-  if(p.mode==='climb')k='tor-rebrik-'+(1+Math.floor(p.anim*8)%6);else if(p.mode==='jump')k='tor-skok-'+(p.vy<-300?2:p.vy<0?3:p.vy<300?4:5);
-  else if(p.mode==='walk'){const ph=(p.wd||0)/16;k=(p.carry?'tor-nesenie-':'tor-chodza-')+(1+Math.floor(ph)%8);SPRB.f=ph%1;SPRB.n=8}else if(p.mode==='pile')k='tor-plizenie-1';
+function boyDraw(E,p,x,y,face){const g=E.g;let k='tor-stoji-'+(1+Math.floor(E.S.time*4*nfr('boy','tor-stoji-')/6)%nfr('boy','tor-stoji-'));
+  if(p.mode==='climb'){const n=nfr('boy','tor-rebrik-'),ph=p.anim*9;k='tor-rebrik-'+(1+Math.floor(ph)%n);SPRB.f=ph%1;SPRB.n=n}else if(p.mode==='jump')k='tor-skok-'+(p.vy<-300?2:p.vy<0?3:p.vy<300?4:5);
+  else if(p.mode==='walk'){const b=p.carry?'tor-nesenie-':'tor-chodza-',n=nfr('boy',b),ph=(p.wd||0)/16*n/8;k=b+(1+Math.floor(ph)%n);SPRB.f=ph%1;SPRB.n=n}else if(p.mode==='pile')k='tor-plizenie-1';
   else if(p.mode==='dead')k='tor-zasah-3';else if(p.inv>.5)k='tor-zasah-1';else if(E.S.h.well&&!E.S.h.skel&&E.S.h.well.moon)k='tor-strach-1';
   if(!sprDraw(g,'boy',k,x,y+2,face==='L'))E.sp('b:idle-'+face+'-0',x,y)}
 H.drawPlayer=E=>{const S=E.S,h=S.h,p=S.p,g=E.g;if(h.skel)return false;
