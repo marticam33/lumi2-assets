@@ -10,7 +10,7 @@ const MIRROR=140,RACK1=330,RACK2=2700,DIRECTOR=900,LIFT=1500,CRANK=2350,LENS=720
 const BAGS=[1250,1650,2050];
 const MASKS={kral:{n:'kráľa',col:'#e8c25a'},sasko:{n:'šaša',col:'#d84a4a'},duch:{n:'ducha',col:'#e8e8f0'}};
 const H={
-  n:7,name:'Divadlo masiek',next:8,W:3000,FY,
+  floorStyle:'wood',n:7,name:'Divadlo masiek',next:8,W:3000,FY,
   SEGS:[[[400,2800]],[[80,2920]],[[200,2850]],[[600,2650]]],
   ROOMS:[[0,400,2800,'Podjavisko'],[1,80,700,'Šatňa'],[1,700,1100,'Za oponou'],[1,1100,2300,'Javisko'],[1,2300,2920,'Bočná scéna'],[2,200,2850,'Balkón'],[3,600,2650,'Povrazisko']],
   LADDERS:[{x:520,from:0,to:1},{x:2820,from:1,to:2},{x:2560,from:2,to:3}],

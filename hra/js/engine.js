@@ -190,7 +190,7 @@ function move(dt){
   // zatvorené dvere (H.blocks): nedajú sa prejsť, kým nie sú otvorené
   for(const bl of H.blocks||[]){if(bl.f!==p.f||(bl.open&&bl.open(E)))continue;if(p.x<=bl.x&&nx>bl.x-18){nx=bl.x-18;bump(bl)}else if(p.x>=bl.x&&nx<bl.x+18){nx=bl.x+18;bump(bl)}}
   p.x=nx;
-  if(p.air){p.vy+=1700*dt;p.y+=p.vy*dt;if(p.y>=FY[p.f]){p.y=FY[p.f];p.air=false;p.vy=0;sfx.land()}}
+  if(p.air){p.vy+=1700*dt;p.y+=p.vy*dt;if(p.y>=FY[p.f]){p.y=FY[p.f];p.air=false;p.sq=Math.min(.22,.08+Math.abs(p.vy)/5000);p.vy=0;sfx.land()}}
   p.mode=p.air?'jump':dir?'walk':'stand';
   if(p.mode==='walk'){p.stepT=(p.stepT||0)+dt;if(p.stepT>.33){p.stepT=0;sfx.step()}}
   if(p.turn&&(p.turn.t+=dt)>.2)p.turn=null;
@@ -205,14 +205,50 @@ function prop(n,x,f,s){const r=PROPS[n];if(r)g.drawImage(PI_,r[0],r[1],r[2],r[3]
 // obrázok od Groka postavený na zem (x = stred, y = spodok), výška h; vráti false, ak ešte nie je
 // Grokove pozadia miestností: map = {názov miestnosti: kľúč v H.images}; obrázok sa natiahne na miestnosť (široké sa delia na zrkadlené dlaždice)
 function cover(b,im,x,y,w,h,ay=.6,flip=false){const s=Math.max(w/im.naturalWidth,h/im.naturalHeight),sw=w/s,sh=h/s;b.save();if(flip){b.translate(x+w,0);b.scale(-1,1);x=0}b.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)*ay,sw,sh,x,y,w,h);b.restore()}
-function roomImg(b,r,map,dark=.32,hh=216){const [f,a,c,name]=r,k=map[name],im=k&&IMG[k];if(!im)return false;const top=FY[f]-hh,n=Math.max(1,Math.round((c-a)/1100));
+function roomImg(b,r,map,dark=.12,hh=216){const [f,a,c,name]=r,k=map[name],im=k&&IMG[k];if(!im)return false;const top=FY[f]-hh,n=Math.max(1,Math.round((c-a)/1100));
   for(let i=0;i<n;i++)cover(b,im,a+(c-a)*i/n,top,(c-a)/n,hh,.62,i%2===1);if(dark){b.fillStyle='rgba(6,6,14,'+dark+')';b.fillRect(a,top,c-a,hh)}return true}
-function roomBG(b,map,dark=.32,hh=216){let n0=0;for(const r of H.ROOMS){const [f,a,c,name]=r,k=map[name],im=k&&IMG[k];if(!im)continue;const top=FY[f]-hh,n=Math.max(1,Math.round((c-a)/1100));
+function roomBG(b,map,dark=.12,hh=216){let n0=0;for(const r of H.ROOMS){const [f,a,c,name]=r,k=map[name],im=k&&IMG[k];if(!im)continue;const top=FY[f]-hh,n=Math.max(1,Math.round((c-a)/1100));
   for(let i=0;i<n;i++)cover(b,im,a+(c-a)*i/n,top,(c-a)/n,hh,.62,i%2===1);if(dark){b.fillStyle='rgba(6,6,14,'+dark+')';b.fillRect(a,top,c-a,hh)}n0++}return n0}
 function pic(k,x,y,h,flip=false,ctx=g){const i=IMG[k];if(!i)return false;const w=i.naturalWidth/i.naturalHeight*h;ctx.save();ctx.translate(x,y);if(flip)ctx.scale(-1,1);ctx.drawImage(i,-w/2,-h,w,h);ctx.restore();return true}
 function drawBone(x,y,s=1,glow=true){g.save();g.translate(x,y);g.rotate(-.35);g.scale(s,s);if(glow){g.shadowColor='#ffe9a8';g.shadowBlur=18}
   g.fillStyle='#efe4c8';g.fillRect(-16,-4,32,8);for(const [a,b] of [[-17,-5],[-17,5],[17,-5],[17,5]]){g.beginPath();g.arc(a,b,6,0,TAU);g.fill()}g.restore()}
-function drawTor(){const p=S.p;if(H.drawPlayer&&H.drawPlayer(E))return;
+// tieň pod postavou a pružný pohyb (stlačenie pri dopade, natiahnutie vo výskoku, dýchanie v stoji)
+function contactShadow(x,fy,h,r=34){const k=clamp(1-h/260,.25,1);g.save();g.globalAlpha=.42*k;const gr=g.createRadialGradient(x,fy-2,1,x,fy-2,r*k+6);gr.addColorStop(0,'rgba(0,0,0,.9)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.scale(1,.28);g.beginPath();g.arc(x,(fy-2)/.28,r*k+6,0,TAU);g.fill();g.restore()}
+function squash(p){if(p.sq>0)p.sq=Math.max(0,p.sq-(1/60)*1.1);let sx=1,sy=1;
+  if(p.air&&p.mode!=='climb'){const v=clamp(Math.abs(p.vy)/900,0,1);sy=1+.09*v;sx=1-.06*v}
+  else if(p.sq>0){const k=Math.sin(Math.min(1,p.sq/.22)*Math.PI/2);sy=1-.5*p.sq*k;sx=1+.45*p.sq*k}
+  else if(p.mode==='stand'||(p.mode!=='walk'&&p.mode!=='climb'&&p.mode!=='pile'))sy=1+.012*Math.sin(S.time*3.1);
+  return [sx,sy]}
+// celý dom ako jeden namaľovaný rez (ako v LUMI 1): H.house={k:kľúč v H.images, fy:[y podlahy 0..3 v obrázku], x:[ľavý,pravý okraj v obrázku]}
+// obrázok sa po pásoch natiahne tak, aby namaľované podlahy sedeli presne na FY
+function houseBG(b){const hs=H.house,im=hs&&IMG[hs.k];if(!im)return false;const iw=im.naturalWidth,ih=im.naturalHeight,fy=hs.fy,ix=hs.x||[0,iw];
+  const pts=[];for(let i=fy.length-1;i>=0;i--)pts.push([fy[i],FY[i]]);
+  const k0=(pts[1][1]-pts[0][1])/(pts[1][0]-pts[0][0]),kn=(pts[pts.length-1][1]-pts[pts.length-2][1])/(pts[pts.length-1][0]-pts[pts.length-2][0]);
+  pts.unshift([0,pts[0][1]-pts[0][0]*k0]);const L=pts[pts.length-1];pts.push([ih,L[1]+(ih-L[0])*kn]);
+  b.fillStyle=hs.sky||'#0b1226';b.fillRect(0,0,W,WH);
+  for(let i=0;i<pts.length-1;i++){const [a0,b0]=pts[i],[a1,b1]=pts[i+1];if(a1<=a0)continue;b.drawImage(im,ix[0],a0,ix[1]-ix[0],a1-a0,0,b0,W,b1-b0+.7)}
+  hs.draw&&hs.draw(E,b);return true}
+// podlahy s hĺbkou (pohľad mierne zhora, ako v LUMI 1): doskový povrch nad čiarou podlahy a čelná doska pod ňou
+const FLOORPAL={wood:['#4a3020','#8a6040','#3a2416','#b88a5a','#2a1a10'],stone:['#3a3a42','#6a6a76','#2a2a32','#9a9aa8','#1a1a20'],earth:['#3a2a1a','#6a4a2a','#2a1c10','#8a6a3a','#1a1008'],snow:['#8a9ab0','#e0eaf6','#5a6a80','#ffffff','#3a4458'],silver:['#4a5068','#9aa4c4','#30364a','#d0d8f0','#20242f']};
+function floors3D(b,style){const D=20;for(let f=0;f<FY.length;f++){const st=(typeof style==='function'?style(f):style)||'wood',P=FLOORPAL[st]||FLOORPAL.wood,y=FY[f]+9;
+  for(const [x0,x1] of SEGS[f]){const w=x1-x0;if(w<8)continue;
+    // tieň na stene za podlahou
+    let gr=b.createLinearGradient(0,y-D-26,0,y-D);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.35)');b.fillStyle=gr;b.fillRect(x0,y-D-26,w,26);
+    // povrch (zadná hrana tmavšia, predná svetlejšia)
+    gr=b.createLinearGradient(0,y-D,0,y);gr.addColorStop(0,P[0]);gr.addColorStop(1,P[1]);b.fillStyle=gr;b.fillRect(x0,y-D,w,D);
+    if(st==='wood'||st==='silver'){b.strokeStyle='rgba(0,0,0,.28)';b.lineWidth=1.2;for(let x=x0+((x0*13)%38)+10;x<x1-4;x+=38){b.beginPath();b.moveTo(x+(x-1600)*.012,y-D);b.lineTo(x,y);b.stroke()}
+      b.strokeStyle='rgba(0,0,0,.18)';b.beginPath();b.moveTo(x0,y-D*.5);b.lineTo(x1,y-D*.5);b.stroke()}
+    if(st==='snow'){b.fillStyle='rgba(255,255,255,.6)';for(let x=x0+7;x<x1;x+=23)b.fillRect(x,y-D+((x*7)%D),2,2)}
+    if(st==='earth'||st==='stone'){b.fillStyle='rgba(0,0,0,.22)';for(let x=x0+5;x<x1;x+=17){const yy=y-D+3+((x*11)%(D-6));b.beginPath();b.ellipse(x,yy,4+((x*3)%5),1.6,0,0,TAU);b.fill()}}
+    // svetlá hrana vpredu a čelná doska
+    b.fillStyle=P[3];b.globalAlpha=.55;b.fillRect(x0,y-1.5,w,2);b.globalAlpha=1;
+    gr=b.createLinearGradient(0,y,0,y+SLAB);gr.addColorStop(0,P[2]);gr.addColorStop(1,P[4]);b.fillStyle=gr;b.fillRect(x0,y+.5,w,SLAB-5);
+    b.fillStyle='rgba(255,255,255,.06)';b.fillRect(x0,y+3,w,2);
+    // bočné hrany
+    b.fillStyle='rgba(0,0,0,.35)';b.fillRect(x0,y-D,3,D+SLAB-5);b.fillRect(x1-3,y-D,3,D+SLAB-5)}}}
+function drawTor(){const p=S.p;if(p.mode!=='climb'&&p.mode!=='dead')contactShadow(p.x,FY[p.f],Math.max(0,FY[p.f]-p.y));
+  const [sx,sy]=squash(p);g.save();g.translate(p.x,p.y);g.scale(sx,sy);g.translate(-p.x,-p.y);drawTor0();g.restore()}
+function drawTor0(){const p=S.p;if(H.drawPlayer&&H.drawPlayer(E))return;
   g.save();if(p.inv>0&&p.mode!=='assemble')g.globalAlpha=.45+.45*Math.sin(S.time*30);
   if(p.mode==='collapse'||p.mode==='dead')drawBits(p,clamp(p.mt/.7,0,1));
   else if(p.mode==='assemble')drawBits(p,1-clamp(p.mt/.7,0,1));
@@ -231,7 +267,7 @@ function drawTor(){const p=S.p;if(H.drawPlayer&&H.drawPlayer(E))return;
 function drawWorld(){
   const cam=S.cam,cy=S.camY;let sx=0,sy=0;if(S.shake>0){sx=rnd(-6,6)*S.shake;sy=rnd(-6,6)*S.shake}
   g.save();g.translate(sx,sy);g.scale(Z,Z);g.translate(-cam,-cy);
-  if(!BG){BG=document.createElement('canvas');BG.width=W;BG.height=WH;H.buildBG(E,BG.getContext('2d'))}
+  if(!BG){BG=document.createElement('canvas');BG.width=W;BG.height=WH;const bx=BG.getContext('2d');if(!houseBG(bx)){H.buildBG(E,bx);if(H.floorStyle)floors3D(bx,H.floorStyle)}}
   g.drawImage(BG,cam,cy,VW/Z,VH/Z,cam,cy,VW/Z,VH/Z);
   for(const l of LADDERS){if(l.hide)continue;const top=FY[l.to]-6,bot=FY[l.from];g.fillStyle=l.col||'#6b4628';g.fillRect(l.x-26,top,7,bot-top);g.fillRect(l.x+19,top,7,bot-top);g.fillStyle=l.col2||'#8a5c34';
     const broken=l.off&&l.off(E);for(let y=top+14;y<bot;y+=26){if(broken&&y<top+(bot-top)*.55)continue;g.fillRect(l.x-22,y,44,6)}}
@@ -256,7 +292,7 @@ function drawLight(){
   hole(p.x,p.y-70,p.f===0?280:360,.95);
   for(const b of S.fly)hole(b.x,b.y,90,.5);for(const it of S.items)hole(it.x,FY[it.f]-24,90,.55);for(const t of S.toys)if(t.on)hole(t.x,FY[t.f]-26,70,.5);for(const sh of S.shards)if(sh.on)hole(sh.x,sh.y,80,.55);
   H.lights&&H.lights(E,hole);
-  g.drawImage(LC,0,0,VW,VH);
+  g.save();g.globalAlpha=H.lightK||.72;g.drawImage(LC,0,0,VW,VH);g.restore();
 }
 function bubble(text,x,y,bg='#f6ecd6',ink='#1f1622'){g.font='500 20px Fredoka';const words=text.split(' '),lines=[];let cur='';
   for(const w of words){const t=cur?cur+' '+w:w;if(g.measureText(t).width>320&&cur){lines.push(cur);cur=w}else cur=t}lines.push(cur);
@@ -305,7 +341,7 @@ function render(){
   g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);drawWorld();drawLight();drawHUD();if(S.ui&&H.drawUI)H.drawUI(E);LUMI2MINI.draw(g);
 }
 const mini=(onWin,extra)=>LUMI2MINI.house(H.n,onWin,{play:(n,v,r)=>play(n,v||.5,r||1),tone},extra);
-const E={get S(){return S},mini,cover,roomBG,roomImg,g,H,VW,VH,Z,K,W,WH,FY,SEGS,SLAB,TAU,clamp,rnd,sfx,tone,noise,play,keys,tap,anyTap,pressed,IMG,
+const E={get S(){return S},resetBG:()=>{BG=null},mini,cover,roomBG,roomImg,g,H,VW,VH,Z,K,W,WH,FY,SEGS,SLAB,TAU,clamp,rnd,sfx,tone,noise,play,keys,tap,anyTap,pressed,IMG,
   say,npcSay,hint,hurt,collapse,assemble,hidden,canTouch,warp,dropCarry,segOf,sp,prop,pic,drawBone,bubble,finish,
   get PI(){return PI_},get TI(){return TI}};
 newState();
