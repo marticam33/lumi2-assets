@@ -178,12 +178,12 @@ function dialOK(){const u=S.ui,p=S.p;
 function startMidnight(){S.midnight=true;S.cut=1;for(let i=0;i<12;i++)sfx.bong(i);say('Bim… bam… Hodiny idú! Dvanásť úderov…',3);S.hint=null;
   const T=(ms,f)=>setTimeout(f,ms);
   T(3600,()=>{S.mirror=1;sfx.memory();say('Hore v izbe sa niečo rozsvietilo! Zrkadlo!',2.8)});
-  T(6200,()=>{S.trans={t:0};S.beam=1;S.moon={text:'Ktože to chce za sestrou? Choď teda… ale svetlo si nechám ja!',t:3.6};noise(1.2,.3,400)});
-  T(9200,()=>{S.flash=1;sfx.crash()});
-  T(10200,()=>{S.form='skel';S.bones=5;S.beam=0;const p=S.p;if(S.trans&&sprReady('premena')){S.trans=null;p.mode='stand';p.mt=0}else{S.trans=null;p.bits=makeBits();assemble()}});
-  T(11400,()=>{say('Moje ruky… sú to kosti! Čo sa to so mnou stalo?!',3.2)});
-  T(13800,()=>{const t=S.tik;S.cut=0;S.chase=true;t.f=S.p.f;t.x=S.p.x-560;t.state='chase2';t.st=0;t.hasKey=true;tikSay('POLNOC! Budíček! Stáť, kostlivec!',2.6);sfx.alarm();
-    S.hint='Utekaj hore do izby k zrkadlu! ↓ = rozpad – Tik o kôpku zakopne.';S.hintT=8;S.cp={f:S.p.f,x:S.p.x}})}
+  T(6200,()=>{S.beam=1;S.moon={text:'Ktože to chce za sestrou? Choď teda, ak sa odvážiš… Za zrkadlom je zima.',t:3.6};noise(1.2,.3,400)});
+  T(9200,()=>{S.flash=.6;sfx.memory()});
+  T(10200,()=>{S.beam=0});
+  T(11400,()=>{say('Zrkadlo sa otvorilo! Ela, idem po teba!',3)});
+  T(13800,()=>{const t=S.tik;S.cut=0;S.chase=true;t.f=S.p.f;t.x=S.p.x-560;t.state='chase2';t.st=0;t.hasKey=true;tikSay('POLNOC! Stáť, chlapče!',2.6);sfx.alarm();
+    S.hint='Utekaj hore do izby k zrkadlu! Skáč a šplhaj – Tik ťa nesmie chytiť.';S.hintT=8;S.cp={f:S.p.f,x:S.p.x}})}
 
 // ================= update =================
 function update(dt){
@@ -279,7 +279,7 @@ function updTik(dt){
   else if(t.state==='chase2'){t.key+=dt*10;
     if(t.f!==p.f&&S.trail&&S.trail.f===t.f){const dx=S.trail.x-t.x;t.face=Math.sign(dx)||t.face;sp=Math.abs(dx)>8?190:0;
       if(Math.abs(dx)<10){t.climbT=(t.climbT||0)+dt;if(t.climbT>1){t.climbT=0;t.f=S.trail.tf;t.x=S.trail.tx;S.trail=null;t.state='laugh';t.st=0;tikSay('Neutečieš mi!',1.6)}}}
-    else{sp=Math.min(212,150+t.st*30);t.face=Math.sign(p.x-t.x)||t.face}}
+    else{sp=Math.min(S.form==='boy'?186:212,150+t.st*30);t.face=Math.sign(p.x-t.x)||t.face}}
   else if(t.state==='laugh'){if(t.st>1.2){t.state='chase2';t.st=0}}
   if(sp){let nx=t.x+t.face*sp*dt;
     if(!S.chase&&t.state!=='chase'){if(nx>t.hi){nx=t.hi;t.face=-1}if(nx<t.lo){nx=t.lo;t.face=1}
@@ -289,7 +289,8 @@ function updTik(dt){
     tikSay(['Jáúú! Kto tu nechal tie kosti?!','Bác! Zase tie kosti!','Au, môj plechový nos!'][Math.floor(Math.random()*3)])}
   if(!S.chase&&sameF&&(t.state==='walk'||t.state==='slow')&&!hidden()){const dx=p.x-t.x;if(Math.sign(dx)===t.face&&Math.abs(dx)<320){t.state='chase';t.st=0;sfx.alarm();tikSay('Stáť! Kto sa tu túla po nociach?')}}
   if(sameF&&!hidden()&&['walk','slow','chase','chase2'].includes(t.state)&&Math.abs(p.x-t.x)<44&&p.y>FY[t.f]-120){
-    if(S.form==='boy'){if(p.inv<=0){sfx.hit();S.falls++;tikSay('Marš do postele, mladý pán!',2.4);p.inv=1.5;t.state='huh';t.st=0;warp(S.cp.f,S.cp.x);say('Ach jaj, chytil ma. Musím sa mu prikradnúť zozadu.',3)}}
+    if(S.form==='boy'&&S.chase){if(p.inv<=0){sfx.hit();S.falls++;const d=Math.sign(p.x-t.x)||1;p.inv=1.6;p.vy=-320;p.air=true;p.knock=d*320;t.state='laugh';t.st=0;const sg=segOf(t.f,t.x);t.x=clamp(t.x-d*160,sg[0],sg[1]);tikSay('Mám ťa! …Ej, vyšmykol sa mi!',2);say('Uf! Ešte že som malý a šikovný.',2)}}
+    else if(S.form==='boy'){if(p.inv<=0){sfx.hit();S.falls++;tikSay('Marš do postele, mladý pán!',2.4);p.inv=1.5;t.state='huh';t.st=0;warp(S.cp.f,S.cp.x);say('Ach jaj, chytil ma. Musím sa mu prikradnúť zozadu.',3)}}
     else if(S.bones>0){hurt('Au!',t.x);t.state='laugh';t.st=0;tikSay('Ha! Mám kosť!',1.4)}else hurt('Au! Tik ma chytil!',t.x)}
 }
 function gearH(q){const c=(S.time*.8+q.ph)%2.6;return c<.4?c/.4:c<1.5?1:c<1.9?1-(c-1.5)/.4:0}
@@ -625,10 +626,10 @@ function drawTitle(){g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);const rg=g.crea
 function drawMemory(){const m=S.mem;g.fillStyle='#0b0d24';g.fillRect(0,0,VW,VH);g.globalAlpha=clamp(m/1.2,0,1);
   const cx=VW/2,cy=300,gr=g.createRadialGradient(cx,cy,10,cx,cy,260);gr.addColorStop(0,'#ffffff');gr.addColorStop(.3,'#9fc3ff');gr.addColorStop(1,'rgba(30,40,120,0)');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,260,0,TAU);g.fill();
   g.save();g.translate(cx,cy);g.rotate(m*.8);g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=3;for(let i=0;i<5;i++){g.beginPath();g.arc(0,0,40+i*36,i,i+3.6);g.stroke()}g.restore();
-  const k=Math.max(.15,1-m/4);g.save();g.translate(cx,cy+90*k);sp('b:turn-1',0,0,K*1.4*k);g.restore();g.globalAlpha=1;
-  const L=[[1.2,90,'Tor skočil do zrkadla za Elou…','700 32px "Cinzel Decorative",serif'],[3.5,560,'Mesiac mu vzal svetlo. Ostali kosti a modrý motýlik.','500 24px Fredoka'],[5.5,600,'Ale Ela je niekde tam vnútri. A Tor ju nájde.','600 26px Fredoka']];
+  const k=Math.max(.15,1-m/4);g.save();g.translate(cx,cy+90*k);if(!sprDraw(g,'boy','tor-otocka-2',0,40*k,false,1.4*k))sp('n:turn-1',0,0,K*1.4*k);g.restore();g.globalAlpha=1;
+  const L=[[1.2,90,'Tor skočil do zrkadla za Elou…','700 32px "Cinzel Decorative",serif'],[3.5,560,'Bol to ešte obyčajný chlapec s modrým motýlikom.','500 24px Fredoka'],[5.5,600,'Za zrkadlom je zima. Ale Ela je niekde tam vnútri.','600 26px Fredoka']];
   g.textAlign='center';for(const [t0,y,s,f] of L){if(m<t0)continue;g.globalAlpha=clamp(m-t0,0,1);g.font=f;g.fillStyle='#fff4dc';g.fillText(s,VW/2,y)}g.globalAlpha=1;
-  if(m>7){g.fillStyle='rgba(20,10,40,.8)';g.beginPath();g.roundRect(VW/2-320,642,640,56,28);g.fill();g.font='600 21px Fredoka';g.fillStyle='#ffe3a3';g.fillText('Koniec Domu 1 · Kosti: '+S.bones+'/5 · Enter = Dom 2 · Esc = mapa',VW/2,678)}}
+  if(m>7){g.fillStyle='rgba(20,10,40,.8)';g.beginPath();g.roundRect(VW/2-320,642,640,56,28);g.fill();g.font='600 21px Fredoka';g.fillStyle='#ffe3a3';g.fillText('Koniec Domu 1 · Enter = Dom 2 · Esc = mapa',VW/2,678)}}
 function render(){
   if(S.scene==='title'){drawTitle();return}
   if(S.scene==='wake'){drawIntro();return}
@@ -641,6 +642,6 @@ addEventListener('resize',fit);fit();
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(S.shake>0)S.shake-=dt;update(dt);render();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
-window.LUMI2={get S(){return S}}; // pomôcka na ladenie
+window.LUMI2={get S(){return S},mid:()=>startMidnight()}; // pomôcka na ladenie
 }
 

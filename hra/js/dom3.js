@@ -33,8 +33,8 @@ H.init=E=>({door:false,hand:null,learned:false,lights:SWITCHES.map(()=>0),bell:0
   chalks:[{c:'w',f:2,x:2350,on:true},{c:'r',f:1,x:HOOP.x,y:HOOP.h,on:true,up:true},{c:'b',f:3,x:VITRINA.x,on:true,locked:true}],
   shadow:{f:1,x:1300,face:1,state:'walk',st:0,lo:700,hi:2150,fl:0,swapT:0},
   balls:[{x:2350,y:FY[1]-200,vx:160,vy:0},{x:2700,y:FY[1]-120,vx:-200,vy:0}],steam:[2100,2300,2600].map((x,i)=>({x,ph:i*1.3})),books:[],bookT:2});
-H.onStart=E=>{setTimeout(()=>E.say('Škola? V noci? Ela sem chodila do prvej triedy…',3.2),400);
-  setTimeout(()=>E.hint('goal','Nájdi tri kriedy a nakresli na tabuľu v hale dvere do Eliny triedy.',8),3800)};
+H.onStart=E=>{setTimeout(()=>E.say('Kosti… aspoň ruku môžem poslať tam, kam nedočiahnem.',3.2),400);setTimeout(()=>E.say('Škola? V noci? Ela sem chodila do prvej triedy…',3.2),3900);
+  setTimeout(()=>E.hint('goal','Nájdi tri kriedy a nakresli na tabuľu v hale dvere do Eliny triedy.',8),7400)};
 H.goals=E=>{const c=E.S.h.chalk;return{title:'Tri kriedy na tabuľu',list:[[c.w,'biela krieda'],[c.r,'červená krieda'],[c.b,'modrá krieda'],[E.S.h.drawn,'nakresliť dvere']]}};
 
 // ---------- hodená ruka ----------

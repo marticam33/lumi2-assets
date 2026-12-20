@@ -21,7 +21,7 @@ const H={
   pickMsg:{eye:'Gombíkové oko! Niektorému medvedíkovi chýba.',jack:'Škatuľa s pajácom! Hlavne neotvárať…'},
   images:{'bg_komorka':'img/dom9/dom9-komorka.webp','vypinac':'img/dom9/vypinac.webp','pasca':'img/dom9/pasca.webp','skatula-pajac':'img/dom9/skatula-pajac.webp','hrackar-sije':'img/dom9/hrackar-sije.webp','mys':'img/dom9/mys.webp','mys-spi':'img/dom9/mys-spi.webp','medvedik-spi':'img/dom9/medvedik-spi.webp','gombikove-oko':'img/dom9/gombikove-oko.webp','medvedik-1':'img/dom9/medvedik-1.webp','medvedik-2':'img/dom9/medvedik-2.webp','medvedik-3':'img/dom9/medvedik-3.webp','medvedik-4':'img/dom9/medvedik-4.webp',bg_dielna:'img/dom9/dom9-dielna.webp',memory:'img/dom9/spomienka-oci.webp'},
   intro:[[0,'Za zrkadlom bola továreň na hračky.'],[1.4,'Pásy stáli, stroje spali. Iba šijací stroj Hračkára hrkotal.'],[2.8,'Hračkár zašíva všetko stratené.'],[4.2,'A jeho zašívaní medvedíci strážia dielňu, kým svieti svetlo.']],
-  memory:{wait:7,lines:[[1.2,80,'„Cestu domov pre tvoju sestru ti ušijem. Ale za cenu.“','700 24px "Cinzel Decorative",serif'],[3.6,560,'Dal som mu svoje oči. Modré, sklenené.','500 24px Fredoka'],[5.6,600,'Hračkár ich prišil starému plyšovému vlkovi. Volal sa Guľkoš.','600 24px Fredoka']],draw(E,m){memScene(E,m)}},
+  memory:{wait:8,lines:[[1.2,80,'„Cestu domov pre tvoju sestru ti ušijem. Ale za cenu.“','700 24px "Cinzel Decorative",serif'],[3.6,540,'Dal som mu svoje oči. Modré, sklenené.','500 24px Fredoka'],[5.6,580,'Hračkár ich prišil starému plyšovému vlkovi. Volal sa Guľkoš.','600 24px Fredoka'],[7.4,630,'Ale modré svetlo v nich si vziať nevedel. To ostalo mne.','600 24px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>E.S.h.dark?'rgba(1,1,4,.97)':'rgba(20,14,10,.38)'
 };
 H.init=E=>({dark:false,given:{mouse:false,eye:false,jack:false,thread:false},thread:false,done:false,noEyes:false,
@@ -43,9 +43,10 @@ H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry;
 function finale(E){const S=E.S,h=S.h;h.done=true;S.cut=1;h.dark=false;E.warp(1,TOYMAKER-140);S.p.face='R';
   setTimeout(()=>E.npcSay('Môžem ušiť cestu domov aj pre tvoju sestru. Ale nič nie je zadarmo.',TOYMAKER,1,3.6,'#f0e4c8'),300);
   setTimeout(()=>E.npcSay('Chcem tvoje oči. Tie modré, sklenené.',TOYMAKER,1,3,'#f0e4c8'),4000);
-  setTimeout(()=>E.say('…To som už raz počul. A vtedy som povedal áno.',3),7200);
+  setTimeout(()=>E.say('Ak to Elu dostane domov… vezmi si ich.',3),7200);
   setTimeout(()=>{h.noEyes=true;E.sfx.memory()},10200);
-  setTimeout(()=>{S.fade=1.2;setTimeout(()=>E.finish(),900)},12400)}
+  setTimeout(()=>E.say('Oči si vzal… ale modré svetlo v nich mi ostalo.',3.2),11000);
+  setTimeout(()=>{S.fade=1.2;setTimeout(()=>E.finish(),900)},14800)}
 
 H.jumpV=E=>{const p=E.S.p;return p.f===0&&Math.abs(p.x-SPRING)<36?900:null};
 H.update=(E,dt)=>{const S=E.S,h=S.h,p=S.p;h.pop+=dt;if(h.done)return;

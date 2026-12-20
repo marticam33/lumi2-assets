@@ -26,7 +26,7 @@ const H={
   pickMsg:{lamp:'Mesačná lampa! Svieti studeným strieborným svetlom.',s2:'Druhý črep! Je v ňom kúsok hviezdy.',s3:'Tretí črep! Studený ako ľad.'},
   images:{'bg_pivnica':'img/dom8/dom8-pivnica.webp','crep':'img/dom8/crep.webp','duch-chlapec':'img/dom8/duch-chlapec.webp','velke-zrkadlo':'img/dom8/velke-zrkadlo.webp','ozvena':'img/dom8/ozvena.webp',bg_galeria:'img/dom8/dom8-galeria.webp',bg_veza:'img/dom8/dom8-veza.webp',memory:'img/dom8/spomienka-duch.webp'},
   intro:[[0,'Za zrkadlom bol dom plný zrkadiel.'],[1.4,'A v zrkadlách… Ela! Žiarila modro ako duch.'],[2.8,'Von nemohla. Ale mohla sa s Torom hrať na zrkadlo.'],[4.2,'Robila všetko naopak. A niekedy viedla ona.']],
-  memory:{wait:7,lines:[[1.2,80,'Keď som skočil do zrkadla za Elou, stal som sa duchom ako ona.','700 24px "Cinzel Decorative",serif'],[3.6,560,'Svietil som na modro a nemal som tieň.','500 24px Fredoka'],[5.6,600,'Aj ja som bol duch. A spolu sme hľadali cestu domov.','600 25px Fredoka']],draw(E,m){memScene(E,m)}},
+  memory:{wait:7,lines:[[1.2,80,'Ela sa so mnou hrala na zrkadlo, ako kedysi doma.','700 24px "Cinzel Decorative",serif'],[3.6,560,'Bola priesvitná, svietila na modro a nemala tieň.','500 24px Fredoka'],[5.6,600,'Aj ja som už bol trochu duch. Ale spolu nájdeme cestu domov.','600 25px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(3,4,10,.88)':'rgba(6,8,18,.72)'
 };
 H.init=E=>({placed:0,lamp:false,done:false,s1:false,door:false,

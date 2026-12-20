@@ -16,9 +16,9 @@ let AC=null,muted=false;const BUF={};
 const SFILES=['rattle','bonk','lever','secret','memory','bark','pick','shard','win','fail','bell','train','cuckoo','gong','chalk','ghost','mirror','jack','applause','squeak','sewing','ice','sand','door','organ'];
 const MUS=new Audio('snd/hudba-dom'+H.n+'.mp3');MUS.loop=true;MUS.volume=.3;MUS.preload='auto';
 // hlas Tora v spomienke (ElevenLabs), len pre domy, ktoré ho majú
-const VOICE=(H.voice||[3,4,5,6,7,9].includes(H.n))?new Audio(H.voice||'snd/hlas-dom'+H.n+'.mp3'):null;if(VOICE){VOICE.preload='auto';VOICE.volume=.95}
+const VOICE=(H.voice||[2,3,4,5,6,7,8,9,10].includes(H.n))?new Audio(H.voice||'snd/hlas-dom'+H.n+'.mp3'):null;if(VOICE){VOICE.preload='auto';VOICE.volume=.95}
 // hlášky postáv (ElevenLabs): presný text bubliny → súbor v snd/vo/
-const VO=Object.assign({'Priadem a priadem a neviem prestať… Stratila som tri klbká. Kým ich nemám, kolovrat sa nezastaví.':'p1','Kolovrat stojí! Ihly odpočívajú. Ďakujem, kostlivček.':'p2','Chi-chi! Ďalšia minúta do zbierky!':'r1','Nieee! Moje minúty!':'r2','Kostlivec v mojej továrni? Utiekli mi tri hračky a stratila sa zlatá niť. Prines ich a niečo ti ušijem.':'h1','Chcem tvoje oči. Tie modré, sklenené.':'h2','Tor! Konečne si tu!':'e1','Mám ho! Strieborné kyvadlo!':'e2','Tor… ten piesok stačí len pre jedného.':'e3','Kryštál sa rozsvietil… a mreža sa zdvihla!':'e4','Poskladal som sa. Ešte raz!':'t1','Ela! Neboj sa, dostanem ťa domov.':'t2','Moje červené klbko! Ďakujem…':'p3','Zlaté! Už sa mi chce menej priasť…':'p4','Modré… to posledné. Konečne!':'p5','Toto mám pre teba. Strih na motýlik z modrého zamatu. Raz ho tu nechala jedna pani…':'p6','Aha, voľné minúty!':'r3','Daj mi svoj čas, kostlivček!':'r4','Tik-tak, mám ťa!':'r5','Chi-chi! Scenár je môj! Dám ho len inému šašovi!':'j1','Cha-cha! Kolega šašo! Tu máš, aj tak to čítať neviem!':'j2','Ty! Kostlivec! Potrebujem pomoc, inak predstavenie nezačne!':'d1','Masky ukradli, čo treba. Šošovka reflektora je hore na povrazisku, kľuka opony v podjavisku a scenár drží ten nezbedný šašo.':'d2','Všetko máme! Na miesta, predstavenie začína!':'d3','Masky, na javisko! Ukážte svoje tváre!':'d4','Výborne! Ešte dve veci.':'d5','Skvelé! Už len jedna!':'d6','Na kolená pred kráľom!':'k1','Tvoja tvár bude moja!':'k2','Búúú! Daj mi tvár!':'g1','Uuu, nová tvár!':'g2','Hm, dobre. Ešte tri.':'h3','Dobre. Ešte dve.':'h4','Šikovný kostlivec. Ešte jedna.':'h5','Všetko mám! Teraz sa porozprávame.':'h6','Stratená vec! Treba ju zašiť!':'h7','Stáť! Treba ťa premerať!':'f1','Ach, aké pekné kosti na šaty!':'f2'},H.vo||{});
+const VO=Object.assign({'Priadem a priadem a neviem prestať… Stratila som tri klbká. Kým ich nemám, kolovrat sa nezastaví.':'p1','Kolovrat stojí! Ihly odpočívajú. Ďakujem, kostlivček.':'p2','Chi-chi! Ďalšia minúta do zbierky!':'r1','Nieee! Moje minúty!':'r2','Kostlivec v mojej továrni? Utiekli mi tri hračky a stratila sa zlatá niť. Prines ich a niečo ti ušijem.':'h1','Chcem tvoje oči. Tie modré, sklenené.':'h2','Tor! Konečne si tu!':'e1','Mám ho! Strieborné kyvadlo!':'e2','Tor… ten piesok stačí len pre jedného.':'e3','Kryštál sa rozsvietil… a mreža sa zdvihla!':'e4','Poskladal som sa. Ešte raz!':'t1','Ela! Neboj sa, dostanem ťa domov.':'t2','Moje červené klbko! Ďakujem…':'p3','Zlaté! Už sa mi chce menej priasť…':'p4','Modré… to posledné. Konečne!':'p5','Toto mám pre teba. Strih na motýlik z modrého zamatu. Raz ho tu nechala jedna pani…':'p6','Aha, voľné minúty!':'r3','Daj mi svoj čas, kostlivček!':'r4','Tik-tak, mám ťa!':'r5','Chi-chi! Scenár je môj! Dám ho len inému šašovi!':'j1','Cha-cha! Kolega šašo! Tu máš, aj tak to čítať neviem!':'j2','Ty! Kostlivec! Potrebujem pomoc, inak predstavenie nezačne!':'d1','Masky ukradli, čo treba. Šošovka reflektora je hore na povrazisku, kľuka opony v podjavisku a scenár drží ten nezbedný šašo.':'d2','Všetko máme! Na miesta, predstavenie začína!':'d3','Masky, na javisko! Ukážte svoje tváre!':'d4','Výborne! Ešte dve veci.':'d5','Skvelé! Už len jedna!':'d6','Na kolená pred kráľom!':'k1','Tvoja tvár bude moja!':'k2','Búúú! Daj mi tvár!':'g1','Uuu, nová tvár!':'g2','Hm, dobre. Ešte tri.':'h3','Dobre. Ešte dve.':'h4','Šikovný kostlivec. Ešte jedna.':'h5','Všetko mám! Teraz sa porozprávame.':'h6','Stratená vec! Treba ju zašiť!':'h7','Stáť! Treba ťa premerať!':'f1','Ach, aké pekné kosti na šaty!':'f2','Ešte raz! Nevzdám sa.':'t3','Vezmi si ho. Len nech Ela nezamrzne.':'t4','Moje ruky… sú to kosti! …To nič. Ela, idem po teba.':'t5','Ela! Je tam dole v mesačnom odraze… mrzne a bledne!':'t6','Kosti… aspoň ruku môžem poslať tam, kam nedočiahnem.':'t7','Ak to Elu dostane domov… vezmi si ich.':'t8','Oči si vzal… ale modré svetlo v nich mi ostalo.':'t9','Mesačný piesok ma zohrial… zase som chlapec! Aspoň na chvíľu.':'t10','Ktože to chce za sestrou? Živý tu nevydrží. Dám ti cestu… ale tvoje teplo si nechám ja!':'m1'},H.vo||{});
 let VOP=null;
 function vo(text){const f=VO[text];if(!f||muted)return;if(VOP&&!VOP.ended&&!VOP.paused){if(VOP._f===f)return;VOP.pause()}
   VOP=new Audio(f.includes('/')?f:'snd/vo/'+f+'.mp3');VOP._f=f;VOP.volume=.95;MUS.volume=.12;const back=()=>{MUS.volume=.3};VOP.onended=back;VOP.play().catch(back)}
@@ -105,19 +105,21 @@ function drawBits(p,t){const {fr,bits}=p.bits,sw=fr[2]/3,sh=fr[3]/6,pa=clamp((t-
     const x=x0+(x1-x0)*(1-(1-ti)**2),y=y0+(y1-y0)*ti*ti,bo=ti>.85?-Math.sin((ti-.85)/.15*Math.PI)*10:0;
     g.save();g.translate(x,y+bo);g.rotate(b.rot*ti);g.drawImage(TI,fr[0]+b.c*sw,fr[1]+b.r*sh,sw,sh,-sw*K/2,-sh*K/2,sw*K,sh*K);g.restore()}g.restore()}
   if(pa>0){g.save();g.globalAlpha*=pa;drawPile(p);g.restore()}}
+const isBoy=()=>!!(H.boy&&H.boy(E));
 const hidden=()=>{const p=S.p;return p.mode==='pile'||(p.mode==='collapse'&&p.mt>.3)||(p.mode==='assemble'&&p.mt<.45)};
 const canTouch=()=>!['pile','dead','collapse'].includes(S.p.mode);
 function dropCarry(){const p=S.p;if(!p.carry)return;S.items.push({id:p.carry,x:p.x+(p.face==='R'?-30:30),f:p.f});p.carry=null}
-function collapse(){const p=S.p;dropCarry();p.mode='collapse';p.mt=0;p.vx=0;p.bits=makeBits();p.pile=0;sfx.rattle()}
-function assemble(){const p=S.p;p.mode='assemble';p.mt=0;if(!p.bits)p.bits=makeBits();sfx.rattleUp()}
+function collapse(){const p=S.p;dropCarry();if(isBoy()){p.mode='pile';p.mt=0;p.vx=0;p.pile=0;return}p.mode='collapse';p.mt=0;p.vx=0;p.bits=makeBits();p.pile=0;sfx.rattle()}
+function assemble(){const p=S.p;if(isBoy()){p.mode='stand';p.mt=0;p.cool=.2;return}p.mode='assemble';p.mt=0;if(!p.bits)p.bits=makeBits();sfx.rattleUp()}
 // zásah: kosť odletí (dá sa chytiť), bez kostí sa Tor rozpadne a vráti na kontrolný bod
 function hurt(why,from){const p=S.p;if(p.inv>0||S.cut||['collapse','dead','assemble'].includes(p.mode)||S.scene!=='play')return false;
   if(p.mode==='pile'){p.mode='stand'}
   sfx.hit();S.falls++;const dir=from!=null?Math.sign(p.x-from)||1:(p.face==='R'?-1:1);dropCarry();
+  if(isBoy()){if(S.bones>0){S.bones--;p.inv=1.6;p.vy=-260;p.air=true;p.knock=dir*260;say(why,2.2);return true}p.mode='dead';p.mt=0;say(why,2);return true}
   if(S.bones>0){S.bones--;const b={x:p.x,y:p.y-70,f:p.f,vx:dir*rnd(220,300),vy:-480,t:0};S.fly.push(b);p.inv=1.6;p.vy=-260;p.air=true;p.knock=dir*260;say(why+' Moja kosť! Chyť ju!',2.4);H.onBoneLost&&H.onBoneLost(E,b);return true}
   p.mode='dead';p.mt=0;p.bits=makeBits();sfx.rattle();say(why,2);return true}
 function warp(f,x){const p=S.p;p.f=f;p.x=x;p.y=FY[f];p.air=false;p.vy=0;p.lad=null;p.mode='stand';S.camY=clamp(p.y-VH/Z*.74,0,WH-VH/Z);S.cam=clamp(p.x-VW/Z/2,0,W-VW/Z)}
-function respawn(){const p=S.p;warp(S.cp.f,S.cp.x);p.face='R';p.inv=1.2;S.bones=Math.max(S.bones,3);p.bits=makeBits();assemble();say('Poskladal som sa. Ešte raz!',2);H.onRespawn&&H.onRespawn(E)}
+function respawn(){const p=S.p;warp(S.cp.f,S.cp.x);p.face='R';p.inv=1.2;S.bones=Math.max(S.bones,3);if(isBoy()){p.mode='stand';say('Ešte raz! Nevzdám sa.',2)}else{p.bits=makeBits();assemble();say('Poskladal som sa. Ešte raz!',2)}H.onRespawn&&H.onRespawn(E)}
 function goPass(ps,side){const o=ps[side==='a'?'b':'a'],first=!S.open[ps.id];S.open[ps.id]=1;sfx.secret();S.fade=.5;
   setTimeout(()=>{warp(o.f,o.x);S.cp={f:o.f,x:o.x};if(first&&ps.msg)say(ps.msg,3)},180)}
 
@@ -179,7 +181,7 @@ function move(dt){
   if(p.slow)dir*=p.slow;
   const lad=LADDERS.find(l=>!(l.off&&l.off(E))&&Math.abs(p.x-l.x)<34&&((l.from===p.f&&keys.U)||(l.to===p.f&&keys.D)));
   if(lad&&!p.air){p.mode='climb';p.lad=lad;p.x=lad.x;if(lad.to===p.f)p.y=FY[p.f]+4;p.vx=0;p.anim=0;pressed.D=false;return}
-  if(tap('D')&&!p.air&&p.cool<=0){const th=nearThing();if(th){th.act();return}collapse();hint('pile1','Kôpka vydrží iba chvíľu. Šípkou sa poskladáš skôr.');return}
+  if(tap('D')&&!p.air&&p.cool<=0){const th=nearThing();if(th){th.act();return}collapse();if(isBoy())hint('crouch1','Prikrčený a ticho. Šípkou sa postavíš.');else hint('pile1','Kôpka vydrží iba chvíľu. Šípkou sa poskladáš skôr.');return}
   const nearLad=LADDERS.some(l=>Math.abs(p.x-l.x)<50&&l.from===p.f&&!(l.off&&l.off(E)));
   if((tap('J')||(tap('U')&&!nearLad))&&!p.air){p.vy=-((H.jumpV&&H.jumpV(E))||640);p.air=true;sfx.jump()}
   if(dir){const f=dir>0?'R':'L';if(f!==p.face){p.turn={from:p.face,t:0};p.face=f}}
@@ -261,9 +263,10 @@ function bubble(text,x,y,bg='#f6ecd6',ink='#1f1622'){g.font='500 20px Fredoka';c
   const w=Math.max(...lines.map(s=>g.measureText(s).width))+28,h=lines.length*26+16,bx=clamp(x-w/2,12,VW-w-12),by=clamp(y-h,80,VH-h-90),tx=clamp(x,bx+20,bx+w-20);
   g.fillStyle=bg;g.beginPath();g.roundRect(bx,by,w,h,14);g.fill();if(y-h>=80){g.beginPath();g.moveTo(tx-9,by+h-1);g.lineTo(tx+9,by+h-1);g.lineTo(tx,by+h+12);g.fill()}
   g.fillStyle=ink;g.textAlign='left';g.textBaseline='top';lines.forEach((s,i)=>g.fillText(s,bx+14,by+9+i*26));g.textBaseline='alphabetic'}
+function drawHeart(x,y,on){g.save();g.translate(x,y);g.fillStyle=on?'#ff6b7a':'#6a4a5a';g.beginPath();g.moveTo(0,10);g.bezierCurveTo(-22,-6,-12,-22,0,-10);g.bezierCurveTo(12,-22,22,-6,0,10);g.fill();g.restore()}
 function drawHUD(){
   g.fillStyle='rgba(12,8,20,.72)';g.beginPath();g.roundRect(16,14,286,52,16);g.fill();
-  for(let i=0;i<5;i++){g.globalAlpha=i<S.bones?1:.22;drawBone(46+i*52,40,.85,i<S.bones);g.globalAlpha=1}
+  for(let i=0;i<5;i++){g.globalAlpha=i<S.bones?1:.22;if(isBoy())drawHeart(46+i*52,40,i<S.bones);else drawBone(46+i*52,40,.85,i<S.bones);g.globalAlpha=1}
   const goals=H.goals(E);g.fillStyle='rgba(12,8,20,.72)';g.beginPath();g.roundRect(16,72,286,46+goals.list.length*22,16);g.fill();
   g.font='600 17px Fredoka';g.textAlign='left';g.fillStyle='#ffe3a3';g.fillText(goals.title,32,98);
   goals.list.forEach(([ok,n],i)=>{g.font='16px Fredoka';g.fillStyle=ok?'#9fe0a0':'#e9dcc0';g.fillText((ok?'✓ ':'○ ')+n,40,122+i*22)});

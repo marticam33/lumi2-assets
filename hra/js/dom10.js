@@ -21,14 +21,15 @@ const H={
   pickMsg:{stand:'Stojan čarovných hodín. Je ťažký!',bulb:'Sklenená banka! Opatrne…',sand:'Mesačný piesok! Studený a ligotavý.'},
   images:{'dom10-sien':'img/dom10/dom10-sien.webp','banka':'img/dom10/banka.webp','carovne-hodiny':'img/dom10/carovne-hodiny.webp','dom10-veza':'img/dom10/dom10-veza.webp','dom10-vrchol':'img/dom10/dom10-vrchol.webp','ela-duch-leti-1':'img/dom10/ela-duch-leti-1.webp','ela-duch-leti-2':'img/dom10/ela-duch-leti-2.webp','ela-duch-leti-3':'img/dom10/ela-duch-leti-3.webp','ela-duch-leti-4':'img/dom10/ela-duch-leti-4.webp','ela-duch-mava':'img/dom10/ela-duch-mava.webp','ela-duch-nesie':'img/dom10/ela-duch-nesie.webp','mesacny-krystal':'img/dom10/mesacny-krystal.webp','mesacny-piesok':'img/dom10/mesacny-piesok.webp','mesiac':'img/dom10/mesiac.webp','mreza':'img/dom10/mreza.webp','stojan':'img/dom10/stojan.webp','urna':'img/dom10/urna.webp',memory:'img/dom10/spomienka-pravda.webp'},
   intro:[[0,'Tor si spomenul na všetko.'],[1.4,'Na noc, keď skočil do zrkadla za Elou.'],[2.8,'Na Mesačnú vežu, kde boli zasa spolu.'],[4.2,'Brat a sestra. Chlapec a duch.']],
-  memory:{wait:8,lines:[[1.2,80,'Spolu sme poskladali čarovné hodiny. Piesku bolo len pre jedného.','700 24px "Cinzel Decorative",serif'],[3.6,540,'Poslal som Elu domov. Ja som ostal do úsvitu.','500 24px Fredoka'],[5.6,580,'Svetlo ducha zo mňa vyprchalo. Ostali kosti a motýlik.','600 24px Fredoka'],[7.4,630,'Ale Ela je doma. A to stačí.','600 26px Fredoka']],draw(E,m){memScene(E,m)}},
+  memory:{wait:8,lines:[[1.2,80,'Spolu sme poskladali čarovné hodiny. Piesku bolo len pre jedného.','700 24px "Cinzel Decorative",serif'],[3.6,540,'Poslal som Elu domov. Ja som ostal do úsvitu.','500 24px Fredoka'],[5.6,580,'Teplo zo mňa znova vyprchalo. Ostali kosti a motýlik.','600 24px Fredoka'],[7.4,630,'Ale Ela je doma. A to stačí.','600 26px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(10,14,34,.55)':'rgba(8,10,26,.7)'
 };
 H.init=E=>({who:'tor',other:{f:0,x:470,face:'L',carry:null,who:'ela'},placed:{stand:false,bulb:false,sand:false,pend:false},scope:false,pendGot:false,done:false,
   grateOpen:false,sandT:0,sandSpawn:0,beamT:0,end:0,lastHint:0});
 H.onStart=E=>{setTimeout(()=>E.npcSay('Tor! Konečne si tu!',470,0,2.4,'#dfefff'),300);
   setTimeout(()=>E.say('Ela! Neboj sa, dostanem ťa domov.',2.6),2800);
-  setTimeout(()=>E.hint('switch','↓ (keď nič iné nie je blízko) prepína medzi Torom a Elou. Druhý počká na mieste.',9),5600);
+  setTimeout(()=>E.say('Mesačný piesok ma zohrial… zase som chlapec! Aspoň na chvíľu.',3.2),5600);
+  setTimeout(()=>E.hint('switch','↓ (keď nič iné nie je blízko) prepína medzi Torom a Elou. Druhý počká na mieste.',9),9200);
   setTimeout(()=>E.hint('goal','Hore na vrchole veže treba poskladať čarovné hodiny: stojan, banku a mesačný piesok.',8),15000)};
 H.goals=E=>{drawPair(E);const g=E.S.h.placed;return{title:'Čarovné hodiny',list:[[g.stand,'stojan hodín'],[g.bulb,'sklenená banka'],[g.sand,'mesačný piesok'],[g.pend,'strieborné kyvadlo']]}};
 H.jumpV=E=>E.S.h.who==='ela'?780:640;

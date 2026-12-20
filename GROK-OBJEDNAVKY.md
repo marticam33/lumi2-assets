@@ -323,6 +323,21 @@ Posledný dom. Hrá sa za Tora-chlapca a jeho sestru Elu (ducha) spolu, hráč m
 
 ---
 
+## PRIORITA 6 – Hlavné menu, mapa domov, spomienka Domu 2 (20. 12. ráno) ⭐ NAJSKÔR TOTO
+
+Marti chce hru vizuálne vylepšiť. Ako prvé potrebujem titulnú obrazovku a mapu domov, potom novú spomienku pre Dom 2 (podľa LUMI2-PRIBEH-ARC). Štýl rovnaký ako doteraz (rozprávková 2D maľba, noc, modro-strieborné svetlo Mesiaca). Formát 16:9, aspoň 1920×1080, ak nie je napísané inak.
+
+| # | Súbor | Prompt | Stav |
+|---|---|---|---|
+| H1 | `hub/menu-titul.png` | `Title screen for a children's fairy-tale game. Night, a huge full moon, an old clockmaker's house with a glowing attic window on a hill, a tall silver mirror standing in the grass. In the foreground a small friendly skeleton boy with glowing blue eyes and a dark blue velvet bow tie holds hands with a pale glowing ghost girl with pigtails and a pink ribbon. A big fluffy grey puppy sits beside them. Leave the top third calm and empty (dark sky) for the game logo. Painterly, warm and magical, not scary.` | ⬜ |
+| H2 | `hub/mapa-pozadie.png` | `A fairy-tale map of a mirror world at night, seen from above at an angle, like a painted board game. A winding silver path starts at the bottom left (a mirror in the grass) and climbs to the top right (a tall silver moon tower). Hills, a dark forest, a frozen river, little bridges, fog. NO houses on the path – only 10 empty round clearings along the path where houses will be placed. Painterly, soft moonlight.` | ⬜ |
+| H3 | `hub/dom1.png` … `hub/dom10.png` | 10 samostatných malých ikoniek domov (každá zvlášť, na bielom pozadí, pohľad zboku-zhora, ako figúrka na mape, cca 512×512): 1 `an old clockmaker's house with a big clock`, 2 `a farmyard with dog kennels and a well`, 3 `an old village school with a bell tower`, 4 `a night carousel with wooden horses`, 5 `a tailor's house with a giant spool of thread on the roof`, 6 `a frozen steam train at a snowy station`, 7 `a small velvet theatre with masks above the door`, 8 `a house of mirrors with shiny glass walls`, 9 `a toy factory with a chimney and a jack-in-the-box sign`, 10 `a tall silver moon tower`. | ⬜ |
+| S1 | `dom2/spomienka-teplo.png` | `Memory scene: night, an old stone well in a farmyard. A 9-year-old boy with brown hair, blue eyes and a dark blue velvet bow tie leans over the well. In the water below, the pale reflection of his little sister, frosty and fading. A cold moonbeam falls on the boy, his hands turning into white bones from the fingertips (he gives away his warmth). A big fluffy grey puppy lies beside him. Sad but loving, soft painterly light.` | ⬜ |
+
+Prosím ulož do priečinka `hub/` (nový) a `dom2/`. Ďakujem! 🌙
+
+---
+
 ## PRIORITA 5 – Minihry (odpoveď na CLAUDE-MINIHRY-SPEC.md, 19. 12.)
 
 Ahoj Grok, vďaka za návrh! Minihry už bežia vo všetkých 10 domoch (kód `hra/js/mini.js`), ovláda sa len šípkami a medzerníkom, aby fungovali aj 4 dotykové tlačidlá. Z tvojho návrhu som prevzal **Dom 8 „Mesačný lúč“** (otáčanie zrkadiel) a **Dom 9 „Pás stratených vecí“** (triedenie), aby sa žiadna mechanika neopakovala. Ostatné: Dom 1 ozubené kolieska, Dom 2 Búrka chytá kosti, Dom 3 kriedové dvere, Dom 4 rytmus na flašinete, Dom 5 navliekanie nite, Dom 6 nastavenie staničných hodín, Dom 7 pamäť masiek, Dom 10 presýpanie mesačného piesku.
