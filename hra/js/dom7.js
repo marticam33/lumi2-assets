@@ -104,7 +104,7 @@ H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#0a060a';b.fillR
   b.fillStyle='#06040a';b.fillRect(LIFT-40,FY[1],80,24)};
 let IM={};
 H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;IM=E.IMG;
-  {const x=MIRROR,bot=FY[1];g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,40,80,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,74);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,31,70,0,0,TAU);g.fill()}
+  {const x=MIRROR,bot=FY[1];if(!E.pic('_zrkadlo',x,bot+2,200)){g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,40,80,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,74);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,31,70,0,0,TAU);g.fill()}}
   // stojany s maskami
   for(const [rx,rf] of [[RACK1,1],[RACK2,0]]){const bot=FY[rf];g.fillStyle='#4a2a1a';g.fillRect(rx-50,bot-170,100,8);g.fillRect(rx-4,bot-170,8,170);g.fillRect(rx-30,bot-6,60,6);
     ['kral','sasko','duch'].forEach((k,i)=>{if(h.mask!==k)drawMask(g,k,rx-34+i*34,bot-140,.7)})}

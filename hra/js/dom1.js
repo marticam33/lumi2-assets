@@ -337,7 +337,7 @@ let BG=null;
 // pozadia miestností od Groka (img/dom1); kým sa nenačítajú, kreslí sa kódom
 const D1IMG={},D1BG={'Pivnica':'bg-pivnica','Otcova dielňa':'bg-dielna','Hala s hodinami':'bg-hala','Kuchyňa':'bg-kuchyna','Otcova pracovňa':'bg-pracovna','Chodba s hodinami':'bg-chodba','Izba Tora a Ely':'bg-detska-izba','Povala':'bg-povala','Hodinová veža':'bg-veza','Tajná komôrka':'bg-pracovna'};
 for(const k of new Set(Object.values(D1BG))){const i=img('img/dom1/'+k+'.webp');i.onload=()=>{D1IMG[k]=i;BG=null}}
-const P1={};for(const k of ['otcove-hodiny-zatvorene','kukuckove-hodiny','fotka-v-rame','kniznica-zatvorena','kniznica-pootocena','obraz-zatvoreny','obraz-otvoreny','paka-hore','paka-dole','zrkadlo-tmave','zrkadlo-svietiace','maly-klucik','velky-kluc','kyvadlo','zavazie']){const i=img('img/dom1/prop-'+k+'.webp');i.onload=()=>{P1[k]=i;BG=null}}
+const P1={};for(const k of ['otcove-hodiny-zatvorene','kukuckove-hodiny','fotka-v-rame','kniznica-zatvorena','kniznica-pootocena','obraz-zatvoreny','obraz-otvoreny','paka-hore','paka-dole','zrkadlo-tmave','zrkadlo-svietiace','maly-klucik','velky-kluc','kyvadlo','zavazie','kyvadlo-pasca','stolik-zatvoreny','stolik-otvoreny','padacie-dvierka-zatvorene','padacie-dvierka-otvorene','otcove-hodiny-polnoc','otcove-hodiny-otvorene','kukucka-1','kukucka-2','kukucka-3','ozubene-koleso','zrkadlo-otvorene']){const i=img('img/dom1/prop-'+k+'.webp');i.onload=()=>{P1[k]=i;BG=null}}
 function pim(c,k,x,bot,h,flip=false){const i=P1[k];if(!i)return false;const w=i.naturalWidth*h/i.naturalHeight;c.save();if(flip){c.translate(x,0);c.scale(-1,1);x=0}c.drawImage(i,x-w/2,bot-h,w,h);c.restore();return true}
 // celý dom ako jeden namaľovaný rez (Grok, dom1/rez-domu): podlahy 0..3 v obrázku → FY[0..3], veža ostáva kódom
 const REZ={fy:[985,770,530,255],x:[208,2862]};{const i=img('img/dom1/rez-domu.webp');i.onload=()=>{REZ.im=i;BG=null}}
@@ -420,6 +420,7 @@ function drawToy(t,x,y){g.save();g.translate(x,y);g.shadowColor='#ffd6f0';g.shad
   g.restore()}
 function drawFather(){
   const x=CLOCK.x,bot=FY[1],w=118,h=250,top=bot-h;
+  if(S.midnight&&P1['otcove-hodiny-polnoc']){pim(g,'otcove-hodiny-polnoc',x,bot+2,290);g.fillStyle=PASS[0].lock?'#3a2010':'#120b07';g.fillRect(x+w/2-4,bot-110,22,110);return}
   if(P1['otcove-hodiny-zatvorene']){const H=290;if(S.midnight){g.save();g.shadowColor='#9fc3ff';g.shadowBlur=24+10*Math.sin(S.time*4)}pim(g,'otcove-hodiny-zatvorene',x,bot+2,H);if(S.midnight)g.restore();
     {const wy=bot-H*.62,wh=H*.36;g.fillStyle='#0d0907';g.beginPath();g.roundRect(x-26,wy,52,wh,[20,20,4,4]);g.fill();
       if(S.placed.kyv)drawItem('kyv',x-4,wy+wh*.5,1.15);
@@ -441,14 +442,14 @@ function drawFather(){
   g.fillStyle=PASS[0].lock?'#3a2010':'#120b07';g.fillRect(x+w/2,bot-110,22,110);g.strokeStyle='#6b4426';g.lineWidth=2;g.strokeRect(x+w/2,bot-110,22,110);
 }
 function drawKuku(){const x=KUKU.x,bot=FY[1];if(P1['kukuckove-hodiny']){const H=200,b2=bot-26;pim(g,'kukuckove-hodiny',x,b2,H);
-    if(S.kukuPop>0){const o=Math.sin(Math.min(1,(1.4-S.kukuPop)*4)*Math.PI/2)*22*(S.kukuPop>.3?1:S.kukuPop/.3),by=b2-H*.5;g.fillStyle='#f2c94c';g.beginPath();g.ellipse(x+o*.2,by-o,11,9,0,0,TAU);g.fill();g.fillStyle='#e07b39';g.beginPath();g.moveTo(x+9,by-o-2);g.lineTo(x+20,by-o+1);g.lineTo(x+9,by-o+4);g.fill();g.fillStyle='#111';g.beginPath();g.arc(x+4,by-o-4,2,0,TAU);g.fill()}return}
+    if(S.kukuPop>0&&P1['kukucka-1']){const q=1.4-S.kukuPop,fr=q<.15?1:q<.3?2:3,o=Math.sin(Math.min(1,q*4)*Math.PI/2)*30*(S.kukuPop>.3?1:S.kukuPop/.3);pim(g,'kukucka-'+fr,x,b2-H*.38-o,64)}else if(S.kukuPop>0){const o=Math.sin(Math.min(1,(1.4-S.kukuPop)*4)*Math.PI/2)*22*(S.kukuPop>.3?1:S.kukuPop/.3),by=b2-H*.5;g.fillStyle='#f2c94c';g.beginPath();g.ellipse(x+o*.2,by-o,11,9,0,0,TAU);g.fill();g.fillStyle='#e07b39';g.beginPath();g.moveTo(x+9,by-o-2);g.lineTo(x+20,by-o+1);g.lineTo(x+9,by-o+4);g.fill();g.fillStyle='#111';g.beginPath();g.arc(x+4,by-o-4,2,0,TAU);g.fill()}return}
   const r=PROPS['p-cuckoo-cabinet'],s=1.3;g.drawImage(PI_,r[0],r[1],r[2],r[3],x-r[2]*s/2,bot-r[3]*s+2,r[2]*s,r[3]*s);
   if(S.kukuPop>0){const o=Math.sin(Math.min(1,(1.4-S.kukuPop)*4)*Math.PI/2)*28*(S.kukuPop>.3?1:S.kukuPop/.3);const by=bot-r[3]*s+48;g.fillStyle='#f2c94c';g.beginPath();g.ellipse(x,by-o+20,11,9,0,0,TAU);g.fill();g.fillStyle='#e07b39';g.beginPath();g.moveTo(x+9,by-o+18);g.lineTo(x+20,by-o+21);g.lineTo(x+9,by-o+24);g.fill();g.fillStyle='#111';g.beginPath();g.arc(x+4,by-o+16,2,0,TAU);g.fill()}}
-function drawBench(){const r=PROPS['workbench-clockmaker'],s=1.4,x=BENCH.x,bot=FY[1];g.drawImage(PI_,r[0],r[1],r[2],r[3],x-r[2]*s/2,bot-r[3]*s+2,r[2]*s,r[3]*s);
+function drawBench(){if(pim(g,S.drawer?'stolik-otvoreny':'stolik-zatvoreny',BENCH.x,FY[1]+4,S.drawer?128:128))return;const r=PROPS['workbench-clockmaker'],s=1.4,x=BENCH.x,bot=FY[1];g.drawImage(PI_,r[0],r[1],r[2],r[3],x-r[2]*s/2,bot-r[3]*s+2,r[2]*s,r[3]*s);
   g.fillStyle=S.drawer?'#1a0f08':'#6b4426';g.fillRect(x-22,bot-96,44,16);g.fillStyle='#d6b05a';g.beginPath();g.arc(x,bot-88,3,0,TAU);g.fill()}
 function drawPhoto(){const r=PROPS['photo-family'],s=1.4,x=PHOTO.x,y=FY[PHOTO.f]-140;g.save();g.shadowColor='#ffe3a3';g.shadowBlur=10+6*Math.sin(S.time*2);if(P1['fotka-v-rame']){pim(g,'fotka-v-rame',x,y+70,72);g.restore();return}g.drawImage(PI_,r[0],r[1],r[2],r[3],x-r[2]*s/2,y,r[2]*s,r[3]*s);g.restore()}
 function drawLever(o,on,has=true){const x=o.x,bot=FY[o.f];if(has&&pim(g,on?'paka-dole':'paka-hore',x,bot+2,on?62:78))return;if(!has&&P1['paka-hore']){g.save();g.beginPath();g.rect(x-60,bot-26,120,30);g.clip();g.globalAlpha=.9;pim(g,'paka-hore',x,bot+2,78);g.restore();return}g.fillStyle='#2a2a30';g.fillRect(x-14,bot-50,28,50);if(!has)return;g.save();g.translate(x,bot-44);g.rotate(on?.7:-.7);g.fillStyle='#888';g.fillRect(-3,-46,6,46);g.fillStyle='#c0392b';g.beginPath();g.arc(0,-48,8,0,TAU);g.fill();g.restore()}
-function drawHatches(){for(const f of [2,3,4]){const y=FY[f];g.fillStyle='#0a0608';g.fillRect(HATCH-32,y,64,SLAB);
+function drawHatches(){if(P1['padacie-dvierka-zatvorene']){for(const f of [2,3,4]){const y=FY[f];g.fillStyle='#0a0608';g.fillRect(HATCH-34,y,68,SLAB);const i=P1[S.hatch?'padacie-dvierka-otvorene':'padacie-dvierka-zatvorene'],w=96,h=S.hatch?w*i.naturalHeight/i.naturalWidth*.55:30;g.drawImage(i,HATCH-w/2,y+(S.hatch?-h+16:-8),w,h)}return}for(const f of [2,3,4]){const y=FY[f];g.fillStyle='#0a0608';g.fillRect(HATCH-32,y,64,SLAB);
   if(!S.hatch){g.fillStyle='#6b4628';g.fillRect(HATCH-32,y,64,8);g.strokeStyle='#2e1d13';g.lineWidth=2;g.strokeRect(HATCH-32,y,64,8)}
   else{g.fillStyle='#6b4628';g.save();g.translate(HATCH-32,y);g.rotate(1.3);g.fillRect(0,-4,34,6);g.restore();g.save();g.translate(HATCH+32,y);g.rotate(-1.3);g.fillRect(-34,-4,34,6);g.restore()}}}
 function drawPassMarks(){ // jemné iskričky pri tajných prechodoch, ktoré už poznáš
@@ -602,7 +603,7 @@ function drawShaft(){const x=HATCH;g.save();g.strokeStyle='rgba(200,160,80,.55)'
     g.fillStyle='rgba(230,190,110,.7)';for(let y=top+20;y<bot;y+=44){g.beginPath();g.arc(x-38,y,3,0,TAU);g.arc(x+38,y,3,0,TAU);g.fill()}}
   {const top=FY[1]-232,bot=FY[1]-150;for(const dx of [-38,38]){g.beginPath();g.moveTo(x+dx,top);g.lineTo(x+dx,bot);g.stroke()}
    g.fillStyle='#6a4a22';g.fillRect(x-46,bot-4,92,12);g.fillStyle='#c9a24a';g.fillRect(x-46,bot-4,92,3);g.fillStyle='#120a06';g.fillRect(x-30,bot-2,60,8)}
-  if(S.mech){const sp=S.placed.w?.8:6,gr=PROPS.gear;if(gr)for(const [dx,dir,sc] of [[-74,1,.6],[74,-1,.5]]){g.save();g.translate(x+dx,FY[1]-196);g.rotate(S.time*sp*dir);g.drawImage(PI_,gr[0],gr[1],gr[2],gr[3],-gr[2]*sc/2,-gr[3]*sc/2,gr[2]*sc,gr[3]*sc);g.restore()}}
+  if(S.mech){const sp=S.placed.w?.8:6,gr=PROPS.gear,oz=P1['ozubene-koleso'];if(gr||oz)for(const [dx,dir,sc] of [[-74,1,.6],[74,-1,.5]]){g.save();g.translate(x+dx,FY[1]-196);g.rotate(S.time*sp*dir);if(oz){const d=90*sc/.6;g.drawImage(oz,-d/2,-d/2,d,d);g.restore();continue}g.drawImage(PI_,gr[0],gr[1],gr[2],gr[3],-gr[2]*sc/2,-gr[3]*sc/2,gr[2]*sc,gr[3]*sc);g.restore()}}
   g.restore()}
 function drawWorld(){
   const cam=S.cam,cy=S.camY;let sx=0,sy=0;if(S.shake>0){sx=rnd(-6,6)*S.shake;sy=rnd(-6,6)*S.shake}
@@ -616,8 +617,9 @@ function drawWorld(){
   drawFather();drawKuku();drawBench();drawPhoto();drawLever(LEVER,S.hatch,S.handle);drawLever(CLEVER,!PASS[0].lock);drawMirror();drawPassMarks();
   const gr=PROPS.gear;
   for(const q of GEARS){const c=(S.time*.8+q.ph)%2.6;if(c>2.05){g.save();g.globalAlpha=.35+.35*Math.sin(S.time*28);g.fillStyle='#ff4a2a';g.beginPath();g.ellipse(q.x,FY[q.f]+2,52,7,0,0,TAU);g.fill();g.restore()}}
-  for(const q of GEARS){const h=gearH(q),y=FY[q.f];g.save();g.beginPath();g.rect(q.x-80,y-140,160,140);g.clip();g.translate(q.x,y+48-70*h);g.rotate(S.time*3);g.drawImage(PI_,gr[0],gr[1],gr[2],gr[3],-gr[2]*.55,-gr[3]*.55,gr[2]*1.1,gr[3]*1.1);g.restore();g.fillStyle='#120b08';g.fillRect(q.x-58,y,116,6)}
+  for(const q of GEARS){const h=gearH(q),y=FY[q.f];g.save();g.beginPath();g.rect(q.x-80,y-140,160,140);g.clip();g.translate(q.x,y+48-70*h);g.rotate(S.time*3);if(P1['ozubene-koleso'])g.drawImage(P1['ozubene-koleso'],-62,-63,124,127);else g.drawImage(PI_,gr[0],gr[1],gr[2],gr[3],-gr[2]*.55,-gr[3]*.55,gr[2]*1.1,gr[3]*1.1);g.restore();g.fillStyle='#120b08';g.fillRect(q.x-58,y,116,6)}
   for(const pd of PENDS){const a=pendA(pd),L=200,top=FY[pd.f]-240+SLAB,bx=pd.x+Math.sin(a)*L,by=top+Math.cos(a)*L;
+    if(P1['kyvadlo-pasca']){const i=P1['kyvadlo-pasca'],h=L+52,w=i.naturalWidth*h/i.naturalHeight;g.save();g.translate(pd.x,top);g.rotate(-a);g.drawImage(i,-w/2,-6,w,h);g.restore();continue}
     g.strokeStyle='#b8923f';g.lineWidth=5;g.beginPath();g.moveTo(pd.x,top);g.lineTo(bx,by);g.stroke();const rg=g.createRadialGradient(bx-8,by-8,4,bx,by,30);rg.addColorStop(0,'#ffe7a0');rg.addColorStop(1,'#8a6420');g.fillStyle=rg;g.beginPath();g.arc(bx,by,28,0,TAU);g.fill();g.fillStyle='#5a3f18';g.fillRect(pd.x-12,top,24,10)}
   drawShaft();drawHides();
   const w=S.weight;if(!S.placed.w){const wy=w.fall?w.y+(S.mech?Math.min(1,S.mech.t/.4)*22:0):FY[w.f];drawItem('w',w.x,wy-30,1.6);if(!w.fall){g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(w.x,FY[w.f]+2,26,5,0,0,TAU);g.fill()}}

@@ -102,7 +102,7 @@ H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU,dk=h.dark;
     g.fillStyle='#4a3a30';g.fillRect(90,bot-236,250,10);g.fillRect(96,bot-236,10,236);g.strokeStyle='#8a7a5a';g.lineWidth=2;g.beginPath();g.moveTo(THREAD,bot-226);g.lineTo(THREAD,bot-212);g.stroke();
     if(!h.thread)H.drawItem(E,'thread',THREAD,bot-196,1.2);
     for(const [x,c] of [[130,'#e05050'],[270,'#4a8ae0'],[300,'#60b060']]){g.fillStyle=c;g.fillRect(x-12,bot-26,24,26);g.fillStyle='#ccc';g.fillRect(x-13,bot-28,26,4)}}
-  {const x=MIRROR,bot=FY[1];g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,40,80,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,74);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,31,70,0,0,TAU);g.fill()}
+  {const x=MIRROR,bot=FY[1];if(!E.pic('_zrkadlo',x,bot+2,200)){g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,40,80,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,74);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,31,70,0,0,TAU);g.fill()}}
   // vypínače
   for(const [f,x] of SW){if(E.IMG.vypinac){E.pic('vypinac',x,FY[f]-92,40);if(dk){g.fillStyle='rgba(140,255,170,.9)';g.beginPath();g.arc(x,FY[f]-140,4,0,TAU);g.fill()}continue}g.fillStyle='#e8e0d0';g.fillRect(x-12,FY[f]-130,24,36);g.fillStyle=dk?'#4a4a4a':'#e8c25a';g.fillRect(x-4,FY[f]-124+(dk?16:0),8,10);if(dk){g.fillStyle='rgba(140,255,170,.9)';g.beginPath();g.arc(x,FY[f]-140,4,0,TAU);g.fill()}}
   // lampy

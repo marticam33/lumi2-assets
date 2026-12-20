@@ -110,7 +110,7 @@ H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#0c0a12';b.fillR
   for(const l of H.LADDERS){if(!l.hide){b.fillStyle='#0a0608';b.fillRect(l.x-34,FY[l.to],68,24)}}
 };
 H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
-  {const x=MIRROR,bot=FY[1];g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,44,84,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,80);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,34,74,0,0,TAU);g.fill()}
+  {const x=MIRROR,bot=FY[1];if(!E.pic('_zrkadlo',x,bot+2,200)){g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,44,84,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,80);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,34,74,0,0,TAU);g.fill()}}
   // cievky a nite
   for(const sp of SPOOLS){const on=h.rope[sp.rope],x=sp.x,y=FY[sp.f]-30;if(E.IMG.cievka){g.save();if(on)g.filter='saturate(.2) brightness(.7)';E.pic('cievka',x,y+24,48);g.restore();continue}g.fillStyle='#8a5a2a';g.fillRect(x-16,y-22,32,6);g.fillRect(x-16,y+16,32,6);g.fillStyle=on?'#7a5a3a':['#e05a6a','#5ab0e0','#e0c05a'][SPOOLS.indexOf(sp)];g.fillRect(x-12,y-16,24,32)}
   for(const l of H.LADDERS){if(!l.hide||(l.off&&l.off(E)))continue;const col={r1:'#e05a6a',r2:'#5ab0e0',r3:'#e0c05a'}[l.id];g.strokeStyle=col;g.lineWidth=4;g.beginPath();g.moveTo(l.x,FY[l.to]-40);for(let y=FY[l.to]-40;y<FY[l.from];y+=20)g.lineTo(l.x+Math.sin(y/30+S.time*2)*3,y);g.stroke();g.fillStyle=col;for(let y=FY[l.to];y<FY[l.from];y+=40){g.beginPath();g.arc(l.x,y,5,0,TAU);g.fill()}}

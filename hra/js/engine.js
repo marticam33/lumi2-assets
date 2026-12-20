@@ -8,7 +8,7 @@ const TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,rnd=(a,b)=>a+Math.random()*(b-a
 const img=s=>{const i=new Image();i.src=s;return i};
 const TI=img('img/tor.webp'),PI_=img('img/props.webp');
 // obrázky domu (od Groka); kým nie sú, kreslí sa dočasná grafika kódom
-const IMG={};for(const [k,src] of Object.entries(H.images||{})){const i=img(src);i.onload=()=>{IMG[k]=i;BG=null};}
+const IMG={};{const i=img('img/dom1/prop-zrkadlo-tmave.webp');i.onload=()=>{IMG._zrkadlo=i}}for(const [k,src] of Object.entries(H.images||{})){const i=img(src);i.onload=()=>{IMG[k]=i;BG=null};}
 
 // ================= zvuk =================
 let AC=null,muted=!!LSET.mute;const BUF={};

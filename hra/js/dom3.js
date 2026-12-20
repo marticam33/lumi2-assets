@@ -157,7 +157,7 @@ H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;
 };
 H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
   // zrkadlo
-  {const x=MIRROR,bot=FY[1];g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,44,84,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,80);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,34,74,0,0,TAU);g.fill()}
+  {const x=MIRROR,bot=FY[1];if(!E.pic('_zrkadlo',x,bot+2,200)){g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,44,84,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,80);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,34,74,0,0,TAU);g.fill()}}
   // háčik s kľúčom
   {g.fillStyle='#888';g.fillRect(HOOK.x-2,FY[1]-HOOK.h-14,4,12);if(!S.seen.keyGot){g.save();g.shadowColor='#ffe3a3';g.shadowBlur=14;H.drawItem(E,'kluc',HOOK.x,FY[1]-HOOK.h+6,1);g.restore()}}
   // veľká tabuľa

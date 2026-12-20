@@ -16,6 +16,60 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
+## PRIORITA 11 ⭐⭐⭐ – MAĽOVANÉ PASCE A REKVIZITY VO VŠETKÝCH DOMOCH (pravidlo od marti, 20. 12.)
+
+**Pravidlo:** každá nástraha, pasca a rekvizita v hre musí byť maľovaný sprite, nie tvar nakreslený kódom. Toto je zoznam vecí, ktoré sú v hre ešte kreslené kódom. Každá vec je jeden PNG s prázdnym (bielym) pozadím, zboku (pohľad z boku ako ostatné `prop-*.png` v `dom1/`), + [KONIEC-PREDMET]. Ulož do priečinka domu.
+
+Už vymenené (20. 12.): kyvadlová pasca, pracovný stôl so zásuvkou, padacie dvierka, ozubené kolesá, otcove hodiny o polnoci a kukučka v Dome 1. Vstupné zrkadlo v Domoch 2–9 je zatiaľ dočasne zrkadlo z Domu 1.
+
+| # | Súbor | Čo to je (prompt + [KONIEC-PREDMET]) | Stav |
+|---|---|---|---|
+| R1 | `dom1/prop-zaves.png` | `A tall heavy dark-red velvet curtain hanging from a brass rod, gold tassel, a boy could hide behind it.` | ⬜ |
+| R2 | `dom1/prop-sachta.png` | `A narrow vertical wooden shaft with brass rails for a falling clock weight, cut-away view, tall and thin.` | ⬜ |
+| R3 | `dom1/prop-drazka-zavazia.png` | `A small brass catch plate with a slot where a heavy clock weight lands, side view.` | ⬜ |
+| R4 | `dom1/prop-dvierka-hodiny.png` | `A narrow secret wooden side door of a tall grandfather clock case, slightly open, dark inside.` | ⬜ |
+| R5 | `zrkadla/prop-zrkadlo-vstup.png` | `An oval standing mirror in a gold frame with a soft blue glow, the mirror Tor arrives through in every house.` | ⬜ |
+| R6 | `dom2/prop-rebrik-latka.png` | `An old broken wooden ladder missing rungs, leaning, plus one loose wooden slat.` | ⬜ |
+| R7 | `dom2/prop-pelech.png` | `An old straw dog bed with a worn blanket in a corner.` | ⬜ |
+| R8 | `dom2/prop-krtia-chodba.png` | `A mole tunnel entrance in dark earth, side cut view, small and round.` | ⬜ |
+| R9 | `dom3/prop-hacik-kluc.png` | `A high iron coat hook on a school wall with a small key hanging from it.` | ⬜ |
+| R10 | `dom3/prop-kos.png` | `A school basketball hoop with a torn net on a wooden backboard.` | ⬜ |
+| R11 | `dom3/prop-tabula.png` | `A big black school chalkboard on a wooden frame, empty, chalk dust.` | ⬜ |
+| R12 | `dom3/prop-tabula-dvere.png` | `The same chalkboard with a glowing chalk-drawn door on it.` | ⬜ |
+| R13 | `dom3/prop-dvere-trieda.png` | `An old wooden classroom door with a small window, closed.` | ⬜ |
+| R14 | `dom4/prop-strelnica.png` | `A fairground shooting gallery stall with tin targets and striped awning, night.` | ⬜ |
+| R15 | `dom4/prop-ruske-kolo.png` | `A big old ferris wheel with lights and small gondolas, can rotate (wheel only, no stand).` | ⬜ |
+| R16 | `dom4/prop-ruske-kolo-stojan.png` | `The iron stand/frame of the same ferris wheel.` | ⬜ |
+| R17 | `dom4/prop-sklz.png` | `A curving wooden fairground slide.` | ⬜ |
+| R18 | `dom4/prop-vypinac.png` | `An old fairground electric switch box with a big lever.` | ⬜ |
+| R19 | `dom4/prop-diera.png` | `A small round hole at the bottom of a wooden wall, just big enough for a rolling skull.` | ⬜ |
+| R20 | `dom4/prop-stojan-koniky.png` | `A carousel horse stand pole with brass top.` | ⬜ |
+| R21 | `dom5/prop-diera-podlaha.png` | `A broken hole in a wooden floor, side cut view.` | ⬜ |
+| R22 | `dom5/prop-nit.png` | `A long hanging thread from a big spool that a small boy can climb (tall, thin, can be repeated).` | ⬜ |
+| R23 | `dom6/prop-dvere-voza.png` | `A frosted iron train wagon door, closed.` | ⬜ |
+| R24 | `dom6/prop-dvere-voza-otvorene.png` | `The same train wagon door, open.` | ⬜ |
+| R25 | `dom6/prop-semafor.png` | `An old railway signal post with a red/green arm, snowy, small ladder.` | ⬜ |
+| R26 | `dom6/prop-vetrak.png` | `A steam vent grate on a train roof with puffs of steam.` | ⬜ |
+| R27 | `dom7/prop-vytah.png` | `A wooden theatre stage lift platform with ropes and pulleys.` | ⬜ |
+| R28 | `dom7/prop-vrece-piesok.png` | `A hanging theatre sandbag on a rope.` | ⬜ |
+| R29 | `dom7/prop-stojan-masky.png` | `A wooden mask stand rack with three empty pegs.` | ⬜ |
+| R30 | `dom8/prop-zrkadlove-tlacidlo.png` | `A round silver floor pressure plate with a mirror surface.` | ⬜ |
+| R31 | `dom8/prop-crep.png` | `A glowing shard of a magic mirror.` | ⬜ |
+| R32 | `dom8/prop-zrkadlove-dvere.png` | `A tall mirror door in a silver frame; three variants in one row: with a moon, a sun, a star.` | ⬜ |
+| R33 | `dom9/prop-pruzina.png` | `A big jumping spring (giant coiled toy spring) on a wooden base.` | ⬜ |
+| R34 | `dom9/prop-zlata-nit.png` | `A crane hook in a toy factory holding a spool of golden thread.` | ⬜ |
+| R35 | `dom10/prop-paka.png` | `A silver moon-tower lever, up and down positions side by side.` | ⬜ |
+| R36 | `dom10/prop-doska.png` | `A silver floor pressure plate with a moon symbol.` | ⬜ |
+| R37 | `dom10/prop-oltar.png` | `A small silver altar with a round slot on top, moonlight.` | ⬜ |
+| R38 | `dom10/prop-dalekohlad.png` | `An old brass telescope on a tripod pointing up.` | ⬜ |
+| R39 | `dom10/prop-kyvadlo-strieborne.png` | `A silver pendulum hanging from the ceiling, the 4th part of the magic clock.` | ⬜ |
+| R40 | `dom10/prop-dvere-veza.png` | `A silver tower door with a crescent moon, closed and open side by side.` | ⬜ |
+| R41 | `spolocne/prop-podlaha-rozbita.png` | `A short broken wooden floor plank segment with a gap, side view (for crumbling floors in all houses).` | ⬜ |
+
+Claude ich zapojí hneď, ako budú na main.
+
+---
+
 ## PRIORITA 10 ⭐⭐⭐ – ŽIVÉ HLAVNÉ MENU (marti chce, 20. 12. večer)
 
 Marti chce, aby úvodná obrazovka „žila“: postavy sa majú usmievať, žmurkať a hýbať. Claude ich animuje v kóde, potrebuje však scénu **bez postáv** a postavy **zvlášť** ako sheety. Všetko musí presne sedieť s `hub/menu-titul.png` (rovnaká scéna, rovnaký uhol, rovnaké svetlo, postavy v rovnakej veľkosti a mieste). Priečinok `hub/`.

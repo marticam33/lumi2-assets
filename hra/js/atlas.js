@@ -77,7 +77,7 @@ function fxFrame(g,k,x,y,s,t,a=1){if(!fxReady(k))return false;const n=FXN[k],f=M
 const HCARD_LINE=['','Otcove hodiny stoja. A Ela sa stratila v zrkadle.','Za zrkadlom je zima. Niekde v tme šteká malý pes.','Lavice sú prázdne, ale krieda na tabuli sa ešte hýbe.','Koníky sa točia samy. Hrá flašinet, ktorý nikto nepočuje.','Pradiarka pradie nite z mesačného svetla.','Vlak stojí v ľade. Ručičkár kradne minúty.','Predstavenie sa začne, keď si niekto nasadí správnu masku.','V každom zrkadle je iný Tor. A v jednom je Ela.','Hračkár šije hračky, ktoré nespia.','Hore na veži čaká Mesiac. A s ním celá pravda.'];
 const HCARD_IMG={},HCARD_ST=[];for(let i=0;i<70;i++)HCARD_ST.push([Math.random(),Math.random()*.62,Math.random()*1.6+.4,Math.random()*6]);
 function houseCard(g,n,name,t){const W=1280,H=720,cx=W/2;
-  let im=HCARD_IMG[n];if(!im){im=HCARD_IMG[n]=new Image();im.src='img/hub/dom'+n+'.webp?v=2012l'}
+  let im=HCARD_IMG[n];if(!im){im=HCARD_IMG[n]=new Image();im.src='img/hub/dom'+n+'.webp?v=2012m'}
   const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0b0a1e');bg.addColorStop(.6,'#151030');bg.addColorStop(1,'#07050c');g.fillStyle=bg;g.fillRect(0,0,W,H);
   for(const [x,y,r,p] of HCARD_ST){g.globalAlpha=.35+.35*Math.sin(t*1.3+p);g.fillStyle='#f3ead2';g.beginPath();g.arc(x*W,y*H,r,0,6.283);g.fill()}g.globalAlpha=1;
   const mx=cx+300,my=150;let gr=g.createRadialGradient(mx,my,10,mx,my,330);gr.addColorStop(0,'rgba(255,240,200,.32)');gr.addColorStop(.25,'rgba(200,190,255,.12)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);

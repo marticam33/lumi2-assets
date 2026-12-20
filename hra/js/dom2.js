@@ -285,8 +285,8 @@ function burkaDraw(E,bk){const g=E.g,TAU=E.TAU,x=bk.x,y=E.FY[1],st=bk.state;
   if(st==='sit'){g.fillStyle='#ffe08a';g.font='600 26px "EB Garamond"';g.textAlign='center';g.fillText('♪',x+(bk.face>0?40:-40),y-200-Math.sin(E.S.time*5)*4)}}
 H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
   // zrkadlo v stodole
-  {const x=MIRROR,bot=FY[1];g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,46,86,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,80);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,36,76,0,0,TAU);g.fill();
-    g.save();g.translate(x,bot-100);g.rotate(S.time*.6);g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=2;g.beginPath();g.ellipse(0,0,24,52,0,0,4);g.stroke();g.restore()}
+  {const x=MIRROR,bot=FY[1];if(!E.pic('_zrkadlo',x,bot+2,200)){g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,46,86,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,80);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,36,76,0,0,TAU);g.fill();
+    g.save();g.translate(x,bot-100);g.rotate(S.time*.6);g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=2;g.beginPath();g.ellipse(0,0,24,52,0,0,4);g.stroke();g.restore()}}
   // truhla
   {if(E.pic(h.chest?'truhlaO':'truhla',CHEST,FY[2]+4,h.chest?120:105)){}else{const r=E.PI&&PROPS[h.chest?'trunk-attic':'chest-closed-lg'];if(r)E.prop(h.chest?'trunk-attic':'chest-closed-lg',CHEST,2,1.1)}}
   // rumpál a vedro

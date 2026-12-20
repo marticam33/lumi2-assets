@@ -133,7 +133,7 @@ H.buildBG=(E,b)=>{const W=3200,TAU=E.TAU,rnd=E.rnd;
   b.fillStyle='#4a3a5a';for(let x=2100;x<=2700;x+=40)b.fillRect(x,FY[3]-30,5,30);b.fillRect(2090,FY[3]-32,620,6)};
 H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
   // zrkadlo
-  {const x=MIRROR,bot=FY[1];g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,44,84,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,80);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,34,74,0,0,TAU);g.fill()}
+  {const x=MIRROR,bot=FY[1];if(!E.pic('_zrkadlo',x,bot+2,200)){g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,44,84,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,80);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,34,74,0,0,TAU);g.fill()}}
   // ruské kolo
   {const {x,cy,r}=WHEEL,a0=S.time*.35;g.strokeStyle='#8a7aa0';g.lineWidth=6;g.beginPath();g.arc(x,cy,r,0,TAU);g.stroke();g.lineWidth=3;for(let i=0;i<8;i++){const a=a0+i*TAU/8;g.beginPath();g.moveTo(x,cy);g.lineTo(x+Math.sin(a)*r,cy+Math.cos(a)*r);g.stroke()}
     for(let i=0;i<8;i++){const a=a0+i*TAU/8,gx=x+Math.sin(a)*r,gy=cy+Math.cos(a)*r;g.fillStyle=['#e05a6a','#5ab0e0','#e0c05a','#6ae08a'][i%4];g.beginPath();g.roundRect(gx-26,gy-6,52,40,8);g.fill();g.fillStyle='rgba(0,0,0,.3)';g.fillRect(gx-20,gy,40,14)}

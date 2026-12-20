@@ -136,7 +136,7 @@ H.buildBG=(E,b)=>{const W=3200,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#070a14';b.fillR
   for(const l of H.LADDERS){b.fillStyle='#05060a';b.fillRect(l.x-34,FY[l.to],68,24)}
   b.fillStyle='#0a0c14';b.fillRect(40,FY[1]-260,40,284);b.fillRect(3100,FY[1]-260,60,284)};
 H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU,fz=frozen(E);
-  {const x=MIRROR,bot=FY[1];g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,40,80,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,74);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,31,70,0,0,TAU);g.fill()}
+  {const x=MIRROR,bot=FY[1];if(!E.pic('_zrkadlo',x,bot+2,200)){g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,40,80,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,74);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,31,70,0,0,TAU);g.fill()}}
   // sprievodca (zamrznutý)
   if(!E.pic('sprievodca',COND,FY[1]+2,200,true))person(g,COND,FY[1],'#2a3a6a',true,!h.watch);
   // strojvodca

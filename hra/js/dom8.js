@@ -109,7 +109,7 @@ function reflDraw(E,R,r){const g=E.g,S=E.S;if(!r.in)return;const t=S.time,y=FY[R
   if(S.h.ctrl==='ela'){g.fillStyle='rgba(207,232,255,.85)';const ay=y-150-Math.sin(t*4)*3;g.beginPath();g.moveTo(r.x-7,ay);g.lineTo(r.x+7,ay);g.lineTo(r.x,ay+9);g.fill()}}
 let IM={};
 H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;IM=E.IMG;
-  {const x=MIRROR,bot=FY[1];g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,40,80,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,74);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,31,70,0,0,TAU);g.fill()}
+  {const x=MIRROR,bot=FY[1];if(!E.pic('_zrkadlo',x,bot+2,200)){g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,40,80,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,74);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,31,70,0,0,TAU);g.fill()}}
   // črep v zrkadle galérie
   if(!h.s1){g.save();g.globalAlpha=.75;shard(g,SHARD_M,FY[1]-30+Math.sin(S.time*2)*3,1.1);g.restore();g.fillStyle='rgba(200,230,255,.5)';g.font='600 17px "EB Garamond"';g.textAlign='center';g.fillText('(v zrkadle)',SHARD_M,FY[1]-60)}
   // stolička v zrkadle sály
