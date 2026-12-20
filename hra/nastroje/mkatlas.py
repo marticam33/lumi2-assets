@@ -56,7 +56,7 @@ SPR['kost']=build('kost2',fr,0.5)
 # Tik: obrázky sú orezané, normalizuje sa výška podľa pózy
 tk={os.path.basename(f)[:-4]:cutout(f) for f in sorted(glob.glob(SRC+'/tik/tik-*.png')) if 'karta' not in f}
 T=400  # výška stojaceho Tika v atlase (210 vo svete)
-rel={'tik-nahana':.9,'tik-vstava-1':.62,'tik-vstava-2':.83,'tik-kluc':None,'tik-lezi':None,'tik-natahovanie':1.06,'tik-bez-kluca':1.06}
+rel={'tik-nahana':.9,'tik-kreslo':.82,'tik-vstava-1':.62,'tik-vstava-2':.83,'tik-kluc':None,'tik-lezi':None,'tik-natahovanie':1.06,'tik-bez-kluca':1.06}
 fr=[]
 for k,im in tk.items():
     x0,y0,x1,y1=bbox(im);h=y1-y0;w=x1-x0;base=k.rsplit('-',1)[0] if k[-1].isdigit() else k
