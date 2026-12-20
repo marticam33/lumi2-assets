@@ -16,6 +16,22 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
+## PRIORITA 10 ⭐⭐⭐ – ŽIVÉ HLAVNÉ MENU (marti chce, 20. 12. večer)
+
+Marti chce, aby úvodná obrazovka „žila“: postavy sa majú usmievať, žmurkať a hýbať. Claude ich animuje v kóde, potrebuje však scénu **bez postáv** a postavy **zvlášť** ako sheety. Všetko musí presne sedieť s `hub/menu-titul.png` (rovnaká scéna, rovnaký uhol, rovnaké svetlo, postavy v rovnakej veľkosti a mieste). Priečinok `hub/`.
+
+| # | Súbor | Čo |
+|---|---|---|
+| M1 ⬜ | `hub/menu-pozadie.png` | Presne tá istá scéna ako `menu-titul.png` (1920×1080: kopec, domček s hodinami, mesiac, zrkadlo, svetlušky), ale **bez Tora, Ely a Búrky**. Tráva na ich mieste dokreslená. |
+| M2 ⬜ | `hub/menu-tor-sheet.png` | Tor kostlivec z `menu-titul.png` (motýlik, modré oči), pohľad spredu ako na titulnom obrázku. **8 snímok** v rade, bunka 240×512, biele pozadie #FFFFFF: 1–2 dýchanie (jemné nadvihnutie), 3 žmurknutie, 4–5 úsmev a nakloní hlavu, 6–8 zamáva voľnou rukou. |
+| M3 ⬜ | `hub/menu-ela-sheet.png` | Ela ako modrý svietiaci duch z `menu-titul.png`, spredu. **8 snímok**, bunka 240×512, biele pozadie: 1–2 vznáša sa (hore/dole o pár pixelov), 3 žmurkne, 4–5 široký úsmev, 6 sa pozrie na Tora, 7–8 zasmeje sa a pohne copíkmi. |
+| M4 ⬜ | `hub/menu-burka-sheet.png` | Šteňa Búrka z `menu-titul.png`, sedí spredu. **8 snímok**, bunka 240×512, biele pozadie: 1–3 vrtí chvostom, 4 nadvihne ucho, 5 žmurkne, 6–7 vyplazí jazyk a „usmeje sa“, 8 nakloní hlavu. |
+| M5 ⬜ | `hub/menu-pozicie.txt` | Jednoduchý textový súbor: pre Tora, Elu a Búrku x a y stredu chodidiel v pixeloch na obrázku 1920×1080 a výška postavy v pixeloch. Ak to nevieš presne, nevadí, Claude si to dorovná. |
+
+Dôležité: držať presne vzhľad z `menu-titul.png` (prikladaj ho ako referenciu), postavy rovnako veľké vo všetkých snímkach, chodidlá na rovnakej výške, žiadny tieň na zemi.
+
+---
+
 ## Spoločné konce promptov
 
 **[KONIEC-POSTAVA]** – vlož na koniec každého promptu na postavu:
