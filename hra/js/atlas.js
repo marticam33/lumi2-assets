@@ -93,3 +93,6 @@ function houseCard(g,n,name,t){const W=1280,H=720,cx=W/2;
   const p=.75+.25*Math.sin(t*3);g.fillStyle='rgba(18,10,32,.82)';g.strokeStyle='rgba(233,200,130,'+(.5+.4*p)+')';g.lineWidth=2;g.beginPath();g.roundRect(cx-140,600,280,54,27);g.fill();g.stroke();
   g.font='600 28px "EB Garamond"';g.fillStyle='#ffe3a3';g.globalAlpha=p;g.fillText('Pokračovať',cx,636);g.globalAlpha=1;
   g.font='500 17px "EB Garamond"';g.fillStyle='#8f82a3';g.fillText('Klikni alebo stlač medzerník  ·  Esc = Mapa domov',cx,690)}
+// ===== Maľované zábery od Groka (PRIORITA 12): načíta sa, ak existuje, inak kódová záloha =====
+const ZAB={};function zab(path){let z=ZAB[path];if(!z){z=ZAB[path]={ok:false,im:new Image()};z.im.onload=()=>{z.ok=true};z.im.src=path+'?v=2012p'}return z.ok?z.im:null}
+function zabCover(g,im,a=1,W=1280,H=720){const s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;g.save();g.globalAlpha=a;g.drawImage(im,(W-w)/2,(H-h)/2,w,h);g.restore()}

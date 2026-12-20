@@ -16,6 +16,31 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
+## PRIORITA 12 ⭐⭐⭐⭐ – CELOOBRAZOVKOVÉ ZÁBERY (marti, 20. 12. večer – ešte dnes, kým sú kredity zadarmo)
+
+Tieto obrazovky sú v hre zatiaľ kreslené kódom (siluety, kruhy). Každý záber = jeden PNG, rovnaký štýl ako intro video LUMI 2 (gothic fairy-tale, Tim Burton / Little Nightmares, teplé svetlo sviečok, modrá noc). Tor = malý chlapec, strapaté hnedé vlasy, biela košeľa, traky, tmavomodrý motýlik. Ela = malá sestra v bielej nočnej košeli, dva chvostíky. **Bez textu a bez písmen v obrázku.** Ulož do uvedeného priečinka (Claude ich prevedie na .webp a zapojí – kód už na ne čaká).
+
+| # | Súbor | Pomer | Prompt | Stav |
+|---|---|---|---|---|
+| Z1 | `dom1/zaber-fotka.png` | 4:3 | `An old sepia family photograph: a kind tall clockmaker father with a mustache and an apron, his hand on the shoulder of his little son Tor (messy brown hair, blue bow tie, suspenders), both smiling, standing in a cozy workshop. On the RIGHT side a tall wooden grandfather clock; its round clock face is centered at about 63% of the width and 30% of the height and has NO HANDS (empty dial with numerals only). Warm vintage photo look, soft vignette.` | ⬜ |
+| Z2 | `dom1/zaber-cifernik-otcove.png` | 1:1 | `Close-up of an ornate antique grandfather clock face, cream enamel dial with roman numerals, brass rim with engraved ornaments, perfectly centered, front view, NO HANDS, dark background.` | ⬜ |
+| Z3 | `dom1/zaber-cifernik-kukucka.png` | 1:1 | `Close-up of a carved wooden cuckoo clock dial, ivory dial with numbers, carved leaves around it, perfectly centered, front view, NO HANDS, dark background.` | ⬜ |
+| Z4 | `dom1/zaber-uvod.png` | 16:9 | `Night children's bedroom in an old clockmaker house: little Ela in a white nightgown stands in front of a tall old mirror, a silver moonbeam comes through the window, the mirror glows softly blue, her brother Tor sleeps in his bed in the background.` | ⬜ |
+| Z5 | `dom1/zaber-mesiac.png` | 1:1 | `The Moon as a big pale face with a sly, mischievous grin, surrounded by night clouds, glowing silver, centered, dark sky (same Moon as in the intro video).` | ⬜ |
+| Z6 | `dom1/zaber-spomienka.png` | 16:9 | `Tor (little boy, blue bow tie) leaps bravely into a glowing swirling mirror portal to follow his sister, magical silver and blue light spiral, dark attic bedroom around, dramatic and hopeful.` | ⬜ |
+| Z7 | `dom2/zaber-uvod.png` | 16:9 | `Behind the mirror: a cold snowy old farmyard at night full of crooked dog kennels, a big kennel with glowing eyes inside, an old well, moonlight.` | ⬜ |
+| Z8 | `dom3/zaber-uvod.png` | 16:9 | `An empty old school corridor at night, ticking wall clocks, chalk drawings on blackboards that seem alive, the long shadow of an old teacher on the wall.` | ⬜ |
+| Z9 | `dom4/zaber-uvod.png` | 16:9 | `A silent night fairground: string lights, a candy floss stall, a stopped carousel, wooden carousel horses that have jumped off and stand in the shadows, a barrel organ that stopped playing.` | ⬜ |
+| Z10 | `dom5/zaber-uvod.png` | 16:9 | `An old tailor's house full of fabric rolls, threads and sewing machines, flying needles, and up in the attic a young spinner girl spinning moonlight thread on a spinning wheel.` | ⬜ |
+| Z11 | `dom6/zaber-uvod.png` | 16:9 | `A frozen snowy railway station at night, an old steam train standing still, snowflakes frozen in the air, a big station clock with NO HANDS.` | ⬜ |
+| Z12 | `dom7/zaber-uvod.png` | 16:9 | `An old velvet theatre with empty seats and closed red curtain, floating masks with stolen faces flying through the air, golden light.` | ⬜ |
+| Z13 | `dom8/zaber-uvod.png` | 16:9 | `A house full of mirrors at night; inside the mirrors little Ela glows blue like a friendly ghost and waves to Tor.` | ⬜ |
+| Z14 | `dom9/zaber-uvod.png` | 16:9 | `A sleeping toy factory at night, stopped conveyor belts, an old Toymaker sewing at his sewing machine under a single lamp, stitched teddy bears guarding the workshop.` | ⬜ |
+| Z15 | `dom10/zaber-uvod.png` | 16:9 | `A tall silver Moon Tower in the night sky, Tor (little boy) and Ela (glowing ghost girl) hand in hand at its foot, looking up at the huge Moon.` | ⬜ |
+| Z16 | `hub/galeria-pozadie.png` | 16:9 | `An old dark wooden wall with many empty ornate golden picture frames of different sizes, candles, soft moonlight, cozy and mysterious.` | ⬜ |
+
+---
+
 ## PRIORITA 11 ⭐⭐⭐ – MAĽOVANÉ PASCE A REKVIZITY VO VŠETKÝCH DOMOCH (pravidlo od marti, 20. 12.)
 
 **Pravidlo:** každá nástraha, pasca a rekvizita v hre musí byť maľovaný sprite, nie tvar nakreslený kódom. Toto je zoznam vecí, ktoré sú v hre ešte kreslené kódom. Každá vec je jeden PNG s prázdnym (bielym) pozadím, zboku (pohľad z boku ako ostatné `prop-*.png` v `dom1/`), + [KONIEC-PREDMET]. Ulož do priečinka domu.

@@ -15,11 +15,17 @@ const LADI=img('img/prostredie/rebrik-drevo.webp');const TI=img('img/tor.webp'),
 // ================= zvuk =================
 let AC=null,muted=!!LSET.mute;const BUF={};
 const SFILES=['s-jump','s-land','s-step','s-place','s-crash','s-wrong','s-whistle','s-whine','s-caw','s-roll','s-rattleup','s-toy','rattle','bonk','lever','secret','memory','pick','shard','win','fail','cuckoo','gong','door','mirror'];
-const MUS=new Audio('snd/hudba-dom1.mp3?v=2012f');MUS.loop=true;MUS.volume=.28*LSET.mus;MUS.preload='auto';
+const MUS=new Audio('snd/hudba-dom1-pokoj.mp3?v=2012p');MUS.loop=true;MUS.volume=.3*LSET.mus;MUS.preload='auto';
+// napínavá vrstva: prelína sa podľa nebezpečenstva (Tik, pasce, naháňačka)
+const MUT=new Audio('snd/hudba-dom1-napatie.mp3?v=2012p');MUT.loop=true;MUT.volume=0;MUT.preload='auto';let TENS=0;
+function musMix(dt){const p=S.p,t=S.tik;let want=0;
+  if(S.chase)want=1;else if(S.scene==='play'){if(t&&t.f===p.f){const d=Math.abs(t.x-p.x);if(t.sus>.15)want=Math.max(want,.6+t.sus*.4);else if(d<700)want=Math.max(want,.45*(1-d/700)+.15)}
+    for(const pd of PENDS)if(pd.f===p.f&&Math.abs(pd.x-p.x)<320)want=Math.max(want,.5);for(const q of GEARS)if(q.f===p.f&&Math.abs(q.x-p.x)<280)want=Math.max(want,.45)}
+  TENS+=(want-TENS)*Math.min(1,dt*(want>TENS?1.6:.5));const base=.3*LSET.mus;MUS.volume=Math.max(0,base*(1-.8*TENS));MUT.volume=Math.max(0,Math.min(1,base*1.1*TENS));MUT.muted=muted}
 function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
   for(const n of ['tick1','tick2','gear'])fetch('img/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[n]=d).catch(()=>{});
   for(const n of SFILES)fetch('snd/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[n]=d).catch(()=>{});
-  MUS.muted=muted;MUS.play().catch(()=>{})}
+  MUS.muted=muted;MUS.play().catch(()=>{});MUT.muted=muted;MUT.currentTime=MUS.currentTime||0;MUT.play().catch(()=>{})}
 function play(n,vol=1,rate=1){if(!AC||muted||!BUF[n])return;const s=AC.createBufferSource(),v=AC.createGain();s.buffer=BUF[n];s.playbackRate.value=rate;v.gain.value=vol*LSET.sfx;s.connect(v).connect(AC.destination);s.start()}
 function tone(f,d,type='sine',vol=.15,slide=0,delay=0){if(!AC||muted)return;vol*=LSET.sfx;const t=AC.currentTime+delay,o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+d+.02)}
 function noise(d,vol=.2,f=2000,delay=0){if(!AC||muted)return;vol*=LSET.sfx;const t=AC.currentTime+delay,n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**2;const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),v=AC.createGain();s.buffer=b;fl.type='bandpass';fl.frequency.value=f;fl.Q.value=3;v.gain.value=vol;s.connect(fl).connect(v).connect(AC.destination);s.start(t)}
@@ -191,7 +197,7 @@ function startMidnight(){S.midnight=true;S.cut=1;for(let i=0;i<12;i++)sfx.bong(i
 
 // ================= update =================
 function update(dt){
-  S.time+=dt;S.t+=dt;if(tap('M')){muted=!muted;LSET.mute=muted;try{localStorage.setItem('lumi2.set',JSON.stringify(LSET))}catch(e){}MUS.muted=muted}
+  S.time+=dt;S.t+=dt;musMix(dt);if(tap('M')){muted=!muted;LSET.mute=muted;try{localStorage.setItem('lumi2.set',JSON.stringify(LSET))}catch(e){}MUS.muted=muted}
   S.tick=(S.tick||0)+dt;if(S.tick>=1){S.tick-=1;S.tock=!S.tock;play(S.tock?'tick1':'tick2',S.scene==='title'?.15:.2)}
   if(S.bubble&&(S.bubble.t-=dt)<=0)S.bubble=null;if(S.hintT>0&&(S.hintT-=dt)<=0)S.hint=null;if(S.tikMsg&&(S.tikMsg.t-=dt)<=0)S.tikMsg=null;
   if(S.kukuPop>0)S.kukuPop-=dt;if(S.fade>0)S.fade-=dt;if(S.roomT>0)S.roomT-=dt;
@@ -671,15 +677,16 @@ function drawHUD(){
   if(S.hint){g.font='600 24px "EB Garamond"';const L=[];let cur='';for(const wd of S.hint.split(' ')){const t=cur?cur+' '+wd:wd;if(g.measureText(t).width>VW-160&&cur){L.push(cur);cur=wd}else cur=t}L.push(cur);
     const w=Math.max(...L.map(s=>g.measureText(s).width))+44,h=L.length*28+18;g.fillStyle='rgba(12,8,20,.85)';g.beginPath();g.roundRect(VW/2-w/2,VH-18-h,w,h,20);g.fill();g.fillStyle='#ffe3a3';g.textAlign='center';L.forEach((s,i)=>g.fillText(s,VW/2,VH-18-h+30+i*28))}
   BUBR.length=0;if(S.bubble&&S.scene==='play'){const p=S.p;bubble(S.bubble.text,(p.x-S.cam)*Z,(p.y-(p.mode==='pile'?80:108)-S.camY)*Z)}
-  if(S.moon)bubble('Mesiac: '+S.moon.text,VW/2,200,'#dfe7ff','#1a2148');
+  if(S.moon){const Z=zab('img/dom1/zaber-mesiac.webp');if(Z){g.save();g.globalAlpha=Math.min(1,(3.6-S.moon.t)*2,S.moon.t*2);g.drawImage(Z,VW/2-170,20,340,340*Z.naturalHeight/Z.naturalWidth);g.restore()}bubble('Mesiac: '+S.moon.text,VW/2,Z?400:200,'#dfe7ff','#1a2148')}
   if(S.tikMsg){const t=S.tik;bubble(S.tikMsg.text,(t.x-S.cam)*Z,(FY[t.f]+t.cy-172-S.camY)*Z,'#e9d6c0','#2a160c')}
   if(S.fade>0){g.fillStyle='rgba(0,0,0,'+Math.min(1,S.fade*2)+')';g.fillRect(0,0,VW,VH)}
 }
 function dial(cx,cy,R,hour,title,sub){
   g.fillStyle='rgba(5,3,10,.82)';g.fillRect(0,0,VW,VH);
   g.textAlign='center';g.fillStyle='#f0e2bf';g.font='700 30px "Cinzel Decorative",serif';g.fillText(title,VW/2,70);
+  const ZD=zab(title==='Kukučkové hodiny'?'img/dom1/zaber-cifernik-kukucka.webp':'img/dom1/zaber-cifernik-otcove.webp');if(ZD){const d=(R+30)*2;g.drawImage(ZD,cx-d/2,cy-d/2,d,d)}else{
   g.fillStyle='#4a2a16';g.beginPath();g.arc(cx,cy,R+22,0,TAU);g.fill();g.fillStyle='#efe3c4';g.beginPath();g.arc(cx,cy,R,0,TAU);g.fill();
-  g.fillStyle='#3a2414';g.font='600 40px "EB Garamond"';g.textBaseline='middle';for(let i=1;i<=12;i++){const a=i/12*TAU;g.fillText(i,cx+Math.sin(a)*(R-40),cy-Math.cos(a)*(R-40))}g.textBaseline='alphabetic';
+  g.fillStyle='#3a2414';g.font='600 40px "EB Garamond"';g.textBaseline='middle';for(let i=1;i<=12;i++){const a=i/12*TAU;g.fillText(i,cx+Math.sin(a)*(R-40),cy-Math.cos(a)*(R-40))}g.textBaseline='alphabetic'}
   g.strokeStyle='#2a1a10';g.lineCap='round';g.lineWidth=12;const a=hour/12*TAU;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.sin(a)*(R*.55),cy-Math.cos(a)*(R*.55));g.stroke();
   g.lineWidth=6;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx,cy-R*.8);g.stroke();g.lineCap='butt';g.fillStyle='#d9a441';g.beginPath();g.arc(cx,cy,12,0,TAU);g.fill();
   g.font='600 26px "EB Garamond"';g.fillStyle='#ffe3a3';g.fillText(sub,VW/2,VH-110);
@@ -689,25 +696,27 @@ function drawUI(){const u=S.ui;
   // fotka zväčšená
   g.fillStyle='rgba(5,3,10,.85)';g.fillRect(0,0,VW,VH);const x=VW/2-330,y=60,w=660,h=520;
   g.save();g.translate(VW/2,y+h/2);g.rotate(-.02);g.fillStyle='#efe2c6';g.fillRect(-w/2-18,-h/2-18,w+36,h+70);
-  const rg=g.createRadialGradient(0,0,40,0,0,420);rg.addColorStop(0,'#c9a06a');rg.addColorStop(1,'#5e4024');g.fillStyle=rg;g.fillRect(-w/2,-h/2,w,h);
+  const ZF=zab('img/dom1/zaber-fotka.webp');if(ZF){g.save();g.beginPath();g.rect(-w/2,-h/2,w,h);g.clip();const s2=Math.max(w/ZF.naturalWidth,h/ZF.naturalHeight);g.drawImage(ZF,-ZF.naturalWidth*s2/2,-ZF.naturalHeight*s2/2,ZF.naturalWidth*s2,ZF.naturalHeight*s2);g.restore();
+    {const cx=165,cy=-110,a=S.photoH/12*TAU;g.strokeStyle='#2a1a10';g.lineCap='round';g.lineWidth=7;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.sin(a)*30,cy-Math.cos(a)*30);g.stroke();g.lineWidth=4;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx,cy-46);g.stroke();g.lineCap='butt'}}
+  else{const rg=g.createRadialGradient(0,0,40,0,0,420);rg.addColorStop(0,'#c9a06a');rg.addColorStop(1,'#5e4024');g.fillStyle=rg;g.fillRect(-w/2,-h/2,w,h);
   // na fotke: stojace hodiny, otec a chlapec (siluety)
   g.fillStyle='rgba(50,30,14,.85)';g.fillRect(90,-200,150,400);g.beginPath();g.moveTo(80,-200);g.lineTo(165,-250);g.lineTo(250,-200);g.fill();
   const cx=165,cy=-110;g.fillStyle='#f1e3c3';g.beginPath();g.arc(cx,cy,58,0,TAU);g.fill();g.strokeStyle='#3a2414';g.lineWidth=3;
   for(let i=0;i<12;i++){const a=i/12*TAU;g.beginPath();g.moveTo(cx+Math.sin(a)*46,cy-Math.cos(a)*46);g.lineTo(cx+Math.sin(a)*54,cy-Math.cos(a)*54);g.stroke()}
   g.lineCap='round';g.lineWidth=7;const a=S.photoH/12*TAU;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.sin(a)*30,cy-Math.cos(a)*30);g.stroke();g.lineWidth=4;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx,cy-46);g.stroke();g.lineCap='butt';
   g.fillStyle='rgba(50,30,14,.85)';g.beginPath();g.arc(-170,-120,42,0,TAU);g.fill();g.beginPath();g.roundRect(-232,-78,124,280,40);g.fill();g.beginPath();g.arc(-40,-10,30,0,TAU);g.fill();g.beginPath();g.roundRect(-82,20,84,180,28);g.fill();
-  g.fillStyle='#2a3f8a';g.beginPath();g.moveTo(-40,28);g.lineTo(-58,18);g.lineTo(-58,38);g.fill();g.beginPath();g.moveTo(-40,28);g.lineTo(-22,18);g.lineTo(-22,38);g.fill();
+  g.fillStyle='#2a3f8a';g.beginPath();g.moveTo(-40,28);g.lineTo(-58,18);g.lineTo(-58,38);g.fill();g.beginPath();g.moveTo(-40,28);g.lineTo(-22,18);g.lineTo(-22,38);g.fill()}
   g.fillStyle='#3a2414';g.font='italic 26px Georgia,serif';g.textAlign='center';g.fillText('Prvýkrát odbili o '+S.photoH+'. hodine – s Torom',0,h/2+38);
   g.restore();g.font='600 21px "EB Garamond"';g.fillStyle='#cdb9e6';g.textAlign='center';g.fillText('Stlač ľubovoľnú klávesu',VW/2,VH-24);}
-function drawIntro(){const t=S.intro||0;g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);g.textAlign='center';
+function drawIntro(){const t=S.intro||0;g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);{const Z=zab('img/dom1/zaber-uvod.webp');if(Z){zabCover(g,Z,Math.min(.5,t*.4));g.fillStyle='rgba(5,3,12,.35)';g.fillRect(0,0,VW,VH)}}g.textAlign='center';
   const L=[[0,'Tej noci nesvietil na nebi ani jeden mesiac.'],[1.4,'Malá Ela sa pozrela do starého zrkadla…'],[2.8,'…a Mesiac si ju vzal k sebe.'],[4.4,'Jej brat Tor sa zobudil na tichý plač zo zrkadla.']];
   g.font='600 33px "EB Garamond"';L.forEach(([t0,s],i)=>{if(t<t0)return;g.globalAlpha=clamp(t-t0,0,1);g.fillStyle='#e9dcc0';g.fillText(s,VW/2,240+i*56)});g.globalAlpha=1;
   if(t>5.6){g.font='600 24px "EB Garamond"';g.fillStyle='#ffe3a3';g.globalAlpha=.6+.4*Math.sin(S.time*3);g.fillText('Stlač ľubovoľnú klávesu',VW/2,VH-60);g.globalAlpha=1}}
 function drawTitle(){houseCard(g,1,'Stará hodináreň',S.time)}
-function drawMemory(){const m=S.mem;g.fillStyle='#0b0d24';g.fillRect(0,0,VW,VH);g.globalAlpha=clamp(m/1.2,0,1);
+function drawMemory(){const m=S.mem;g.fillStyle='#0b0d24';g.fillRect(0,0,VW,VH);g.globalAlpha=clamp(m/1.2,0,1);const ZM=zab('img/dom1/zaber-spomienka.webp');if(ZM){zabCover(g,ZM,clamp(m/1.2,0,1));g.globalAlpha=clamp(m/1.2,0,1)}else{
   const cx=VW/2,cy=300,gr=g.createRadialGradient(cx,cy,10,cx,cy,260);gr.addColorStop(0,'#ffffff');gr.addColorStop(.3,'#9fc3ff');gr.addColorStop(1,'rgba(30,40,120,0)');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,260,0,TAU);g.fill();
   g.save();g.translate(cx,cy);g.rotate(m*.8);g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=3;for(let i=0;i<5;i++){g.beginPath();g.arc(0,0,40+i*36,i,i+3.6);g.stroke()}g.restore();
-  const k=Math.max(.15,1-m/4);g.save();g.translate(cx,cy+90*k);if(!sprDraw(g,'boy','tor-otocka-2',0,40*k,false,1.4*k))sp('n:turn-1',0,0,K*1.4*k);g.restore();g.globalAlpha=1;
+  const k=Math.max(.15,1-m/4);g.save();g.translate(cx,cy+90*k);if(!sprDraw(g,'boy','tor-otocka-2',0,40*k,false,1.4*k))sp('n:turn-1',0,0,K*1.4*k);g.restore()}g.globalAlpha=1;
   const L=[[1.2,90,'Tor skočil do zrkadla za Elou…','700 32px "Cinzel Decorative",serif'],[3.5,560,'Bol to ešte obyčajný chlapec s modrým motýlikom.','600 28px "EB Garamond"'],[5.5,600,'Za zrkadlom je zima. Ale Ela je niekde tam vnútri.','600 31px "EB Garamond"']];
   g.textAlign='center';for(const [t0,y,s,f] of L){if(m<t0)continue;g.globalAlpha=clamp(m-t0,0,1);g.font=f;g.fillStyle='#fff4dc';g.fillText(s,VW/2,y)}g.globalAlpha=1;
   if(m>7){g.fillStyle='rgba(20,10,40,.8)';g.beginPath();g.roundRect(VW/2-320,642,640,56,28);g.fill();g.font='600 25px "EB Garamond"';g.fillStyle='#ffe3a3';g.fillText('Koniec Domu 1 · Enter = Dom 2 · Esc = mapa',VW/2,678)}}

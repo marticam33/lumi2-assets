@@ -338,7 +338,7 @@ function drawHUD(){
     g.font='600 26px "EB Garamond"';g.fillStyle='#ffe3a3';g.fillText('↓ alebo Enter = späť na mapu domov',VW/2,370);g.fillText('Esc alebo ↑ = hrať ďalej',VW/2,410)}
 }
 function drawTitle(){houseCard(g,H.n,H.name,S.time)}
-function drawIntro(){const t=S.intro;g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);g.textAlign='center';g.font='600 33px "EB Garamond"';
+function drawIntro(){const t=S.intro;g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);{const Z=zab('img/dom'+H.n+'/zaber-uvod.webp');if(Z){zabCover(g,Z,Math.min(.5,t*.4));g.fillStyle='rgba(5,3,12,.35)';g.fillRect(0,0,VW,VH)}}g.textAlign='center';g.font='600 33px "EB Garamond"';
   H.intro.forEach(([t0,s],i)=>{if(t<t0)return;g.globalAlpha=clamp(t-t0,0,1);g.fillStyle='#e9dcc0';g.fillText(s,VW/2,220+i*56)});g.globalAlpha=1;
   if(t>H.intro[H.intro.length-1][0]+1.2){g.font='600 24px "EB Garamond"';g.fillStyle='#ffe3a3';g.globalAlpha=.6+.4*Math.sin(S.time*3);g.fillText('Stlač ľubovoľnú klávesu',VW/2,VH-60);g.globalAlpha=1}}
 function drawMemory(){const m=S.mem;g.fillStyle='#120d1c';g.fillRect(0,0,VW,VH);g.globalAlpha=clamp(m/1.2,0,1);
