@@ -55,12 +55,22 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
   const BX=VW-350,BW=300,BH=54,BY=()=>VH-40-items().length*(BH+12);
   const btnRect=i=>[BX,BY()+i*(BH+12),BW,BH];
   const nextHouse=()=>{const l=store.get('lumi2.last');if(l&&!LUMI2HUB.isDone(l))return l;const h=HOUSES.find(h=>h.ready&&!LUMI2HUB.isDone(h.n));return h?h.n:1};
-    function act(k){if(k==='cont')LUMI2HUB.go(nextHouse());else if(k==='new'){if(hasSave()){M.modal='confirm';M.cs=1}else LUMI2HUB.go(1)}else if(k==='map')leaveTitle();else if(k==='set'){M.modal='set';M.ss=0}}
+    // Úvodné video: ak existuje video/intro.mp4, Nová hra ho prehrá a potom ide rovno do Domu 1
+    function playIntro(){const done=()=>LUMI2HUB.go(1);
+      fetch('video/intro.mp4',{method:'HEAD'}).then(r=>{if(!r.ok)return done();
+        try{MUSM&&MUSM.pause&&MUSM.pause();MUS&&MUS.pause&&MUS.pause()}catch(e){}
+        const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;background:#000;z-index:99;display:flex;align-items:center;justify-content:center';
+        const v=document.createElement('video');v.src='video/intro.mp4';v.playsInline=true;v.style.cssText='width:100%;height:100%;object-fit:contain';
+        const sk=document.createElement('div');sk.textContent='Preskočiť ›';sk.style.cssText='position:absolute;right:24px;bottom:20px;color:#ffe3a3;font:600 22px "EB Garamond",serif;opacity:.75';
+        w.append(v,sk);document.body.append(w);let end=0;const fin=()=>{if(end)return;end=1;removeEventListener('keydown',fin,true);w.remove();done()};
+        v.onended=fin;v.onerror=fin;w.addEventListener('pointerdown',fin);setTimeout(()=>addEventListener('keydown',fin,true),300);
+        v.play().catch(()=>{v.muted=true;v.play().catch(fin)})}).catch(done)}
+    function act(k){if(k==='cont')LUMI2HUB.go(nextHouse());else if(k==='new'){if(hasSave()){M.modal='confirm';M.cs=1}else playIntro()}else if(k==='map')leaveTitle();else if(k==='set'){M.modal='set';M.ss=0}}
   const saveSet=()=>{store.set('lumi2.set',SET);MUS.volume=.32*SET.mus;MUSM.volume=.4*SET.mus};
   const SROWS=[['Hudba','mus'],['Efekty','sfx'],['Titulky','sub'],['Zavrieť','close']];
   function setChange(r,d){const k=SROWS[r][1];if(k==='mus'||k==='sfx'){SET[k]=Math.round(Math.min(1,Math.max(0,SET[k]+d*.1))*10)/10;saveSet()}else if(k==='sub'){SET.sub=!SET.sub;saveSet()}else if(k==='close'&&d===0)M.modal=null}
   function menuKey(c){
-    if(M.modal==='confirm'){if(c==='ArrowLeft'||c==='ArrowRight')M.cs=1-M.cs;else if(c==='Escape')M.modal=null;else if(c==='Enter'||c==='Space'){if(M.cs===0){for(const k of ['lumi2.done','lumi2.shards','lumi2.last'])try{localStorage.removeItem(k)}catch(e){}LUMI2HUB.go(1)}else M.modal=null}return}
+    if(M.modal==='confirm'){if(c==='ArrowLeft'||c==='ArrowRight')M.cs=1-M.cs;else if(c==='Escape')M.modal=null;else if(c==='Enter'||c==='Space'){if(M.cs===0){for(const k of ['lumi2.done','lumi2.shards','lumi2.last'])try{localStorage.removeItem(k)}catch(e){}playIntro()}else M.modal=null}return}
     if(M.modal==='set'){if(c==='ArrowUp')M.ss=(M.ss+3)%4;else if(c==='ArrowDown')M.ss=(M.ss+1)%4;else if(c==='ArrowLeft')setChange(M.ss,-1);else if(c==='ArrowRight')setChange(M.ss,1);else if(c==='Escape')M.modal=null;else if(c==='Enter'||c==='Space')setChange(M.ss,0);return}
     const n=items().length;if(c==='ArrowUp'||c==='KeyW')M.sel=(M.sel+n-1)%n;else if(c==='ArrowDown'||c==='KeyS')M.sel=(M.sel+1)%n;else if(c==='Enter'||c==='Space'||c==='ArrowRight')act(items()[M.sel][1])}
   const inR=(x,y,r)=>x>r[0]&&x<r[0]+r[2]&&y>r[1]&&y<r[1]+r[3];

@@ -337,10 +337,7 @@ function drawHUD(){
   if(S.paused){g.fillStyle='rgba(5,3,10,.8)';g.fillRect(0,0,VW,VH);g.textAlign='center';g.fillStyle='#f0e2bf';g.font='700 40px "Cinzel Decorative",serif';g.fillText('Pauza',VW/2,300);
     g.font='600 26px "EB Garamond"';g.fillStyle='#ffe3a3';g.fillText('↓ alebo Enter = späť na mapu domov',VW/2,370);g.fillText('Esc alebo ↑ = hrať ďalej',VW/2,410)}
 }
-function drawTitle(){g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);H.drawTitle&&H.drawTitle(E);
-  g.textAlign='center';g.fillStyle='#f0e2bf';g.font='700 64px "Cinzel Decorative",serif';g.fillText('LUMI 2',VW/2,120);g.font='600 31px "EB Garamond"';g.fillStyle='#cdb9e6';g.fillText('Dom '+H.n+' · '+H.name,VW/2,162);
-  g.font='600 26px "EB Garamond"';g.fillStyle='#ffe3a3';g.globalAlpha=.6+.4*Math.sin(S.time*3);g.fillText('Klikni alebo stlač medzerník',VW/2,VH-60);g.globalAlpha=1;
-  g.font='600 18px "EB Garamond"';g.fillStyle='#8f82a3';g.fillText('Prototyp – grafika je zatiaľ dočasná · Esc = mapa domov',VW/2,VH-26)}
+function drawTitle(){houseCard(g,H.n,H.name,S.time)}
 function drawIntro(){const t=S.intro;g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);g.textAlign='center';g.font='600 33px "EB Garamond"';
   H.intro.forEach(([t0,s],i)=>{if(t<t0)return;g.globalAlpha=clamp(t-t0,0,1);g.fillStyle='#e9dcc0';g.fillText(s,VW/2,220+i*56)});g.globalAlpha=1;
   if(t>H.intro[H.intro.length-1][0]+1.2){g.font='600 24px "EB Garamond"';g.fillStyle='#ffe3a3';g.globalAlpha=.6+.4*Math.sin(S.time*3);g.fillText('Stlač ľubovoľnú klávesu',VW/2,VH-60);g.globalAlpha=1}}

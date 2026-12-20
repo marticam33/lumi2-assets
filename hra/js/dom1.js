@@ -701,12 +701,7 @@ function drawIntro(){const t=S.intro||0;g.fillStyle='#07050c';g.fillRect(0,0,VW,
   const L=[[0,'Tej noci nesvietil na nebi ani jeden mesiac.'],[1.4,'Malá Ela sa pozrela do starého zrkadla…'],[2.8,'…a Mesiac si ju vzal k sebe.'],[4.4,'Jej brat Tor sa zobudil na tichý plač zo zrkadla.']];
   g.font='600 33px "EB Garamond"';L.forEach(([t0,s],i)=>{if(t<t0)return;g.globalAlpha=clamp(t-t0,0,1);g.fillStyle='#e9dcc0';g.fillText(s,VW/2,240+i*56)});g.globalAlpha=1;
   if(t>5.6){g.font='600 24px "EB Garamond"';g.fillStyle='#ffe3a3';g.globalAlpha=.6+.4*Math.sin(S.time*3);g.fillText('Stlač ľubovoľnú klávesu',VW/2,VH-60);g.globalAlpha=1}}
-function drawTitle(){g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);const rg=g.createRadialGradient(VW/2,VH*.42,10,VW/2,VH*.42,520);rg.addColorStop(0,'#2a2244');rg.addColorStop(1,'#07050c');g.fillStyle=rg;g.fillRect(0,0,VW,VH);
-  const cx=VW/2,cy=VH*.42;g.strokeStyle='rgba(233,210,160,.18)';g.lineWidth=3;g.beginPath();g.arc(cx,cy,230,0,TAU);g.stroke();for(let i=0;i<12;i++){const a=i/12*TAU;g.beginPath();g.moveTo(cx+Math.sin(a)*205,cy-Math.cos(a)*205);g.lineTo(cx+Math.sin(a)*222,cy-Math.cos(a)*222);g.stroke()}
-  const a=Math.floor(S.time)/60*TAU;g.lineWidth=4;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.sin(a)*190,cy-Math.cos(a)*190);g.stroke();sp('n:pile',cx,cy+150,1.6);
-  g.textAlign='center';g.fillStyle='#f0e2bf';g.font='700 64px "Cinzel Decorative",serif';g.fillText('LUMI 2',cx,120);g.font='600 31px "EB Garamond"';g.fillStyle='#cdb9e6';g.fillText('Dom 1 · Stará hodináreň',cx,162);
-  g.font='600 26px "EB Garamond"';g.fillStyle='#ffe3a3';g.globalAlpha=.6+.4*Math.sin(S.time*3);g.fillText('Klikni alebo stlač medzerník',cx,VH-60);g.globalAlpha=1;
-  g.font='600 18px "EB Garamond"';g.fillStyle='#8f82a3';g.fillText('Prototyp – grafika domu, Tika a spomienky je zatiaľ dočasná · Esc = mapa domov',cx,VH-26)}
+function drawTitle(){houseCard(g,1,'Stará hodináreň',S.time)}
 function drawMemory(){const m=S.mem;g.fillStyle='#0b0d24';g.fillRect(0,0,VW,VH);g.globalAlpha=clamp(m/1.2,0,1);
   const cx=VW/2,cy=300,gr=g.createRadialGradient(cx,cy,10,cx,cy,260);gr.addColorStop(0,'#ffffff');gr.addColorStop(.3,'#9fc3ff');gr.addColorStop(1,'rgba(30,40,120,0)');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,260,0,TAU);g.fill();
   g.save();g.translate(cx,cy);g.rotate(m*.8);g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=3;for(let i=0;i<5;i++){g.beginPath();g.arc(0,0,40+i*36,i,i+3.6);g.stroke()}g.restore();

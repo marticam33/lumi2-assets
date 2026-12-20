@@ -106,7 +106,7 @@ H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#070818';b.fillR
 let IM={};
 function elaDraw(g,x,y,face,t,a=1,p=null){const k=p?(p.carry?'ela-duch-nesie':(p.mode==='walk'||p.mode==='jump')?'ela-duch-leti-'+(1+Math.floor(t*6)%4):'ela-duch-leti-1'):'ela-duch-mava',i=IM[k];
   if(!i){elaDraw2(g,p,x,y,face,t,a);return}const hh=150,ww=i.naturalWidth/i.naturalHeight*hh;g.save();g.translate(x,y+4-Math.sin(t*3)*4);if(face==='L')g.scale(-1,1);g.globalAlpha*=a*.95;g.shadowColor='#9fd0ff';g.shadowBlur=18;g.drawImage(i,-ww/2,-hh,ww,hh);g.restore()}
-function boyDraw(E,p,x,y,face){const g=E.g;let k='tor-stoji-'+(1+Math.floor(E.S.time*3)%4);
+function boyDraw(E,p,x,y,face){const g=E.g;let k='tor-stoji-'+(1+Math.floor(E.S.time*4)%nfr('boy','tor-stoji-'));
   if(p){if(p.mode==='climb'){const n=nfr('boy','tor-rebrik-'),ph=p.anim*9;k='tor-rebrik-'+(1+Math.floor(ph)%n);SPRB.f=ph%1;SPRB.n=n}else if(p.mode==='jump')k='tor-skok-'+(p.vy<-300?2:p.vy<0?3:p.vy<300?4:5);
     else if(p.mode==='walk'){const b=p.carry?'tor-nesenie-':'tor-chodza-',n=nfr('boy',b),ph=(p.wd||0)/16*n/8;k=b+(1+Math.floor(ph)%n);SPRB.f=ph%1;SPRB.n=n}else if(p.inv>.5)k='tor-strach-1'}
   if(!sprDraw(g,'boy',k,x,y+2,face==='L'))E.sp('b:idle-'+face+'-0',x,y)}
@@ -168,7 +168,7 @@ H.lights=(E,hole)=>{const h=E.S.h,o=h.other;hole(SCOPE,FY[3]-80,120,.5);if(h.sco
 H.drawTitle=E=>{IM=E.IMG;const g=E.g,VW=E.VW,VH=E.VH,TAU=E.TAU,t=E.S.time;const rg=g.createRadialGradient(VW/2,VH*.4,10,VW/2,VH*.4,600);rg.addColorStop(0,'#2a2e60');rg.addColorStop(1,'#04050c');g.fillStyle=rg;g.fillRect(0,0,VW,VH);
   g.fillStyle='#f6f0d8';g.beginPath();g.arc(VW/2,VH*.42,120,0,TAU);g.fill();g.fillStyle='rgba(200,190,160,.5)';for(const [dx,dy,r] of [[-40,-30,22],[30,20,16],[-10,50,12]]){g.beginPath();g.arc(VW/2+dx,VH*.42+dy,r,0,TAU);g.fill()}
   g.fillStyle='#14163a';g.fillRect(VW/2-60,VH*.62,120,VH*.38);g.beginPath();g.moveTo(VW/2-80,VH*.62);g.lineTo(VW/2,VH*.5);g.lineTo(VW/2+80,VH*.62);g.fill();
-  if(!sprDraw(g,'boy','tor-stoji-'+(1+Math.floor(t*3)%4),VW/2+300,VH-60,true,1.2))E.sp('b:idle-L-0',VW/2+300,VH-60,1.1);elaDraw(g,VW/2+390,VH-60,'L',t)};
+  if(!sprDraw(g,'boy','tor-stoji-'+(1+Math.floor(t*4)%nfr('boy','tor-stoji-')),VW/2+300,VH-60,true,1.2))E.sp('b:idle-L-0',VW/2+300,VH-60,1.1);elaDraw(g,VW/2+390,VH-60,'L',t)};
 function memScene(E,m){const g=E.g,VW=E.VW,TAU=E.TAU,cx=VW/2,cy=330;const gr=g.createRadialGradient(cx,cy,20,cx,cy,400);gr.addColorStop(0,'#fff0d8');gr.addColorStop(.5,'#6a6aa0');gr.addColorStop(1,'rgba(10,10,30,0)');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,400,0,TAU);g.fill();
   // svitanie: kôpka kostí s motýlikom a Ela odchádzajúca domov
   const k=Math.min(1,m/6);{const dg=g.createRadialGradient(cx,cy+170,10,cx,cy+170,360);dg.addColorStop(0,'rgba(255,200,140,'+(.45*k)+')');dg.addColorStop(1,'rgba(255,200,140,0)');g.fillStyle=dg;g.fillRect(cx-400,cy+40,800,240)}

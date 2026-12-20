@@ -16,9 +16,9 @@ const SPRB={f:0,n:8};const NFR={};
 // počet snímok animácie podľa atlasu (napr. nfr('boy','tor-chodza-') → 8 alebo 16), aby nové dlhšie sheety fungovali samy
 function nfr(set,base){const k=set+'|'+base;if(NFR[k])return NFR[k];if(!sprReady(set))return 1;let n=0;while(SPR[set].fr[base+(n+1)])n++;return NFR[k]=Math.max(1,n)}
 // Ela (hrateľná sestra): sprity od Groka, ak už sú (SPR.ela); vracia false, keď nie sú a treba kresliť kódom
-function elaKey(p,t){let k='ela-stoji-'+(1+Math.floor(t*3)%4);if(!p)return k;
+function elaKey(p,t){let k='ela-stoji-'+(1+Math.floor(t*4)%nfr('ela','ela-stoji-'));if(!p)return k;
   if(p.mode==='climb')k='ela-rebrik-'+(1+Math.floor(p.anim*8)%6);else if(p.mode==='jump')k='ela-skok-'+(p.vy<-300?2:p.vy<0?3:p.vy<300?4:5);
-  else if(p.mode==='walk')k=(p.carry?'ela-nesenie-':'ela-chodza-')+(1+Math.floor(p.anim*10)%8);else if(p.inv>.5)k='ela-strach-1';
+  else if(p.mode==='walk'){const b=p.carry?'ela-nesenie-':'ela-chodza-',n=nfr('ela',b),ph=(p.wd!=null?p.wd/15:p.anim*10)*n/8;k=b+(1+Math.floor(ph)%n);SPRB.f=ph%1;SPRB.n=n}else if(p.inv>.5)k='ela-strach-1';
   else if(p.carry)k='ela-nesenie-1';return k}
 function elaSprite(g,p,x,y,face,t,a=1,ghost=true){if(typeof SPR==='undefined'||!SPR.ela||!sprReady('ela'))return false;
   let k=elaKey(p,t);if(!SPR.ela.fr[k])k='ela-stoji-1';if(!SPR.ela.fr[k])return false;
@@ -73,3 +73,23 @@ function fxDraw(g,dt){if(!FXL.length)return;g.save();g.globalCompositeOperation=
   g.restore()}
 // jedna snímka efektu na mieste (napr. točiaci sa úlomok)
 function fxFrame(g,k,x,y,s,t,a=1){if(!fxReady(k))return false;const n=FXN[k],f=Math.floor(t)%n;g.save();g.globalCompositeOperation='lighter';g.globalAlpha=a;g.drawImage(FXI[k],f*128,0,128,128,x-s/2,y-s/2,s,s);g.restore();return true}
+// ===== Úvodná karta domu (spoločná pre Dom 1–10) =====
+const HCARD_LINE=['','Otcove hodiny stoja. A Ela sa stratila v zrkadle.','Za zrkadlom je zima. Niekde v tme šteká malý pes.','Lavice sú prázdne, ale krieda na tabuli sa ešte hýbe.','Koníky sa točia samy. Hrá flašinet, ktorý nikto nepočuje.','Pradiarka pradie nite z mesačného svetla.','Vlak stojí v ľade. Ručičkár kradne minúty.','Predstavenie sa začne, keď si niekto nasadí správnu masku.','V každom zrkadle je iný Tor. A v jednom je Ela.','Hračkár šije hračky, ktoré nespia.','Hore na veži čaká Mesiac. A s ním celá pravda.'];
+const HCARD_IMG={},HCARD_ST=[];for(let i=0;i<70;i++)HCARD_ST.push([Math.random(),Math.random()*.62,Math.random()*1.6+.4,Math.random()*6]);
+function houseCard(g,n,name,t){const W=1280,H=720,cx=W/2;
+  let im=HCARD_IMG[n];if(!im){im=HCARD_IMG[n]=new Image();im.src='img/hub/dom'+n+'.webp?v=2012l'}
+  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0b0a1e');bg.addColorStop(.6,'#151030');bg.addColorStop(1,'#07050c');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  for(const [x,y,r,p] of HCARD_ST){g.globalAlpha=.35+.35*Math.sin(t*1.3+p);g.fillStyle='#f3ead2';g.beginPath();g.arc(x*W,y*H,r,0,6.283);g.fill()}g.globalAlpha=1;
+  const mx=cx+300,my=150;let gr=g.createRadialGradient(mx,my,10,mx,my,330);gr.addColorStop(0,'rgba(255,240,200,.32)');gr.addColorStop(.25,'rgba(200,190,255,.12)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.fillStyle='#f6edd2';g.shadowColor='rgba(255,240,200,.8)';g.shadowBlur=40;g.beginPath();g.arc(mx,my,34,0,6.283);g.fill();g.shadowBlur=0;
+  gr=g.createRadialGradient(cx,410,20,cx,410,300);gr.addColorStop(0,'rgba(190,170,255,.22)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  const by=Math.sin(t*1.1)*5;
+  if(im.complete&&im.naturalWidth){const s=Math.min(400/im.naturalWidth,330/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
+    g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.ellipse(cx,560,w*.42,16,0,0,6.283);g.fill();g.drawImage(im,cx-w/2,555-h+by,w,h)}
+  const vg=g.createRadialGradient(cx,H/2,240,cx,H/2,780);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(4,2,10,.92)');g.fillStyle=vg;g.fillRect(0,0,W,H);
+  g.textAlign='center';g.fillStyle='#f0e2bf';g.font='700 34px "Cinzel Decorative",serif';g.fillText('LUMI 2',cx,62);
+  g.font='600 46px "EB Garamond"';g.shadowColor='rgba(0,0,0,.8)';g.shadowBlur=12;g.fillStyle='#f4e6c4';g.fillText('Dom '+n+' · '+name,cx,128);
+  g.font='italic 500 26px "EB Garamond"';g.fillStyle='#cdb9e6';g.globalAlpha=Math.min(1,t*.8);g.fillText(HCARD_LINE[n]||'',cx,170);g.globalAlpha=1;g.shadowBlur=0;
+  const p=.75+.25*Math.sin(t*3);g.fillStyle='rgba(18,10,32,.82)';g.strokeStyle='rgba(233,200,130,'+(.5+.4*p)+')';g.lineWidth=2;g.beginPath();g.roundRect(cx-140,600,280,54,27);g.fill();g.stroke();
+  g.font='600 28px "EB Garamond"';g.fillStyle='#ffe3a3';g.globalAlpha=p;g.fillText('Pokračovať',cx,636);g.globalAlpha=1;
+  g.font='500 17px "EB Garamond"';g.fillStyle='#8f82a3';g.fillText('Klikni alebo stlač medzerník  ·  Esc = Mapa domov',cx,690)}
