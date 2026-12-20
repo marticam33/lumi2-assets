@@ -7,7 +7,7 @@
 const FY=[1200,960,720,480];
 const YARD=[1480,2400],BUDA=1900,BOWL=2080,WELL=1150,CHEST=700,GATE=3080,RAKE=520,HLAD=2500,MIRROR=120;
 const H={
-  n:2,name:'Búdny dvor',next:3,W:3200,FY,
+  fgHouse:[['plot',0,260],['konar',1,200],['trava',0,140]],n:2,name:'Búdny dvor',next:3,W:3200,FY,
   SEGS:[[[950,1800],[2300,2900]],[[60,3140]],[[80,880],[2450,2800]],[[2050,2800]]],
   ROOMS:[[0,950,1800,'Krtie chodby'],[0,2300,2900,'Starý pelech'],
     [1,60,900,'Stodola'],[1,900,1480,'Záhrada so studňou'],[1,1480,2400,'Psí dvor'],[1,2400,2850,'Pri holubníku'],[1,2850,3140,'Brána'],
@@ -244,7 +244,7 @@ function burkaDraw(E,bk){const g=E.g,TAU=E.TAU,x=bk.x,y=E.FY[1],st=bk.state;
   {let k;const fast=['run','fetch','carry'].includes(st);
     if(st==='nap')k='burka-spi-'+(1+Math.floor(E.S.time*.8)%2);else if(st==='eat')k='burka-kost';else if(st==='sit'||st==='friend'||st==='sitW')k='burka-sedi';
     else if(st==='sniff')k='burka-ovoniava';else if(st==='run'&&bk.st<.35)k='burka-skok';
-    else if(moving)k=(fast?'burka-bezi-':'burka-chodi-')+(1+Math.floor(bk.ph/(2*Math.PI)*6)%6);else k='burka-chodi-1';
+    else if(moving)k=(fast?'burka-bezi-':'burka-chodi-')+(1+Math.floor(bk.ph/(2*Math.PI)*8)%8);else k='burka-chodi-1';
     if(sprDraw(g,'burka',k,0,0)){if(bk.carry)E.drawBone(fast?92:86,fast?-88:-96,.9,false);g.restore();
       if(st==='nap'){g.fillStyle='#e9dcc0';g.font='600 22px Fredoka';g.textAlign='center';const q=(E.S.time*.7)%1;g.globalAlpha=1-q;g.fillText('z',x+(bk.face>0?60:-60)+q*20,y-90-q*40);g.fillText('Z',x+(bk.face>0?80:-80)+q*30,y-120-q*50);g.globalAlpha=1}
       if(st==='eat'){g.fillStyle='#e9dcc0';g.font='600 18px Fredoka';g.textAlign='center';g.fillText('mňam mňam',x,y-130)}

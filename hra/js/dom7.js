@@ -10,7 +10,7 @@ const MIRROR=140,RACK1=330,RACK2=2700,DIRECTOR=900,LIFT=1500,CRANK=2350,LENS=720
 const BAGS=[1250,1650,2050];
 const MASKS={kral:{n:'kráľa',col:'#e8c25a'},sasko:{n:'šaša',col:'#d84a4a'},duch:{n:'ducha',col:'#e8e8f0'}};
 const H={
-  floorStyle:'wood',n:7,name:'Divadlo masiek',next:8,W:3000,FY,
+  floorStyle:'wood',fgHouse:[['maska',0,240],['opona',0,250],['reflektor',0,260]],house:{k:'rez',fy:[980,762,508,265],x:[0,3072],sky:'#0b1226'},n:7,name:'Divadlo masiek',next:8,W:3000,FY,
   SEGS:[[[400,2800]],[[80,2920]],[[200,2850]],[[600,2650]]],
   ROOMS:[[0,400,2800,'Podjavisko'],[1,80,700,'Šatňa'],[1,700,1100,'Za oponou'],[1,1100,2300,'Javisko'],[1,2300,2920,'Bočná scéna'],[2,200,2850,'Balkón'],[3,600,2650,'Povrazisko']],
   LADDERS:[{x:520,from:0,to:1},{x:2820,from:1,to:2},{x:2560,from:2,to:3}],
@@ -21,7 +21,7 @@ const H={
   toys:[{f:0,x:1000,k:'puppet',msg:'Elina bábka na nitkách! Hrali sme s ňou divadlo.'},{f:2,x:1400,k:'fan',msg:'Elin vejár! Ovievala sa ním ako princezná.'},{f:3,x:2000,k:'crown',msg:'Elina papierová korunka!'}],
   names:{lens:'šošovka reflektora',crank:'kľuka opony',script:'scenár'},
   pickMsg:{lens:'Šošovka reflektora! Ťažká a ligotavá.'},
-  images:{'bg_balkon':'img/dom7/dom7-balkon.webp','bg_podjavisko':'img/dom7/dom7-podjavisko.webp','bg_povrazisko':'img/dom7/dom7-povrazisko.webp','kluka':'img/dom7/kluka.webp','maska-duch-leti':'img/dom7/maska-duch-leti.webp','maska-duch':'img/dom7/maska-duch.webp','maska-kral-leti':'img/dom7/maska-kral-leti.webp','maska-kral':'img/dom7/maska-kral.webp','maska-sasko':'img/dom7/maska-sasko.webp','reflektor':'img/dom7/reflektor.webp','reziser':'img/dom7/reziser.webp','sasko-1':'img/dom7/sasko-1.webp','sasko-2':'img/dom7/sasko-2.webp','scenar':'img/dom7/scenar.webp','sosovka':'img/dom7/sosovka.webp','tor-maska-kral':'img/kost/tor-maska-kral.webp','tor-maska-sasko':'img/kost/tor-maska-sasko.webp','tor-maska-duch':'img/kost/tor-maska-duch.webp',bg_javisko:'img/dom7/dom7-javisko.webp',bg_satna:'img/dom7/dom7-satna.webp',memory:'img/dom7/spomienka-tvar.webp'},
+  images:{rez:'img/dom7/rez-domu.webp','bg_balkon':'img/dom7/dom7-balkon.webp','bg_podjavisko':'img/dom7/dom7-podjavisko.webp','bg_povrazisko':'img/dom7/dom7-povrazisko.webp','kluka':'img/dom7/kluka.webp','maska-duch-leti':'img/dom7/maska-duch-leti.webp','maska-duch':'img/dom7/maska-duch.webp','maska-kral-leti':'img/dom7/maska-kral-leti.webp','maska-kral':'img/dom7/maska-kral.webp','maska-sasko':'img/dom7/maska-sasko.webp','reflektor':'img/dom7/reflektor.webp','reziser':'img/dom7/reziser.webp','sasko-1':'img/dom7/sasko-1.webp','sasko-2':'img/dom7/sasko-2.webp','scenar':'img/dom7/scenar.webp','sosovka':'img/dom7/sosovka.webp','tor-maska-kral':'img/kost/tor-maska-kral.webp','tor-maska-sasko':'img/kost/tor-maska-sasko.webp','tor-maska-duch':'img/kost/tor-maska-duch.webp',bg_javisko:'img/dom7/dom7-javisko.webp',bg_satna:'img/dom7/dom7-satna.webp',memory:'img/dom7/spomienka-tvar.webp'},
   intro:[[0,'Za zrkadlom bolo staré divadlo.'],[1.4,'Hľadisko prázdne, opona zatiahnutá.'],[2.8,'Po divadle lietali masky s cudzími tvárami.'],[4.2,'Hovorí sa, že každá jednu tvár niekomu ukradla.']],
   memory:{wait:7,lines:[[1.2,80,'Gaštanové strapaté vlasy. Pehy. Modré oči.','700 28px "Cinzel Decorative",serif'],[3.4,560,'Tak som kedysi vyzeral. Tak ma videla Ela.','500 24px Fredoka'],[5.4,600,'Mama vravela, že mám otcov úsmev.','600 26px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(4,3,8,.86)':f===3?'rgba(6,4,10,.8)':'rgba(8,4,12,.7)'

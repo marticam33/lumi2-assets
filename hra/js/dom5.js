@@ -7,7 +7,7 @@ const FY=[1200,960,720,480];
 const WHEEL=1700,MIRROR=140,M1=1200,M2=1800;
 const SPOOLS=[{id:'s1',f:3,x:1200,rope:'r1',txt:'Niť spadla až dolu do šijacej sály!'},{id:'s2',f:1,x:2550,rope:'r2',txt:'Niť sa spustila dolu do skladu. Cesta späť!'},{id:'s3',f:2,x:900,rope:'r3',txt:'Niť spadla do dielne. Teraz sa dá zliezť dolu.'}];
 const H={
-  floorStyle:'wood',n:5,name:'Krajčírsky dom',next:6,W:3000,FY,
+  floorStyle:'wood',fgHouse:[['figurina',0,260],['nite',1,200],['nozniky',0,220]],house:{k:'rez',fy:[980,762,508,265],x:[0,3072],sky:'#0b1226'},n:5,name:'Krajčírsky dom',next:6,W:3000,FY,
   SEGS:[[[400,2600]],[[70,2930]],[[70,1400],[1600,2930]],[[900,2900]]],
   ROOMS:[[0,400,2600,'Sklad látok'],[1,70,1500,'Krajčírska dielňa'],[1,1500,2930,'Šijacie stroje'],[2,70,1400,'Izba s gombíkmi'],[2,1600,2930,'Šijacia sála'],[3,900,2900,'Pradiareň na povale']],
   LADDERS:[{x:500,from:0,to:1},{x:2800,from:1,to:2},{x:2000,from:2,to:3},
@@ -19,7 +19,7 @@ const H={
   toys:[{f:0,x:620,k:'buttons',msg:'Elin náramok z gombíkov! Schovám ho.'},{f:2,x:1300,k:'thimble',msg:'Elin náprstok! Hrávala sa s ním na krajčírku.'},{f:3,x:2150,k:'scarf',msg:'Elin šálik! Mama jej ho uplietla.'}],
   names:{red:'červené klbko',gold:'zlaté klbko',blue:'modré klbko'},
   pickMsg:{red:'Červené klbko! Pradiarka ho určite hľadá.',gold:'Zlaté klbko! Ligoce sa ako slnko.',blue:'Mám ťa, ty utekajúce klbko!'},
-  images:{'cievka':'img/dom5/cievka.webp','ihla':'img/dom5/ihla.webp','klbko-cervene':'img/dom5/klbko-cervene.webp','klbko-zlate':'img/dom5/klbko-zlate.webp','klbko-modre':'img/dom5/klbko-modre.webp','kolovrat':'img/dom5/kolovrat.webp','sijaci-stroj':'img/dom5/sijaci-stroj.webp','pradiarka-pradie-1':'img/dom5/pradiarka-pradie-1.webp','pradiarka-pradie-2':'img/dom5/pradiarka-pradie-2.webp','pradiarka-usmev':'img/dom5/pradiarka-usmev.webp','figurina-1':'img/dom5/figurina-1.webp','figurina-2':'img/dom5/figurina-2.webp','figurina-3':'img/dom5/figurina-3.webp','figurina-4':'img/dom5/figurina-4.webp',bg_dielna:'img/dom5/dom5-dielna.webp',bg_povala:'img/dom5/dom5-povala.webp',memory:'img/dom5/spomienka-mama.webp'},
+  images:{rez:'img/dom5/rez-domu.webp','cievka':'img/dom5/cievka.webp','ihla':'img/dom5/ihla.webp','klbko-cervene':'img/dom5/klbko-cervene.webp','klbko-zlate':'img/dom5/klbko-zlate.webp','klbko-modre':'img/dom5/klbko-modre.webp','kolovrat':'img/dom5/kolovrat.webp','sijaci-stroj':'img/dom5/sijaci-stroj.webp','pradiarka-pradie-1':'img/dom5/pradiarka-pradie-1.webp','pradiarka-pradie-2':'img/dom5/pradiarka-pradie-2.webp','pradiarka-usmev':'img/dom5/pradiarka-usmev.webp','figurina-1':'img/dom5/figurina-1.webp','figurina-2':'img/dom5/figurina-2.webp','figurina-3':'img/dom5/figurina-3.webp','figurina-4':'img/dom5/figurina-4.webp',bg_dielna:'img/dom5/dom5-dielna.webp',bg_povala:'img/dom5/dom5-povala.webp',memory:'img/dom5/spomienka-mama.webp'},
   intro:[[0,'Za zrkadlom bol krajčírsky dom.'],[1.4,'Všade látky, nite a tikot šijacích strojov.'],[2.8,'Hore na povale pradie mladá Pradiarka a nevie prestať.'],[4.2,'Jej ihly lietajú po dome a šijú všetko, čo sa pohne.']],
   memory:{wait:7,lines:[[1.2,80,'Mama sedela pri okne a šila.','700 30px "Cinzel Decorative",serif'],[3.4,560,'„Modrý zamat, aby ti ladil s očami, Tor.“','500 24px Fredoka'],[5.4,600,'Motýlik nebol od otca. Ušila mu ho mama.','600 26px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(4,3,8,.86)':'rgba(8,5,16,.72)'

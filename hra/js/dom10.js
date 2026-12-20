@@ -9,7 +9,7 @@ const LEVER=700,URN=1400,GRATE=1900,CRYSTAL=2250,STAND=2500,DOOR=1200,PLATE=1300
 const SCOPE=720,PEND=330;
 const BEAMS=[{f:1,c:1300,w:380,sp:.55},{f:2,c:2250,w:250,sp:.7}];
 const H={
-  n:10,name:'Mesačná veža',next:0,W:3000,FY,
+  fgHouse:[['dalekohlad',0,260],['hviezdy',1,190],['mriezka',0,200]],house:{k:'rez',fy:[980,762,508,265],x:[0,3072],sky:'#0b1226'},n:10,name:'Mesačná veža',next:0,W:3000,FY,
   SEGS:[[[250,2800]],[[200,2800]],[[200,2800]],[[200,2100]]],
   ROOMS:[[0,250,2800,'Mesačná záhrada'],[1,200,GRATE,'Sieň zastavených hodín'],[1,GRATE,2800,'Za mrežou'],[2,200,DOOR,'Komnata banky'],[2,DOOR,2800,'Schodisková galéria'],[3,200,900,'Hvezdáreň'],[3,900,2100,'Vrchol veže']],
   LADDERS:[{x:420,from:0,to:1},{x:1750,from:1,to:2},{x:2550,from:2,to:3},{x:560,from:2,to:3}],
@@ -19,7 +19,7 @@ const H={
   toys:[],
   names:{pend:'strieborné kyvadlo',stand:'stojan hodín',bulb:'sklenená banka',sand:'mesačný piesok'},
   pickMsg:{stand:'Stojan čarovných hodín. Je ťažký!',bulb:'Sklenená banka! Opatrne…',sand:'Mesačný piesok! Studený a ligotavý.'},
-  images:{'dom10-sien':'img/dom10/dom10-sien.webp','banka':'img/dom10/banka.webp','carovne-hodiny':'img/dom10/carovne-hodiny.webp','dom10-veza':'img/dom10/dom10-veza.webp','dom10-vrchol':'img/dom10/dom10-vrchol.webp','ela-duch-leti-1':'img/dom10/ela-duch-leti-1.webp','ela-duch-leti-2':'img/dom10/ela-duch-leti-2.webp','ela-duch-leti-3':'img/dom10/ela-duch-leti-3.webp','ela-duch-leti-4':'img/dom10/ela-duch-leti-4.webp','ela-duch-mava':'img/dom10/ela-duch-mava.webp','ela-duch-nesie':'img/dom10/ela-duch-nesie.webp','mesacny-krystal':'img/dom10/mesacny-krystal.webp','mesacny-piesok':'img/dom10/mesacny-piesok.webp','mesiac':'img/dom10/mesiac.webp','mreza':'img/dom10/mreza.webp','stojan':'img/dom10/stojan.webp','urna':'img/dom10/urna.webp',memory:'img/dom10/spomienka-pravda.webp'},
+  images:{rez:'img/dom10/rez-domu.webp','dom10-sien':'img/dom10/dom10-sien.webp','banka':'img/dom10/banka.webp','carovne-hodiny':'img/dom10/carovne-hodiny.webp','dom10-veza':'img/dom10/dom10-veza.webp','dom10-vrchol':'img/dom10/dom10-vrchol.webp','ela-duch-leti-1':'img/dom10/ela-duch-leti-1.webp','ela-duch-leti-2':'img/dom10/ela-duch-leti-2.webp','ela-duch-leti-3':'img/dom10/ela-duch-leti-3.webp','ela-duch-leti-4':'img/dom10/ela-duch-leti-4.webp','ela-duch-mava':'img/dom10/ela-duch-mava.webp','ela-duch-nesie':'img/dom10/ela-duch-nesie.webp','mesacny-krystal':'img/dom10/mesacny-krystal.webp','mesacny-piesok':'img/dom10/mesacny-piesok.webp','mesiac':'img/dom10/mesiac.webp','mreza':'img/dom10/mreza.webp','stojan':'img/dom10/stojan.webp','urna':'img/dom10/urna.webp',memory:'img/dom10/spomienka-pravda.webp'},
   intro:[[0,'Tor si spomenul na všetko.'],[1.4,'Na noc, keď skočil do zrkadla za Elou.'],[2.8,'Na Mesačnú vežu, kde boli zasa spolu.'],[4.2,'Brat a sestra. Chlapec a duch.']],
   memory:{wait:8,lines:[[1.2,80,'Spolu sme poskladali čarovné hodiny. Piesku bolo len pre jedného.','700 24px "Cinzel Decorative",serif'],[3.6,540,'Poslal som Elu domov. Ja som ostal do úsvitu.','500 24px Fredoka'],[5.6,580,'Teplo zo mňa znova vyprchalo. Ostali kosti a motýlik.','600 24px Fredoka'],[7.4,630,'Ale Ela je doma. A to stačí.','600 26px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(10,14,34,.55)':'rgba(8,10,26,.7)'

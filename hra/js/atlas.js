@@ -38,8 +38,9 @@ function atmos(g,px,py,cam,camY,t,VW,VH,warm){
   if(!ATM.vig){const c=document.createElement('canvas');c.width=VW/4;c.height=VH/4;const v=c.getContext('2d'),gr=v.createRadialGradient(c.width/2,c.height/2,c.height*.45,c.width/2,c.height/2,c.width*.62);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.55)');v.fillStyle=gr;v.fillRect(0,0,c.width,c.height);ATM.vig=c}
   g.drawImage(ATM.vig,0,0,VW,VH)}
 // popredie (Grokove tmavé siluety z prostredie/fg-*): bližšie ku kamere, posúva sa rýchlejšie ako dom → hĺbka 2.5D
-const FGI={};for(const k of ['kreslo','pavucina','retaze','stlp','tram','zarubna']){const i=new Image();i.src='img/prostredie/fg-'+k+'.webp';
-  i.onload=()=>{const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const x=c.getContext('2d');x.drawImage(i,0,0);x.globalCompositeOperation='source-atop';x.fillStyle=k==='pavucina'?'rgba(14,10,20,.45)':'rgba(10,7,12,.78)';x.fillRect(0,0,c.width,c.height);c.naturalWidth=c.width;c.naturalHeight=c.height;FGI[k]=c}}
+const FGI={};function fgLoad(k,src,dark){const i=new Image();i.src=src;
+  i.onload=()=>{const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const x=c.getContext('2d');x.drawImage(i,0,0);x.globalCompositeOperation='source-atop';x.fillStyle=dark||(k==='pavucina'?'rgba(14,10,20,.45)':'rgba(10,7,12,.78)');x.fillRect(0,0,c.width,c.height);c.naturalWidth=c.width;c.naturalHeight=c.height;FGI[k]=c}}
+for(const k of ['kreslo','pavucina','retaze','stlp','tram','zarubna'])fgLoad(k,'img/prostredie/fg-'+k+'.webp');
 function fgAuto(rooms,FY,set){const L=[],hsh=n=>{n=Math.sin(n*12.9898)*43758.5453;return n-Math.floor(n)};set=set||['kreslo','pavucina','retaze','stlp','zarubna'];
   rooms.forEach((r,i)=>{const [f,a,c]=r,w=c-a,top=FY[f]-216,u=hsh(i+f*7+a*.01);
     if(set.includes('stlp')&&i%2===0)L.push({k:'stlp',x:a,y:FY[f]+44,h:290});
@@ -47,6 +48,24 @@ function fgAuto(rooms,FY,set){const L=[],hsh=n=>{n=Math.sin(n*12.9898)*43758.545
     if(set.includes('retaze')&&u>.6&&w>500)L.push({k:'retaze',x:a+w*(.3+u*.4),y:top-20,h:170,top:1});
     if(set.includes('kreslo')&&u>.4&&u<.6&&w>600)L.push({k:'kreslo',x:a+w*.7,y:FY[f]+30,h:190,flip:u>.5});
     if(set.includes('zarubna')&&u>.8)L.push({k:'zarubna',x:c-20,y:FY[f]+30,h:290,flip:1})});return L}
+// popredie podľa domu (Grokove siluety domN/fg-*): {n, items:[[meno,visí?,výška]]}
+function fgHouse(n,items){for(const [k] of items)fgLoad('d'+n+k,'img/dom'+n+'/fg-'+k+'.webp','rgba(8,6,14,.55)')}
+function fgAuto2(rooms,FY,n,items){const L=[];let j=0;rooms.forEach((r,i)=>{const [f,a,c]=r,w=c-a;if(w<380)return;
+  const cnt=w>1100?2:1;for(let q=0;q<cnt;q++){const [k,top,h]=items[j++%items.length],x=a+w*(cnt===1?(i%2?.78:.22):(q?.82:.18));
+    L.push(top?{k:'d'+n+k,x,y:FY[f]-250,h:h||170,top:1,flip:(i+q)%2}:{k:'d'+n+k,x,y:FY[f]+40,h:h||250,flip:(i+q)%2})}});return L}
 function fgLayer(g,L,cam,camY,Z,VW,VH){if(!L)return;const cx=cam+VW/Z/2,cy=camY+VH/Z/2,P=1.25;
   g.save();g.globalAlpha=.92;for(const e of L){const im=FGI[e.k];if(!im)continue;const h=e.h*P*Z,w=im.naturalWidth/im.naturalHeight*h,sx=((e.x-cx)*P+VW/Z/2)*Z,sy=((e.y-cy)*P+VH/Z/2)*Z;
     if(sx<-w||sx>VW+w)continue;const y0=e.top?sy:sy-h;if(y0>VH||y0+h<0)continue;g.save();g.translate(sx,0);if(e.flip)g.scale(-1,1);g.drawImage(im,-w/2,y0,w,h);g.restore()}g.restore()}
+// Efekty od Groka (img/efekty/*.webp, snímky 128×128 v rade na čiernom – kreslia sa sčítaním svetla)
+const FXI={},FXN={iskry:8,prach:6,ulomok:8,zrkadlo:8},FXL=[];
+for(const k in FXN){const im=new Image();im.src='img/efekty/'+k+'.webp';FXI[k]=im}
+function fxReady(k){const im=FXI[k];return im&&im.complete&&im.naturalWidth>0}
+// k: druh, x,y: stred, o: {s:veľkosť vo svete, L:trvanie s, vx,vy, a:priehľadnosť, loop}
+function fx(k,x,y,o={}){if(!fxReady(k))return;FXL.push({k,x,y,t:0,s:o.s||90,L:o.L||.5,vx:o.vx||0,vy:o.vy||0,a:o.a==null?1:o.a,rot:o.rot||0})}
+function fxDraw(g,dt){if(!FXL.length)return;g.save();g.globalCompositeOperation='lighter';
+  for(let i=FXL.length-1;i>=0;i--){const e=FXL[i];e.t+=dt;if(e.t>=e.L){FXL.splice(i,1);continue}e.x+=e.vx*dt;e.y+=e.vy*dt;
+    const n=FXN[e.k],f=Math.min(n-1,Math.floor(e.t/e.L*n));g.globalAlpha=e.a*(e.k==='prach'?.55:1);
+    g.save();g.translate(e.x,e.y);if(e.rot)g.rotate(e.rot);g.drawImage(FXI[e.k],f*128,0,128,128,-e.s/2,-e.s/2,e.s,e.s);g.restore()}
+  g.restore()}
+// jedna snímka efektu na mieste (napr. točiaci sa úlomok)
+function fxFrame(g,k,x,y,s,t,a=1){if(!fxReady(k))return false;const n=FXN[k],f=Math.floor(t)%n;g.save();g.globalCompositeOperation='lighter';g.globalAlpha=a;g.drawImage(FXI[k],f*128,0,128,128,x-s/2,y-s/2,s,s);g.restore();return true}

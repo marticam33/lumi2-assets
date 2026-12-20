@@ -41,19 +41,17 @@ SPR['boy']=build('boy',fr,0.5)
 pre=sorted(glob.glob(SRC+'/tor-kostlivec/tor-premena-*.png'))
 fr=canvas_group(pre,S_BOY,['tor-premena-1','tor-premena-8'],c2a_keys={'tor-premena-3','tor-premena-4','tor-premena-5','tor-premena-6'})
 SPR['premena']=build('premena',fr,0.5)
-# kostlivec: nové pózy (skok, nesie, zásah, píska)
+# kostlivec: Grokove sheety (512 plátno, päty y=481, stojaci 448 px) + staršie samostatné pózy
 kst=sorted(f for f in glob.glob(SRC+'/tor-kostlivec/kost-*.png'))
-ims={os.path.basename(f)[:-4]:cutout(f) for f in kst}
-hstand=np.median([bbox(ims[k])[3]-bbox(ims[k])[1] for k in ['kost-nesie-1','kost-nesie-2']])
-sc=280/hstand  # postava vysoká 280 px v atlase = 140 vo svete
-fr=[]
-for k,im in ims.items():
-    s=sc if not k in('kost-zasah','kost-piska') else sc*0.98*(hstand/ (bbox(im)[3]-bbox(im)[1]) if k=='kost-piska' else 1)
-    if k=='kost-zasah':s=280*0.92/(bbox(im)[3]-bbox(im)[1])
+SHEET=('kost-chodza','kost-stoji','kost-nesie','kost-rebrik','kost-skok','kost-rozpad')
+sc=280/448;fr=[]
+for f in kst:
+    k=os.path.basename(f)[:-4];im=cutout(f)
+    if k.rsplit('-',1)[0] in SHEET:
+        im2=im.resize((round(im.width*sc),round(im.height*sc)),Image.LANCZOS);fr.append((k,im2,256*sc,481*sc));continue
+    x0,y0,x1,y1=bbox(im);s=280*(.92 if k=='kost-zasah' else 1)/(y1-y0)
     im2=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS);x0,y0,x1,y1=bbox(im2)
-    ax=im2.width/2 if k.startswith('kost-skok') or k.startswith('kost-nesie') else feetx(im2)
-    ay=y1 if not k.startswith('kost-skok') else round(np.median([bbox(ims[q])[3] for q in ['kost-nesie-1']])*s)
-    fr.append((k,im2,ax,ay))
+    fr.append((k,im2,feetx(im2),y1))
 SPR['kost']=build('kost2',fr,0.5)
 # Tik: obrázky sú orezané, normalizuje sa výška podľa pózy
 tk={os.path.basename(f)[:-4]:cutout(f) for f in sorted(glob.glob(SRC+'/tik/tik-*.png')) if 'karta' not in f}

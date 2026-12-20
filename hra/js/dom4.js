@@ -6,7 +6,7 @@
 const FY=[1200,960,720,480];
 const ORGAN=1330,STAND=850,HOLE=520,SWITCH=1150,GATE=2900,WHEEL={x:2350,cy:720,r:240},SLIDE=2680,MIRROR=120;
 const H={
-  n:4,name:'Kolotoč',next:5,W:3200,FY,
+  fgHouse:[['konik',0,260],['girlanda',1,120],['stanok',0,260]],house:{k:'rez',fy:[980,762,508,265],x:[0,3072],sky:'#0b1226'},n:4,name:'Kolotoč',next:5,W:3200,FY,
   SEGS:[[[300,1200],[1800,3000]],[[60,3140]],[[1250,1950]],[[2100,2700]]],
   ROOMS:[[0,300,1200,'Rúry pod pódiom'],[0,1800,3000,'Strašidelný vláčik'],[1,60,600,'Vchod na púť'],[1,600,1100,'Strelnica'],[1,1100,2100,'Kolotoč'],
     [1,2100,2600,'Ruské kolo'],[1,2600,3140,'Pri vláčiku'],[2,1250,1950,'Strecha kolotoča'],[3,2100,2700,'Vrchol ruského kola']],
@@ -19,7 +19,7 @@ const H={
   toys:[{f:0,x:900,k:'balloon',msg:'Elin balónik! Ešte stále lieta.'},{f:2,x:1600,k:'ticket',msg:'Elin lístok na kolotoč! Schovám ho.'},{f:0,x:2550,k:'bear',msg:'Elin plyšový macko z púte!'}],
   names:{klucka:'kľučka flašinetu',valec:'valec s melódiou',mech:'mech flašinetu'},
   pickMsg:{valec:'Valec s melódiou! Má na sebe malé kovové hroty.',mech:'Mech flašinetu! Fúka, keď ho stlačím.',klucka:'Kľučka od flašinetu! Výhra zo strelnice.'},
-  images:{ruka:'img/kost/ruka.webp',hlava:'img/kost/hlava-1.webp','flasinet':'img/dom4/flasinet.webp','kacicka':'img/dom4/kacicka.webp','strasidlo':'img/dom4/strasidlo.webp','konik-hnedy':'img/dom4/konik-hnedy.webp','konik-zlty':'img/dom4/konik-zlty.webp','konik-skok':'img/dom4/konik-skok.webp','konik-cval-1':'img/dom4/konik-cval-1.webp','konik-cval-2':'img/dom4/konik-cval-2.webp','konik-cval-3':'img/dom4/konik-cval-3.webp','konik-cval-4':'img/dom4/konik-cval-4.webp','konik-cval-5':'img/dom4/konik-cval-5.webp','konik-cval-6':'img/dom4/konik-cval-6.webp','dom4-put':'img/dom4/dom4-put.webp','dom4-vlacik':'img/dom4/dom4-vlacik.webp',memory:'img/dom4/spomienka-smiech.webp'},
+  images:{rez:'img/dom4/rez-domu.webp',ruka:'img/kost/ruka.webp',hlava:'img/kost/hlava-1.webp','flasinet':'img/dom4/flasinet.webp','kacicka':'img/dom4/kacicka.webp','strasidlo':'img/dom4/strasidlo.webp','konik-hnedy':'img/dom4/konik-hnedy.webp','konik-zlty':'img/dom4/konik-zlty.webp','konik-skok':'img/dom4/konik-skok.webp','konik-cval-1':'img/dom4/konik-cval-1.webp','konik-cval-2':'img/dom4/konik-cval-2.webp','konik-cval-3':'img/dom4/konik-cval-3.webp','konik-cval-4':'img/dom4/konik-cval-4.webp','konik-cval-5':'img/dom4/konik-cval-5.webp','konik-cval-6':'img/dom4/konik-cval-6.webp','dom4-put':'img/dom4/dom4-put.webp','dom4-vlacik':'img/dom4/dom4-vlacik.webp',memory:'img/dom4/spomienka-smiech.webp'},
   intro:[[0,'Za zrkadlom bola púť.'],[1.4,'Svetielka, cukrová vata… a ticho.'],[2.8,'Flašinet prestal hrať a drevené koníky zoskočili z kolotoča.'],[4.2,'Teraz cválajú po púti a nikoho nepustia ďalej.']],
   memory:{wait:7,lines:[[1.2,80,'Púť pri rieke, kedysi dávno.','700 30px "Cinzel Decorative",serif'],[3.4,560,'Ela sedela na bielom koníkovi a smiala sa tak, že sa smial celý kolotoč.','500 23px Fredoka'],[5.4,600,'Tor si ten smiech pamätá. Je ako svetlo.','600 26px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(4,3,8,.88)':'rgba(10,6,24,.5)'

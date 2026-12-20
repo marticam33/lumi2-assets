@@ -9,7 +9,7 @@ const FY=[1200,960,720,480];
 const MIRROR=140,TOYMAKER=2650,SW=[[1,700],[1,2100],[0,1500],[2,1300],[3,900],[3,2440]];
 const TRAPS=[1050,1300,1550],POPS=[2150,2380],SPRING=190,THREAD=190;
 const H={
-  floorStyle:'wood',n:9,name:'Výroba hračiek',next:10,W:3000,FY,
+  floorStyle:'wood',fgHouse:[['medvedik',0,190],['ozubene',0,210],['pas',0,160]],house:{k:'rez',fy:[980,762,508,265],x:[0,3072],sky:'#0b1226'},n:9,name:'Výroba hračiek',next:10,W:3000,FY,
   SEGS:[[[80,2800]],[[80,2900]],[[300,2700]],[[600,2650]]],
   ROOMS:[[0,80,330,'Lakovňa'],[0,330,2800,'Sklad hračiek'],[1,80,2900,'Dielňa'],[2,300,2700,'Šijacia linka'],[3,600,1980,'Vysoká polica'],[3,1980,2650,'Tajná komôrka']],
   LADDERS:[{x:450,from:0,to:1},{x:2300,from:1,to:2},{id:'glow',x:1800,from:2,to:3,hide:true,off:E=>!E.S.h.dark}],
@@ -19,7 +19,7 @@ const H={
   toys:[{f:0,x:2650,k:'doll',msg:'Elina handrová bábika! Hračkár ju zašil.'},{f:2,x:600,k:'bear',msg:'Elin malý medvedík! Mal jedno ucho.'},{f:1,x:1500,k:'top',msg:'Elin vĺčik! Krútil sa, až spieval.'}],
   names:{thread:'zlatá niť',mouse:'myš na kľúčik',eye:'gombíkové oko',jack:'škatuľa s pajácom'},
   pickMsg:{eye:'Gombíkové oko! Niektorému medvedíkovi chýba.',jack:'Škatuľa s pajácom! Hlavne neotvárať…'},
-  images:{'bg_komorka':'img/dom9/dom9-komorka.webp','vypinac':'img/dom9/vypinac.webp','pasca':'img/dom9/pasca.webp','skatula-pajac':'img/dom9/skatula-pajac.webp','hrackar-sije':'img/dom9/hrackar-sije.webp','mys':'img/dom9/mys.webp','mys-spi':'img/dom9/mys-spi.webp','medvedik-spi':'img/dom9/medvedik-spi.webp','gombikove-oko':'img/dom9/gombikove-oko.webp','medvedik-1':'img/dom9/medvedik-1.webp','medvedik-2':'img/dom9/medvedik-2.webp','medvedik-3':'img/dom9/medvedik-3.webp','medvedik-4':'img/dom9/medvedik-4.webp',bg_dielna:'img/dom9/dom9-dielna.webp',memory:'img/dom9/spomienka-oci.webp'},
+  images:{rez:'img/dom9/rez-domu.webp','bg_komorka':'img/dom9/dom9-komorka.webp','vypinac':'img/dom9/vypinac.webp','pasca':'img/dom9/pasca.webp','skatula-pajac':'img/dom9/skatula-pajac.webp','hrackar-sije':'img/dom9/hrackar-sije.webp','mys':'img/dom9/mys.webp','mys-spi':'img/dom9/mys-spi.webp','medvedik-spi':'img/dom9/medvedik-spi.webp','gombikove-oko':'img/dom9/gombikove-oko.webp','medvedik-1':'img/dom9/medvedik-1.webp','medvedik-2':'img/dom9/medvedik-2.webp','medvedik-3':'img/dom9/medvedik-3.webp','medvedik-4':'img/dom9/medvedik-4.webp',bg_dielna:'img/dom9/dom9-dielna.webp',memory:'img/dom9/spomienka-oci.webp'},
   intro:[[0,'Za zrkadlom bola továreň na hračky.'],[1.4,'Pásy stáli, stroje spali. Iba šijací stroj Hračkára hrkotal.'],[2.8,'Hračkár zašíva všetko stratené.'],[4.2,'A jeho zašívaní medvedíci strážia dielňu, kým svieti svetlo.']],
   memory:{wait:8,lines:[[1.2,80,'„Cestu domov pre tvoju sestru ti ušijem. Ale za cenu.“','700 24px "Cinzel Decorative",serif'],[3.6,540,'Dal som mu svoje oči. Modré, sklenené.','500 24px Fredoka'],[5.6,580,'Hračkár ich prišil starému plyšovému vlkovi. Volal sa Guľkoš.','600 24px Fredoka'],[7.4,630,'Ale modré svetlo v nich si vziať nevedel. To ostalo mne.','600 24px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>E.S.h.dark?'rgba(1,1,4,.97)':'rgba(20,14,10,.38)'

@@ -187,7 +187,7 @@ function move(dt){
   if(p.jb>0&&!p.air){p.jb=0;p.vy=-((H.jumpV&&H.jumpV(E))||640);p.air=true;sfx.jump();dust(p.x,FY[p.f],4)}
   if(dir){const f=dir>0?'R':'L';if(f!==p.face){p.turn={from:p.face,t:0};p.face=f}}
   if(p.knock){p.x+=p.knock*dt;p.knock*=.9;if(Math.abs(p.knock)<20)p.knock=0}
-  const sp_=(H.speed&&H.speed(E))||215,tv=dir*sp_,hv0=p.hv||0;if(dir&&Math.sign(dir)!==Math.sign(hv0)&&Math.abs(hv0)>120&&!p.air)dust(p.x,FY[p.f],2);
+  const sp_=(H.speed&&H.speed(E))||215,tv=dir*sp_,hv0=p.hv||0;if(dir&&Math.sign(dir)!==Math.sign(hv0)&&Math.abs(hv0)>120&&!p.air)dust(p.x,FY[p.f],2);else if(dir&&Math.abs(hv0)<25&&!p.air&&!p.sneak)dust(p.x-dir*12,FY[p.f],3);
   p.hv=hv0+clamp(tv-hv0,-(dir?1500:1900)*dt,(dir?1500:1900)*dt);if(!dir&&Math.abs(p.hv)<8)p.hv=0;
   const sg=segOf(p.f,p.x);let nx=clamp(p.x+p.hv*dt,sg[0],sg[1]);if(nx===sg[0]||nx===sg[1])p.hv=dir?p.hv:0;
   // zatvorené dvere (H.blocks): nedajú sa prejsť, kým nie sú otvorené
@@ -256,21 +256,24 @@ function floors3D(b,style){const D=20;for(let f=0;f<FY.length;f++){const st=(typ
 function drawTor(){const p=S.p;if(p.mode!=='climb'&&p.mode!=='dead')contactShadow(p.x,FY[p.f],Math.max(0,FY[p.f]-p.y));
   const [sx,sy]=squash(p),ln=p.mode==='walk'||p.mode==='jump'?clamp((p.hv||0)/215,-1,1)*.05:0;g.save();g.translate(p.x,p.y);g.rotate(ln);g.scale(sx,sy);g.translate(-p.x,-p.y);drawTor0();g.restore();drawDust()}
 // prach pod nohami (doskok, odraz, prudká otočka)
-const DUST=[];function dust(x,y,n){for(let i=0;i<n;i++)DUST.push({x:x+rnd(-14,14),y:y-2,vx:rnd(-70,70),vy:rnd(-50,-10),t:0,L:rnd(.35,.6),r:rnd(4,8)})}
-function drawDust(){const dt=1/60;for(let i=DUST.length-1;i>=0;i--){const d=DUST[i];d.t+=dt;if(d.t>d.L){DUST.splice(i,1);continue}d.x+=d.vx*dt;d.y+=d.vy*dt;d.vx*=.94;const a=1-d.t/d.L;g.fillStyle='rgba(220,205,180,'+(.35*a)+')';g.beginPath();g.arc(d.x,d.y,d.r*(1+d.t*2),0,TAU);g.fill()}}
+const DUST=[];function dust(x,y,n){if(n>=3&&typeof fx==='function')fx('prach',x,y-18,{s:60+n*7,L:.42,a:.8});for(let i=0;i<n;i++)DUST.push({x:x+rnd(-14,14),y:y-2,vx:rnd(-70,70),vy:rnd(-50,-10),t:0,L:rnd(.35,.6),r:rnd(4,8)})}
+function drawDust(){const dt=1/60;if(typeof fxDraw==='function')fxDraw(g,dt);for(let i=DUST.length-1;i>=0;i--){const d=DUST[i];d.t+=dt;if(d.t>d.L){DUST.splice(i,1);continue}d.x+=d.vx*dt;d.y+=d.vy*dt;d.vx*=.94;const a=1-d.t/d.L;g.fillStyle='rgba(220,205,180,'+(.35*a)+')';g.beginPath();g.arc(d.x,d.y,d.r*(1+d.t*2),0,TAU);g.fill()}}
 function drawTor0(){const p=S.p;if(H.drawPlayer&&H.drawPlayer(E))return;
   g.save();if(p.inv>0&&p.mode!=='assemble')g.globalAlpha=.45+.45*Math.sin(S.time*30);
   if(p.mode==='collapse'||p.mode==='dead')drawBits(p,clamp(p.mt/.7,0,1));
   else if(p.mode==='assemble')drawBits(p,1-clamp(p.mt/.7,0,1));
   else if(p.mode==='pile'){drawPile(p);g.strokeStyle='rgba(240,220,170,.7)';g.lineWidth=4;g.beginPath();g.arc(p.x,p.y-120,12,-Math.PI/2,-Math.PI/2+TAU*(1-p.pile/6));g.stroke()}
+  else if(p.mode==='climb'&&sprReady('kost')&&SPR.kost.fr['kost-rebrik-1'])sprDraw(g,'kost','kost-rebrik-'+(1+Math.floor(p.anim*8)%6),p.x,p.y+4,false);
   else if(p.mode==='climb')sp('climb-'+(Math.floor(p.anim*8)%6),p.x,p.y+4);
   else if(p.turn){const seq=p.turn.from==='R'?[2,1,0]:[0,1,2];sp('b:turn-'+seq[Math.min(2,Math.floor(p.turn.t/.2*3))],p.x,p.y)}
   else if(p.inv>1.1&&p.knock&&sprReady('kost'))sprDraw(g,'kost','kost-zasah',p.x,p.y+3,p.face==='R')
   else if(p.pose&&p.pose.t>0&&sprReady('kost'))sprDraw(g,'kost',p.pose.k,p.x,p.y+3,p.face==='L')
+  else if(p.mode==='walk'&&sprReady('kost')&&SPR.kost.fr['kost-chodza-1']){const ph=(p.wd||0)/21;SPRB.f=ph%1;SPRB.n=8;sprDraw(g,'kost',(p.carry?'kost-nesie-':'kost-chodza-')+(1+Math.floor(ph)%8),p.x,p.y+3,p.face==='L')}
   else if(p.mode==='walk'&&p.carry&&sprReady('kost'))sprDraw(g,'kost','kost-nesie-'+(1+Math.floor(p.anim*8)%4),p.x,p.y+3,p.face==='L')
   else if(p.mode==='walk')sp('b:walk-'+p.face+'-'+(Math.floor(p.anim*12)%8),p.x,p.y);
-  else if(p.mode==='jump'&&sprReady('kost'))sprDraw(g,'kost','kost-skok-'+(p.vy<-350?2:p.vy<-60?3:p.vy<250?4:1),p.x,p.y+3,p.face==='L')
+  else if(p.mode==='jump'&&sprReady('kost'))sprDraw(g,'kost','kost-skok-'+(p.vy<-350?2:p.vy<-60?3:p.vy<250?4:5),p.x,p.y+3,p.face==='L')
   else if(p.mode==='jump'){g.translate(p.x,p.y);g.scale(1,p.vy<0?1.05:.97);sp('b:idle-'+p.face+'-0',0,0)}
+  else if(sprReady('kost')&&SPR.kost.fr['kost-stoji-1'])sprDraw(g,'kost','kost-stoji-'+(1+Math.floor(S.time*5)%6),p.x,p.y+3,p.face==='L');
   else sp('b:idle-'+p.face+'-'+(Math.floor(p.anim*4)%4),p.x,p.y);
   g.restore();
   if(p.carry&&['stand','walk','jump'].includes(p.mode)){const x=p.x+(p.face==='R'?20:-20),y=p.y-78+Math.sin(p.anim*10)*1.5;g.save();g.shadowColor='#ffe3a3';g.shadowBlur=14;H.drawItem(E,p.carry,x,y,1.1);g.restore()}}
@@ -303,7 +306,7 @@ function drawLight(){
   for(const b of S.fly)hole(b.x,b.y,90,.5);for(const it of S.items)hole(it.x,FY[it.f]-24,90,.55);for(const t of S.toys)if(t.on)hole(t.x,FY[t.f]-26,70,.5);for(const sh of S.shards)if(sh.on)hole(sh.x,sh.y,80,.55);
   H.lights&&H.lights(E,hole);
   g.save();g.globalAlpha=H.lightK||.72;g.drawImage(LC,0,0,VW,VH);g.restore();
-  if(H.fg!==false&&typeof fgLayer==='function'){if(!H._fg)H._fg=Array.isArray(H.fg)?H.fg:fgAuto(H.ROOMS,FY,H.fgSet);fgLayer(g,H._fg,cam,cy,Z,VW,VH)}
+  if(H.fg!==false&&typeof fgLayer==='function'){if(!H._fg){if(H.fgHouse&&typeof fgAuto2==='function'){fgHouse(H.n,H.fgHouse);H._fg=fgAuto2(H.ROOMS,FY,H.n,H.fgHouse)}else H._fg=Array.isArray(H.fg)?H.fg:fgAuto(H.ROOMS,FY,H.fgSet)}fgLayer(g,H._fg,cam,cy,Z,VW,VH)}
   if(typeof atmos==='function')atmos(g,(p.x-cam)*Z,(p.y-70-cy)*Z,cam,cy,S.time,VW,VH);
 }
 function bubble(text,x,y,bg='#f6ecd6',ink='#1f1622'){g.font='500 20px Fredoka';const words=text.split(' '),lines=[];let cur='';

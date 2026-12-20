@@ -53,7 +53,7 @@ T.catch={
     g.fillStyle='#3a4a2a';g.fillRect(180,580,920,40);
     for(const it of st.items){g.save();g.translate(it.x,it.y);g.rotate(it.r);if(it.bad){if(!pic(g,'siska',0,0,54)){g.fillStyle='#7a5230';g.beginPath();g.ellipse(0,0,14,22,0,0,TAU);g.fill();g.strokeStyle='#4a2e18';g.lineWidth=2;for(let k=-2;k<3;k++){g.beginPath();g.moveTo(-14,k*8);g.lineTo(14,k*8+4);g.stroke()}}}
       else{g.fillStyle='#f2e8cc';g.fillRect(-18,-5,36,10);for(const [a,b] of [[-19,-6],[-19,6],[19,-6],[19,6]]){g.beginPath();g.arc(a,b,7,0,TAU);g.fill()}}g.restore()}
-    const y=590,k=st.bad>0?'burka-sedi':'burka-bezi-'+(1+Math.floor(st.anim*10)%6);
+    const y=590,k=st.bad>0?'burka-sedi':'burka-bezi-'+(1+Math.floor(st.anim*12)%8);
     if(window.sprReady&&sprReady('burka'))sprDraw(g,'burka',k,st.x,y,st.face<0,.55);
     else{g.fillStyle='#8a5a34';g.beginPath();g.ellipse(st.x,y-40,60,34,0,0,TAU);g.fill();g.beginPath();g.arc(st.x+st.face*50,y-74,30,0,TAU);g.fill()}
     txt(g,'🦴 '+st.got+' / 8',220,186,'600 26px Fredoka','#ffe3a3','left');txt(g,Math.max(0,Math.ceil(35+(M.fails||0)*8-st.t))+' s',1060,186,'600 26px Fredoka','#e9dcc0','right')}

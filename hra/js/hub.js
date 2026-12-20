@@ -38,7 +38,7 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
   // domy pozdĺž kľukatej cesty k Mesačnej veži
   // poloha domov na namaľovanej mape (img/mapa.webp, 1280×720)
   const P=[[100,540],[305,500],[510,455],[640,405],[785,370],[1015,345],[625,240],[800,185],[1020,170],[1215,120]].map(([x,y])=>({x,y}));
-  const MAPI=new Image();MAPI.src='img/mapa.webp';const MENUI=new Image();MENUI.src='img/menu.webp';
+  const MAPI=new Image();MAPI.src='img/mapa.webp';const MENUI=new Image();MENUI.src='img/menu.webp?v=2012h';
   let title=location.hash!=='#mapa',titleT=0,fade=0;
   const flies=Array.from({length:40},()=>({p:Math.random()*9,o:Math.random()*6.28,s:.02+Math.random()*.04}));
   let sel=Math.max(0,HOUSES.findIndex(h=>h.ready&&!LUMI2HUB.isDone(h.n)));if(sel<0)sel=0;
@@ -83,7 +83,7 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
     const vg=g.createLinearGradient(0,0,0,220);vg.addColorStop(0,'rgba(5,6,20,.75)');vg.addColorStop(1,'rgba(5,6,20,0)');g.fillStyle=vg;g.fillRect(0,0,VW,220);
     g.textAlign='center';g.shadowColor='#bcd4ff';g.shadowBlur=30;g.fillStyle='#f6ecd6';g.font='700 92px "Cinzel Decorative",serif';g.fillText('LUMI 2',VW/2,120);g.shadowBlur=0;
     g.font='500 26px Fredoka';g.fillStyle='#e7dcff';g.fillText('Tor hľadá Elu za zrkadlom',VW/2,162);
-    g.globalAlpha=.55+.45*Math.sin(t/420);g.fillStyle='rgba(12,8,20,.7)';g.beginPath();g.roundRect(VW/2-190,VH-86,380,52,26);g.fill();g.font='600 22px Fredoka';g.fillStyle='#ffe3a3';g.fillText('Ťukni alebo stlač Enter',VW/2,VH-52);g.globalAlpha=1}
+    g.fillStyle='rgba(12,8,20,.78)';g.beginPath();g.roundRect(VW/2-190,VH*.3,380,52,26);g.fill();g.globalAlpha=.6+.4*Math.sin(t/420);g.font='600 22px Fredoka';g.fillStyle='#ffe3a3';g.fillText('Ťukni alebo stlač Enter',VW/2,VH*.3+34);g.globalAlpha=1}
   function draw(t){
     if(title){titleDraw(t);if(fade){const a=Math.min(1,(t-fade)/600);g.fillStyle='rgba(4,3,10,'+a+')';g.fillRect(0,0,VW,VH);if(a>=1){title=false;fade=t}}requestAnimationFrame(draw);return}
     if(MAPI.complete&&MAPI.naturalWidth)g.drawImage(MAPI,0,0,VW,VH);else{g.fillStyle='#0b0d24';g.fillRect(0,0,VW,VH)}

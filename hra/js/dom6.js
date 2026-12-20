@@ -8,7 +8,7 @@ const FY=[1200,960,720,480];
 const MIRROR=130,COND=420,DOOR=1610,LADR=1500,SIGNAL=2100,CLOCK=2700,DRIVER=2800;
 const VENTS=[900,1400,2000],ICE=[1830,1900,1970,2050,2120];
 const H={
-  n:6,name:'Zamrznutý vlak',next:7,W:3200,FY,
+  fgHouse:[['kufre',0,140],['cencule',1,130],['lampa',0,280]],house:{k:'rez',fy:[980,762,508,265],x:[0,3072],sky:'#0b1226'},n:6,name:'Zamrznutý vlak',next:7,W:3200,FY,
   SEGS:[[[300,3000]],[[80,3100]],[[200,3000]],[[1900,3000]]],
   ROOMS:[[0,300,3000,'Pod vlakom'],[1,80,800,'Osobný vozeň'],[1,800,DOOR,'Jedálny vozeň'],[1,DOOR,2420,'Poštový vozeň'],[1,2420,3100,'Rušeň'],[2,200,3000,'Strechy vozňov'],[3,1900,3000,'Lávka so staničnými hodinami']],
   LADDERS:[{x:560,from:0,to:1},{x:2950,from:0,to:1},{x:LADR,from:1,to:2},{x:2300,from:2,to:3}],
@@ -19,7 +19,7 @@ const H={
   toys:[{f:0,x:1700,k:'train',msg:'Elin drevený vláčik! Vozila ho po celej dielni.'},{f:2,x:1050,k:'mitten',msg:'Elina rukavička! Vždy jednu stratila.'},{f:3,x:2930,k:'ticket',msg:'Lístok na vlak s Eliným menom!'}],
   names:{minute:'minútová ručička',hour:'hodinová ručička',key:'naťahovací kľúčik'},
   pickMsg:{hour:'Hodinová ručička! Krátka a ťažká.'},
-  images:{'bg_strechy':'img/dom6/dom6-strechy.webp','bg_podvlakom':'img/dom6/dom6-podvlakom.webp','cencul':'img/dom6/cencul.webp','hodinova-rucicka':'img/dom6/hodinova-rucicka.webp','minutova-rucicka':'img/dom6/minutova-rucicka.webp','natahovaci-klucik':'img/dom6/natahovaci-klucik.webp','sprievodca':'img/dom6/sprievodca.webp','strojvodca':'img/dom6/strojvodca.webp','stanicne-hodiny':'img/dom6/stanicne-hodiny.webp','ruckar-nahana':'img/dom6/ruckar-nahana.webp','ruckar-zamrznuty':'img/dom6/ruckar-zamrznuty.webp','ruckar-chodi-1':'img/dom6/ruckar-chodi-1.webp','ruckar-chodi-2':'img/dom6/ruckar-chodi-2.webp','ruckar-chodi-3':'img/dom6/ruckar-chodi-3.webp','ruckar-chodi-4':'img/dom6/ruckar-chodi-4.webp',bg_vozen:'img/dom6/dom6-vozen.webp',memory:'img/dom6/spomienka-hodiny.webp'},
+  images:{rez:'img/dom6/rez-domu.webp','bg_strechy':'img/dom6/dom6-strechy.webp','bg_podvlakom':'img/dom6/dom6-podvlakom.webp','cencul':'img/dom6/cencul.webp','hodinova-rucicka':'img/dom6/hodinova-rucicka.webp','minutova-rucicka':'img/dom6/minutova-rucicka.webp','natahovaci-klucik':'img/dom6/natahovaci-klucik.webp','sprievodca':'img/dom6/sprievodca.webp','strojvodca':'img/dom6/strojvodca.webp','stanicne-hodiny':'img/dom6/stanicne-hodiny.webp','ruckar-nahana':'img/dom6/ruckar-nahana.webp','ruckar-zamrznuty':'img/dom6/ruckar-zamrznuty.webp','ruckar-chodi-1':'img/dom6/ruckar-chodi-1.webp','ruckar-chodi-2':'img/dom6/ruckar-chodi-2.webp','ruckar-chodi-3':'img/dom6/ruckar-chodi-3.webp','ruckar-chodi-4':'img/dom6/ruckar-chodi-4.webp',bg_vozen:'img/dom6/dom6-vozen.webp',memory:'img/dom6/spomienka-hodiny.webp'},
   intro:[[0,'Za zrkadlom bola zasnežená stanica.'],[1.4,'Na koľajach stál vlak a nehýbal sa. Ani sneh nepadal.'],[2.8,'Staničné hodiny nemali ručičky.'],[4.2,'Niekto ukradol čas. Hovorili mu Ručičkár.']],
   memory:{wait:7,lines:[[1.2,80,'Tú noc, keď Ela zmizla, sa zastavili všetky otcove hodiny.','700 26px "Cinzel Decorative",serif'],[3.6,560,'Otec sedel v dielni do rána a nevedel ich rozbehnúť.','500 24px Fredoka'],[5.6,600,'„Kým ju nenájdeme, Tor, čas nepôjde ďalej.“','600 26px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===1?'rgba(6,8,18,.74)':f===0?'rgba(3,4,10,.86)':'rgba(10,14,34,.5)'

@@ -11,7 +11,7 @@ const MIRROR=140,BIG=1500;
 const ROOMA={f:1,a:700,c:1500,stops:[]},ROOMB={f:2,a:1300,c:2300,stops:[1650]};
 const SHARD_M=950,PLATE_R=1900,PLATE_M=1560,DOOR=1150;
 const H={
-  floorStyle:'wood',n:8,name:'Dom zrkadiel',next:9,W:3000,FY,
+  floorStyle:'wood',fgHouse:[['crepy',0,180],['ram',0,260],['svietnik',0,260]],house:{k:'rez',fy:[980,762,508,265],x:[0,3072],sky:'#0b1226'},n:8,name:'Dom zrkadiel',next:9,W:3000,FY,
   SEGS:[[[300,2800]],[[80,2900]],[[300,2700]],[[300,2100]]],
   ROOMS:[[0,300,2800,'Pivnica ozvien'],[1,80,700,'Vstupná hala'],[1,700,1500,'Zrkadlová galéria'],[1,1500,2900,'Chodba'],[2,300,DOOR,'Komnata za dverami'],[2,DOOR,2700,'Sála dvojníkov'],[3,300,900,'Bludisko zrkadiel'],[3,900,2100,'Veža s veľkým zrkadlom']],
   LADDERS:[{x:420,from:0,to:1},{x:2600,from:1,to:2},{x:2250,from:2,to:3},{x:380,from:2,to:3}],
@@ -24,7 +24,7 @@ const H={
   toys:[{f:1,x:2200,k:'ribbon',msg:'Elina mašľa! Strácala ich všade.'},{f:2,x:450,k:'comb',msg:'Elin hrebienok s hviezdičkou.'},{f:0,x:1600,k:'marble',msg:'Elina sklenená guľôčka! Žiari ako mesiac.'}],
   names:{lamp:'mesačná lampa',s1:'črep zrkadla',s2:'črep zrkadla',s3:'črep zrkadla'},
   pickMsg:{lamp:'Mesačná lampa! Svieti studeným strieborným svetlom.',s2:'Druhý črep! Je v ňom kúsok hviezdy.',s3:'Tretí črep! Studený ako ľad.'},
-  images:{'bg_pivnica':'img/dom8/dom8-pivnica.webp','crep':'img/dom8/crep.webp','duch-chlapec':'img/dom8/duch-chlapec.webp','velke-zrkadlo':'img/dom8/velke-zrkadlo.webp','ozvena':'img/dom8/ozvena.webp',bg_galeria:'img/dom8/dom8-galeria.webp',bg_veza:'img/dom8/dom8-veza.webp',memory:'img/dom8/spomienka-duch.webp'},
+  images:{rez:'img/dom8/rez-domu.webp','bg_pivnica':'img/dom8/dom8-pivnica.webp','crep':'img/dom8/crep.webp','duch-chlapec':'img/dom8/duch-chlapec.webp','velke-zrkadlo':'img/dom8/velke-zrkadlo.webp','ozvena':'img/dom8/ozvena.webp',bg_galeria:'img/dom8/dom8-galeria.webp',bg_veza:'img/dom8/dom8-veza.webp',memory:'img/dom8/spomienka-duch.webp'},
   intro:[[0,'Za zrkadlom bol dom plný zrkadiel.'],[1.4,'A v zrkadlách… Ela! Žiarila modro ako duch.'],[2.8,'Von nemohla. Ale mohla sa s Torom hrať na zrkadlo.'],[4.2,'Robila všetko naopak. A niekedy viedla ona.']],
   memory:{wait:7,lines:[[1.2,80,'Ela sa so mnou hrala na zrkadlo, ako kedysi doma.','700 24px "Cinzel Decorative",serif'],[3.6,560,'Bola priesvitná, svietila na modro a nemala tieň.','500 24px Fredoka'],[5.6,600,'Aj ja som už bol trochu duch. Ale spolu nájdeme cestu domov.','600 25px Fredoka']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(3,4,10,.88)':'rgba(6,8,18,.72)'
