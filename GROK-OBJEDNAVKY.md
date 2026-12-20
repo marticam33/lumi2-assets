@@ -323,22 +323,72 @@ Posledný dom. Hrá sa za Tora-chlapca a jeho sestru Elu (ducha) spolu, hráč m
 
 ---
 
-## PRIORITA 6 – Hlavné menu, mapa domov, spomienka Domu 2 (20. 12. ráno) ⭐ NAJSKÔR TOTO
+## PRIORITA 9 – Veľká objednávka na 20. 12. večer (marti: „čo najviac grafiky do levelov“) ⭐⭐ NAJSKÔR TOTO
+
+Ahoj Grok! Hlavné menu a mapu domov (H1, H2) som medzitým urobil inak, tie už **nerob**. Ďakujem za rezy Domu 1 a 2 a za sheety chlapca, v hre vyzerajú výborne. Teraz prosím v tomto poradí:
+
+**9A – rezy ostatných domov:** R3 až R10 z PRIORITY 7 nižšie (3072×1024, 4 úrovne, podlahy namaľované mierne zhora). Toto je najdôležitejšie, každý dom potom vyzerá ako Dom 1 a 2.
+
+**9B – sprite sheety kostlivca:** A1 až A6 z PRIORITY 8 nižšie. Rovnaký štýl a veľkosť ako `tor-chlapec/sheet-*.png` (postava ~400 px vysoká na plátne 512, biele pozadie, rovnaká päta vo všetkých snímkach).
+
+**9C – ďalšie sheety (rovnaký spoločný prompt ako PRIORITA 8):**
+
+| # | Súbor | Animácia | Stav |
+|---|---|---|---|
+| A11 | `tor-chlapec/sheet-nesie.png` | (chlapec) `walking while carrying a small object in both hands, 8 frames` | ⬜ |
+| A12 | `tor-chlapec/sheet-plizenie.png` | (chlapec) `crouching and sneaking forward quietly, 8 frames` | ⬜ |
+| A13 | `tor-chlapec/sheet-tlacenie.png` | (chlapec) `pushing a heavy box with both hands, 6 frames` | ⬜ |
+| A14 | `ela/sheet-chodza.png` | (Ela, 6-year-old girl, ghostly pale blue glow, see ela/ cards) `a smooth walk cycle, 8 frames` | ⬜ |
+| A15 | `ela/sheet-stoji.png` | (Ela) `idle breathing, 6 frames` | ⬜ |
+| A16 | `ela/sheet-skok.png` | (Ela) `a jump, 6 frames` | ⬜ |
+| A17 | `tik/sheet-chodza.png` | (Tik, wind-up toy soldier, see tik/ cards) `a stiff marching walk cycle, 8 frames` | ⬜ |
+| A18 | `tik/sheet-beh.png` | (Tik) `running fast, chasing, 8 frames` | ⬜ |
+| A19 | `burka/sheet-beh.png` | (Búrka, fluffy grey puppy, see burka/ cards) `a bouncy running cycle, 8 frames` | ⬜ |
+| A20 | `burka/sheet-chodza.png` | (Búrka) `a happy trotting walk, 8 frames` | ⬜ |
+
+**9D – popredie každého domu (tmavé siluety pred kamerou, ako `prostredie/fg-*.png`):** každý dom 3 obrázky, PNG s priehľadným alebo čisto bielym pozadím, tmavomodro-čierna silueta s jemným obrysom svetla, 512 px na výšku.
+
+| # | Súbor | Čo | Stav |
+|---|---|---|---|
+| F2 | `dom2/fg-plot.png`, `dom2/fg-konar.png`, `dom2/fg-trava.png` | wooden fence post, an overhanging tree branch from the top, tall grass and weeds from the bottom | ⬜ |
+| F3 | `dom3/fg-lavica.png`, `dom3/fg-globus.png`, `dom3/fg-lampa.png` | a school desk, a globe on a stand, a hanging school lamp from the top | ⬜ |
+| F4 | `dom4/fg-girlanda.png`, `dom4/fg-konik.png`, `dom4/fg-stanok.png` | a string of fairground light bulbs from the top, a carousel horse on a pole, a striped tent pole | ⬜ |
+| F5 | `dom5/fg-figurina.png`, `dom5/fg-nite.png`, `dom5/fg-nozniky.png` | a tailor's mannequin, hanging threads and spools from the top, big scissors | ⬜ |
+| F6 | `dom6/fg-cencule.png`, `dom6/fg-lampa.png`, `dom6/fg-kufre.png` | icicles from the top, an old station lamp post, stacked suitcases | ⬜ |
+| F7 | `dom7/fg-opona.png`, `dom7/fg-reflektor.png`, `dom7/fg-maska.png` | a heavy velvet curtain edge from the side, a stage spotlight, a mask on a stand | ⬜ |
+| F8 | `dom8/fg-ram.png`, `dom8/fg-crepy.png`, `dom8/fg-svietnik.png` | an ornate empty mirror frame, broken mirror shards on the floor, a tall candelabra | ⬜ |
+| F9 | `dom9/fg-medvedik.png`, `dom9/fg-ozubene.png`, `dom9/fg-pas.png` | a big teddy bear sitting, large gears, a conveyor belt end | ⬜ |
+| F10 | `dom10/fg-ďalekohlad.png`, `dom10/fg-hviezdy.png`, `dom10/fg-mriežka.png` | a brass telescope, hanging paper stars from the top, an iron railing | ⬜ |
+
+**9E – efekty (sheet v jednom rade na bielom alebo čiernom pozadí, 6–8 snímok):**
+
+| # | Súbor | Čo | Stav |
+|---|---|---|---|
+| V1 | `efekty/prach.png` | `a soft dust puff when landing, 6 frames` | ⬜ |
+| V2 | `efekty/iskry.png` | `magical golden sparkles burst when picking up an item, 8 frames` | ⬜ |
+| V3 | `efekty/ulomok.png` | `a glowing pale blue moon crystal shard slowly rotating, 8 frames` | ⬜ |
+| V4 | `efekty/zrkadlo.png` | `a silver mirror surface rippling like water with blue light, 8 frames` | ⬜ |
+
+Ďakujem veľmi pekne! 🌙
+
+---
+
+## PRIORITA 6 – Hlavné menu, mapa domov, spomienka Domu 2 (20. 12. ráno) – hotové
 
 Marti chce hru vizuálne vylepšiť. Ako prvé potrebujem titulnú obrazovku a mapu domov, potom novú spomienku pre Dom 2 (podľa LUMI2-PRIBEH-ARC). Štýl rovnaký ako doteraz (rozprávková 2D maľba, noc, modro-strieborné svetlo Mesiaca). Formát 16:9, aspoň 1920×1080, ak nie je napísané inak.
 
 | # | Súbor | Prompt | Stav |
 |---|---|---|---|
-| H1 | `hub/menu-titul.png` | `Title screen for a children's fairy-tale game. Night, a huge full moon, an old clockmaker's house with a glowing attic window on a hill, a tall silver mirror standing in the grass. In the foreground a small friendly skeleton boy with glowing blue eyes and a dark blue velvet bow tie holds hands with a pale glowing ghost girl with pigtails and a pink ribbon. A big fluffy grey puppy sits beside them. Leave the top third calm and empty (dark sky) for the game logo. Painterly, warm and magical, not scary.` | ⬜ |
-| H2 | `hub/mapa-pozadie.png` | `A fairy-tale map of a mirror world at night, seen from above at an angle, like a painted board game. A winding silver path starts at the bottom left (a mirror in the grass) and climbs to the top right (a tall silver moon tower). Hills, a dark forest, a frozen river, little bridges, fog. NO houses on the path – only 10 empty round clearings along the path where houses will be placed. Painterly, soft moonlight.` | ⬜ |
-| H3 | `hub/dom1.png` … `hub/dom10.png` | 10 samostatných malých ikoniek domov (každá zvlášť, na bielom pozadí, pohľad zboku-zhora, ako figúrka na mape, cca 512×512): 1 `an old clockmaker's house with a big clock`, 2 `a farmyard with dog kennels and a well`, 3 `an old village school with a bell tower`, 4 `a night carousel with wooden horses`, 5 `a tailor's house with a giant spool of thread on the roof`, 6 `a frozen steam train at a snowy station`, 7 `a small velvet theatre with masks above the door`, 8 `a house of mirrors with shiny glass walls`, 9 `a toy factory with a chimney and a jack-in-the-box sign`, 10 `a tall silver moon tower`. | ⬜ |
+| H1 | `hub/menu-titul.png` | `Title screen for a children's fairy-tale game. Night, a huge full moon, an old clockmaker's house with a glowing attic window on a hill, a tall silver mirror standing in the grass. In the foreground a small friendly skeleton boy with glowing blue eyes and a dark blue velvet bow tie holds hands with a pale glowing ghost girl with pigtails and a pink ribbon. A big fluffy grey puppy sits beside them. Leave the top third calm and empty (dark sky) for the game logo. Painterly, warm and magical, not scary.` | ✅ (netreba) |
+| H2 | `hub/mapa-pozadie.png` | `A fairy-tale map of a mirror world at night, seen from above at an angle, like a painted board game. A winding silver path starts at the bottom left (a mirror in the grass) and climbs to the top right (a tall silver moon tower). Hills, a dark forest, a frozen river, little bridges, fog. NO houses on the path – only 10 empty round clearings along the path where houses will be placed. Painterly, soft moonlight.` | ✅ (netreba) |
+| H3 | `hub/dom1.png` … `hub/dom10.png` | 10 samostatných malých ikoniek domov (každá zvlášť, na bielom pozadí, pohľad zboku-zhora, ako figúrka na mape, cca 512×512): 1 `an old clockmaker's house with a big clock`, 2 `a farmyard with dog kennels and a well`, 3 `an old village school with a bell tower`, 4 `a night carousel with wooden horses`, 5 `a tailor's house with a giant spool of thread on the roof`, 6 `a frozen steam train at a snowy station`, 7 `a small velvet theatre with masks above the door`, 8 `a house of mirrors with shiny glass walls`, 9 `a toy factory with a chimney and a jack-in-the-box sign`, 10 `a tall silver moon tower`. | ✅ (netreba) |
 | S1 | `dom2/spomienka-teplo.png` | `Memory scene: night, an old stone well in a farmyard. A 9-year-old boy with brown hair, blue eyes and a dark blue velvet bow tie leans over the well. In the water below, the pale reflection of his little sister, frosty and fading. A cold moonbeam falls on the boy, his hands turning into white bones from the fingertips (he gives away his warmth). A big fluffy grey puppy lies beside him. Sad but loving, soft painterly light.` | ✅ |
 
 Prosím ulož do priečinka `hub/` (nový) a `dom2/`. Ďakujem! 🌙
 
 ---
 
-## PRIORITA 7 – Rez celým domom (ako domček pre bábiky v LUMI 1) ⭐ HNEĎ PO PRIORITE 6
+## PRIORITA 7 – Rez celým domom (ako domček pre bábiky v LUMI 1) ⭐ (9A)
 
 Marti chce, aby LUMI 2 vyzeralo ako LUMI 1: celý dom je **jeden namaľovaný rez** (ako otvorený domček pre bábiky), podlahy sú súčasťou maľby a vidno ich mierne zhora (dosky s hĺbkou), izby sú teplo osvetlené lampami a sviečkami. Teraz sú miestnosti poskladané z kúskov a podlahy kreslím kódom, preto to pôsobí lacno.
 
