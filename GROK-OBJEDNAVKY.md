@@ -332,7 +332,7 @@ Marti chce hru vizuálne vylepšiť. Ako prvé potrebujem titulnú obrazovku a m
 | H1 | `hub/menu-titul.png` | `Title screen for a children's fairy-tale game. Night, a huge full moon, an old clockmaker's house with a glowing attic window on a hill, a tall silver mirror standing in the grass. In the foreground a small friendly skeleton boy with glowing blue eyes and a dark blue velvet bow tie holds hands with a pale glowing ghost girl with pigtails and a pink ribbon. A big fluffy grey puppy sits beside them. Leave the top third calm and empty (dark sky) for the game logo. Painterly, warm and magical, not scary.` | ⬜ |
 | H2 | `hub/mapa-pozadie.png` | `A fairy-tale map of a mirror world at night, seen from above at an angle, like a painted board game. A winding silver path starts at the bottom left (a mirror in the grass) and climbs to the top right (a tall silver moon tower). Hills, a dark forest, a frozen river, little bridges, fog. NO houses on the path – only 10 empty round clearings along the path where houses will be placed. Painterly, soft moonlight.` | ⬜ |
 | H3 | `hub/dom1.png` … `hub/dom10.png` | 10 samostatných malých ikoniek domov (každá zvlášť, na bielom pozadí, pohľad zboku-zhora, ako figúrka na mape, cca 512×512): 1 `an old clockmaker's house with a big clock`, 2 `a farmyard with dog kennels and a well`, 3 `an old village school with a bell tower`, 4 `a night carousel with wooden horses`, 5 `a tailor's house with a giant spool of thread on the roof`, 6 `a frozen steam train at a snowy station`, 7 `a small velvet theatre with masks above the door`, 8 `a house of mirrors with shiny glass walls`, 9 `a toy factory with a chimney and a jack-in-the-box sign`, 10 `a tall silver moon tower`. | ⬜ |
-| S1 | `dom2/spomienka-teplo.png` | `Memory scene: night, an old stone well in a farmyard. A 9-year-old boy with brown hair, blue eyes and a dark blue velvet bow tie leans over the well. In the water below, the pale reflection of his little sister, frosty and fading. A cold moonbeam falls on the boy, his hands turning into white bones from the fingertips (he gives away his warmth). A big fluffy grey puppy lies beside him. Sad but loving, soft painterly light.` | ⬜ |
+| S1 | `dom2/spomienka-teplo.png` | `Memory scene: night, an old stone well in a farmyard. A 9-year-old boy with brown hair, blue eyes and a dark blue velvet bow tie leans over the well. In the water below, the pale reflection of his little sister, frosty and fading. A cold moonbeam falls on the boy, his hands turning into white bones from the fingertips (he gives away his warmth). A big fluffy grey puppy lies beside him. Sad but loving, soft painterly light.` | ✅ |
 
 Prosím ulož do priečinka `hub/` (nový) a `dom2/`. Ďakujem! 🌙
 
@@ -349,8 +349,8 @@ Izby sú zľava doprava, v zátvorke je približne, kde v šírke obrázka majú
 
 | # | Súbor | Téma a izby | Stav |
 |---|---|---|---|
-| R1 | `dom1/rez-domu.png` | **an old clockmaker's house** · top level: Tajná komôrka (2–11 %), Povala (12–98 %) · upper level: Otcova pracovňa (2–33 %), Chodba s hodinami (33–82 %), Izba Tora a Ely (82–98 %) · main level: Otcova dielňa (2–33 %), Hala s hodinami (33–68 %), Kuchyňa (68–98 %) · lowest level: Pivnica (10–90 %) | ⬜ |
-| R2 | `dom2/rez-domu.png` | **an old farmyard with dog kennels (outdoor, cut away so we also see tunnels under the ground and a treehouse and a dovecote above)** · top level: Domček na strome (64–72 %), Lanový most (72–77 %), Strecha holubníka (77–88 %) · upper level: Senník (2–28 %), Holubník (77–88 %) · main level: Stodola (2–28 %), Záhrada so studňou (28–46 %), Psí dvor (46–75 %), Pri holubníku (75–89 %), Brána (89–98 %) · lowest level: Krtie chodby (30–56 %), Starý pelech (72–91 %) | ⬜ |
+| R1 | `dom1/rez-domu.png` | **an old clockmaker's house** · top level: Tajná komôrka (2–11 %), Povala (12–98 %) · upper level: Otcova pracovňa (2–33 %), Chodba s hodinami (33–82 %), Izba Tora a Ely (82–98 %) · main level: Otcova dielňa (2–33 %), Hala s hodinami (33–68 %), Kuchyňa (68–98 %) · lowest level: Pivnica (10–90 %) | ✅ |
+| R2 | `dom2/rez-domu.png` | **an old farmyard with dog kennels (outdoor, cut away so we also see tunnels under the ground and a treehouse and a dovecote above)** · top level: Domček na strome (64–72 %), Lanový most (72–77 %), Strecha holubníka (77–88 %) · upper level: Senník (2–28 %), Holubník (77–88 %) · main level: Stodola (2–28 %), Záhrada so studňou (28–46 %), Psí dvor (46–75 %), Pri holubníku (75–89 %), Brána (89–98 %) · lowest level: Krtie chodby (30–56 %), Starý pelech (72–91 %) | ✅ |
 | R3 | `dom3/rez-domu.png` | **an old village school** · top level: Kabinet prírodopisu (30–53 %), Zvonica (53–77 %) · upper level: Trieda 1.A (2–27 %), Chodba (27–67 %), Zborovňa (67–83 %), Knižnica (83–98 %) · main level: Šatňa (2–22 %), Hala s tabuľou (22–55 %), Jedáleň (55–73 %), Telocvičňa (73–98 %) · lowest level: Kotolňa (57–97 %) | ⬜ |
 | R4 | `dom4/rez-domu.png` | **a night fairground with a carousel and a Ferris wheel (outdoor, cut away so we also see pipes under the stage)** · top level: Vrchol ruského kola (66–84 %) · upper level: Strecha kolotoča (39–61 %) · main level: Vchod na púť (2–19 %), Strelnica (19–34 %), Kolotoč (34–66 %), Ruské kolo (66–81 %), Pri vláčiku (81–98 %) · lowest level: Rúry pod pódiom (9–38 %), Strašidelný vláčik (56–94 %) | ⬜ |
 | R5 | `dom5/rez-domu.png` | **a tailor's house** · top level: Pradiareň na povale (30–97 %) · upper level: Izba s gombíkmi (2–47 %), Šijacia sála (53–98 %) · main level: Krajčírska dielňa (2–50 %), Šijacie stroje (50–98 %) · lowest level: Sklad látok (13–87 %) | ⬜ |
@@ -378,10 +378,10 @@ Druhý dôvod, prečo hra pôsobí lacno: Torove pózy kostlivca sú každá tro
 | A4 | `tor-kostlivec/sheet-rebrik.png` | `climbing a ladder seen from behind, 6 frames` | ⬜ |
 | A5 | `tor-kostlivec/sheet-nesie.png` | `walking while carrying something in both hands in front of the chest, 8 frames` | ⬜ |
 | A6 | `tor-kostlivec/sheet-rozpad.png` | `the skeleton collapsing into a neat pile of bones with the skull and bow tie on top, 6 frames` | ⬜ |
-| A7 | `tor-chlapec/sheet-chodza.png` | (chlapec) `a smooth walk cycle, 8 frames` | ⬜ |
-| A8 | `tor-chlapec/sheet-stoji.png` | (chlapec) `idle breathing, 6 frames` | ⬜ |
-| A9 | `tor-chlapec/sheet-skok.png` | (chlapec) `a jump, 6 frames` | ⬜ |
-| A10 | `tor-chlapec/sheet-rebrik.png` | (chlapec) `climbing a ladder seen from behind, 6 frames` | ⬜ |
+| A7 | `tor-chlapec/sheet-chodza.png` | (chlapec) `a smooth walk cycle, 8 frames` | ✅ |
+| A8 | `tor-chlapec/sheet-stoji.png` | (chlapec) `idle breathing, 6 frames` | ✅ |
+| A9 | `tor-chlapec/sheet-skok.png` | (chlapec) `a jump, 6 frames` | ✅ |
+| A10 | `tor-chlapec/sheet-rebrik.png` | (chlapec) `climbing a ladder seen from behind, 6 frames` | ✅ |
 
 Ďakujem! 🌙
 

@@ -10,7 +10,7 @@ const SHARDS=[{f:0,x:1500},{f:3,x:200},{f:4,x:1600}];
 const SLAB=24,K=0.86,Z=1.42;
 const TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,rnd=(a,b)=>a+Math.random()*(b-a);
 const img=s=>{const i=new Image();i.src=s;return i};
-const TI=img('img/tor.webp'),PI_=img('img/props.webp');
+const LADI=img('img/prostredie/rebrik-drevo.webp');const TI=img('img/tor.webp'),PI_=img('img/props.webp');
 
 // ================= zvuk =================
 let AC=null,muted=false;const BUF={};
@@ -314,7 +314,13 @@ const D1IMG={},D1BG={'Pivnica':'bg-pivnica','Otcova dielňa':'bg-dielna','Hala s
 for(const k of new Set(Object.values(D1BG))){const i=img('img/dom1/'+k+'.webp');i.onload=()=>{D1IMG[k]=i;BG=null}}
 const P1={};for(const k of ['otcove-hodiny-zatvorene','kukuckove-hodiny','fotka-v-rame','kniznica-zatvorena','kniznica-pootocena','obraz-zatvoreny','obraz-otvoreny','paka-hore','paka-dole','zrkadlo-tmave','zrkadlo-svietiace','maly-klucik','velky-kluc','kyvadlo','zavazie']){const i=img('img/dom1/prop-'+k+'.webp');i.onload=()=>{P1[k]=i;BG=null}}
 function pim(c,k,x,bot,h,flip=false){const i=P1[k];if(!i)return false;const w=i.naturalWidth*h/i.naturalHeight;c.save();if(flip){c.translate(x,0);c.scale(-1,1);x=0}c.drawImage(i,x-w/2,bot-h,w,h);c.restore();return true}
-const winImg=(f,x)=>{const rr=roomAt(f,x);return rr&&D1IMG[D1BG[rr[3]]]};
+// celý dom ako jeden namaľovaný rez (Grok, dom1/rez-domu): podlahy 0..3 v obrázku → FY[0..3], veža ostáva kódom
+const REZ={fy:[985,770,530,255],x:[208,2862]};{const i=img('img/dom1/rez-domu.webp');i.onload=()=>{REZ.im=i;BG=null}}
+function rezDraw(b){const im=REZ.im,iw=im.naturalWidth,ih=im.naturalHeight,fy=REZ.fy,pts=[];for(let i=fy.length-1;i>=0;i--)pts.push([fy[i],FY[i]]);
+  const k0=(pts[1][1]-pts[0][1])/(pts[1][0]-pts[0][0]),kn=(pts[3][1]-pts[2][1])/(pts[3][0]-pts[2][0]);
+  pts.unshift([0,pts[0][1]-pts[0][0]*k0]);const L=pts[pts.length-1];pts.push([ih,L[1]+(ih-L[0])*kn]);
+  for(let i=0;i<pts.length-1;i++){const [a0,b0]=pts[i],[a1,b1]=pts[i+1];if(a1>a0)b.drawImage(im,REZ.x[0],a0,REZ.x[1]-REZ.x[0],a1-a0,0,b0,W,b1-b0+.7)}}
+const winImg=(f,x)=>REZ.im?true:(()=>{const rr=roomAt(f,x);return rr&&D1IMG[D1BG[rr[3]]]})();
 function coverImg(b,im,x,y,w,h,ay=.5,flip=false){const s=Math.max(w/im.naturalWidth,h/im.naturalHeight),sw=w/s,sh=h/s;b.save();if(flip){b.translate(x+w,0);b.scale(-1,1);x=0}b.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)*ay,sw,sh,x,y,w,h);b.restore()}
 const WALL={'Pivnica':'#24201f','Otcova dielňa':'#2e2219','Hala s hodinami':'#2b1f35','Kuchyňa':'#2a2420','Otcova pracovňa':'#261c2a','Chodba s hodinami':'#241b33','Izba Tora a Ely':'#1f2240','Tajná komôrka':'#2a2028','Povala':'#2a2028','Hodinová veža':'#26222a'};
 function buildBG(){
@@ -326,6 +332,13 @@ function buildBG(){
   // strecha
   b.fillStyle='#1a0f0c';b.beginPath();b.moveTo(0,FY[3]-216);b.lineTo(1500,FY[3]-300);b.lineTo(W,FY[3]-216);b.lineTo(W,FY[3]-200);b.lineTo(0,FY[3]-200);b.fill();
   b.fillStyle='#120c0a';b.fillRect(0,FY[0]-216,W,240);
+  if(REZ.im){
+    for(const r of ROOMS){const [f,a,c,name]=r;if(f!==4)continue;const top=FY[f]-216,bot=FY[f];b.fillStyle=WALL[name];b.fillRect(a,top,c-a,bot-top);const bi=D1IMG[D1BG[name]];if(bi){coverImg(b,bi,a,top,c-a,bot-top,.75);b.fillStyle='rgba(8,5,12,.3)';b.fillRect(a,top,c-a,bot-top)}}
+    rezDraw(b);
+    for(const [a,c] of SEGS[4]){const y=FY[4];b.fillStyle='#4a3020';b.fillRect(a-30,y,c-a+60,SLAB);b.fillStyle='#5b3c27';b.fillRect(a-30,y,c-a+60,5)}
+    {const ss=SEGS[4],a=ss[0][0],c=ss[ss.length-1][1],top=FY[4]-216;b.fillStyle='#160f0b';b.fillRect(a-40,top,40,240);b.fillRect(c,top,40,240)}
+    for(const l of LADDERS){b.fillStyle='rgba(10,6,8,.85)';b.fillRect(l.x-30,FY[l.to]-4,60,14)}
+    return}
   for(const r of ROOMS){const [f,a,c,name]=r,top=FY[f]-216,bot=FY[f];b.fillStyle=WALL[name];b.fillRect(a,top,c-a,bot-top);const bi=D1IMG[D1BG[name]];
     if(bi){const n=Math.max(1,Math.round((c-a)/1200));for(let i=0;i<n;i++)coverImg(b,bi,a+(c-a)*i/n,top,(c-a)/n,bot-top,name==='Hodinová veža'?.75:.62,i%2===1);b.fillStyle='rgba(8,5,12,.3)';b.fillRect(a,top,c-a,bot-top)}
     else if(name==='Pivnica'||name==='Hodinová veža'){b.fillStyle='rgba(0,0,0,.22)';for(let y=top;y<bot;y+=28)for(let x=a+((y/28)%2?0:30);x<c;x+=60)b.fillRect(x,y,56,24);b.fillStyle='rgba(255,230,200,.04)';for(let y=top;y<bot;y+=28)b.fillRect(a,y,c-a,2)}
@@ -384,8 +397,8 @@ function drawFather(){
   const x=CLOCK.x,bot=FY[1],w=118,h=250,top=bot-h;
   if(P1['otcove-hodiny-zatvorene']){const H=290;if(S.midnight){g.save();g.shadowColor='#9fc3ff';g.shadowBlur=24+10*Math.sin(S.time*4)}pim(g,'otcove-hodiny-zatvorene',x,bot+2,H);if(S.midnight)g.restore();
     {const wy=bot-H*.62,wh=H*.36;g.fillStyle='#0d0907';g.beginPath();g.roundRect(x-26,wy,52,wh,[20,20,4,4]);g.fill();
-      if(S.placed.kyv)drawItem('kyv',x-4,wy+wh*.5,1.15);else{g.setLineDash([5,4]);g.strokeStyle='rgba(255,230,160,.45)';g.beginPath();g.arc(x-4,wy+wh*.66,13,0,TAU);g.stroke();g.setLineDash([])}
-      if(S.placed.w)drawItem('w',x+15,wy+wh*.42,.7);else{g.setLineDash([5,4]);g.strokeStyle='rgba(255,230,160,.45)';g.strokeRect(x+8,wy+14,14,34);g.setLineDash([])}
+      if(S.placed.kyv)drawItem('kyv',x-4,wy+wh*.5,1.15);
+      if(S.placed.w)drawItem('w',x+15,wy+wh*.42,.7);
       const ky=bot-H*.7;if(S.placed.tkey)drawItem('tkey',x+28,ky,.5);else{g.fillStyle='#0a0604';g.beginPath();g.arc(x+20,ky,4,0,TAU);g.fill()}}
     g.fillStyle=PASS[0].lock?'#3a2010':'#120b07';g.fillRect(x+w/2-4,bot-110,22,110);g.strokeStyle='#6b4426';g.lineWidth=2;g.strokeRect(x+w/2-4,bot-110,22,110);return}
   g.fillStyle='#2a170c';g.beginPath();g.moveTo(x-w/2-8,top+40);g.lineTo(x,top-14);g.lineTo(x+w/2+8,top+40);g.fill();
@@ -445,7 +458,7 @@ function boyFrame(p){
   if(p.mode==='walk'){if(S.time-(p.push||-9)<.15)return 'tor-tlacenie-'+(1+Math.floor(p.anim*8)%6);return (p.carry?'tor-nesenie-':'tor-chodza-')+(1+Math.floor(p.anim*11)%8)}
   if(p.carry)return 'tor-nesenie-1';
   if(p.f===MIRROR.f&&Math.abs(p.x-MIRROR.x)<90&&!S.midnight)return 'tor-zrkadlo';
-  return 'tor-stoji-'+(1+Math.floor(p.anim*3)%4)}
+  return 'tor-stoji-'+(1+Math.floor(p.anim*4)%6)}
 function drawBoy(p){
   if(S.trans){const i=Math.min(7,Math.floor(S.trans.t/0.5));g.save();if(i>=2&&i<=5){g.shadowColor='#bcd4ff';g.shadowBlur=40}sprDraw(g,'premena','tor-premena-'+(i+1),p.x,p.y);g.restore();return}
   {const fr=boyFrame(p);if(fr){g.save();if(p.inv>0)g.globalAlpha=.45+.45*Math.sin(S.time*30);if(S.flash>0){g.shadowColor='#bcd4ff';g.shadowBlur=40*S.flash}
@@ -528,10 +541,10 @@ function drawWorld(){
   const cam=S.cam,cy=S.camY;let sx=0,sy=0;if(S.shake>0){sx=rnd(-6,6)*S.shake;sy=rnd(-6,6)*S.shake}
   g.save();g.translate(sx,sy);g.scale(Z,Z);g.translate(-cam,-cy);
   if(BG)g.drawImage(BG,cam,cy,VW/Z,VH/Z,cam,cy,VW/Z,VH/Z);
-  for(const [x,f] of CLOCKS){const c=FY[f]-170;g.fillStyle='#3a2716';g.beginPath();g.arc(x,c,24,0,TAU);g.fill();g.fillStyle='#e8dcc0';g.beginPath();g.arc(x,c,19,0,TAU);g.fill();
+  if(!REZ.im)for(const [x,f] of CLOCKS){const c=FY[f]-170;g.fillStyle='#3a2716';g.beginPath();g.arc(x,c,24,0,TAU);g.fill();g.fillStyle='#e8dcc0';g.beginPath();g.arc(x,c,19,0,TAU);g.fill();
     g.strokeStyle='#2a1a10';g.lineWidth=2.5;const a=S.time*TAU/60+x,b=S.time*TAU/720+x*.3;g.beginPath();g.moveTo(x,c);g.lineTo(x+Math.sin(a)*15,c-Math.cos(a)*15);g.moveTo(x,c);g.lineTo(x+Math.sin(b)*10,c-Math.cos(b)*10);g.stroke()}
   drawHatches();
-  for(const l of LADDERS){const top=FY[l.to]-6,bot=FY[l.from];g.fillStyle='#6b4628';g.fillRect(l.x-26,top,7,bot-top);g.fillRect(l.x+19,top,7,bot-top);g.fillStyle='#8a5c34';for(let y=top+14;y<bot;y+=26)g.fillRect(l.x-22,y,44,6)}
+  for(const l of LADDERS){const top=FY[l.to]-6,bot=FY[l.from];if(LADI.naturalWidth){const w=60,th=w*LADI.naturalHeight/LADI.naturalWidth;g.save();g.beginPath();g.rect(l.x-w,top,w*2,bot-top+4);g.clip();for(let y=bot+4-th;y>top-th;y-=th-4)g.drawImage(LADI,l.x-w/2,y,w,th);g.restore();continue}g.fillStyle='#6b4628';g.fillRect(l.x-26,top,7,bot-top);g.fillRect(l.x+19,top,7,bot-top);g.fillStyle='#8a5c34';for(let y=top+14;y<bot;y+=26)g.fillRect(l.x-22,y,44,6)}
   pim(g,S.open.book&&P1['kniznica-pootocena']?'kniznica-pootocena':'kniznica-zatvorena',560,FY[2]+2,200);pim(g,S.open.paint&&P1['obraz-otvoreny']?'obraz-otvoreny':'obraz-zatvoreny',1950,FY[2]-70,118);
   drawFather();drawKuku();drawBench();drawPhoto();drawLever(LEVER,S.hatch,S.handle);drawLever(CLEVER,!PASS[0].lock);drawMirror();drawPassMarks();
   const gr=PROPS.gear;
@@ -554,7 +567,7 @@ function drawLight(){
   l.globalCompositeOperation='destination-out';
   const hole=(x,y,r,a=1)=>{const X=(x-cam)*s,Y=(y-cy)*s;if(X<-r||X>c.width+r||Y<-r||Y>c.height+r)return;const gr=l.createRadialGradient(X,Y,0,X,Y,r*s);gr.addColorStop(0,'rgba(0,0,0,'+a+')');gr.addColorStop(1,'rgba(0,0,0,0)');l.fillStyle=gr;l.fillRect(0,0,c.width,c.height)};
   hole(p.x,p.y-70,p.f===0?260:360,.95);hole(1500,FY[4]-500,700,.5);
-  for(const [x,f] of WINDOWS)hole(x,FY[f]-150,170,.6);for(const [x,f] of CLOCKS)hole(x,FY[f]-170,60,.35);
+  for(const [x,f] of WINDOWS)hole(x,FY[f]-150,170,.6);if(!REZ.im)for(const [x,f] of CLOCKS)hole(x,FY[f]-170,60,.35);
   hole(CLOCK.x,FY[1]-140,190,.6);hole(MIRROR.x,FY[2]-100,S.mirror?340:120,S.mirror?.9:.4);hole(KUKU.x,FY[1]-120,120,.4);hole(PHOTO.x,FY[3]-110,110,.5);hole(LEVER.x,FY[2]-40,90,.4);hole(CLEVER.x,FY[0]-40,80,.4);hole(BENCH.x,FY[1]-70,110,.35);hole(2250,FY[1]-40,140,.5);
   for(const b of S.fly)hole(b.x,b.y,90,.5);for(const it of S.items)hole(it.x,FY[it.f]-24,90,.55);for(const t of S.toys)if(t.on)hole(t.x,FY[t.f]-26,70,.5);for(const sh of S.shards)if(sh.on)hole(sh.x,sh.y,80,.55);
   hole(S.tik.x,FY[S.tik.f]-110,150,.45);if(!S.placed.w)hole(S.weight.x,FY[S.weight.f]-40,100,.4);for(const pd of PENDS)hole(pd.x,FY[pd.f]-120,160,.4);

@@ -221,6 +221,10 @@ function squash(p){if(p.sq>0)p.sq=Math.max(0,p.sq-(1/60)*1.1);let sx=1,sy=1;
   return [sx,sy]}
 // celý dom ako jeden namaľovaný rez (ako v LUMI 1): H.house={k:kľúč v H.images, fy:[y podlahy 0..3 v obrázku], x:[ľavý,pravý okraj v obrázku]}
 // obrázok sa po pásoch natiahne tak, aby namaľované podlahy sedeli presne na FY
+// rebrík od Groka (prostredie/rebrik-drevo), skladaný po kusoch; pokazený rebrík má len spodok
+const LADI=img('img/prostredie/rebrik-drevo.webp');
+function ladderImg(l,top,bot){if(!LADI.complete||!LADI.naturalWidth)return false;const w=60,th=w*LADI.naturalHeight/LADI.naturalWidth,broken=l.off&&l.off(E),t0=broken?top+(bot-top)*.55:top;
+  g.save();g.beginPath();g.rect(l.x-w,t0,w*2,bot-t0+4);g.clip();for(let y=bot+4-th;y>top-th;y-=th-4)g.drawImage(LADI,l.x-w/2,y,w,th);g.restore();return true}
 function houseBG(b){const hs=H.house,im=hs&&IMG[hs.k];if(!im)return false;const iw=im.naturalWidth,ih=im.naturalHeight,fy=hs.fy,ix=hs.x||[0,iw];
   const pts=[];for(let i=fy.length-1;i>=0;i--)pts.push([fy[i],FY[i]]);
   const k0=(pts[1][1]-pts[0][1])/(pts[1][0]-pts[0][0]),kn=(pts[pts.length-1][1]-pts[pts.length-2][1])/(pts[pts.length-1][0]-pts[pts.length-2][0]);
@@ -269,7 +273,7 @@ function drawWorld(){
   g.save();g.translate(sx,sy);g.scale(Z,Z);g.translate(-cam,-cy);
   if(!BG){BG=document.createElement('canvas');BG.width=W;BG.height=WH;const bx=BG.getContext('2d');if(!houseBG(bx)){H.buildBG(E,bx);if(H.floorStyle)floors3D(bx,H.floorStyle)}}
   g.drawImage(BG,cam,cy,VW/Z,VH/Z,cam,cy,VW/Z,VH/Z);
-  for(const l of LADDERS){if(l.hide)continue;const top=FY[l.to]-6,bot=FY[l.from];g.fillStyle=l.col||'#6b4628';g.fillRect(l.x-26,top,7,bot-top);g.fillRect(l.x+19,top,7,bot-top);g.fillStyle=l.col2||'#8a5c34';
+  for(const l of LADDERS){if(l.hide)continue;const top=FY[l.to]-6,bot=FY[l.from];if(ladderImg(l,top,bot))continue;g.fillStyle=l.col||'#6b4628';g.fillRect(l.x-26,top,7,bot-top);g.fillRect(l.x+19,top,7,bot-top);g.fillStyle=l.col2||'#8a5c34';
     const broken=l.off&&l.off(E);for(let y=top+14;y<bot;y+=26){if(broken&&y<top+(bot-top)*.55)continue;g.fillRect(l.x-22,y,44,6)}}
   for(const ps of PASS){if(!S.open[ps.id])continue;for(const e of [ps.a,ps.b]){g.fillStyle='rgba(255,230,160,'+(.35+.25*Math.sin(S.time*3+e.x))+')';g.beginPath();g.arc(e.x,FY[e.f]-150,4,0,TAU);g.fill()}}
   H.drawBack&&H.drawBack(E);

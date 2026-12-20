@@ -33,7 +33,7 @@ def canvas_group(files,scale,baseline_files,c2a_keys=()):
     return [(k,im,im.width/2,base) for k,im in ims.items()]
 SPR={}
 # chlapec Tor: plátno 512 vysoké, výška postavy vo svete ~150
-boy=sorted(f for f in glob.glob(SRC+'/tor-chlapec/*.png') if 'karta' not in f)
+boy=sorted(f for f in glob.glob(SRC+'/tor-chlapec/*.png') if 'karta' not in f and 'sheet' not in f)
 S_BOY=390/512
 fr=canvas_group(boy,S_BOY,['tor-stoji-1','tor-chodza-1','tor-chodza-5'])
 SPR['boy']=build('boy',fr,0.5)

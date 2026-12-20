@@ -24,7 +24,8 @@ const H={
   toys:[{f:0,x:1000,k:'ball',msg:'Elina loptička! Schovám ju pre ňu.'},{f:2,x:2650,k:'ribbon',msg:'Elina stužka! Ela tadiaľto naozaj prešla.'},{f:3,x:2140,k:'doll',msg:'Elina handrová bábika! Schovám ju pre ňu.'}],
   names:{kluc:'hrdzavý kľúčik',latka:'latka',kost:'veľká kosť',deka:'stará deka'},
   pickMsg:{kluc:'Hrdzavý kľúčik. Od nejakej truhly?',latka:'Pevná latka. Hodila by sa na rebrík.',kost:'Veľká kosť! Búrka by bol šťastný.',deka:'Stará deka. Voňia ako pes… a trochu ako domov.'},
-  images:{memory:'img/dom2/spomienka-burka.webp',dvor:'img/dom2/dom2-dvor.webp',stodola:'img/dom2/dom2-stodola.webp',podzemie:'img/dom2/dom2-podzemie.webp',domcek:'img/dom2/dom2-domcek-na-strome.webp',
+  house:{k:'rez',fy:[965,760,495,268],x:[0,3072],sky:'#0b1226'},
+  images:{memory:'img/dom2/spomienka-teplo.webp',rez:'img/dom2/rez-domu.webp',dvor:'img/dom2/dom2-dvor.webp',stodola:'img/dom2/dom2-stodola.webp',podzemie:'img/dom2/dom2-podzemie.webp',domcek:'img/dom2/dom2-domcek-na-strome.webp',
     budaV:'img/dom2/buda-velka.webp',budaM:'img/dom2/buda-mala.webp',studna:'img/dom2/studna.webp',truhla:'img/dom2/truhla-senik.webp',truhlaO:'img/dom2/truhla-senik-otvorena.webp',misa:'img/dom2/misa.webp',
     hrable:'img/dom2/hrable.webp',brana:'img/dom2/brana.webp',branaO:'img/dom2/brana-otvorena.webp',sud:'img/dom2/sud.webp',kost:'img/dom2/velka-kost.webp',deka:'img/dom2/deka.webp',
     vrana1:'img/dom2/vrana-1.webp',vrana2:'img/dom2/vrana-2.webp',vrana3:'img/dom2/vrana-3.webp'},
@@ -289,7 +290,7 @@ H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
   // truhla
   {if(E.pic(h.chest?'truhlaO':'truhla',CHEST,FY[2]+4,h.chest?120:105)){}else{const r=E.PI&&PROPS[h.chest?'trunk-attic':'chest-closed-lg'];if(r)E.prop(h.chest?'trunk-attic':'chest-closed-lg',CHEST,2,1.1)}}
   // rumpál a vedro
-  {const x=WELL,bot=FY[1];g.save();g.translate(x+56,bot-145);g.rotate(h.crank?1.2:0);g.fillStyle='#888';g.fillRect(-3,-3,30,6);g.fillRect(24,-3,6,20);g.restore();
+  if(!E.IMG.rez||h.crank){const x=WELL,bot=FY[1];g.save();g.translate(x+56,bot-145);g.rotate(h.crank?1.2:0);g.fillStyle='#888';g.fillRect(-3,-3,30,6);g.fillRect(24,-3,6,20);g.restore();
     g.strokeStyle='#a88a5a';g.lineWidth=2;g.beginPath();g.moveTo(x,bot-145);g.lineTo(x,h.crank?bot-20:bot-110);g.stroke();if(!h.crank){g.fillStyle='#6b4628';g.fillRect(x-12,bot-110,24,22)}}
   // hrable
   {const x=RAKE,y=FY[1];g.save();g.translate(x,y-4);if(h.rake>1.4){g.rotate(-1.2)}if(E.IMG.hrable){const im=E.IMG.hrable,w=90,hh=im.naturalHeight/im.naturalWidth*w;g.drawImage(im,-50,-hh+8,w,hh)}else{g.fillStyle='#7a5030';g.fillRect(-50,-3,70,5);g.fillStyle='#999';g.fillRect(20,-10,6,16);for(let i=0;i<5;i++)g.fillRect(20,-12+i*5,12,2)}g.restore()}
@@ -307,7 +308,7 @@ H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
   for(const b of h.barrels){g.save();g.translate(b.x,FY[2]-26);g.rotate(b.r);if(E.IMG.sud){g.drawImage(E.IMG.sud,-32,-27,64,54)}else{g.fillStyle='#7a4a24';g.beginPath();g.arc(0,0,26,0,TAU);g.fill();g.strokeStyle='#3a2414';g.lineWidth=4;g.beginPath();g.arc(0,0,20,0,TAU);g.stroke();g.beginPath();g.moveTo(-20,0);g.lineTo(20,0);g.stroke()}g.restore()}
 };
 // Tor ako živý chlapec (do premeny pri studni), potom kostlivec z enginu
-function boyDraw(E,p,x,y,face){const g=E.g;let k='tor-stoji-'+(1+Math.floor(E.S.time*3)%4);
+function boyDraw(E,p,x,y,face){const g=E.g;let k='tor-stoji-'+(1+Math.floor(E.S.time*4)%6);
   if(p.mode==='climb')k='tor-rebrik-'+(1+Math.floor(p.anim*8)%6);else if(p.mode==='jump')k='tor-skok-'+(p.vy<-300?2:p.vy<0?3:p.vy<300?4:5);
   else if(p.mode==='walk')k=(p.carry?'tor-nesenie-':'tor-chodza-')+(1+Math.floor(p.anim*10)%8);else if(p.mode==='pile')k='tor-plizenie-1';
   else if(p.mode==='dead')k='tor-zasah-3';else if(p.inv>.5)k='tor-zasah-1';else if(E.S.h.well&&!E.S.h.skel&&E.S.h.well.moon)k='tor-strach-1';
@@ -347,8 +348,8 @@ H.drawToy=(E,t,x,y)=>{const g=E.g,TAU=E.TAU;g.save();g.translate(x,y);g.shadowCo
 H.lights=(E,hole)=>{const h=E.S.h;hole(MIRROR,FY[1]-100,160,.7);hole(300,FY[1]-170,180,.55);hole(650,FY[2]-170,180,.55);hole(WELL,FY[1]-80,140,.4);hole(BUDA,FY[1]-90,200,.45);hole(BOWL,FY[1]-20,90,.4);
   hole(h.burka.x,FY[1]-90,170,.5);hole(GATE,FY[1]-90,150,.45);hole(2175,FY[3]-90,160,.5);hole(2625,FY[2]-100,170,.45);hole(2800,FY[0]-40,120,.4);hole(CHEST,FY[2]-40,100,.4);hole(RAKE,FY[1]-10,90,.5);
   for(const c of h.crows)hole(c.x,c.y,70,.4)};
-H.drawFront=E=>{const g=E.g;drawWell(E);// lampáše v stodole
-  for(const [x,f] of [[300,1],[650,2]]){const y=FY[f]-190;g.strokeStyle='#333';g.lineWidth=2;g.beginPath();g.moveTo(x,FY[f]-216);g.lineTo(x,y);g.stroke();g.fillStyle='#ffd27a';g.shadowColor='#ffb84a';g.shadowBlur=24;g.fillRect(x-8,y,16,20);g.shadowBlur=0}};
+H.drawFront=E=>{const g=E.g;drawWell(E);// lampáše v stodole (len bez namaľovaného rezu)
+  if(!E.IMG.rez)for(const [x,f] of [[300,1],[650,2]]){const y=FY[f]-190;g.strokeStyle='#333';g.lineWidth=2;g.beginPath();g.moveTo(x,FY[f]-216);g.lineTo(x,y);g.stroke();g.fillStyle='#ffd27a';g.shadowColor='#ffb84a';g.shadowBlur=24;g.fillRect(x-8,y,16,20);g.shadowBlur=0}};
 H.drawTitle=E=>{const g=E.g,VW=E.VW,VH=E.VH,TAU=E.TAU;const rg=g.createRadialGradient(VW/2,VH*.5,10,VW/2,VH*.5,560);rg.addColorStop(0,'#2a2a4a');rg.addColorStop(1,'#07050c');g.fillStyle=rg;g.fillRect(0,0,VW,VH);
   g.fillStyle='#f4ecc8';g.beginPath();g.arc(VW-200,150,40,0,TAU);g.fill();
   g.save();g.translate(VW/2-40,VH*.78);g.scale(1.3,1.3);g.fillStyle='#8a2a22';g.fillRect(-110,-150,220,150);g.fillStyle='#3a1610';g.beginPath();g.moveTo(-135,-140);g.lineTo(0,-230);g.lineTo(135,-140);g.fill();g.fillStyle='#0c0806';g.beginPath();g.arc(0,-64,46,Math.PI,0);g.fill();g.fillRect(-46,-64,92,64);

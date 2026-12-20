@@ -21,12 +21,15 @@ canvas{display:block;background:#07050c;touch-action:none}
 #touch2 button{width:56px;height:56px;border-radius:50%;border:2px solid #f3e9d266;background:#1b1426aa;color:#f3e9d2;font:600 24px Fredoka,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
 #touch2 button.on{background:#d9a441aa}
 @media (pointer:coarse){#touch{display:flex}#touch2{display:block}}
+#rot{display:none;position:fixed;left:50%;top:14px;transform:translateX(-50%);padding:8px 16px;border-radius:14px;background:#1b1426e6;color:#f3e9d2;font:500 16px Fredoka,sans-serif;pointer-events:none;z-index:5;white-space:nowrap}
+@media (pointer:coarse) and (orientation:portrait){#rot{display:block}}
 #load{position:fixed;inset:0;display:grid;place-items:center;font:500 22px Fredoka,sans-serif;color:#cdb9e6;pointer-events:none}
 </style>
 </head>
 <body>
 <div id="wrap"><canvas id="c" width="1280" height="720" aria-label="LUMI 2, hra"></canvas></div>
 <div id="load">Načítavam…</div>
+<div id="rot">↻ Otoč mobil na šírku – hra bude väčšia</div>
 <div id="touch">
   <div><button data-k="ArrowLeft" aria-label="doľava">◀</button><button data-k="ArrowRight" aria-label="doprava">▶</button></div>
   <div><button data-k="ArrowDown" aria-label="použiť / rozpad / dole">▼</button><button data-k="ArrowUp" aria-label="skok / hore">▲</button></div>
