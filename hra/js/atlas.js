@@ -22,3 +22,14 @@ function elaCode(g,x,y,face,t,a=1){g.save();g.translate(x,y-8-Math.sin(t*3)*5);i
   g.fillStyle='rgba(255,170,210,.95)';g.beginPath();g.moveTo(8,-118);g.lineTo(20,-126);g.lineTo(20,-110);g.fill();g.beginPath();g.moveTo(8,-118);g.lineTo(-2,-128);g.lineTo(-2,-110);g.fill();
   g.shadowBlur=0;g.fillStyle='#2a3a70';g.beginPath();g.arc(6,-98,2.5,0,Math.PI*2);g.arc(-6,-98,2.5,0,Math.PI*2);g.fill();g.strokeStyle='#2a3a70';g.lineWidth=1.5;g.beginPath();g.arc(0,-92,5,.3,Math.PI-.3);g.stroke();g.restore()}
 function elaDraw2(g,p,x,y,face,t,a=1){if(!elaSprite(g,p,x,y,face,t,a*.92))elaCode(g,x,y,face,t,a)}
+// atmosféra (spoločná pre všetky domy): teplý odlesk okolo hráča, poletujúci prach vo svetle, vinetácia okrajov
+const ATM={motes:null,vig:null};
+function atmos(g,px,py,cam,camY,t,VW,VH,warm){
+  if(!ATM.motes){ATM.motes=[];for(let i=0;i<46;i++)ATM.motes.push({x:Math.random()*VW*1.6,y:Math.random()*VH,z:.4+Math.random()*.8,r:.8+Math.random()*1.8,ph:Math.random()*6.3})}
+  g.save();g.globalCompositeOperation='lighter';
+  if(warm!==false){const gr=g.createRadialGradient(px,py,10,px,py,260);gr.addColorStop(0,'rgba(255,190,110,.10)');gr.addColorStop(1,'rgba(255,190,110,0)');g.fillStyle=gr;g.fillRect(px-260,py-260,520,520)}
+  for(const m of ATM.motes){const W2=VW*1.6;let x=((m.x-cam*m.z*1.42+Math.sin(t*.3+m.ph)*30)%W2+W2)%W2-VW*.3,y=((m.y-camY*m.z*.6+t*6*m.z)%VH+VH)%VH;
+    const d=Math.hypot(x-px,y-py),a=Math.max(0,1-d/420)*.55*(.6+.4*Math.sin(t*1.7+m.ph));if(a<.02)continue;g.fillStyle='rgba(255,236,200,'+a+')';g.beginPath();g.arc(x,y,m.r*m.z,0,6.283);g.fill()}
+  g.restore();
+  if(!ATM.vig){const c=document.createElement('canvas');c.width=VW/4;c.height=VH/4;const v=c.getContext('2d'),gr=v.createRadialGradient(c.width/2,c.height/2,c.height*.45,c.width/2,c.height/2,c.width*.62);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.55)');v.fillStyle=gr;v.fillRect(0,0,c.width,c.height);ATM.vig=c}
+  g.drawImage(ATM.vig,0,0,VW,VH)}
