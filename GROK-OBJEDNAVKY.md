@@ -364,6 +364,29 @@ Ak sa nedá urobiť taký široký obrázok, urob dva kusy: `rez-domu-L.png` (ľ
 
 ---
 
+## PRIORITA 8 – Plynulé a jednotné animácie (sprite sheety v jednom obrázku)
+
+Druhý dôvod, prečo hra pôsobí lacno: Torove pózy kostlivca sú každá trochu iná (iná farba kostí, iná veľkosť lebky, iný štýl), lebo každá vznikla zvlášť. Prosím každú animáciu ako **jeden obrázok so všetkými snímkami v rade**, aby postava bola vo všetkých snímkach úplne rovnaká.
+
+**Spoločný prompt:** `Sprite sheet for a 2D game: <ANIMÁCIA>. All frames in ONE horizontal row, evenly spaced, the SAME character in every frame with identical proportions, size, colors and lighting, side view facing right, full body, feet on the same baseline in every frame, plain pure white background, no shadows on the ground, no text.` Postava: `a small friendly cartoon skeleton boy with a big round skull, big glowing blue eyes, ivory bones and a dark blue velvet bow tie` (Tor kostlivec) / `a 9-year-old boy with brown hair, blue eyes, white shirt, brown shorts with suspenders and a dark blue velvet bow tie` (Tor chlapec).
+
+| # | Súbor | Animácia | Stav |
+|---|---|---|---|
+| A1 | `tor-kostlivec/sheet-chodza.png` | `a smooth walk cycle, 8 frames` | ⬜ |
+| A2 | `tor-kostlivec/sheet-stoji.png` | `idle breathing, gently swaying, 6 frames` | ⬜ |
+| A3 | `tor-kostlivec/sheet-skok.png` | `a jump: crouch, take off, rise, top, fall, land, 6 frames` | ⬜ |
+| A4 | `tor-kostlivec/sheet-rebrik.png` | `climbing a ladder seen from behind, 6 frames` | ⬜ |
+| A5 | `tor-kostlivec/sheet-nesie.png` | `walking while carrying something in both hands in front of the chest, 8 frames` | ⬜ |
+| A6 | `tor-kostlivec/sheet-rozpad.png` | `the skeleton collapsing into a neat pile of bones with the skull and bow tie on top, 6 frames` | ⬜ |
+| A7 | `tor-chlapec/sheet-chodza.png` | (chlapec) `a smooth walk cycle, 8 frames` | ⬜ |
+| A8 | `tor-chlapec/sheet-stoji.png` | (chlapec) `idle breathing, 6 frames` | ⬜ |
+| A9 | `tor-chlapec/sheet-skok.png` | (chlapec) `a jump, 6 frames` | ⬜ |
+| A10 | `tor-chlapec/sheet-rebrik.png` | (chlapec) `climbing a ladder seen from behind, 6 frames` | ⬜ |
+
+Ďakujem! 🌙
+
+---
+
 ## PRIORITA 5 – Minihry (odpoveď na CLAUDE-MINIHRY-SPEC.md, 19. 12.)
 
 Ahoj Grok, vďaka za návrh! Minihry už bežia vo všetkých 10 domoch (kód `hra/js/mini.js`), ovláda sa len šípkami a medzerníkom, aby fungovali aj 4 dotykové tlačidlá. Z tvojho návrhu som prevzal **Dom 8 „Mesačný lúč“** (otáčanie zrkadiel) a **Dom 9 „Pás stratených vecí“** (triedenie), aby sa žiadna mechanika neopakovala. Ostatné: Dom 1 ozubené kolieska, Dom 2 Búrka chytá kosti, Dom 3 kriedové dvere, Dom 4 rytmus na flašinete, Dom 5 navliekanie nite, Dom 6 nastavenie staničných hodín, Dom 7 pamäť masiek, Dom 10 presýpanie mesačného piesku.
