@@ -106,7 +106,7 @@ H.update=(E,dt)=>{const S=E.S,h=S.h,p=S.p;if(h.well)h.well.t+=dt;if(h.trans)h.tr
   if(p.f===1&&!p.air&&Math.abs(p.x-RAKE)<16&&h.rake<=0&&E.canTouch()&&p.mode!=='climb'){h.rake=2;E.sfx.crash();E.hurt('Bum! Hrable!',RAKE-30*(p.face==='R'?1:-1))}
   if(h.gate&&h.skel&&!S.cut&&p.f===1&&p.x>GATE+20){S.cut=1;E.sfx.bark();setTimeout(()=>E.finish(),900)}
   if(S.cut)return;
-  if(p.f===1&&p.x>YARD[0]-60&&p.x<YARD[1])E.hint('burka','Šteňa Búrka! Je obrovské a chce sa hrať. Keď spí, dá sa prešmyknúť.',9);
+  if(p.f===1&&p.x>YARD[0]-60&&p.x<YARD[1])E.hint('burka','Šteňa Búrka! Je malé, ale divoké a chce sa hrať. Keď spí, dá sa prešmyknúť.',9);
   if(p.f===1&&h.burka.state==='nap'&&Math.abs(p.x-h.burka.x)<600)E.hint('nap','Búrka zaspal! Teraz rýchlo okolo neho.',6);
   if(p.f===2&&p.x<900)E.hint('barrel','Sudy sa kotúľajú! Preskoč ich, alebo sa prikrč (↓) do jamy v podlahe.',9);
   if(p.f===3&&p.x>2300)E.hint('crow','Vrany! Keď sa prikrčíš (↓) a nehýbeš, nevšimnú si ťa.',8);
@@ -240,12 +240,12 @@ function burkaDraw(E,bk){const g=E.g,TAU=E.TAU,x=bk.x,y=E.FY[1],st=bk.state;
   const moving=['roam','run','sniff','fetch','carry','toBowl','come','follow','toWell'].includes(st)&&!(st==='follow'&&Math.abs(E.S.p.x-130*(E.S.p.face==='R'?1:-1)-x)<20);
   const sw=moving?Math.sin(bk.ph):0,bob=moving?-Math.abs(Math.sin(bk.ph))*5:0;
   g.save();g.translate(x,y);if(bk.face<0)g.scale(-1,1);
-  if(E.pic('burka',0,0,170)){g.restore();return}
+  if(E.pic('burka',0,0,95)){g.restore();return}
   {let k;const fast=['run','fetch','carry'].includes(st);
     if(st==='nap')k='burka-spi-'+(1+Math.floor(E.S.time*.8)%2);else if(st==='eat')k='burka-kost';else if(st==='sit'||st==='friend'||st==='sitW')k='burka-sedi';
     else if(st==='sniff')k='burka-ovoniava';else if(st==='run'&&bk.st<.35)k='burka-skok';
     else if(moving)k=(fast?'burka-bezi-':'burka-chodi-')+(1+Math.floor(bk.ph/(2*Math.PI)*8)%8);else k='burka-chodi-1';
-    if(sprDraw(g,'burka',k,0,0)){if(bk.carry)E.drawBone(fast?92:86,fast?-88:-96,.9,false);g.restore();
+    if(sprDraw(g,'burka',k,0,0,false,CHAR_K*.55)){if(bk.carry)E.drawBone(fast?51:47,fast?-48:-53,.6,false);g.restore();
       if(st==='nap'){g.fillStyle='#e9dcc0';g.font='600 26px "EB Garamond"';g.textAlign='center';const q=(E.S.time*.7)%1;g.globalAlpha=1-q;g.fillText('z',x+(bk.face>0?60:-60)+q*20,y-90-q*40);g.fillText('Z',x+(bk.face>0?80:-80)+q*30,y-120-q*50);g.globalAlpha=1}
       if(st==='eat'){g.fillStyle='#e9dcc0';g.font='600 21px "EB Garamond"';g.textAlign='center';g.fillText('mňam mňam',x,y-130)}
       if(st==='sit'){g.fillStyle='#ffe08a';g.font='600 26px "EB Garamond"';g.textAlign='center';g.fillText('♪',x+(bk.face>0?40:-40),y-220-Math.sin(E.S.time*5)*4)}
