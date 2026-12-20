@@ -16,6 +16,18 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
+## PRIORITA 13 ⭐⭐⭐⭐⭐ – NOVÝ DOM 1 (marti, 20. 12. 21:00 – najprv toto)
+Dom 1 je prerobený na 4 scény (izba, chodba s Tikom, dielňa, povala a veža). Hra tieto obrázky už načítava, kým nie sú, kreslí dočasnú náhradu. PNG s priehľadným pozadím, štýl ako doterajšie dom1/prop-*.
+- ⬜ `dom1/prop-stuzka-ela.png` – Elina ružová stužka, pokrčená na vankúši (malý predmet).
+- ⬜ `dom1/prop-zosit-ela.png` – Elin otvorený zošit na zemi (malý predmet).
+- ⬜ `dom1/zaber-zosit.png` – celá obrazovka 16:9: zošit zblízka, detská kresba zrkadla, hodín na polnoci a dievčatka s Torom.
+- ⬜ `tik/sheet-kreslo.png` – Tik spí v kresle (prop-kreslo), 4 snímky v rade: 2× dýchanie so zvesenou hlavou, 1× zamrmle a pohne sa, 1× sa prebúdza. Naťahovací kľúč na chrbte musí byť vidno.
+- ⬜ `dom1/prop-zaves-1.png`, `-2.png`, `-3.png` – dlhý tmavý záves vo vetre: rovno, nadutý, veľmi nadutý.
+- ⬜ `dom1/prop-lampa-olejova-zhasnuta.png` – tá istá olejová lampa zhasnutá, s tenkým dymom.
+- ⬜ `dom1/prop-kriedova-sipka.png` – Elina kriedová šípka (doprava) a malé srdiečko na stene, biela krieda.
+- ⬜ `dom1/prop-rucicka.png` – samostatná ozdobná ručička nástenných hodín, otáča sa okolo spodného konca.
+- ⬜ `dom1/prop-svetlo-okno.png` – priesvitný šikmý pás mesačného svetla z okna na podlahu, modrobiely.
+
 ## PRIORITA 12 ⭐⭐⭐⭐ – CELOOBRAZOVKOVÉ ZÁBERY (marti, 20. 12. večer – ešte dnes, kým sú kredity zadarmo)
 
 Tieto obrazovky sú v hre zatiaľ kreslené kódom (siluety, kruhy). Každý záber = jeden PNG, rovnaký štýl ako intro video LUMI 2 (gothic fairy-tale, Tim Burton / Little Nightmares, teplé svetlo sviečok, modrá noc). Tor = malý chlapec, strapaté hnedé vlasy, biela košeľa, traky, tmavomodrý motýlik. Ela = malá sestra v bielej nočnej košeli, dva chvostíky. **Bez textu a bez písmen v obrázku.** Ulož do uvedeného priečinka (Claude ich prevedie na .webp a zapojí – kód už na ne čaká).
