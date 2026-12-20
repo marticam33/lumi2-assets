@@ -11,7 +11,7 @@ const TI=img('img/tor.webp'),PI_=img('img/props.webp');
 const IMG={};for(const [k,src] of Object.entries(H.images||{})){const i=img(src);i.onload=()=>{IMG[k]=i;BG=null};}
 
 // ================= zvuk =================
-let AC=null,muted=false;const BUF={};
+let AC=null,muted=!!LSET.mute;const BUF={};
 // zvuky a hudba od ElevenLabs (snd/), syntetické pípance zostávajú ako záloha
 const SFILES=['s-jump','s-land','s-step','s-place','s-crash','s-wrong','s-whistle','s-whine','s-caw','s-roll','s-rattleup','s-toy','rattle','bonk','lever','secret','memory','bark','pick','shard','win','fail','bell','train','cuckoo','gong','chalk','ghost','mirror','jack','applause','squeak','sewing','ice','sand','door','organ'];
 const MUS=new Audio('snd/hudba-dom'+H.n+'.mp3?v=2012f');MUS.loop=true;MUS.volume=.3*LSET.mus;MUS.preload='auto';
@@ -137,7 +137,7 @@ function nearThing(){
 
 // ================= update =================
 function update(dt){
-  S.time+=dt;S.t+=dt;if(tap('M')){muted=!muted;MUS.muted=muted;if(VOICE)VOICE.muted=muted;if(VOP)VOP.muted=muted}
+  S.time+=dt;S.t+=dt;if(tap('M')){muted=!muted;LSET.mute=muted;try{localStorage.setItem('lumi2.set',JSON.stringify(LSET))}catch(e){}MUS.muted=muted;if(VOICE)VOICE.muted=muted;if(VOP)VOP.muted=muted}
   if(S.bubble&&(S.bubble.t-=dt)<=0)S.bubble=null;if(S.hintT>0&&(S.hintT-=dt)<=0)S.hint=null;if(S.npc&&(S.npc.t-=dt)<=0)S.npc=null;
   if(S.fade>0)S.fade-=dt;if(S.roomT>0)S.roomT-=dt;if(S.shake>0)S.shake-=dt;
   if(S.scene==='title'){if(tap('X')){LUMI2HUB.go(0);return}if(anyTap()){S.scene='intro';S.intro=0}return}

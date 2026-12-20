@@ -13,7 +13,7 @@ const img=s=>{const i=new Image();i.src=s;return i};
 const LADI=img('img/prostredie/rebrik-drevo.webp');const TI=img('img/tor.webp'),PI_=img('img/props.webp');
 
 // ================= zvuk =================
-let AC=null,muted=false;const BUF={};
+let AC=null,muted=!!LSET.mute;const BUF={};
 const SFILES=['s-jump','s-land','s-step','s-place','s-crash','s-wrong','s-whistle','s-whine','s-caw','s-roll','s-rattleup','s-toy','rattle','bonk','lever','secret','memory','pick','shard','win','fail','cuckoo','gong','door','mirror'];
 const MUS=new Audio('snd/hudba-dom1.mp3?v=2012f');MUS.loop=true;MUS.volume=.28*LSET.mus;MUS.preload='auto';
 function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
@@ -191,7 +191,7 @@ function startMidnight(){S.midnight=true;S.cut=1;for(let i=0;i<12;i++)sfx.bong(i
 
 // ================= update =================
 function update(dt){
-  S.time+=dt;S.t+=dt;if(tap('M')){muted=!muted;MUS.muted=muted}
+  S.time+=dt;S.t+=dt;if(tap('M')){muted=!muted;LSET.mute=muted;try{localStorage.setItem('lumi2.set',JSON.stringify(LSET))}catch(e){}MUS.muted=muted}
   S.tick=(S.tick||0)+dt;if(S.tick>=1){S.tick-=1;S.tock=!S.tock;play(S.tock?'tick1':'tick2',S.scene==='title'?.15:.2)}
   if(S.bubble&&(S.bubble.t-=dt)<=0)S.bubble=null;if(S.hintT>0&&(S.hintT-=dt)<=0)S.hint=null;if(S.tikMsg&&(S.tikMsg.t-=dt)<=0)S.tikMsg=null;
   if(S.kukuPop>0)S.kukuPop-=dt;if(S.fade>0)S.fade-=dt;if(S.roomT>0)S.roomT-=dt;
