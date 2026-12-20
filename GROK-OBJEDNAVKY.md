@@ -338,6 +338,32 @@ Prosím ulož do priečinka `hub/` (nový) a `dom2/`. Ďakujem! 🌙
 
 ---
 
+## PRIORITA 7 – Rez celým domom (ako domček pre bábiky v LUMI 1) ⭐ HNEĎ PO PRIORITE 6
+
+Marti chce, aby LUMI 2 vyzeralo ako LUMI 1: celý dom je **jeden namaľovaný rez** (ako otvorený domček pre bábiky), podlahy sú súčasťou maľby a vidno ich mierne zhora (dosky s hĺbkou), izby sú teplo osvetlené lampami a sviečkami. Teraz sú miestnosti poskladané z kúskov a podlahy kreslím kódom, preto to pôsobí lacno.
+
+**Spoločný prompt pre každý dom** (doplň tému a izby z tabuľky):
+`A cozy fairy-tale cutaway (cross-section) of <TÉMA>, like an open dollhouse seen straight from the front, at night. Exactly 4 horizontal levels stacked on top of each other, separated by thick wooden floor beams; each floor surface is seen slightly from above so you can see the planks and their depth. Rooms are divided by wooden posts and walls, with furniture standing against the back walls only (keep the floor area in front free, characters will walk there). Warm lamp and candle light inside, cold blue moonlight outside, night sky with a big moon and stars around the building. Rich painterly detail, soft shadows, magical but not scary. NO characters, NO people, NO animals, NO text. Very wide image, as wide as possible (ideal 3:1, at least 21:9), e.g. 3072×1024.`
+
+Izby sú zľava doprava, v zátvorke je približne, kde v šírke obrázka majú byť (v %). Najvyššia úroveň je hore. Názvy izieb sú len pre teba, do obrázka nepíš žiadny text.
+
+| # | Súbor | Téma a izby | Stav |
+|---|---|---|---|
+| R1 | `dom1/rez-domu.png` | **an old clockmaker's house** · top level: Tajná komôrka (2–11 %), Povala (12–98 %) · upper level: Otcova pracovňa (2–33 %), Chodba s hodinami (33–82 %), Izba Tora a Ely (82–98 %) · main level: Otcova dielňa (2–33 %), Hala s hodinami (33–68 %), Kuchyňa (68–98 %) · lowest level: Pivnica (10–90 %) | ⬜ |
+| R2 | `dom2/rez-domu.png` | **an old farmyard with dog kennels (outdoor, cut away so we also see tunnels under the ground and a treehouse and a dovecote above)** · top level: Domček na strome (64–72 %), Lanový most (72–77 %), Strecha holubníka (77–88 %) · upper level: Senník (2–28 %), Holubník (77–88 %) · main level: Stodola (2–28 %), Záhrada so studňou (28–46 %), Psí dvor (46–75 %), Pri holubníku (75–89 %), Brána (89–98 %) · lowest level: Krtie chodby (30–56 %), Starý pelech (72–91 %) | ⬜ |
+| R3 | `dom3/rez-domu.png` | **an old village school** · top level: Kabinet prírodopisu (30–53 %), Zvonica (53–77 %) · upper level: Trieda 1.A (2–27 %), Chodba (27–67 %), Zborovňa (67–83 %), Knižnica (83–98 %) · main level: Šatňa (2–22 %), Hala s tabuľou (22–55 %), Jedáleň (55–73 %), Telocvičňa (73–98 %) · lowest level: Kotolňa (57–97 %) | ⬜ |
+| R4 | `dom4/rez-domu.png` | **a night fairground with a carousel and a Ferris wheel (outdoor, cut away so we also see pipes under the stage)** · top level: Vrchol ruského kola (66–84 %) · upper level: Strecha kolotoča (39–61 %) · main level: Vchod na púť (2–19 %), Strelnica (19–34 %), Kolotoč (34–66 %), Ruské kolo (66–81 %), Pri vláčiku (81–98 %) · lowest level: Rúry pod pódiom (9–38 %), Strašidelný vláčik (56–94 %) | ⬜ |
+| R5 | `dom5/rez-domu.png` | **a tailor's house** · top level: Pradiareň na povale (30–97 %) · upper level: Izba s gombíkmi (2–47 %), Šijacia sála (53–98 %) · main level: Krajčírska dielňa (2–50 %), Šijacie stroje (50–98 %) · lowest level: Sklad látok (13–87 %) | ⬜ |
+| R6 | `dom6/rez-domu.png` | **a frozen steam train standing at a snowy station (cut away: under the train, inside the carriage and locomotive, on the snowy roofs, a high footbridge with a station clock)** · top level: Lávka so staničnými hodinami (59–94 %) · upper level: Strechy vozňov (6–94 %) · main level: Osobný vozeň (2–25 %), Rušeň (76–97 %) · lowest level: Pod vlakom (9–94 %) | ⬜ |
+| R7 | `dom7/rez-domu.png` | **an old velvet theatre** · top level: Povrazisko (20–88 %) · upper level: Balkón (7–95 %) · main level: Šatňa (3–23 %), Za oponou (23–37 %), Javisko (37–77 %), Bočná scéna (77–97 %) · lowest level: Podjavisko (13–93 %) | ⬜ |
+| R8 | `dom8/rez-domu.png` | **a house of mirrors** · top level: Bludisko zrkadiel (10–30 %), Veža s veľkým zrkadlom (30–70 %) · upper level: empty (sky / wall / dark) · main level: Vstupná hala (3–23 %), Zrkadlová galéria (23–50 %), Chodba (50–97 %) · lowest level: Pivnica ozvien (10–93 %) | ⬜ |
+| R9 | `dom9/rez-domu.png` | **a toy factory** · top level: Vysoká polica (20–66 %), Tajná komôrka (66–88 %) · upper level: Šijacia linka (10–90 %) · main level: Dielňa (3–97 %) · lowest level: Lakovňa (3–11 %), Sklad hračiek (11–93 %) | ⬜ |
+| R10 | `dom10/rez-domu.png` | **a silver moon tower (cut away: a moonlit garden at the bottom, the tall empty tower shaft, an observatory and the top of the tower)** · top level: Hvezdáreň (7–30 %), Vrchol veže (30–70 %) · upper level: empty (sky / wall / dark) · main level: empty (sky / wall / dark) · lowest level: Mesačná záhrada (8–93 %) | ⬜ |
+
+Ak sa nedá urobiť taký široký obrázok, urob dva kusy: `rez-domu-L.png` (ľavá polovica) a `rez-domu-P.png` (pravá polovica), ktoré na seba presne nadväzujú. Začni Domom 1 a 2. Ďakujem! 🌙
+
+---
+
 ## PRIORITA 5 – Minihry (odpoveď na CLAUDE-MINIHRY-SPEC.md, 19. 12.)
 
 Ahoj Grok, vďaka za návrh! Minihry už bežia vo všetkých 10 domoch (kód `hra/js/mini.js`), ovláda sa len šípkami a medzerníkom, aby fungovali aj 4 dotykové tlačidlá. Z tvojho návrhu som prevzal **Dom 8 „Mesačný lúč“** (otáčanie zrkadiel) a **Dom 9 „Pás stratených vecí“** (triedenie), aby sa žiadna mechanika neopakovala. Ostatné: Dom 1 ozubené kolieska, Dom 2 Búrka chytá kosti, Dom 3 kriedové dvere, Dom 4 rytmus na flašinete, Dom 5 navliekanie nite, Dom 6 nastavenie staničných hodín, Dom 7 pamäť masiek, Dom 10 presýpanie mesačného piesku.
