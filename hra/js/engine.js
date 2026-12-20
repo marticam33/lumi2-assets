@@ -303,6 +303,7 @@ function drawLight(){
   for(const b of S.fly)hole(b.x,b.y,90,.5);for(const it of S.items)hole(it.x,FY[it.f]-24,90,.55);for(const t of S.toys)if(t.on)hole(t.x,FY[t.f]-26,70,.5);for(const sh of S.shards)if(sh.on)hole(sh.x,sh.y,80,.55);
   H.lights&&H.lights(E,hole);
   g.save();g.globalAlpha=H.lightK||.72;g.drawImage(LC,0,0,VW,VH);g.restore();
+  if(H.fg!==false&&typeof fgLayer==='function'){if(!H._fg)H._fg=Array.isArray(H.fg)?H.fg:fgAuto(H.ROOMS,FY,H.fgSet);fgLayer(g,H._fg,cam,cy,Z,VW,VH)}
   if(typeof atmos==='function')atmos(g,(p.x-cam)*Z,(p.y-70-cy)*Z,cam,cy,S.time,VW,VH);
 }
 function bubble(text,x,y,bg='#f6ecd6',ink='#1f1622'){g.font='500 20px Fredoka';const words=text.split(' '),lines=[];let cur='';

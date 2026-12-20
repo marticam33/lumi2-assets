@@ -24,7 +24,7 @@ const H={
   toys:[{f:0,x:1000,k:'ball',msg:'Elina loptička! Schovám ju pre ňu.'},{f:2,x:2650,k:'ribbon',msg:'Elina stužka! Ela tadiaľto naozaj prešla.'},{f:3,x:2140,k:'doll',msg:'Elina handrová bábika! Schovám ju pre ňu.'}],
   names:{kluc:'hrdzavý kľúčik',latka:'latka',kost:'veľká kosť',deka:'stará deka'},
   pickMsg:{kluc:'Hrdzavý kľúčik. Od nejakej truhly?',latka:'Pevná latka. Hodila by sa na rebrík.',kost:'Veľká kosť! Búrka by bol šťastný.',deka:'Stará deka. Voňia ako pes… a trochu ako domov.'},
-  house:{k:'rez',fy:[965,760,495,268],x:[0,3072],sky:'#0b1226'},
+  fgSet:['pavucina','retaze'],house:{k:'rez',fy:[965,760,495,268],x:[0,3072],sky:'#0b1226'},
   images:{memory:'img/dom2/spomienka-teplo.webp',rez:'img/dom2/rez-domu.webp',dvor:'img/dom2/dom2-dvor.webp',stodola:'img/dom2/dom2-stodola.webp',podzemie:'img/dom2/dom2-podzemie.webp',domcek:'img/dom2/dom2-domcek-na-strome.webp',
     budaV:'img/dom2/buda-velka.webp',budaM:'img/dom2/buda-mala.webp',studna:'img/dom2/studna.webp',truhla:'img/dom2/truhla-senik.webp',truhlaO:'img/dom2/truhla-senik-otvorena.webp',misa:'img/dom2/misa.webp',
     hrable:'img/dom2/hrable.webp',brana:'img/dom2/brana.webp',branaO:'img/dom2/brana-otvorena.webp',sud:'img/dom2/sud.webp',kost:'img/dom2/velka-kost.webp',deka:'img/dom2/deka.webp',

@@ -656,7 +656,7 @@ function render(){
   if(S.scene==='wake'){drawIntro();return}
   if(S.scene==='memory'){drawMemory();return}
   if(!BG&&PI_.complete&&PI_.naturalWidth)buildBG();
-  g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);drawWorld();drawLight();atmos(g,(S.p.x-S.cam)*Z,(S.p.y-70-S.camY)*Z,S.cam,S.camY,S.time,VW,VH);drawHUD();if(S.ui)drawUI();LUMI2MINI.draw(g);
+  g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);drawWorld();drawLight();if(!S._fg)S._fg=fgAuto(ROOMS.filter(r=>r[0]<4),FY);fgLayer(g,S._fg,S.cam,S.camY,Z,VW,VH);atmos(g,(S.p.x-S.cam)*Z,(S.p.y-70-S.camY)*Z,S.cam,S.camY,S.time,VW,VH);drawHUD();if(S.ui)drawUI();LUMI2MINI.draw(g);
 }
 function fit(){const s=Math.min(innerWidth/VW,innerHeight/VH);cv.style.width=VW*s+'px';cv.style.height=VH*s+'px'}
 addEventListener('resize',fit);fit();
