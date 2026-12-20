@@ -21,3 +21,8 @@
 ## 20. 12. 22:30 – časy podľa Groka (PAUZY-OD-GROKA.md)
 - V1 0,1–4,3 s (1,25×) · V2 4,8–6,6 · V3a „Tej noci poslal Mesiac strieborný lúč…“ 7,1–11,1 (1,08×) · pauza, Ela sa zobúdza · V3b „…a Ela vošla do zrkadla“ 12,95–15,4 (1,08×, bez vnútornej pauzy) · záblesk 16,0 bez hlasu · V4 16,8–18,1 · V5 19,45–22,2 (1,1×) · V6 22,65–24,1 (1,2×, kratšia pauza po „Tor…“) · výkrik 26,05 · „Elaaa!“ 38,0.
 - Zostrihané z tých istých nahrávok `tibor/n1..n6.mp3`, stopa `tibor/hlas-tibor.mp3`.
+
+## 20. 12. 23:17 – Tibor pomaly podľa Groka (bez zrýchlenia)
+- Celý text naraz, Tibor, eleven_multilingual_v2, voice_settings speed 0.90, stability 0.40, similarity 0.75, style 0.55, speaker boost. V1 skrátené na „Za lesom… stál hodinársky dom.“
+- Nahrávka `tibor-pomaly/take1.mp3`, rozstrihané podľa časov slov bez zrýchlenia: V1 0,1 · V2 4,8 · V3a 7,1 · V3b 12,95 · V4 16,8 · V5 19,45 · V6 22,65 (končí 25,4, výkrik 26,05).
+- Hlas: EQ +3 dB pri 150 Hz, jemná ozvena (aecho 60/110 ms, 12 %/8 %), hlasitosť ×1,3. Stopa `tibor-pomaly/rozpravac.mp3`.
