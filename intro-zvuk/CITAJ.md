@@ -33,3 +33,9 @@
 - 21. 12. 06:44: marti vybral výkrik č. 3: Brian 8zZZVbHbPmbH2dgRv87g (sk), eleven_v4, „[panicked, screaming desperately for his little sister] Ela! Elaaa!“, od 37,9 s. Súbor `tor-maly-elaaa.mp3`.
 - 21. 12. 06:58: posledná veta (22,65 s) je teraz „A Tor… pokojne spal.“ (Torov hlas, `tor-v6-pokojne-spal.mp3`, končí ~25,1 s).
 - 21. 12. 07:00 strih obrazu (marti): záber s perinou 29,08–30,25 s vystrihnutý, detail Tora v posteli (27,58–29,08) spomalený 1,78× na 27,58–30,25, potom beh k zrkadlu (30,25) a šprint v bielom víre (31,4). Dĺžka a zvuk bez zmeny. Obraz: `intro-obraz-strih.mp4`.
+
+## 21. 12. 07:05 – veta o výkriku a záblesk
+- 23 s: „A Tor… pokojne spal.“ (tor-v6-pokojne-spal.mp3, 22,65 s).
+- Strih obrazu (intro-obraz-strih.mp4): odhodenie periny vystrihnuté, detail Tora v posteli 27,58–30,25 (spomalený ×1,78), beh k zrkadlu 30,25, vír 31,4, záblesk do bielej 33,65–34,29 a prechod z bielej do haly 34,29–35,0.
+- 28 s: rozprávač „Vtom ho zobudil výkrik… a Tor pochopil, že musí zachrániť svoju sestru.“ (tor-v7-vykrik-ho-zobudil.mp3, adelay 28000, rovnaký EQ/reverb/volume 1.3 ako ostatné vety).
+- Výkrik chlapca „Ela! Elaaa!“ od 37,9 s (tor-maly-elaaa.mp3, Brian).
