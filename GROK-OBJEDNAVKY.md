@@ -16,6 +16,50 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
+## PRIORITA 17 ⭐⭐⭐⭐⭐ – DOM 2 BÚDNY DVOR AKO PRIEREZ (ako Dom 1) (marti, 21. 12. 08:09)
+
+Rovnaký postup ako Dom 1: dom/dvor je **prierez z boku** ako domček pre bábiky, kamera blízko, voľný pohyb medzi miestnosťami. Dom 2 má **dva prierezy** (dve rôzne „podlažia“): nad zemou a pod zemou. Hra je už postavená, súradnice nižšie sú v mriežke 1600×900 (dodaj 2× väčšie, 3200×1800).
+
+**Pravidlá pre všetky prierezy (aj domy 3–10):**
+- 3200×1800, ostré kontúry, plné 2.5D (hrúbka podláh a stien, objem nábytku, tiene na podlahe), žiadna rozmazaná maľba.
+- Každý prierez po vrstvách, samostatné PNG s priehľadnosťou: `-0-zadna.png` (zadné steny, obloha, nepriehľadné), `-1-nabytok.png` (nábytok a predmety v miestnostiach), `-2-popredie.png` (čo je pred postavou: predné hrany podláh, trámy, stĺpy, zábradlia, predné steny búd a sudov, tráva v popredí).
+- Podlahy rovné a vodorovné presne na uvedenej výške y, schody a rebríky presne na uvedenom x. Bez postáv.
+- Všetky animácie (postavy aj predmety) min. 8 snímok, chôdza 16, sheet = bunky 512×512 v jednom rade, biele pozadie, päty na y=481.
+
+### A) Nad zemou – `dom2/2p5d-dvor-0-zadna.png`, `-1-nabytok.png`, `-2-popredie.png`
+Nočný dvor pod Mesiacom, drevený plot, stodola vľavo, studňa, veľká búda, holubník a strom s domčekom vpravo.
+- Podlaha 0 (zem dvora) y=776 od x=30 do x=1570: Stodola 30–450, Záhrada so studňou 450–740 (studňa pri x=575), Psí dvor 740–1200 (veľká Búrkina búda x=950, misa x=1040, malá búda x=810), Pri holubníku 1200–1425 (kopa dreva x=1210), Brána 1425–1570 (brána x=1540).
+- Podlaha 1 y=552: Senník (podkrovie stodoly) 40–440 so starou truhlou x=350 a oknom x=425; Holubník (1. poschodie) 1225–1400.
+- Podlaha 2 y=324: Domček na strome 1025–1150, Lanový most 1150–1225, Strecha holubníka 1225–1400 (tu leží veľká kosť x=1370).
+- Rebríky: stodola x=125 (0→1), holubník x=1390 (0→1), strom x=1055 (0→2, kmeň s latkami), zlomený rebrík x=1250 (1→2, chýba priečka).
+
+### B) Pod zemou – `dom2/2p5d-podzemie-0-zadna.png`, `-1-nabytok.png`, `-2-popredie.png`
+Suché dno studne a krtie chodby, korene, kamene, sviečka/svetlušky.
+- Podlaha y=640 od x=475 do x=900 (Krtie chodby, dno studne pri x=575 s lanom hore) a od x=1150 do x=1450 (Starý pelech so starou dekou x=1415).
+- Diera hore pod malou búdou x=810, diera za drevárkou x=1180.
+
+### C) Pohyblivé veci a postavy (sheety, min. 8 snímok)
+- `burka/sheet-spi.png` (8, dýchanie, ucho myká), `sheet-vrti.png` (8, sedí a vrtí chvostom), `sheet-steka.png` (8), `sheet-berie-kost.png` (8, zoberie kosť do papule a nesie), `sheet-ovoniava.png` (8).
+- `dom2/sheet-vrana.png` (8, vrana na plote čistí si perie a odletí), `dom2/sheet-brana.png` (8, brána sa otvára), `dom2/sheet-truhla.png` (8, truhla sa otvára), `dom2/sheet-vedro.png` (8, vedro v studni sa hojdá na lane), `dom2/sheet-seno.png` (8, seno sa rozvíri pri dopade).
+- Celé obrazovky 1280×720: `dom2/zaber-pistalka.png` (píšťalka v dlani), `dom2/zaber-studna-zhora.png` (pohľad dolu do studne s kľúčikom na dne).
+
+Stav: ⬜
+
+## PRIORITA 18 ⭐⭐⭐⭐ – DOMY 3–10 AKO PRIEREZY (postupne, rovnaké pravidlá ako PRIORITA 17)
+
+Pre každý dom dva prierezy po vrstvách (`domN/2p5d-<nazov>-0/1/2.png`, 3200×1800) + sheety obyvateľov a pohyblivých predmetov (min. 8 snímok). Obyvatelia a bossovia sú **väčší** ako Tor. Súradnice x v mriežke 1600 (polovica čísel v hre), podlahy: 0 = spodný prierez y=640, 1 = y=776, 2 = y=552, 3 = y=324 v hornom priereze. Poradie: Dom 3 → 10, po každom dome daj vedieť.
+
+- **Dom 3 Škola po zvonení** – hore: Šatňa 35–325, Hala s tabuľou 325–825, Jedáleň 825–1100, Telocvičňa 1100–1465 (y776); Trieda 1.A 35–400, Chodba 400–1000, Zborovňa 1000–1250, Knižnica 1250–1465 (y552); Kabinet prírodopisu 450–800, Zvonica 800–1150 (y324). Dole: Kotolňa 850–1450. Sheety: Kriedový tieň (8 chôdza 16, bojí sa svetla 8), vypínač 8, zvon 8, dvere na tabuli 8.
+- **Dom 4 Kolotoč** – hore: Vchod 30–300, Strelnica 300–550, Kolotoč 550–1050, Ruské kolo 1050–1300, Pri vláčiku 1300–1570 (y776); Strecha kolotoča 625–975 (y552); Vrchol ruského kola 1050–1350 (y324). Dole: Rúry pod pódiom 150–600, Strašidelný vláčik 900–1500. Sheety: kolotoč s koníkmi 16, ruské koleso 16, flašinet 8, terče 8.
+- **Dom 5 Krajčírsky dom** – hore: Krajčírska dielňa 35–750, Šijacie stroje 750–1465 (y776); Izba s gombíkmi 35–700, Šijacia sála 800–1465 (y552); Pradiareň na povale 450–1450 (y324). Dole: Sklad látok 200–1300. Sheety: Pradiarka (chôdza 16, pradie 8, hnev 8), šijací stroj 8, utekajúce modré klbko 8, figurína 8.
+- **Dom 6 Zamrznutý vlak** – hore: Osobný vozeň, Jedálny vozeň, Poštový vozeň, Rušeň v rade 40–1550 (y776); Strechy vozňov 100–1500 (y552); Lávka so staničnými hodinami 950–1500 (y324). Dole: Pod vlakom 150–1500. Sheety: Ručičkár (chôdza 16, zastaví čas 8), para z rušňa 8, semafor 8, cencúle 8.
+- **Dom 7 Divadlo masiek** – hore: Šatňa 40–350, Za oponou 350–550, Javisko 550–1150, Bočná scéna 1150–1460 (y776); Balkón 100–1425 (y552); Povrazisko 300–1325 (y324). Dole: Podjavisko 200–1400. Sheety: maskovaní herci kráľ/šašo/duch (chôdza 16), opona 8, reflektor 8, prepadlo 8.
+- **Dom 8 Dom zrkadiel** – hore: Vstupná hala 40–350, Zrkadlová galéria 350–750, Chodba 750–1450 (y776); Komnata za dverami a Sála dvojníkov 150–1350 (y552); Bludisko zrkadiel 150–450, Veža s veľkým zrkadlom 450–1050 (y324). Dole: Pivnica ozvien 150–1400. Sheety: Tor-odraz 16, zrkadlové dvere 8, črep 8, ozvena 8.
+- **Dom 9 Výroba hračiek** – hore: Dielňa 40–1450 (y776); Šijacia linka 150–1350 (y552); Vysoká polica 300–990, Tajná komôrka 990–1325 (y324). Dole: Lakovňa 40–165, Sklad hračiek 165–1400. Sheety: Hračkár (chôdza 16, dielo 8), medvedíci 8, mechanická myš 8, pajác 8, pásový dopravník 16.
+- **Dom 10 Mesačná veža** – hore: Sieň zastavených hodín + Za mrežou 100–1400 (y776); Komnata banky + Schodisková galéria 100–1400 (y552); Hvezdáreň 100–450, Vrchol veže 450–1050 (y324). Dole: Mesačná záhrada 125–1400. Sheety: mesačný lúč 8, presýpacie hodiny 16, ďalekohľad 8, Mesiac (tvár, reč 8).
+
+Stav: ⬜ (najprv Dom 2 – PRIORITA 17)
+
 ## PRIORITA 16 ⭐⭐⭐⭐⭐ – DOM 1: OSTRÝ 2.5D PRIEREZ PO VRSTVÁCH (marti, 21. 12. 07:36)
 
 marti: „Grafika domov je rozmazaná, nesmie to pôsobiť ako maľba, ale ako plné 2.5D.“ Súčasné dom1/dom1-prierez.png a dom1-pivnica-prierez.png majú len 1600×900 a hra ich zväčšuje ~1,7×, preto sú mäkké.
