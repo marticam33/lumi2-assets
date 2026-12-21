@@ -41,3 +41,4 @@
 - Výkrik chlapca „Ela! Elaaa!“ od 37,9 s (tor-maly-elaaa.mp3, Brian).
 - 21. 12. 07:10: na konci len jedno tiché „Ela…“ ako povzdych (tor-maly-ela-povzdych.mp3, Brian, eleven_v4, sk), druhé „Elaaa“ preč, lebo chlapec už neotvára ústa. Začiatok súboru 37,166 s, slovo „Ela“ sedí na 37,99 s.
 - 21. 12. 07:12: veta V7 rozdelená: „Vtom ho zobudil výkrik… a Tor pochopil,“ od 28,0 s (atrim 0–3,70), pauza, „že musí zachrániť svoju sestru.“ od 33,9 s (atrim 3,74–koniec), končí 37,0 s.
+- 21. 12. 07:13: povzdych bol pritichý. Na konci je jedno zreteľné „Ela!“ = prvé slovo z tor-maly-elaaa.mp3 (atrim 0–0,75, adelay 37900, slovo 37,99–38,48 s). Druhé „Elaaa“ nie je.
