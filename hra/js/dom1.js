@@ -399,7 +399,8 @@ function drawProps(){const p=S.p,T=S.time,P=S.placed;
     {const dt=pchg('hatch',!!S.hatchOpen);if(!pa('poklop',S.hatchOpen?dt*10:0,HATCH,782,80))pim(S.hatchOpen?'padacie-dvierka-otvorene':'padacie-dvierka-zatvorene',HATCH,781,S.hatchOpen?34:20)}
     if(S.arrowT!=null)pim('kriedova-sipka',HATCH+62,774,12,true,Math.min(.9,S.arrowT/1.5));
     {const dt=pchg('lamp',!!S.lamp);if(!S.lamp){g.save();const gr=g.createRadialGradient(LAMPX,462,1,LAMPX,462,20);gr.addColorStop(0,'rgba(12,9,16,.88)');gr.addColorStop(.7,'rgba(12,9,16,.6)');gr.addColorStop(1,'rgba(12,9,16,0)');g.fillStyle=gr;g.fillRect(LAMPX-22,440,44,44);g.restore()}
-      if(S.lamp)pa('lampa',Math.floor(T*7)%8,LAMPX,499,60);else pa('lampa-zhasina',dt*7,LAMPX,499,60)}
+      // lampa pevne stojí na stole: vždy tá istá snímka (Grokove snímky majú rôznu veľkosť → nafukovala sa); dýcha len žiara v drawLight
+      if(S.lamp)pa('lampa',4,LAMPX,493,56);else{g.save();g.filter='brightness(.5) saturate(.6)';pa('lampa',4,LAMPX,493,56);g.restore();const k=Math.max(0,1-dt*2.5);if(k>0){const gr=g.createRadialGradient(LAMPX,462,1,LAMPX,462,14);gr.addColorStop(0,'rgba(255,190,100,'+(.5*k)+')');gr.addColorStop(1,'rgba(255,190,100,0)');g.fillStyle=gr;g.fillRect(LAMPX-14,448,28,28)}}}
     if(!S.zosit){g.save();g.shadowColor='#ff9ccc';g.shadowBlur=10+5*Math.sin(T*2.4);drawItem('zosit',ZOSX,540,.8);g.restore()}
     for(const c of CURT)drawCurtain(...c);
     if(S.mirror){if(!pa('zrkadlo-svieti',Math.floor(T*8)%8,MIRX+2,553,168)){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.55+.2*Math.sin(T*3);pim('zrkadlo-svietiace',MIRX+2,552,165);g.restore()}}}
@@ -544,7 +545,7 @@ function drawLight(){
   g.save();g.globalCompositeOperation='lighter';g.scale(Z,Z);g.translate(-cam,-cy);
   for(const [x,y,r] of LC[S.sc]){const gr=g.createRadialGradient(x,y,4,x,y,r*1.3);gr.addColorStop(0,'rgba(120,150,255,.14)');gr.addColorStop(1,'rgba(120,150,255,0)');g.fillStyle=gr;g.fillRect(x-r*1.3,y-r*1.3,r*2.6,r*2.6)}
   for(const [x,y,r] of LW[S.sc]){const gr=g.createRadialGradient(x,y,2,x,y,r*.8);gr.addColorStop(0,'rgba(255,180,90,.10)');gr.addColorStop(1,'rgba(255,180,90,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}
-  if(S.sc==='H'&&S.lamp){const gr=g.createRadialGradient(LAMPX,462,2,LAMPX,462,200*fl);gr.addColorStop(0,'rgba(255,190,100,.22)');gr.addColorStop(1,'rgba(255,190,100,0)');g.fillStyle=gr;g.fillRect(LAMPX-200,262,400,400)}
+  if(S.sc==='H'&&S.lamp){const gr=g.createRadialGradient(LAMPX,462,2,LAMPX,462,200*fl);gr.addColorStop(0,'rgba(255,190,100,'+(.2+.03*Math.sin(S.time*1.3))+')');gr.addColorStop(1,'rgba(255,190,100,0)');g.fillStyle=gr;g.fillRect(LAMPX-200,262,400,400)}
   if(t.sc===S.sc&&awake(t)&&!(t.state==='lured'&&t.arr)){const ks=SCN.kT/.86,[x,y]=lantPos(t,tikY(t)),R=150*vs/.72,gr=g.createRadialGradient(x,y,4,x,y,R);gr.addColorStop(0,'rgba(255,190,90,.22)');gr.addColorStop(1,'rgba(255,190,90,0)');g.fillStyle=gr;g.fillRect(x-R,y-R,R*2,R*2)}
   if(S.sc==='H'&&S.mirror){const gr=g.createRadialGradient(MIRX,470,10,MIRX,470,220);gr.addColorStop(0,'rgba(150,190,255,.35)');gr.addColorStop(1,'rgba(150,190,255,0)');g.fillStyle=gr;g.fillRect(MIRX-220,250,440,440)}
   g.restore()}
