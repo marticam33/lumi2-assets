@@ -16,6 +16,25 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
+## PRIORITA 16 ⭐⭐⭐⭐⭐ – DOM 1: OSTRÝ 2.5D PRIEREZ PO VRSTVÁCH (marti, 21. 12. 07:36)
+
+marti: „Grafika domov je rozmazaná, nesmie to pôsobiť ako maľba, ale ako plné 2.5D.“ Súčasné dom1/dom1-prierez.png a dom1-pivnica-prierez.png majú len 1600×900 a hra ich zväčšuje ~1,7×, preto sú mäkké.
+
+Prosím nakresli **ten istý dom v rovnakom rozložení** (podlahy, schody, rebríky, miestnosti a stĺpy presne na tých istých miestach, len 2× väčšie), v rozlíšení **3200×1800**, ostré kontúry, čisté hrany, jasná hĺbka (predné hrany podláh, hrúbka stien, nábytok má objem a tieň na podlahe). Každý prierez rozdeľ do **vrstiev ako samostatné PNG s priehľadnosťou**:
+
+| súbor | čo obsahuje |
+|---|---|
+| dom1/2p5d-dom-0-zadna.png | zadné steny, okná, tapety, obrazy (nepriehľadné, celé 3200×1800) |
+| dom1/2p5d-dom-1-nabytok.png | nábytok a predmety v izbách (stoly, skrine, posteľ, hodiny, truhly), všetko ostatné priehľadné |
+| dom1/2p5d-dom-2-popredie.png | to, čo je PRED postavou: predné hrany podláh, nosné trámy, stĺpy, zábradlie schodov, predná doska stolov a postele (aby sa Tor mohol schovať ZA/POD ne) |
+| dom1/2p5d-pivnica-0-zadna.png | pivnica: zadné steny, kotol, potrubie |
+| dom1/2p5d-pivnica-1-nabytok.png | sudy, debny, truhly, trezor, regály |
+| dom1/2p5d-pivnica-2-popredie.png | predné stĺpy, trámy, hrany podláh, predné steny sudov a debien |
+
+Bez postáv, bez Tika, bez obrieho kyvadla (to je samostatný sprite). Svetlo: teplé lampy, chladný mesačný svit z okien, tmavé kúty, kde sa dá skryť. Štýl ako doteraz (rozprávkový, mierne zhora), len ostrejší a s výraznejšou hĺbkou.
+
+Stav: ⬜
+
 ## PRIORITA 15 ⭐⭐⭐⭐⭐ – DOM 1: PLYNULÉ ANIMÁCIE, SKRYTÝ TOR, HÁDANKA S HODINAMI (marti, 21. 12. ráno – najprv toto)
 
 Marti hrá nový Dom 1 (dva prierezy, ktoré si nakreslil) a chce, aby sa všetko hýbalo ako naozaj. Nestačí prelínať dva-tri obrázky. **Každá animácia musí mať aspoň 8 snímok, chôdza 16.**
