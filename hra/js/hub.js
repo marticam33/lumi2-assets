@@ -88,7 +88,7 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
   function menuPtr(x,y,down){if(!M.modal){const ti=TOP().findIndex(b=>inR(x,y,b.r));topHover=ti;if(ti>=0){if(down)topAct(TOP()[ti].k);return}}
     if(M.modal==='confirm'){const r0=[VW/2-200,VH/2+10,180,54],r1=[VW/2+20,VH/2+10,180,54];if(inR(x,y,r0)){M.cs=0;if(down)menuKey('Enter')}else if(inR(x,y,r1)){M.cs=1;if(down)menuKey('Enter')}return}
     if(M.modal==='set'){for(let i=0;i<4;i++){const r=srow(i);if(inR(x,y,r)){M.ss=i;if(down){if(i<2){setChange(i,x<r[0]+r[2]-145?-1:1)}else setChange(i,0)}}}if(down&&!inR(x,y,[SX,SY,600,440]))M.modal=null;return}
-    let h=-1;items().forEach((it,i)=>{if(inR(x,y,btnRect(i)))h=i});M.hover=h;if(h>=0){M.sel=h;if(down)act(items()[h][1])}}
+    let h=-1;items().forEach((it,i)=>{if(inR(x,y,btnRect(i)))h=i});M.hover=h;if(h>=0){M.sel=h;if(down)act(items()[h][1])}else if(down)klipTap(x,y)}
   cv.addEventListener('pointermove',e=>{L.ptr=e.pointerType==='mouse';{const r=cv.getBoundingClientRect();PX=(e.clientX-r.left)/r.width*VW;PY=(e.clientY-r.top)/r.height*VH;if(!title)topHover=TOP().findIndex(b=>inR(PX,PY,b.r))}if(!title||fade)return;const r=cv.getBoundingClientRect();menuPtr((e.clientX-r.left)/r.width*VW,(e.clientY-r.top)/r.height*VH,false)});
   function panel(x,y,w,h,on){g.save();g.fillStyle=on?'rgba(40,26,18,.82)':'rgba(14,10,24,.72)';if(on){g.shadowColor='#ffcf7a';g.shadowBlur=22}g.beginPath();g.roundRect(x,y,w,h,14);g.fill();g.shadowBlur=0;
     g.strokeStyle=on?'#f0c878':'rgba(201,162,74,.65)';g.lineWidth=on?2.5:1.5;g.stroke();g.strokeStyle='rgba(255,230,170,.12)';g.lineWidth=1;g.beginPath();g.roundRect(x+4,y+4,w-8,h-8,11);g.stroke();g.restore()}
@@ -139,45 +139,39 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
   let PX=VW/2,PY=VH/2,shoot=null;const ZRI=new Image();ZRI.src='img/efekty/zrkadlo.webp';
   function glow(x,y,r,col,a){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,col.replace('A',a));gr.addColorStop(1,col.replace('A',0));g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}
 
-  // Živé menu z vrstiev hub/ (1280×720): Mesiac pekný ↔ škodoradostný, Tor chlapec ↔ kostlivec, pes a Ela
-  const LV='?v=2101m',LIMG={};['bg','mp','ms','kost','jaz','poh','ela'].forEach((k,i)=>{const im=new Image();im.src='img/hub/menu-'+['pozadie','mesiac-pekny','mesiac-skodoradostny','kostlivec','pes-jazyk','pes-pohlad','ela-pohlad'][i]+'.webp'+LV;LIMG[k]=im});
-  const LOK=k=>LIMG[k].complete&&LIMG[k].naturalWidth>0;
-  const MOON={x:776,y:153,w:320,h:320},TORZ=[460,370,155,345],DOGZ=[700,470,166,230],ELAC=[655,560,110];
-  const L={m:0,mt:0,lt:0,next:0,calmEnd:0,jz:-1e9,jzNext:0,ela:-1e9,elaNext:0,prevUp:false};
+  // Živé menu z Grokových klipov hub/ (marti 21. 12.): ostrý základ menu-zaklad + 4 nemé videá, každé na vlastnom náhodnom časovači.
+  // Videá sa kreslia do toho istého plátna 1280×720 (rovnaký 16:9 súradnicový systém, menu a nápisy ostávajú nad nimi),
+  // okraj videa splýva so základom cez eliptickú masku. Keď klip nehrá, vidno len ostrý základ.
+  const LV='?v=2101s',ZAK=new Image();ZAK.src='img/hub/menu-zaklad.webp'+LV;
+  const KL={ // [left,top,width,height] v % → px, prvé spustenie (ms), interval (ms)
+    pes:{r:[57.188,54.167,21.562,38.333],first:3000,iv:[11000,18000]},
+    ela:{r:[43.906,45.833,14.062,44.444],first:7000,iv:[13000,21000]},
+    mesiac:{r:[69.688,1.944,21.875,38.889],first:10000,iv:[18000,28000]},
+    tor:{r:[22.344,23.333,22.500,71.111],first:16000,iv:[22000,34000]}};
   const rnd=(a,b)=>a+Math.random()*(b-a);
-  const pulse=(t,s,d)=>{const u=(t-s)/d;return u<0||u>1?0:Math.sin(Math.PI*u)};
-  function liveMenu(t,k,ox,oy){if(!LOK('bg'))return false;
-    const dt=Math.min(100,t-(L.lt||t));L.lt=t;
-    if(!L.next){L.next=t+rnd(7000,9000);L.jzNext=t+rnd(5000,8000);L.elaNext=t+rnd(6000,9000)}
-    // automatický cyklus
-    if(L.calmEnd&&t>=L.calmEnd){L.calmEnd=0;L.next=t+rnd(7000,9000)}
-    if(!L.calmEnd&&t>=L.next){L.calmEnd=t+rnd(3500,4000)}
-    // prejdenie myšou: Mesiac, Tor, pes, tlačidlo Nová hra
-    const mx=MOON.x+L.mx,my=MOON.y+L.my;const inv=(x,y)=>[(x-VW/2-ox)/k+VW/2,(y-VH/2-oy)/k+VH/2];const [qx,qy]=inv(PX,PY);
-    const it=items(),hNew=M.hover>=0&&it[M.hover]&&it[M.hover][1]==='new';
-    const hov=L.ptr&&(Math.hypot(qx-mx-MOON.w/2,qy-my-MOON.h/2)<MOON.w*.42||inR(qx,qy,TORZ))||hNew;
-    L.mt=(L.calmEnd||hov)?1:0;
-    const step=dt/700;L.m=L.mt>L.m?Math.min(L.mt,L.m+step):Math.max(L.mt,L.m-step);const m=L.m*L.m*(3-2*L.m);
-    const up=L.mt===1;if(up&&!L.prevUp)L.ela=t;L.prevUp=up;
-    if(m<.02&&t>=L.jzNext){L.jz=t;L.jzNext=t+2500+rnd(5000,8000)}
-    if(L.ptr&&inR(qx,qy,DOGZ)&&m<.02&&t-L.jz>2500)L.jz=t;
-    if(t>=L.elaNext){L.ela=t;L.elaNext=t+rnd(6000,9000)}
-    L.mx=-8+34*(.5+.5*Math.sin(t/11000*TAU));L.my=5*Math.sin(t/7000*TAU);
-    g.save();g.translate(VW/2+ox,VH/2+oy);g.scale(k,k);g.translate(-VW/2,-VH/2);
-    const lay=(key,a)=>{if(a>.003&&LOK(key)){g.globalAlpha=Math.min(1,a);g.drawImage(LIMG[key],0,0,VW,VH);g.globalAlpha=1}};
-    g.drawImage(LIMG.bg,0,0,VW,VH);
-    if(ELAC[2]){const a=.10+.06*Math.sin(t/1400);const gr=g.createRadialGradient(ELAC[0],ELAC[1],0,ELAC[0],ELAC[1],ELAC[2]);gr.addColorStop(0,'rgba(170,210,255,'+a+')');gr.addColorStop(1,'rgba(170,210,255,0)');g.save();g.globalCompositeOperation='lighter';g.fillStyle=gr;g.fillRect(ELAC[0]-ELAC[2],ELAC[1]-ELAC[2],ELAC[2]*2,ELAC[2]*2);g.restore()}
-    const X=MOON.x+L.mx,Y=MOON.y+L.my;
-    if(LOK('mp'))g.drawImage(LIMG.mp,X,Y,MOON.w,MOON.h);
-    if(m>.003&&LOK('ms')){g.globalAlpha=m;g.drawImage(LIMG.ms,X,Y,MOON.w,MOON.h);g.globalAlpha=1}
-    lay('kost',m);
-    lay('jaz',pulse(t,L.jz,2500)*(1-m));
-    lay('poh',m);
-    lay('ela',pulse(t,L.ela,2000));
-    g.restore();return true}
+  const vbox=document.createElement('div');vbox.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:0;pointer-events:none';document.body.appendChild(vbox);
+  for(const n in KL){const c=KL[n],v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.loop=false;v.src='img/hub/klip-'+n+'.mp4'+LV;vbox.appendChild(v);
+    c.v=v;c.on=false;c.next=0;c.x=c.r[0]/100*VW;c.y=c.r[1]/100*VH;c.w=c.r[2]/100*VW;c.h=c.r[3]/100*VH;
+    c.cv=document.createElement('canvas');c.cv.width=Math.round(c.w);c.cv.height=Math.round(c.h);c.cg=c.cv.getContext('2d');
+    // maska: mäkký okraj ~30 px po obvode (elipsa 92 % odhaľovala pri vysokom klipe Tora vlasy zo základu)
+    c.mask=document.createElement('canvas');c.mask.width=c.cv.width;c.mask.height=c.cv.height;{const q=c.mask.getContext('2d'),W=c.mask.width,H=c.mask.height,F=30;
+      let gr=q.createLinearGradient(0,0,W,0);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(F/W,'#000');gr.addColorStop(1-F/W,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gr;q.fillRect(0,0,W,H);
+      q.globalCompositeOperation='destination-in';gr=q.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(F/H,'#000');gr.addColorStop(1-F/H,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gr;q.fillRect(0,0,W,H)}
+    v.addEventListener('ended',()=>{c.on=false;c.next=performance.now()+rnd(...c.iv)});
+    v.addEventListener('playing',()=>{c.on=true})}
+  function klipPlay(n){const c=KL[n];if(!c||c.on)return;const v=c.v;try{v.currentTime=0}catch(e){}c.next=1e15;v.play().catch(()=>{c.next=performance.now()+3000})}
+  let L0=0;const L={ptr:false};
+  function liveMenu(t,k,ox,oy){if(!(ZAK.complete&&ZAK.naturalWidth))return false;
+    if(!L0){L0=t;for(const n in KL)KL[n].next=t+KL[n].first}
+    g.drawImage(ZAK,0,0,VW,VH);
+    for(const n in KL){const c=KL[n],v=c.v;
+      if(!c.on&&t>=c.next)klipPlay(n);
+      if(c.on&&v.readyState>=2&&!v.ended){const q=c.cg,W=c.cv.width,H=c.cv.height;q.globalCompositeOperation='copy';q.drawImage(v,0,0,W,H);q.globalCompositeOperation='destination-in';q.drawImage(c.mask,0,0);g.drawImage(c.cv,c.x,c.y,c.w,c.h)}}
+    return true}
+  function klipTap(x,y){if(!(ZAK.complete&&ZAK.naturalWidth))return false;for(const n of ['mesiac','ela','pes','tor']){const c=KL[n];if(inR(x,y,[c.x,c.y,c.w,c.h])){klipPlay(n);return true}}return false}
   function titleDraw(t){titleT=t;const k=1.05+Math.sin(t/7000)*.02,ox=(PX-VW/2)/VW*-14,oy=(PY-VH/2)/VH*-8;
     const P_=(x,y)=>[VW/2+(x-VW/2)*k+ox,VH/2+(y-VH/2)*k+oy];
-    if(!liveMenu(t,k,ox,oy)){
+    if(!liveMenu(t,1,0,0)){
     if(MENUI.complete&&MENUI.naturalWidth){g.save();g.translate(VW/2+ox,VH/2+oy);g.scale(k,k);g.drawImage(MENUI,-VW/2,-VH/2,VW,VH);g.restore()}else{g.fillStyle='#0b0d24';g.fillRect(0,0,VW,VH)}
     g.save();g.globalCompositeOperation='lighter';
     {const [x,y]=P_(950,312);glow(x,y,170*k,'rgba(190,210,255,A)',.16+.07*Math.sin(t/900))}
