@@ -40,7 +40,7 @@ for(const b of document.querySelectorAll('#touch button,#touch2 button')){const 
 const tap=k=>{const v=pressed[k];pressed[k]=false;return v};
 const anyTap=()=>['E','J','U','D','L','R'].some(k=>tap(k));
 function ptr(e){if(!S||!S.ui||S.ui.type!=='dial')return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*VW,y=(e.clientY-r.top)/r.height*VH;
-  const dx=x-VW/2,dy=y-330;if(Math.hypot(dx,dy)<240){let h=Math.round(Math.atan2(dx,-dy)/TAU*12);if(h<=0)h+=12;S.ui.hour=h;tone(900,.04,'square',.04)}else if(y>560)pressed.D=true}
+  const dx=x-DC.x,dy=y-DC.y;if(Math.hypot(dx,dy)<DC.r+20){let h=Math.round(Math.atan2(dx,-dy)/TAU*12);if(h<=0)h+=12;S.ui.hour=h;tone(900,.04,'square',.04)}else if(y>560)pressed.D=true}
 
 function musMix(dt){let want=0;const t=S.tik,p=S.p;
   if(S.scene==='play'){if(S.caught||S.chase||t.state==='chase')want=1;else if(t.state==='search')want=.75;
@@ -56,7 +56,9 @@ const P1={};for(const k of ['lampa-olejova-zhasnuta','kukucka-1','kukucka-2','ku
 const ok=i=>i&&i.complete&&i.naturalWidth>0;
 function pim(k,x,bot,h,flip=false,a=1){const i=P1[k];if(!ok(i))return false;const w=i.naturalWidth*h/i.naturalHeight;g.save();g.globalAlpha*=a;if(flip){g.translate(x,0);g.scale(-1,1);x=0}g.drawImage(i,x-w/2,bot-h,w,h);g.restore();return true}
 const ITEMS={kluc:['maly-klucik',30,'kľúčik'],kyv:['kyvadlo',56,'kyvadlo'],ruc:['rucicka',44,'ručička'],zav:['zavazie',46,'závažie'],zosit:['zosit-ela',40,'Elin zošit']};
-function drawItem(id,x,y,s=1){const it=ITEMS[id];if(it)pim(it[0],x,y+it[1]*s/2,it[1]*s)}
+// ikony predmetov od Groka (PRIORITA 15 D), inak prop
+const IKO={kluc:'klucik',kyv:'kyvadlo',ruc:'rucicka',zav:'zavazie',zosit:'zosit'};for(const k in IKO)P1['ik-'+k]=img('img/dom1/ikona-'+IKO[k]+'.webp?v=2101t');
+function drawItem(id,x,y,s=1,ik=false){const it=ITEMS[id];if(!it)return;if(ik&&pim('ik-'+id,x,y+22*s,44*s))return;pim(it[0],x,y+it[1]*s/2,it[1]*s)}
 
 // ================= dom: dva prierezy =================
 // H = dom nad zemou (dom1-prierez, 1600×900): 0 prízemie, 1 poschodie, 2 povala
@@ -386,16 +388,28 @@ function boyFrame(p){
   if(p.sneak)return 'tor-plizenie-1';
   if(p.mode==='walk'){const n=nfr('boy','tor-chodza-'),ph=(p.wd||0)/18*n/8;SPRB.f=ph%1;SPRB.n=n;return 'tor-chodza-'+(1+Math.floor(ph)%n)}
   const n=nfr('boy','tor-stoji-');return 'tor-stoji-'+(1+Math.floor(S.time*4*n/6)%n)}
+// Grokove sheety skrytého Tora (PRIORITA 15 A): 8 snímok, img/dom1/skryty.webp
+if(typeof SPR!=='undefined')SPR.skry={img:'img/dom1/skryty.webp?v=2101t',s:.5,fr:{"skryty-cupi-1":[0,0,213,254,-78,-254],"skryty-cupi-2":[215,0,200,264,-73,-264],"skryty-cupi-3":[417,0,196,272,-72,-272],"skryty-cupi-4":[615,0,200,274,-74,-274],"skryty-cupi-5":[817,0,207,268,-70,-268],"skryty-cupi-6":[1026,0,214,263,-71,-263],"skryty-cupi-7":[1242,0,223,231,-72,-231],"skryty-cupi-8":[1467,0,222,226,-70,-226],"skryty-postel-1":[1691,0,326,146,-152,-146],"skryty-postel-2":[0,276,325,146,-151,-146],"skryty-postel-3":[327,276,328,145,-152,-145],"skryty-postel-4":[657,276,332,148,-154,-148],"skryty-postel-5":[991,276,332,147,-152,-147],"skryty-postel-6":[1325,276,334,146,-152,-146],"skryty-postel-7":[1661,276,337,140,-150,-140],"skryty-postel-8":[0,426,339,135,-150,-135],"skryty-skrinka-1":[341,426,145,331,-50,-331],"skryty-skrinka-2":[488,426,145,332,-50,-332],"skryty-skrinka-3":[635,426,144,329,-50,-329],"skryty-skrinka-4":[781,426,145,328,-50,-328],"skryty-skrinka-5":[928,426,145,331,-50,-331],"skryty-skrinka-6":[1075,426,142,330,-50,-330],"skryty-skrinka-7":[1219,426,143,332,-52,-332],"skryty-skrinka-8":[1364,426,144,328,-51,-328],"skryty-zaves-1":[1510,426,150,328,-43,-328],"skryty-zaves-2":[1662,426,148,329,-42,-329],"skryty-zaves-3":[1812,426,150,329,-42,-329],"skryty-zaves-4":[0,760,152,328,-42,-328],"skryty-zaves-5":[154,760,154,331,-44,-331],"skryty-zaves-6":[310,760,150,332,-43,-332],"skryty-zaves-7":[462,760,150,331,-43,-331],"skryty-zaves-8":[614,760,153,331,-40,-331]}};
+function skryKey(kind){const n=8,ph=S.time*5;SPRB.f=ph%1;SPRB.n=n;return 'skryty-'+kind+'-'+(1+Math.floor(ph)%n)}
+// jemný mesačný obrys siluety: tvar posunutý o ~1.5 px do 8 smerov mínus samotný tvar (offscreen plátno v súradniciach obrazovky)
+const RIMC=document.createElement('canvas'),RIMG=RIMC.getContext('2d');
+function rimSil(x,y,key,flip,k,sy,al){const m=g.getTransform(),W=g.canvas.width,H=g.canvas.height;if(RIMC.width!==W||RIMC.height!==H){RIMC.width=W;RIMC.height=H}
+  const q=RIMG;q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,W,H);const d=1.6;
+  const one=(ox,oy)=>{q.setTransform(m.a,m.b,m.c,m.d,m.e+ox,m.f+oy);q.translate(x,y);q.scale(1,sy);q.translate(-x,-y);const gg=g;sprDrawTo(q,key,x,y,flip,k)};
+  for(const [ox,oy] of [[d,0],[-d,0],[0,d],[0,-d],[d*.7,d*.7],[-d*.7,d*.7],[d*.7,-d*.7],[-d*.7,-d*.7]])one(ox,oy);
+  q.globalCompositeOperation='destination-out';one(0,0);q.globalCompositeOperation='source-in';q.setTransform(1,0,0,1,0,0);q.fillStyle='rgb(175,200,245)';q.fillRect(0,0,W,H);q.globalCompositeOperation='source-over';
+  g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=al;g.drawImage(RIMC,0,0);g.restore()}
+function sprDrawTo(q,key,x,y,flip,k){const S_=SPR.skry,f=S_&&S_.fr[key];if(!f||!sprReady('skry'))return;const s=S_.s*k;q.save();q.translate(x,y);if(flip)q.scale(-1,1);q.drawImage(SPRI.skry,f[0],f[1],f[2],f[3],f[4]*s,f[5]*s,f[2]*s,f[3]*s);q.restore()}
 function drawTor(){const p=S.p,k=SCN.kB,ks=k/.62;
   if(p.hide){const h=p.hide,vis=!hideSafe(h)||p.hideSeen,br=.5+.5*Math.sin(S.time*2.2);
     // Tor v tieni za/pod nábytkom: tmavá pričupená silueta, cez ňu sa znova nakreslí nábytok z pozadia → ostane len jemný obrys
-    const sil=(x,fr,flip,sy=1,al=1,fl='brightness(.22) saturate(.3)')=>{g.save();g.globalAlpha=al;g.filter=fl;g.translate(x,p.y+3);g.scale(1,sy*(1+br*.012));g.translate(-x,-(p.y+3));sprDraw(g,'boy',fr,x,p.y+3,flip,k);g.restore()};
-    if(h.k==='zaves'){sil(h.x-8,'tor-strach-1',false);const c=CURT.find(c=>c[0]===h.x);if(c){g.save();g.globalAlpha=.88;drawCurtain(...c);g.restore()}sil(h.x-8,'tor-strach-1',false,1,.16,'brightness(.2) saturate(.2) drop-shadow(0 0 1px rgba(150,180,230,.55))')}
-    else{if(h.k==='postel')sil(h.x,'tor-plizenie-1',p.face==='L',.5);else if(h.k==='hodiny')sil(h.x,'tor-strach-1',false,.9);else sil(h.x,'tor-plizenie-1',h.x>800,.8);
+    const sil=(x,fr,flip,sy=1,al=1,fl='brightness(.22) saturate(.3)')=>{g.save();g.globalAlpha=al;g.filter=fl;g.translate(x,p.y+3);g.scale(1,sy*(1+br*.012));g.translate(-x,-(p.y+3));const kind={'tor-plizenie-1':'cupi','tor-strach-1':'zaves'}[fr]||fr,key=skryKey(kind);if(!sprDraw(g,'skry',key,x,p.y+3,flip,k))sprDraw(g,'boy',fr,x,p.y+3,flip,k);g.restore();if(al<1)rimSil(x,p.y+3,key,flip,k,sy*(1+br*.012),vis?.7:.38)};
+    if(h.k==='zaves'){sil(h.x-8,'tor-strach-1',false);const c=CURT.find(c=>c[0]===h.x);if(c){g.save();g.globalAlpha=.88;drawCurtain(...c);g.restore()}sil(h.x-8,'tor-strach-1',false,1,.3,'brightness(.1) saturate(.4)')}
+    else{if(h.k==='postel')sil(h.x,'postel',p.face==='L');else if(h.k==='hodiny')sil(h.x,'skrinka',false,1);else sil(h.x,'cupi',h.x>800,1);
       const im=BGI[S.sc];if(h.fg&&ok(im)){const [a,b,c,d]=h.fg,kx=im.naturalWidth/SCN.W;g.save();g.globalAlpha=.8;g.drawImage(im,a*kx,b*kx,(c-a)*kx,(d-b)*kx,a,b,c-a,d-b);g.restore()}
       // jemný obrys siluety v tieni (mesačný lem), aby hráč videl, kde Tor je
-      const RIM='brightness(.3) saturate(.2) drop-shadow(0 0 1px rgba(150,180,230,.55))';
-      if(h.k==='postel')sil(h.x,'tor-plizenie-1',p.face==='L',.5,.26,RIM);else if(h.k==='hodiny')sil(h.x,'tor-strach-1',false,.9,.26,RIM);else sil(h.x,'tor-plizenie-1',h.x>800,.8,.26,RIM)}
+      const RIM='brightness(.12) saturate(.4)';
+      if(h.k==='postel')sil(h.x,'postel',p.face==='L',1,.42,RIM);else if(h.k==='hodiny')sil(h.x,'skrinka',false,1,.42,RIM);else sil(h.x,'cupi',h.x>800,1,.42,RIM)}
     g.save();g.globalAlpha=.55+.25*br;g.font='600 '+Math.round(16*ks)+'px "EB Garamond"';g.textAlign='center';g.fillStyle=vis?'#ff8a6a':'#bfe0ff';g.fillText(vis?'vidno ťa!':'skrytý',p.x,p.y-(h.k==='postel'?50:100)*ks);g.restore();return}
   if(p.mode!=='climb'){const h=Math.max(0,FYf(p.f)-p.y),q=Math.max(.35,1-h/260);g.fillStyle='rgba(0,0,0,'+(.38*q)+')';g.beginPath();g.ellipse(p.x,p.air?p.y+Math.min(h,400):FYf(p.f)+1,30*q*ks,6*q*ks,0,0,TAU);g.fill()}
   if(p.sq>0)p.sq=Math.max(0,p.sq-(1/60)*1.1);let sx=1,sy=1;if(p.air){const v=clamp(Math.abs(p.vy)/900,0,1);sy=1+.08*v;sx=1-.05*v}else if(p.sq>0){sy=1-.5*p.sq;sx=1+.45*p.sq}
@@ -441,7 +455,7 @@ function drawHUD(){const p=S.p,Z=S.zoom;
   if(p.hide||S.hb>.05){const a=(p.hide?.35:0)+S.hb*.35*(.6+.4*(S.hbP||0)),gr=g.createRadialGradient(VW/2,VH/2,VH*.3,VW/2,VH/2,VH*.85);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(20,0,6,'+Math.min(.85,a)+')');g.fillStyle=gr;g.fillRect(0,0,VW,VH)}
   g.font='600 21px "EB Garamond"';const gt=goalText(),gw=Math.max(300,g.measureText(gt).width+34);
   g.fillStyle='rgba(12,8,20,.6)';g.beginPath();g.roundRect(16,14,gw,48,16);g.fill();g.textAlign='left';g.fillStyle='#ffe3a3';g.fillText(gt,32,45);
-  const inv=Object.keys(S.inv);if(inv.length){g.fillStyle='rgba(12,8,20,.6)';g.beginPath();g.roundRect(16,68,34+inv.length*52,52,16);g.fill();inv.forEach((id,i)=>drawItem(id,48+i*52,94,.9))}
+  const inv=Object.keys(S.inv);if(inv.length){g.fillStyle='rgba(12,8,20,.6)';g.beginPath();g.roundRect(16,68,34+inv.length*52,52,16);g.fill();inv.forEach((id,i)=>drawItem(id,48+i*52,94,.9,true))}
   g.font='600 19px "EB Garamond"';g.textAlign='right';g.fillStyle='#e9dcc0';g.fillText('Dom 1 · '+roomName(),VW-22,36);g.font='600 16px "EB Garamond"';g.fillStyle='#a99bb8';g.fillText((muted?'zvuk vypnutý (N)':'N = zvuk')+' · Esc = mapa',VW-22,56);
   g.fillStyle='#bfe0ff';g.fillText('◆ '+(shGet()[1]||[]).length+'/3',VW-22,76);
   {const [x,y,w,h]=LOOKB;g.fillStyle=S.look?'rgba(217,164,65,.92)':'rgba(12,8,20,.6)';g.beginPath();g.roundRect(x,y,w,h,18);g.fill();g.strokeStyle='rgba(255,227,163,.5)';g.lineWidth=1.5;g.stroke();
@@ -452,14 +466,28 @@ function drawHUD(){const p=S.p,Z=S.zoom;
   drawCaptions();
   if(S.caught){const k=S.caught.t,a=Math.min(1,k*1.6);g.fillStyle='rgba(70,0,12,'+(.55*a)+')';g.fillRect(0,0,VW,VH);if(k>.9){g.fillStyle='rgba(0,0,0,'+Math.min(1,(k-.9)*2)+')';g.fillRect(0,0,VW,VH)}}
   const f=Math.max(S.fade,S.trans?Math.min(1,S.trans.t/.3):0);if(f>0){g.fillStyle='rgba(0,0,0,'+Math.min(1,f)+')';g.fillRect(0,0,VW,VH)}}
+// Hádanka s hodinami: Grokove detaily hodín bez ručičiek (PRIORITA 15 D) + ručičky ako sprity, otáčajú sa plynulo okolo stredu ciferníka
+const DC={x:VW/2,y:330,r:220};
+const DIALS={kuku:{img:'img/dom1/zaber-kukucka-detail.webp',cx:639,cy:428,R:172,dy:-60},clock:{img:'img/dom1/zaber-otcove-hodiny-detail.webp',cx:634,cy:178,R:148,dy:120}};
+const HANDS={h:{img:'img/dom1/rucicka-hodinova.webp',px:64,py:482,tip:176},m:{img:'img/dom1/rucicka-minutova.webp',px:64,py:482,tip:36}};
+function hand(H,cx,cy,len,ang,w){const im=zab(H.img);if(!im){g.save();g.strokeStyle='#2a1a10';g.lineCap='round';g.lineWidth=w;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.sin(ang)*len,cy-Math.cos(ang)*len);g.stroke();g.restore();return}
+  const s=len/(H.py-H.tip);g.save();g.translate(cx,cy);g.rotate(ang);g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=8;g.shadowOffsetX=4;g.shadowOffsetY=5;g.drawImage(im,-H.px*s,-H.py*s,128*s,512*s);g.restore()}
 function dial(cx,cy,R,hour,title,sub){
-  g.fillStyle='rgba(5,3,10,.82)';g.fillRect(0,0,VW,VH);g.textAlign='center';g.fillStyle='#f0e2bf';g.font='700 30px "Cinzel Decorative",serif';g.fillText(title,VW/2,70);
-  const ZD=zab(title==='Kukučkové hodiny'?'img/dom1/zaber-cifernik-kukucka.webp':'img/dom1/zaber-cifernik-otcove.webp');if(ZD){const d=(R+30)*2;g.drawImage(ZD,cx-d/2,cy-d/2,d,d)}else{
-  g.fillStyle='#4a2a16';g.beginPath();g.arc(cx,cy,R+22,0,TAU);g.fill();g.fillStyle='#efe3c4';g.beginPath();g.arc(cx,cy,R,0,TAU);g.fill();
-  g.fillStyle='#3a2414';g.font='600 40px "EB Garamond"';g.textBaseline='middle';for(let i=1;i<=12;i++){const a=i/12*TAU;g.fillText(i,cx+Math.sin(a)*(R-40),cy-Math.cos(a)*(R-40))}g.textBaseline='alphabetic'}
-  g.strokeStyle='#2a1a10';g.lineCap='round';g.lineWidth=12;const a=hour/12*TAU;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.sin(a)*(R*.55),cy-Math.cos(a)*(R*.55));g.stroke();
-  g.lineWidth=6;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx,cy-R*.8);g.stroke();g.lineCap='butt';g.fillStyle='#d9a441';g.beginPath();g.arc(cx,cy,12,0,TAU);g.fill();
-  g.font='600 26px "EB Garamond"';g.fillStyle='#ffe3a3';g.fillText(sub,VW/2,VH-110);g.font='600 21px "EB Garamond"';g.fillStyle='#cdb9e6';g.fillText('← → otáčaj ručičkou (alebo ťukni na číslo)  ·  ↓ potvrdiť  ·  ↑ späť',VW/2,VH-70)}
+  const u=S.ui,D=DIALS[u&&u.kind==='kuku'?'kuku':'clock'],Z=zab(D.img);
+  g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);
+  if(Z){g.drawImage(Z,0,D.dy,VW,VH);cx=D.cx;cy=D.cy+D.dy;R=D.R}
+  DC.x=cx;DC.y=cy;DC.r=R;
+  if(!Z){g.fillStyle='#4a2a16';g.beginPath();g.arc(cx,cy,R+22,0,TAU);g.fill();g.fillStyle='#efe3c4';g.beginPath();g.arc(cx,cy,R,0,TAU);g.fill();
+    g.fillStyle='#3a2414';g.font='600 40px "EB Garamond"';g.textAlign='center';g.textBaseline='middle';for(let i=1;i<=12;i++){const a=i/12*TAU;g.fillText(i,cx+Math.sin(a)*(R-40),cy-Math.cos(a)*(R-40))}g.textBaseline='alphabetic'}
+  // ručička plynulo dobieha na zvolenú hodinu (najkratšou cestou)
+  if(u){if(u.ha==null)u.ha=hour;let d=((hour-u.ha)%12+18)%12-6;u.ha+=d*Math.min(1,.2);}
+  const ha=(u?u.ha:hour)/12*TAU;
+  hand(HANDS.m,cx,cy,R*.86,0,6);hand(HANDS.h,cx,cy,R*.6,ha,12);
+  g.fillStyle='#d9a441';g.beginPath();g.arc(cx,cy,R*.06,0,TAU);g.fill();g.fillStyle='#5a3a18';g.beginPath();g.arc(cx,cy,R*.025,0,TAU);g.fill();
+  const tb=Math.max(120,D.dy+70);let gr=g.createLinearGradient(0,0,0,tb);gr.addColorStop(0,'rgba(5,3,10,1)');gr.addColorStop(Math.max(0,(D.dy-10)/tb),'rgba(5,3,10,.9)');gr.addColorStop(1,'rgba(5,3,10,0)');g.fillStyle=gr;g.fillRect(0,0,VW,tb);
+  gr=g.createLinearGradient(0,VH-170,0,VH);gr.addColorStop(0,'rgba(5,3,10,0)');gr.addColorStop(1,'rgba(5,3,10,.9)');g.fillStyle=gr;g.fillRect(0,VH-170,VW,170);
+  g.textAlign='center';g.fillStyle='#f0e2bf';g.font='700 30px "Cinzel Decorative",serif';g.fillText(title,VW/2,54);
+  g.font='600 26px "EB Garamond"';g.fillStyle='#ffe3a3';g.fillText(sub,VW/2,VH-74);g.font='600 21px "EB Garamond"';g.fillStyle='#cdb9e6';g.fillText('← → otáčaj ručičkou (alebo ťukni na číslo)  ·  ↓ potvrdiť  ·  ↑ späť',VW/2,VH-38)}
 function drawUI(){const u=S.ui;
   if(u.type==='dial'){dial(VW/2,330,220,u.hour,u.kind==='kuku'?'Kukučkové hodiny':'Otcove hodiny',u.kind==='kuku'?'Na koľko hodín nastaviť kukučku?':'Nastav polnoc – 12 hodín.');return}
   g.fillStyle='rgba(5,3,10,.9)';g.fillRect(0,0,VW,VH);
