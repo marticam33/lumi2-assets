@@ -390,7 +390,16 @@ function boyFrame(p){
   const n=nfr('boy','tor-stoji-');return 'tor-stoji-'+(1+Math.floor(S.time*4*n/6)%n)}
 // Grokove sheety skrytého Tora (PRIORITA 15 A): 8 snímok, img/dom1/skryty.webp
 if(typeof SPR!=='undefined')SPR.skry={img:'img/dom1/skryty.webp?v=2101t',s:.5,fr:{"skryty-cupi-1":[0,0,213,254,-78,-254],"skryty-cupi-2":[215,0,200,264,-73,-264],"skryty-cupi-3":[417,0,196,272,-72,-272],"skryty-cupi-4":[615,0,200,274,-74,-274],"skryty-cupi-5":[817,0,207,268,-70,-268],"skryty-cupi-6":[1026,0,214,263,-71,-263],"skryty-cupi-7":[1242,0,223,231,-72,-231],"skryty-cupi-8":[1467,0,222,226,-70,-226],"skryty-postel-1":[1691,0,326,146,-152,-146],"skryty-postel-2":[0,276,325,146,-151,-146],"skryty-postel-3":[327,276,328,145,-152,-145],"skryty-postel-4":[657,276,332,148,-154,-148],"skryty-postel-5":[991,276,332,147,-152,-147],"skryty-postel-6":[1325,276,334,146,-152,-146],"skryty-postel-7":[1661,276,337,140,-150,-140],"skryty-postel-8":[0,426,339,135,-150,-135],"skryty-skrinka-1":[341,426,145,331,-50,-331],"skryty-skrinka-2":[488,426,145,332,-50,-332],"skryty-skrinka-3":[635,426,144,329,-50,-329],"skryty-skrinka-4":[781,426,145,328,-50,-328],"skryty-skrinka-5":[928,426,145,331,-50,-331],"skryty-skrinka-6":[1075,426,142,330,-50,-330],"skryty-skrinka-7":[1219,426,143,332,-52,-332],"skryty-skrinka-8":[1364,426,144,328,-51,-328],"skryty-zaves-1":[1510,426,150,328,-43,-328],"skryty-zaves-2":[1662,426,148,329,-42,-329],"skryty-zaves-3":[1812,426,150,329,-42,-329],"skryty-zaves-4":[0,760,152,328,-42,-328],"skryty-zaves-5":[154,760,154,331,-44,-331],"skryty-zaves-6":[310,760,150,332,-43,-332],"skryty-zaves-7":[462,760,150,331,-43,-331],"skryty-zaves-8":[614,760,153,331,-40,-331]}};
-function skryKey(kind){const n=8,ph=S.time*5;SPRB.f=ph%1;SPRB.n=n;return 'skryty-'+kind+'-'+(1+Math.floor(ph)%n)}
+// marti 21. 12.: v úkryte nie neustály pohyb. Tor väčšinou stojí v jednej póze, občas sa pomaly pohne (pár snímok)
+// a raz za čas sa otočí na druhú stranu; keď je Tik blízko, pozerá smerom k nemu.
+const HS={h:null,fr:0,tgt:0,next:0,flip:false,flipNext:0,lt:0};
+function hidStep(){const t=S.time,p=S.p;if(HS.lt===t)return;const dt=Math.min(.1,t-(HS.lt||t));HS.lt=t;const r=(a,b)=>a+Math.random()*(b-a);
+  if(HS.h!==p.hide){HS.h=p.hide;HS.fr=HS.tgt=Math.floor(r(0,3));HS.flip=p.face==='L';HS.next=t+r(2.5,5);HS.flipNext=t+r(5,10)}
+  if(t>HS.next){let n;do{n=Math.max(0,Math.min(7,Math.round(HS.fr)+(Math.random()<.5?-1:1)*Math.floor(r(1,4))))}while(n===Math.round(HS.fr));HS.tgt=n;HS.next=t+r(3,7)}
+  const d=HS.tgt-HS.fr;HS.fr+=Math.sign(d)*Math.min(Math.abs(d),dt*2.2);
+  const tk=S.tik;if(tk&&tk.sc===S.sc&&Math.abs(tk.x-p.x)<420*SCN.vs&&Math.abs(tikY(tk)-p.y)<80){const want=tk.x<p.x;if(want!==HS.flip&&Math.abs(d)<.01){HS.flip=want;HS.flipNext=t+r(4,8)}}
+  else if(t>HS.flipNext&&Math.abs(d)<.01){if(Math.random()<.6)HS.flip=!HS.flip;HS.flipNext=t+r(6,12)}}
+function skryKey(kind){hidStep();const f=Math.min(7,HS.fr),i=Math.floor(f);SPRB.f=i<7?f-i:0;SPRB.n=8;return 'skryty-'+kind+'-'+(1+i)}
 // jemný mesačný obrys siluety: tvar posunutý o ~1.5 px do 8 smerov mínus samotný tvar (offscreen plátno v súradniciach obrazovky)
 const RIMC=document.createElement('canvas'),RIMG=RIMC.getContext('2d');
 function rimSil(x,y,key,flip,k,sy,al){const m=g.getTransform(),W=g.canvas.width,H=g.canvas.height;if(RIMC.width!==W||RIMC.height!==H){RIMC.width=W;RIMC.height=H}
@@ -403,7 +412,7 @@ function sprDrawTo(q,key,x,y,flip,k){const S_=SPR.skry,f=S_&&S_.fr[key];if(!f||!
 function drawTor(){const p=S.p,k=SCN.kB,ks=k/.62;
   if(p.hide){const h=p.hide,vis=!hideSafe(h)||p.hideSeen,br=.5+.5*Math.sin(S.time*2.2);
     // Tor v tieni za/pod nábytkom: tmavá pričupená silueta, cez ňu sa znova nakreslí nábytok z pozadia → ostane len jemný obrys
-    const sil=(x,fr,flip,sy=1,al=1,fl='brightness(.22) saturate(.3)')=>{g.save();g.globalAlpha=al;g.filter=fl;g.translate(x,p.y+3);g.scale(1,sy*(1+br*.012));g.translate(-x,-(p.y+3));const kind={'tor-plizenie-1':'cupi','tor-strach-1':'zaves'}[fr]||fr,key=skryKey(kind);if(!sprDraw(g,'skry',key,x,p.y+3,flip,k))sprDraw(g,'boy',fr,x,p.y+3,flip,k);g.restore();if(al<1)rimSil(x,p.y+3,key,flip,k,sy*(1+br*.012),vis?.7:.38)};
+    const sil=(x,fr,flip,sy=1,al=1,fl='brightness(.22) saturate(.3)')=>{g.save();g.globalAlpha=al;g.filter=fl;g.translate(x,p.y+3);g.scale(1,sy*(1+br*.006));g.translate(-x,-(p.y+3));const kind={'tor-plizenie-1':'cupi','tor-strach-1':'zaves'}[fr]||fr,key=skryKey(kind);flip=HS.flip;if(!sprDraw(g,'skry',key,x,p.y+3,flip,k))sprDraw(g,'boy',fr,x,p.y+3,flip,k);g.restore();if(al<1)rimSil(x,p.y+3,key,flip,k,sy*(1+br*.012),vis?.7:.38)};
     if(h.k==='zaves'){sil(h.x-8,'tor-strach-1',false);const c=CURT.find(c=>c[0]===h.x);if(c){g.save();g.globalAlpha=.88;drawCurtain(...c);g.restore()}sil(h.x-8,'tor-strach-1',false,1,.3,'brightness(.1) saturate(.4)')}
     else{if(h.k==='postel')sil(h.x,'postel',p.face==='L');else if(h.k==='hodiny')sil(h.x,'skrinka',false,1);else sil(h.x,'cupi',h.x>800,1);
       const im=BGI[S.sc];if(h.fg&&ok(im)){const [a,b,c,d]=h.fg,kx=im.naturalWidth/SCN.W;g.save();g.globalAlpha=.8;g.drawImage(im,a*kx,b*kx,(c-a)*kx,(d-b)*kx,a,b,c-a,d-b);g.restore()}
@@ -514,7 +523,7 @@ function render(){
   if(S.scene==='wake'){drawIntro();return}
   if(S.scene==='memory'){drawMemory();return}
   g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);const sh=S.shake>0?(Math.random()-.5)*S.shake*18:0,Z=S.zoom;
-  g.save();g.translate(sh,sh*.5);g.scale(Z,Z);g.translate(-S.cam,-S.camY);drawBG();drawProps();drawTik();drawTor();g.restore();
+  g.save();g.translate(sh,sh*.5);g.scale(Z,Z);g.translate(-S.cam,-S.camY);drawBG();drawProps();if(S.p.hide){drawTor();drawTik()}else{drawTik();drawTor()}g.restore();
   drawLight();
   const th=S.scene==='play'&&!S.cut&&!S.caught&&!S.trans&&S.p.mode!=='climb'&&!S.p.hide?nearThing():null;S.prompt=th?th.label:null;
   atmos(g,(S.p.x-S.cam)*Z,(S.p.y-50-S.camY)*Z,S.cam*Z,S.camY*Z,S.time,VW,VH);drawHUD();if(S.ui)drawUI();LUMI2MINI.draw(g)}
