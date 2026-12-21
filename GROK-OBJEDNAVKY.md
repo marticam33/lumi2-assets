@@ -16,6 +16,13 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
+## PRIORITA 19 ⭐⭐⭐⭐⭐ – OPRAVA: TIK CHÔDZA A NAHÁŇANIE + MESAČNÝ ÚLOMOK (marti, 21. 12. 12:45)
+
+1) `tik/sheet-tik-chodza.png` a `tik/sheet-tik-nahana.png` majú vo všetkých snímkach **tú istú rozkročenú pózu** – nohy sa nehýbu. Treba skutočný cyklus kroku (16 snímok chôdza, 12 naháňanie): kontakt (pravá vpredu) → dopad → prechod (nohy pri sebe, telo najvyššie) → odraz → kontakt (ľavá vpredu) → … Nohy sa musia striedať, telo sa mierne dvíha a klesá, ruka s lampášom sa jemne hojdá. Bunky 512×512, päty na y=481, rovnaká veľkosť a poloha ako doteraz. (Hra zatiaľ hýbe nohami sama, ale ručne kreslený cyklus bude krajší.)
+2) `efekty/ulomok.png` – mesačný úlomok vyzerá ako diamant. marti: „nepripomína mesiac“. Nový: **malý svietiaci kúsok Mesiaca** – kosáčik/odlomený kúsok mesačného kotúča s krátermi, strieborno-perleťový, jemne modrobiela žiara, rozprávkový štýl. Sheet 8 snímok (pomalé otáčanie a pulzovanie žiary) v jednom rade, bunky 256×256 na bielom pozadí, plus `efekty/ulomok-ikona.png` 128×128.
+
+Stav: ⬜
+
 ## PRIORITA 17 ⭐⭐⭐⭐⭐ – DOM 2 BÚDNY DVOR AKO PRIEREZ (ako Dom 1) (marti, 21. 12. 08:09)
 
 Rovnaký postup ako Dom 1: dom/dvor je **prierez z boku** ako domček pre bábiky, kamera blízko, voľný pohyb medzi miestnosťami. Dom 2 má **dva prierezy** (dve rôzne „podlažia“): nad zemou a pod zemou. Hra je už postavená, súradnice nižšie sú v mriežke 1600×900 (dodaj 2× väčšie, 3200×1800).
