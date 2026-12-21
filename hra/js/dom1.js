@@ -11,12 +11,12 @@ const V='?v=2012r',V2='?v=2101p';
 let AC=null,muted=!!LSET.mute;const BUF={};
 const SFILES=['s-jump','s-land','s-step','s-place','s-crash','s-wrong','bonk','lever','secret','memory','pick','shard','cuckoo','gong','door','mirror',
   'h-srdce','h-vrzanie','h-pad','h-lak','h-krok','h-chichot','h-chrapot','h-kuku'];
-const MUS=new Audio('snd/hudba-dom1-pokoj.mp3?v=2012p');MUS.loop=true;MUS.volume=.3*LSET.mus;MUS.preload='auto';
-const MUT=new Audio('snd/hudba-dom1-napatie.mp3?v=2012p');MUT.loop=true;MUT.volume=0;MUT.preload='auto';let TENS=0;
+const MUSL=['snd/hudba-dom1-pokoj-1.mp3?v=2101z','snd/hudba-dom1-pokoj-2.mp3?v=2101z'];let MUSI=Math.random()<.5?0:1;const MUS=new Audio(MUSL[MUSI]);MUS.loop=false;MUS.addEventListener('ended',()=>{MUSI=(MUSI+1)%MUSL.length;MUS.src=MUSL[MUSI];MUS.play().catch(()=>{})});MUS.volume=.3*LSET.mus;MUS.preload='auto';
+const MUT=new Audio('snd/hudba-dom1-napatie.mp3?v=2101z');MUT.loop=true;MUT.volume=0;MUT.preload='auto';let TENS=0;
 function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
   for(const n of ['tick1','tick2','gear'])fetch('img/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[n]=d).catch(()=>{});
   for(const n of SFILES)fetch('snd/'+n+'.mp3'+V).then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[n]=d).catch(()=>{});
-  MUS.muted=muted;MUS.play().catch(()=>{});MUT.muted=muted;MUT.currentTime=MUS.currentTime||0;MUT.play().catch(()=>{})}
+  MUS.muted=muted;MUS.play().catch(()=>{});MUT.muted=muted;MUT.play().catch(()=>{})}
 function play(n,vol=1,rate=1){if(!AC||muted||!BUF[n])return false;const s=AC.createBufferSource(),v=AC.createGain();s.buffer=BUF[n];s.playbackRate.value=rate;v.gain.value=vol*LSET.sfx;s.connect(v).connect(AC.destination);s.start();return true}
 function tone(f,d,type='sine',vol=.15,slide=0,delay=0){if(!AC||muted)return;vol*=LSET.sfx;const t=AC.currentTime+delay,o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+d+.02)}
 const sfx={
