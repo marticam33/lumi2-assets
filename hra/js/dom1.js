@@ -186,7 +186,7 @@ function nearThing(){const p=S.p,n=(x,r=60,f=0)=>p.f===f&&Math.abs(p.x-x)<r*SCN.
       return{label:'↓ poklop do pivnice',act:()=>say('Zamknutý. Kľúčik by mohol byť niekde v dielni…',2.6)}}
     if(n(LAMPX,55,1)&&!S.chase)return{label:S.lamp?'↓ zhasnúť lampu':'↓ zapáliť lampu',act:()=>{S.lamp=!S.lamp;play('s-place',.3);if(!S.lamp){tone(180,.3,'sine',.06,-80);say('Pst… tma ma schová.',2)}}};
     if(n(ZOSX,55,1)&&!S.zosit)return{label:'↓ zdvihnúť Elin zošit',act:()=>{S.zosit=true;sfx.memory();S.ui={type:'zosit',t0:S.t}}};
-    if(n(MIRX,60,1))return{label:S.mirror?'↑ skočiť do zrkadla':'↓ zrkadlo',act:()=>{if(S.mirror)enterMirror();else say('Zrkadlo je tmavé. Ela doň vošla o polnoci…',2.6)}};
+    if(n(MIRX,60,1))return{label:S.mirror?'↑ skočiť do zrkadla':'↓ zrkadlo',act:()=>{if(S.mirror)enterMirror();else say('Tadiaľto som skočil za Elou… Ale teraz je zrkadlo tmavé a studené. Ďalej ma pustí až o polnoci?',3.8)}};
     if(S.keyDrop&&n(S.keyDrop.x,50,0))return{label:'↓ zdvihnúť kľúčik',act:()=>{S.keyDrop=null;I.kluc=1;sfx.pick();say('Malý kľúčik z kukučky! Pasuje na poklop?',2.6)}};
     return null}
   if(S.sc==='B'){
@@ -205,10 +205,10 @@ function dialOK(){const u=S.ui;
     if(u.hour===S.photoH){S.kukuDone=true;play('h-kuku',.6)||sfx.kuku();S.shake=.25;setTimeout(()=>{S.keyDrop={x:KUKU-40,y:600,vy:0};say('Z kukučky vypadol malý kľúčik!',2.6)},700);
       const t=S.tik;if(t.state!=='chase'){t.state='lured';t.st=0;t.arr=false;setTimeout(()=>tikSay('Kukučka?! Kto mi rozladil kukučku? Musím ju opraviť…',2.8),1200)}}
     else{sfx.kuku();setTimeout(sfx.wrong,500);setTimeout(()=>say(u.hour+' hodín? Nie… V zošite bol iný čas. A kukala nahlas!',2.8),500)}}
-  else{if(u.hour===12){S.ui=null;LUMI2MINI.house(1,startMidnight,{play:(n,v,r)=>play(n,v||.5,r||1),tone})}else{sfx.wrong();S.ui=null;say('Nie. Zrkadlo sa otvára o polnoci – dvanásť.',2.6)}}}
+  else{if(u.hour===12){S.ui=null;LUMI2MINI.house(1,startMidnight,{play:(n,v,r)=>play(n,v||.5,r||1),tone})}else{sfx.wrong();S.ui=null;say('Nie… Zrkadlo ma pustí za Elou len o polnoci. Dvanásť.',2.6)}}}
 function updUI(){const u=S.ui;
   if(u.type==='zosit'){if(S.t-(u.t0||0)>.6&&(anyTap()||tap('X'))){S.ui=null;S.zosRead=true;S.arrowT=0;S.cp={sc:'H',f:1,x:ZOSX};
-    setTimeout(()=>say('Ela nakreslila kukučku o '+S.photoH+'. hodine… a kriedovú šípku do dielne, k poklopu!',3.6),300);setTimeout(()=>hint('kuku','Kukučkové hodiny sú v dielni na prízemí (↓ pri nich).',6),4200)}return}
+    setTimeout(()=>say('Ela mi tu nechala stopu! Kukučka o '+S.photoH+'. hodine… a kriedová šípka do dielne, k poklopu.',3.6),300);setTimeout(()=>hint('kuku','Kukučkové hodiny sú v dielni na prízemí (↓ pri nich).',6),4200)}return}
   if(tap('L')){u.hour=(u.hour+10)%12+1;tone(900,.04,'square',.04)}
   if(tap('R')){u.hour=u.hour%12+1;tone(900,.04,'square',.04)}
   if(tap('U')||tap('X')){S.ui=null;return}
@@ -274,7 +274,7 @@ function caughtEnd(){S.caught=null;S.falls++;S.fade=1;const t=S.tik,cp=S.cp;
 function enterMirror(){if(S.scene!=='play')return;S.chase=false;S.scene='memory';S.mem=0;sfx.memory();play('mirror',.5)}
 function updH(dt){const p=S.p;if(S.kuku>0)S.kuku-=dt;if(S.arrowT!=null)S.arrowT+=dt;
   if(S.keyDrop&&S.keyDrop.y<776){const k=S.keyDrop;k.vy+=1400*dt;k.y=Math.min(776,k.y+k.vy*dt)}
-  if(p.f===0&&Math.abs(p.x-CLOCK)<200&&!S.seen.clockSee){S.seen.clockSee=1;say('Otcove veľké hodiny… Stoja. Keby išli, odbila by polnoc.',3)}
+  if(p.f===0&&Math.abs(p.x-CLOCK)<200&&!S.seen.clockSee){S.seen.clockSee=1;say('Otcove veľké hodiny… Stoja. Keby odbili polnoc, zrkadlo by ma pustilo ďalej za Elou.',3)}
   if(p.f===1&&p.x>1080&&!S.zosit)thought('zosSee','Na zemi pri posteli leží Elin zošit!',2.4);
   if(p.f===1&&p.x<581&&S.lamp)thought('study','Otcova pracovňa. Lampa tu svieti ako maják… Tik ma uvidí zďaleka.',3.2);
   if(S.chase&&S.mirror&&p.f===1&&Math.abs(p.x-MIRX)<40&&!p.air)enterMirror()}
@@ -290,8 +290,8 @@ function updB(dt){const p=S.p;
   if(p.f===0&&Math.abs(p.x-VAULT.x)<260)thought('vault','Okrúhly hodinový trezor… ako veľké hodiny vo dverách.',3)}
 function startMidnight(){S.midnight=true;S.cut=1;S.look=false;for(let i=0;i<12;i++)sfx.bong(i);say('Bim… bam… Hodiny idú! Dvanásť úderov…',3);
   const T=(ms,f)=>setTimeout(f,ms);
-  T(3800,()=>{cap('Mesiac','Ktože to chce za sestrou? Choď, ak sa odvážiš… Za zrkadlom je zima.',4.4);sfx.memory()});
-  T(8400,()=>{S.mirror=1;play('mirror',.5);say('Hore v detskej izbe sa rozsvietilo zrkadlo!',2.8)});
+  T(3800,()=>{cap('Mesiac','Ktože prišiel za sestrou až sem? Choď hlbšie, ak sa odvážiš… Tam je ešte väčšia zima.',4.4);sfx.memory()});
+  T(8400,()=>{S.mirror=1;play('mirror',.5);say('Zrkadlo v detskej izbe sa rozsvietilo! Teraz ma pustí ďalej za Elou.',2.8)});
   T(10600,()=>{const t=S.tik;Object.assign(t,{sc:'H',x:380,f:0,face:1,state:'chase',st:-1.3,sus:0,climb:null});sfx.sting();cap('Tik','POLNOC ma natiahla! Teraz ťa mám, chlapče!',2.6);
     S.cut=0;S.chase=true;S.cp={sc:'H',f:0,x:CLOCK};hint('run','Utekaj po schodoch hore do detskej izby k zrkadlu!',5)})}
 function updHeart(dt){const p=S.p,t=S.tik;let h=0;
@@ -323,7 +323,7 @@ function update(dt){
   tikUpd(dt);updHeart(dt);cams(dt)}
 function startGame(){S.quiet=S.t+3;enterScene('H',1,MIRX,-1);S.p.air=true;S.p.y=fy('H',1)-120;S.p.vy=-100;S.cp={sc:'H',x:MIRX,f:1};S.roomT=0;
   if(typeof fx==='function')fx('iskry',MIRX,fy('H',1)-70,{s:90,L:.6});play('mirror',.4);
-  setTimeout(()=>{if(S.scene==='play')say('Ela?! … Toto je náš dom. Naša izba. Ale je taká… tichá.',3.2)},1400);
+  setTimeout(()=>{if(S.scene==='play')say('Ela?! … Naša izba. Ale všetko je naopak… Som za zrkadlom. Kde si, Ela?',3.6)},1400);
   setTimeout(()=>{if(S.scene==='play')hint('house','Tik hliadkuje po dome. Drž sa v tme a skrývaj sa (↓). M = rozhliadnuť sa.',7)},5000)}
 function cams(dt){const [tx,ty]=camTarget(),k=Math.min(1,dt*(S.look?3:4));S.cam+=(tx-S.cam)*k;S.camY+=(ty-S.camY)*k}
 const shardHave=i=>(shGet()[1]||[]).includes(i);
@@ -506,10 +506,10 @@ function drawUI(){const u=S.ui;
     g.strokeStyle='#5a3a8a';g.lineWidth=4;g.lineCap='round';g.beginPath();g.arc(0,-20,62,0,TAU);g.stroke();
     const a=S.photoH/12*TAU;g.beginPath();g.moveTo(0,-20);g.lineTo(Math.sin(a)*40,-20-Math.cos(a)*40);g.stroke();g.beginPath();g.moveTo(0,-20);g.lineTo(0,-72);g.stroke();
     g.font='italic 700 26px Georgia,serif';g.fillStyle='#5a3a8a';g.textAlign='center';g.fillText('kuku! '+S.photoH,0,80);g.strokeStyle='#c04a6a';g.beginPath();g.moveTo(-70,108);g.lineTo(60,108);g.moveTo(-70,108);g.lineTo(-50,96);g.moveTo(-70,108);g.lineTo(-50,120);g.stroke();g.restore();
-    g.font='600 27px "EB Garamond"';g.fillStyle='#fff4dc';g.textAlign='center';g.fillText('Elin zošit: zrkadlo o polnoci… a kukučka o '+S.photoH+'. hodine. Šípka ukazuje dolu do dielne.',VW/2,VH-62);
+    g.font='600 27px "EB Garamond"';g.fillStyle='#fff4dc';g.textAlign='center';g.fillText('Ela mi tu nechala zošit: kukučka o '+S.photoH+'. hodine… a šípka dolu do dielne. Vedela, že prídem!',VW/2,VH-62);
     g.font='600 19px "EB Garamond"';g.fillStyle='#cdb9e6';g.fillText('Stlač ľubovoľnú klávesu',VW/2,VH-26)}}
 function drawIntro(){const t=S.intro||0;g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);{const Z=zab('img/dom1/zaber-uvod.webp');if(Z){zabCover(g,Z,Math.min(.5,t*.4));g.fillStyle='rgba(5,3,12,.35)';g.fillRect(0,0,VW,VH)}}g.textAlign='center';
-  const L=[[0,'Tor skočil do zrkadla za Elou…'],[1.4,'…a vypadol z neho v ich vlastnej detskej izbe.'],[3,'Všetky hodiny v dome stáli. Bolo 23:59.'],[4.6,'A niekde v tme cvakal strážnik Tik.']];
+  const L=[[0,'Tor skočil do zrkadla za Elou…'],[1.4,'…a ocitol sa v ich detskej izbe. Lenže za zrkadlom bolo všetko naopak.'],[3,'Všetky hodiny v dome stáli. Bolo 23:59.'],[4.6,'A niekde v tme cvakal strážnik Tik.']];
   g.font='600 33px "EB Garamond"';L.forEach(([t0,s],i)=>{if(t<t0)return;g.globalAlpha=clamp(t-t0,0,1);g.fillStyle='#e9dcc0';g.fillText(s,VW/2,240+i*56)});g.globalAlpha=1;
   if(t>6){g.font='600 24px "EB Garamond"';g.fillStyle='#ffe3a3';g.globalAlpha=.6+.4*Math.sin(S.time*3);g.fillText('Stlač ľubovoľnú klávesu',VW/2,VH-60);g.globalAlpha=1}}
 function drawMemory(){const m=S.mem;g.fillStyle='#0b0d24';g.fillRect(0,0,VW,VH);const ZM=zab('img/dom1/zaber-spomienka.webp');if(ZM)zabCover(g,ZM,clamp(m/1.2,0,1));
