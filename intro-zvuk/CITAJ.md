@@ -39,3 +39,4 @@
 - Strih obrazu (intro-obraz-strih.mp4): odhodenie periny vystrihnuté, detail Tora v posteli 27,58–30,25 (spomalený ×1,78), beh k zrkadlu 30,25, vír 31,4, záblesk do bielej 33,65–34,29 a prechod z bielej do haly 34,29–35,0.
 - 28 s: rozprávač „Vtom ho zobudil výkrik… a Tor pochopil, že musí zachrániť svoju sestru.“ (tor-v7-vykrik-ho-zobudil.mp3, adelay 28000, rovnaký EQ/reverb/volume 1.3 ako ostatné vety).
 - Výkrik chlapca „Ela! Elaaa!“ od 37,9 s (tor-maly-elaaa.mp3, Brian).
+- 21. 12. 07:10: na konci len jedno tiché „Ela…“ ako povzdych (tor-maly-ela-povzdych.mp3, Brian, eleven_v4, sk), druhé „Elaaa“ preč, lebo chlapec už neotvára ústa. Začiatok súboru 37,166 s, slovo „Ela“ sedí na 37,99 s.

@@ -57,10 +57,10 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
   const nextHouse=()=>{const l=store.get('lumi2.last');if(l&&!LUMI2HUB.isDone(l))return l;const h=HOUSES.find(h=>h.ready&&!LUMI2HUB.isDone(h.n));return h?h.n:1};
     // Úvodné video: ak existuje video/intro.mp4, Nová hra ho prehrá a potom ide rovno do Domu 1
     function playIntro(){const done=()=>LUMI2HUB.go(1);
-      fetch('video/intro.mp4?v=2101b',{method:'HEAD'}).then(r=>{if(!r.ok)return done();
+      fetch('video/intro.mp4?v=2101c',{method:'HEAD'}).then(r=>{if(!r.ok)return done();
         try{MUSM&&MUSM.pause&&MUSM.pause();MUS&&MUS.pause&&MUS.pause()}catch(e){}
         const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;background:#000;z-index:99;display:flex;align-items:center;justify-content:center';
-        const v=document.createElement('video');v.src='video/intro.mp4?v=2101b';v.playsInline=true;v.style.cssText='width:100%;height:100%;object-fit:contain';
+        const v=document.createElement('video');v.src='video/intro.mp4?v=2101c';v.playsInline=true;v.style.cssText='width:100%;height:100%;object-fit:contain';
         const sk=document.createElement('div');sk.textContent='Preskočiť ›';sk.style.cssText='position:absolute;right:24px;bottom:20px;color:#ffe3a3;font:600 22px "EB Garamond",serif;opacity:.75';
         w.append(v,sk);document.body.append(w);let end=0;const fin=()=>{if(end)return;end=1;removeEventListener('keydown',fin,true);w.remove();done()};
         v.onended=fin;v.onerror=fin;w.addEventListener('pointerdown',fin);setTimeout(()=>addEventListener('keydown',fin,true),300);
