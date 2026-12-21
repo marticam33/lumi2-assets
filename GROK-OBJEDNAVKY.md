@@ -16,6 +16,71 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
+## PRIORITA 15 ⭐⭐⭐⭐⭐ – DOM 1: PLYNULÉ ANIMÁCIE, SKRYTÝ TOR, HÁDANKA S HODINAMI (marti, 21. 12. ráno – najprv toto)
+
+Marti hrá nový Dom 1 (dva prierezy, ktoré si nakreslil) a chce, aby sa všetko hýbalo ako naozaj. Nestačí prelínať dva-tri obrázky. **Každá animácia musí mať aspoň 8 snímok, chôdza 16.**
+
+**Pravidlá pre všetky sheety:**
+- Jeden PNG obsahuje celú animáciu. Snímky idú vedľa seba v jednom riadku a každá bunka má rovnakú veľkosť **512×512**.
+- Postava stojí v každej bunke na rovnakom mieste: päty na **y = 481**, stred postavy v strede bunky.
+- Pozadie je čisto biele, bez tieňa na zemi. Pohľad je z boku, postava ide doprava. Postava je rovnaká ako na karte (tor-chlapec/tor-karta.png, tik/tik-karta.png).
+- Pohyb má byť plynulý a v slučke: posledná snímka nadväzuje na prvú.
+
+### A. Skrytý Tor (priečinok `tor-chlapec/`, každý sheet 8 snímok: dýchanie a opatrné vykúkanie)
+| Stav | Súbor | Čo kresliť |
+|---|---|---|
+| ⬜ | `sheet-skryty-cupi.png` | Tor v drepe, mierne nahrbený, ruky na kolenách, za stolom alebo truhlou (stôl nekresli). V strede animácie pomaly vystrčí hlavu, pozrie sa a stiahne sa späť. Celá postava je vidieť. |
+| ⬜ | `sheet-skryty-postel.png` | Tor leží na bruchu pod posteľou (posteľ nekresli), hlavu má mierne zdvihnutú, oči pozerajú do strany, jemne dýcha. |
+| ⬜ | `sheet-skryty-zaves.png` | Tor stojí pritlačený chrbtom k stene a vykúka spoza okraja závesu (záves nekresli): polovica tela vyklonená, ruka na okraji. |
+| ⬜ | `sheet-skryty-skrinka.png` | Tor stojí skrčený v úzkom priestore (skrinka hodín), ruky pri hrudi, vystrašený, pozerá škárou von. |
+Claude ich v hre stmaví do tieňa, aby Tor bol v úkryte vidieť ako pričupená silueta.
+
+### B. Tik (priečinok `tik/`)
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-tik-chodza.png` | 16 | Pomalá strážna chôdza s lampášom v ruke; naťahovací kľúč na chrbte sa pri každom kroku pootočí. |
+| ⬜ | `sheet-tik-otocka.png` | 6 | Otočenie z pohľadu doprava na pohľad doľava (cez pohľad spredu). |
+| ⬜ | `sheet-tik-hlada.png` | 10 | Zastane, zdvihne lampáš, posvieti doľava, doprava, nakloní sa a počúva. |
+| ⬜ | `sheet-tik-nahana.png` | 12 | Rýchly beh, natiahnutá ruka, lampáš sa hojdá. |
+| ⬜ | `sheet-tik-rebrik.png` | 8 | Lezenie po rebríku, pohľad zozadu. |
+| ⬜ | `sheet-tik-oprava.png` | 8 | Stojí čelom k stene a opravuje kukučkové hodiny: natiahnuté ruky, malý skrutkovač, hlava sa nakláňa. |
+| ⬜ | `sheet-tik-chyta.png` | 6 | Načiahne sa a chytí (ruky dopredu, predkloní sa). |
+
+### C. Predmety, ktoré sa hýbu (priečinok `dom1/`, štýl ako tvoje prop-* obrázky, biele pozadie)
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-kukucka.png` | 8 | Kukučkové hodiny spredu: dvierka sa otvoria, vtáčik vyletí, otvorí zobák (kuku), vráti sa a dvierka sa zavrú. |
+| ⬜ | `sheet-lampa.png` | 8 | Olejová lampa s jemne blikajúcim plameňom. |
+| ⬜ | `sheet-lampa-zhasina.png` | 6 | Plameň zhasne a z knôtu stúpa tenký dym. |
+| ⬜ | `sheet-ventil.png` | 8 | Parný ventil s kolieskom: koleso sa otáča, oblak pary sa zmenšuje až zmizne. |
+| ⬜ | `sheet-trezor.png` | 8 | Okrúhle dvere hodinového trezoru (ako v pivnici): ciferník sa otočí, cvakne a dvere sa otvoria dovnútra. |
+| ⬜ | `sheet-poklop.png` | 6 | Drevený poklop v podlahe, pohľad z boku ako prierez: zdvihne sa a otvorí. |
+| ⬜ | `sheet-zrkadlo-svieti.png` | 8 | Zrkadlo z detskej izby sa rozžiari a vo vnútri sa točí modrobiely vír. |
+| ⬜ | `sheet-ozubene-kolesa.png` | 8 | Dve do seba zapadajúce ozubené kolesá sa otáčajú (stačí 1 zub na 8 snímok). |
+
+### D. Hádanka s hodinami (priečinok `dom1/`, celá obrazovka 1280×720, štýl ako zaber-cifernik-otcove.png)
+| Stav | Súbor | Čo kresliť |
+|---|---|---|
+| ⬜ | `zaber-otcove-hodiny-detail.png` | Veľký ciferník otcových hodín spredu, **bez ručičiek**, rímske čísla, okolo vyrezávaná drevená skrinka. Dole presklené dvierka a za nimi prázdne miesto pre kyvadlo a závažie. |
+| ⬜ | `zaber-kukucka-detail.png` | Kukučkové hodiny zblízka spredu, ciferník **bez ručičiek**, nad ním zatvorené dvierka kukučky. |
+| ⬜ | `rucicka-hodinova.png`, `rucicka-minutova.png` | Samostatné ozdobné ručičky (mosadz) na bielom pozadí, zvislé a smerujú hore. Os otáčania je **presne v strede spodnej časti obrázka**. Obrázok 128×512. |
+| ⬜ | `ikona-kyvadlo.png`, `ikona-rucicka.png`, `ikona-zavazie.png`, `ikona-klucik.png`, `ikona-zosit.png` | Ikony do inventára 256×256, výrazné, na bielom pozadí. |
+
+### E. Minihry (priečinok `minihry/`, každý pohyblivý diel ako sheet s 8 snímkami)
+| Stav | Súbor | Čo kresliť |
+|---|---|---|
+| ⬜ | `m1-koliesko-sheet.png` | Koliesko sa otočí o jeden zub (Dom 1). |
+| ⬜ | `m2-burka-chyta-sheet.png` | Búrka vyskočí a chytí kosť do papule (Dom 2). |
+| ⬜ | `m2-kost-let-sheet.png` | Kosť sa točí vo vzduchu. |
+| ⬜ | `m3-kriedove-dvere-sheet.png` | Kriedou nakreslené dvere sa rozžiaria a otvoria (Dom 3). |
+| ⬜ | `m4-flasinet-sheet.png` | Kľuka flašinetu sa otočí dokola (Dom 4). |
+| ⬜ | `m5-ihla-sheet.png` | Niť prekĺzne uchom ihly (Dom 5). |
+| ⬜ | `m6-stanicne-hodiny-sheet.png` | Ručička staničných hodín poskočí o minútu (Dom 6). |
+| ⬜ | `m7-maska-otocka-sheet.png` | Maska sa otočí z líca na rub (Dom 7). |
+| ⬜ | `m8-zrkadlo-otocka-sheet.png` | Zrkadlo na stojane sa pootočí (Dom 8). |
+| ⬜ | `m9-pas-sheet.png` | Pás stratených vecí sa posunie (Dom 9). |
+| ⬜ | `m10-piesok-sheet.png` | Piesok sa presýpa v presýpacích hodinách (Dom 10). |
+
 ## PRIORITA 14 ⭐⭐⭐⭐⭐ – ÚVODNÉ VIDEO: KDE DAŤ PAUZY ROZPRÁVAČA (marti, 20. 12. 22:17)
 
 Grok, toto nie je obrázok, ale tvoj názor na video. marti sa páči text rozprávača v úvode, ale tempo nie je rozprávkové a chýbajú pauzy na správnych miestach.

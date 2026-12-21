@@ -154,7 +154,7 @@ function move(dt){const p=S.p;
 function climb(dt){const p=S.p,L=p.lad,st=L.k==='st',y0=FYf(L.from),y1=FYf(L.to);let d=(keys.U?1:0)-(keys.D?1:0);
   if(st){const up=Math.sign(L.x1-L.x0);if(keys.R)d+=up>0?1:-1;if(keys.L)d+=up>0?-1:1;d=clamp(d,-1,1)}
   const dist=Math.hypot(L.x1-L.x0,y1-y0);p.u=clamp(p.u+d*(st?150:170)*SCN.vs/dist*dt*1.15,0,1);
-  const ox=p.x;p.x=lerp(L.x0,L.x1,p.u);p.y=lerp(y0,y1,p.u);p.anim+=d?dt:0;p.wd+=Math.abs(p.x-ox)/SCN.vs+(st?Math.abs(d)*90*dt:0);
+  const ox=p.x;p.x=lerp(L.x0,L.x1,p.u);p.y=lerp(y0,y1,p.u);if(d&&p.u>0&&p.u<1)p.cl=(p.cl||0)+dt;p.wd+=Math.abs(p.x-ox)/SCN.vs+(st?Math.abs(d)*90*dt:0);
   if(st&&d){p.face=(L.x1-L.x0)*d>0?'R':'L';p.stepT=(p.stepT||0)+dt;if(p.stepT>.3){p.stepT=0;sfx.step()}}
   if(p.u>=1&&d>0){p.f=L.to;p.y=y1;p.mode='stand';p.lad=null;p.lockU=true;pressed.U=false}
   else if(p.u<=0&&d<0){p.f=L.from;p.y=y0;p.mode='stand';p.lad=null;pressed.D=false;p.cool=.3}}
@@ -169,7 +169,7 @@ function din(x,r,f=S.p.f,sc=S.sc){const t=S.tik;let dist;if(S.t<(S.quiet||0))ret
 
 // ================= interakcie =================
 function nearThing(){const p=S.p,n=(x,r=60,f=0)=>p.f===f&&Math.abs(p.x-x)<r*SCN.vs,I=S.inv,P=S.placed;
-  for(const h of SCN.hides)if(n(h.x,40,h.f)&&!S.midnight)return{label:h.l,act:()=>{p.hide=h;p.x=h.x;p.hv=0;p.sneak=false;p.hideSeen=tikSeesNow();sfx.place();thought('hide','Pst… Tu ma nenájde. (← → = vyliezť)',2.4);
+  for(const h of SCN.hides)if(n(h.x,40,h.f)&&!S.midnight)return{label:h.l,act:()=>{p.hide=h;p.x=h.x;p.hv=0;p.sneak=false;p.hideSeen=tikWatching();sfx.place();if(p.hideSeen){const t=S.tik;if(t.state!=='chase'){t.state='chase';t.st=0;sfx.sting();tikSay('Vidím ťa! Myslíš, že sa predo mnou schováš?',2.2)}say('Videl ma, ako sa schovávam! Musím utekať…',2.4);S.hint='Tik ťa videl vliezť do úkrytu. Schovávaj sa, keď je otočený alebo ďaleko.';S.hintT=4}else thought('hide','Pst… Tu ma nenájde, kým ma nevidel vliezť dnu. (← → = vyliezť)',3);
     if(h.lamp&&S.lamp)setTimeout(()=>{if(p.hide===h&&S.lamp)thought('lampHide','Pri rozsvietenej lampe ma tu uvidí… Mal by som ju zhasnúť.',3)},700)}};
   if(S.sc==='H'){
     if(n(CLOCK,70,0)&&!S.midnight){
@@ -218,6 +218,8 @@ const awake=t=>['patrol','look','search','chase','lured'].includes(t.state);
 function inStudy(){const p=S.p;return S.sc==='H'&&p.f===1&&p.x<581}
 function visRange(){const p=S.p;let r;if(p.hide)r=hideSafe(p.hide)?0:420;else if(inStudy()&&S.lamp)r=750;else r=p.sneak?150:400;return r*SCN.vs}
 function tikSeesNow(){const t=S.tik,p=S.p;if(t.sc!==S.sc||!awake(t)||t.state==='lured'||t.f!==p.f||t.climb)return false;const dx=p.x-t.x;return t.state==='chase'?Math.abs(dx)<700*SCN.vs:(Math.sign(dx)===t.face&&Math.abs(dx)<visRange()+1)}
+// videl Tik Tora vliezť do úkrytu? (otočený k nemu, blízko, v tej istej časti domu a na tom istom poschodí)
+function tikWatching(){const t=S.tik,p=S.p;if(t.sc!==S.sc||t.f!==p.f||t.climb||!['patrol','look','search','chase'].includes(t.state)||t.st<0)return false;const dx=p.x-t.x,r=(t.state==='chase'?330:(inStudy()&&S.lamp?600:330))*SCN.vs;return Math.sign(dx)===t.face&&Math.abs(dx)<r}
 function tikY(t){if(t.climb){const L=t.climb.L;return lerp(fy(t.sc,L.from),fy(t.sc,L.to),clamp(t.climb.u,0,1))}return fy(t.sc,t.f)}
 function stepSnd(t,spd,dt){t.stepT=(t.stepT||0)+dt*spd/70;if(t.stepT>.55){t.stepT=0;const d=tikDoorDist();if(d<1100)play('h-krok',.55*(1-d/1100)*(t.sc===S.sc?1:.6))}}
 function tikGo(t,f,x,spd,dt,lad){const D=SC[t.sc],vs=D.vs;spd*=vs;
@@ -330,7 +332,7 @@ function shardTake(sh){const all=shGet(),a=all[1]||[];if(!a.includes(sh.i))a.pus
 function drawShard(x,y,t){if(!ok(ULOM))return;const n=8,fw=ULOM.naturalWidth/n,fh=ULOM.naturalHeight,fr=Math.floor(t*10)%n,s=.36;
   g.save();g.globalCompositeOperation='lighter';g.drawImage(ULOM,fr*fw,0,fw,fh,x-fw*s/2,y-fh*s/2+Math.sin(t*2+x)*3,fw*s,fh*s);g.restore()}
 function drawBG(){g.fillStyle='#07050c';g.fillRect(0,0,SCN.W,SCN.H);const im=BGI[S.sc];if(ok(im))g.drawImage(im,0,0,SCN.W,SCN.H)}
-function kukuPop(x,bot,t){if(t<=0)return;const q=1.4-t,fr=q<.15?1:q<.3?2:3,o=Math.sin(Math.min(1,q*4)*Math.PI/2)*12*(t>.3?1:t/.3);pim('kukucka-'+fr,x+o,bot,16)}
+function kukuPop(x,bot,t){if(t<=0)return;const q=1.4-t,e=u=>u<0?0:u>1?1:u*u*(3-2*u),o=e(q/.35)*(1-e((q-1.05)/.35))*13,bob=Math.sin(q*18)*1.2*e(q/.35)*(1-e((q-1.05)/.35));pim('kukucka-3',x+o,bot+bob,16,false,Math.min(1,o/4))}
 // záves: jeden sprite, jemné plynulé vlnenie po pásoch (spodok sa hýbe viac)
 function drawCurtain(x,bot,h,ph){const i=P1.zaves;if(!ok(i))return;const w=i.naturalWidth*h/i.naturalHeight,n=24,T=S.time,sh=i.naturalHeight/n,dh=h/n;
   for(let j=0;j<n;j++){const u=j/n,off=Math.sin(T*1.25+ph+u*3.2)*3.2*u+Math.sin(T*.6+ph)*1.2*u,sq=1+Math.sin(T*1.25+ph+u*3.2+1.2)*.03*u;
@@ -364,17 +366,17 @@ function drawLantern(t,y,k){const sw=Math.sin(S.time*5)*.18,x=t.x+t.face*44*k,ly
   g.save();g.translate(x,ly);g.rotate(sw);g.scale(k,k);const rg=g.createRadialGradient(0,10,1,0,10,on?56:12);rg.addColorStop(0,on?'rgba(255,220,130,.9)':'rgba(120,90,50,.5)');rg.addColorStop(1,'rgba(255,200,90,0)');g.fillStyle=rg;g.beginPath();g.arc(0,10,on?56:12,0,TAU);g.fill();
   g.fillStyle='#6a4a1e';g.fillRect(-9,-4,18,5);g.fillRect(-9,24,18,5);g.fillStyle=on?'#ffe7a0':'#5a4a30';g.fillRect(-7,1,14,23);g.restore()}
 function tikFrame(t){const st=t.state;
-  if(st==='patrol'||(st==='search'&&!t.arr)||(st==='lured'&&!t.arr))return 'tik-chodza-'+(1+Math.floor(t.ph*.9)%8);
-  if(st==='lured')return 'tik-natahovanie-'+(1+Math.floor(t.st*3)%4);
-  if(st==='chase')return t.climb&&t.climb.L.k==='lad'?'tik-chodza-'+(1+Math.floor(S.time*8)%8):'tik-nahana-'+(1+Math.floor(t.ph*.8)%6);
+  if(st==='patrol'||(st==='search'&&!t.arr)||(st==='lured'&&!t.arr)){const ph=t.ph*2.3;SPRB.f=ph%1;SPRB.n=8;return 'tik-chodza-'+(1+Math.floor(ph)%8)}
+  if(st==='lured'){const ph=t.st*2.6;SPRB.f=ph%1;SPRB.n=4;return 'tik-natahovanie-'+(1+Math.floor(ph)%4)}
+  if(st==='chase'){if(t.climb&&t.climb.L.k==='lad'){const ph=t.ph*2;SPRB.f=ph%1;SPRB.n=8;return 'tik-chodza-'+(1+Math.floor(ph)%8)}const ph=t.ph*1.25;SPRB.f=ph%1;SPRB.n=6;return 'tik-nahana-'+(1+Math.floor(ph)%6)}
   return 'tik-zbadal'}
 function drawTik(){const t=S.tik;if(t.sc!==S.sc)return;const k=SCN.kT,ks=k/.86,y=tikY(t);
-  sprDraw(g,'tik',tikFrame(t),t.x,y+3,t.face<0&&!(t.state==='lured'&&t.arr),k);if(!(t.state==='lured'&&t.arr))drawLantern(t,y,ks);
+  {const walk=['patrol','chase','search'].includes(t.state)||(t.state==='lured'&&!t.arr),bob=walk?Math.abs(Math.sin(t.ph*Math.PI*1.15))*2.2*k/.5:Math.sin(S.time*1.6)*.8;const fr=tikFrame(t);g.save();g.translate(t.x,y+3);g.scale(1,1+(walk?0:Math.sin(S.time*1.6)*.006));g.translate(-t.x,-(y+3));sprDraw(g,'tik',fr,t.x,y+3-bob,t.face<0&&!(t.state==='lured'&&t.arr),k);g.restore()}if(!(t.state==='lured'&&t.arr))drawLantern(t,y,ks);
   if(t.sus>.15&&t.state!=='chase'){g.font='700 '+Math.round(38*ks)+'px "EB Garamond"';g.textAlign='center';g.fillStyle=t.sus>.6?'#ff6a4a':'#ffd75a';g.fillText(t.sus>.6?'?!':'?',t.x,y-215*ks)}
   if(t.state==='chase'){g.font='700 '+Math.round(38*ks)+'px "EB Garamond"';g.textAlign='center';g.fillStyle='#ff6a4a';g.fillText('!',t.x,y-215*ks)}}
 function boyFrame(p){
   if(p.mode==='climb'){if(p.lad.k==='st'){const n=nfr('boy','tor-chodza-'),ph=(p.wd||0)/18*n/8;SPRB.f=ph%1;SPRB.n=n;return 'tor-chodza-'+(1+Math.floor(ph)%n)}
-    const n=nfr('boy','tor-rebrik-'),ph=p.anim*9;SPRB.f=ph%1;SPRB.n=n;return 'tor-rebrik-'+(1+Math.floor(ph)%n)}
+    const n=nfr('boy','tor-rebrik-'),ph=(p.cl||0)*9;SPRB.f=ph%1;SPRB.n=n;return 'tor-rebrik-'+(1+Math.floor(ph)%n)}
   if(p.pull>0)return 'tor-kluc-'+(1+Math.min(3,Math.floor((0.9-p.pull)/0.9*4)));
   if(p.inv>0.8&&p.knock)return 'tor-zasah-'+(1+Math.min(2,Math.floor((1.2-p.inv)/0.15)));
   if(S.midnight&&S.cut)return 'tor-strach-'+(1+Math.floor(S.time*3)%2);
@@ -385,10 +387,14 @@ function boyFrame(p){
   if(p.mode==='walk'){const n=nfr('boy','tor-chodza-'),ph=(p.wd||0)/18*n/8;SPRB.f=ph%1;SPRB.n=n;return 'tor-chodza-'+(1+Math.floor(ph)%n)}
   const n=nfr('boy','tor-stoji-');return 'tor-stoji-'+(1+Math.floor(S.time*4*n/6)%n)}
 function drawTor(){const p=S.p,k=SCN.kB,ks=k/.62;
-  if(p.hide){const vis=!hideSafe(p.hide);
-    if(p.hide.k==='zaves'){sprDraw(g,'boy','tor-strach-1',p.x-50,p.y+3,false,k);const c=CURT.find(c=>c[0]===p.hide.x);if(c)drawCurtain(...c)}
-    else if(vis){g.save();g.globalAlpha=.55;sprDraw(g,'boy','tor-strach-1',p.x,p.y+3,p.face==='L',k);g.restore()}
-    g.save();g.globalAlpha=.5+.2*Math.sin(S.time*3);g.font='600 '+Math.round(20*ks)+'px "EB Garamond"';g.textAlign='center';g.fillStyle=vis?'#ff8a6a':'#ffe3a3';g.fillText(vis?'vidno ťa!':'· · ·',p.x,p.y-(p.hide.k==='postel'?30:110)*ks);g.restore();return}
+  if(p.hide){const h=p.hide,vis=!hideSafe(h)||p.hideSeen,br=.5+.5*Math.sin(S.time*2.2);
+    // pričupená silueta v tieni úkrytu (kým Grok nenakreslí vlastné sprity skrytého Tora)
+    const sil=(x,fr,flip,sy=1,a=.9)=>{g.save();g.globalAlpha=a;g.filter=vis?'brightness(.75)':'brightness(.3) saturate(.35)';g.translate(x,p.y+3);g.scale(1,sy*(1+br*.012));g.translate(-x,-(p.y+3));sprDraw(g,'boy',fr,x,p.y+3,flip,k);g.restore()};
+    if(h.k==='zaves'){sil(h.x-50,'tor-strach-1',false,1,1);const c=CURT.find(c=>c[0]===h.x);if(c)drawCurtain(...c)}
+    else if(h.k==='postel')sil(h.x,'tor-plizenie-1',p.face==='L',.55,.85);
+    else if(h.k==='hodiny')sil(h.x,'tor-strach-1',false,.92,.7);
+    else sil(h.x,'tor-plizenie-1',h.x>800?true:false,.86,.92);
+    g.save();g.globalAlpha=.55+.25*br;g.font='600 '+Math.round(18*ks)+'px "EB Garamond"';g.textAlign='center';g.fillStyle=vis?'#ff8a6a':'#bfe0ff';g.fillText(vis?'vidno ťa!':'skrytý',p.x,p.y-(h.k==='postel'?50:100)*ks);g.restore();return}
   if(p.mode!=='climb'){const h=Math.max(0,FYf(p.f)-p.y),q=Math.max(.35,1-h/260);g.fillStyle='rgba(0,0,0,'+(.38*q)+')';g.beginPath();g.ellipse(p.x,p.air?p.y+Math.min(h,400):FYf(p.f)+1,30*q*ks,6*q*ks,0,0,TAU);g.fill()}
   if(p.sq>0)p.sq=Math.max(0,p.sq-(1/60)*1.1);let sx=1,sy=1;if(p.air){const v=clamp(Math.abs(p.vy)/900,0,1);sy=1+.08*v;sx=1-.05*v}else if(p.sq>0){sy=1-.5*p.sq;sx=1+.45*p.sq}
   const fr=boyFrame(p),flip=p.mode==='climb'?(p.lad.k==='st'&&p.face==='L'):(!p.turn&&p.face==='L');
