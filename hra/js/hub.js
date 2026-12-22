@@ -187,7 +187,7 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
     for(const f of flies){const x=(f.o*210+t*f.s*2.2)%VW,y=VH*.62+Math.sin(t/1300+f.o*3)*VH*.18;const a=.25+.5*Math.max(0,Math.sin(t/380+f.p*7));g.fillStyle='rgba(255,236,160,'+a+')';g.beginPath();g.arc(x,y,2.2,0,TAU);g.fill();glow(x,y,9,'rgba(255,220,120,A)',a*.4)}
     const vg=g.createLinearGradient(0,0,0,220);vg.addColorStop(0,'rgba(5,6,20,.75)');vg.addColorStop(1,'rgba(5,6,20,0)');g.fillStyle=vg;g.fillRect(0,0,VW,220);
     g.textAlign='center';g.shadowColor='#bcd4ff';g.shadowBlur=30;g.fillStyle='#f6ecd6';g.font='700 92px "Cinzel Decorative",serif';g.fillText('LUMI 2',VW/2,120);g.shadowBlur=0;
-    g.font='600 31px "EB Garamond"';g.fillStyle='#e7dcff';g.fillText('Tor hľadá Elu za zrkadlom',VW/2,162);
+    g.font='600 31px "EB Garamond"';g.fillStyle='#e7dcff';g.fillText('Torovo dobrodružstvo',VW/2,162);
     menuDraw(t);topDraw()}
   function draw(t){
     if(title){titleDraw(t);if(fade){const a=Math.min(1,(t-fade)/600);g.fillStyle='rgba(4,3,10,'+a+')';g.fillRect(0,0,VW,VH);if(a>=1){title=false;fade=t;MUSM.pause();if(!muted)MUS.play().catch(()=>{})}}requestAnimationFrame(draw);return}
