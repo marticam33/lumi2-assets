@@ -16,7 +16,7 @@ const keys={},pressed={};
 const MAP={ArrowLeft:'L',KeyA:'L',ArrowRight:'R',KeyD:'R',ArrowUp:'U',KeyW:'U',ArrowDown:'D',KeyS:'D',Escape:'X',KeyN:'N'};
 let AC=null,mus=null;
 function audio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
-  mus=new Audio('snd/hudba-dom1-pokoj-1.mp3');mus.loop=true;mus.volume=.45*(LSET.mus??1);mus.play().catch(()=>{})}
+  mus=new Audio('snd/hudba-dom1-dobrodruzstvo.mp3');mus.loop=true;mus.volume=.45*(LSET.mus??1);mus.play().catch(()=>{})}
 const kd=k=>{if(!keys[k])pressed[k]=true;keys[k]=true;audio()},ku=k=>{keys[k]=false};
 addEventListener('keydown',e=>{const k=MAP[e.code];if(k){kd(k);e.preventDefault()}});
 addEventListener('keyup',e=>{const k=MAP[e.code];if(k)ku(k)});
