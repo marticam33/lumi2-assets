@@ -28,7 +28,7 @@ const MAP={ArrowLeft:'L',KeyA:'L',ArrowRight:'R',KeyD:'R',ArrowUp:'U',KeyW:'U',A
 let AC=null,started=false;const AU={};
 function snd(n,loop,vol){const a=new Audio('snd/'+n+'.mp3');a.loop=!!loop;a.volume=vol||0;return a}
 function audio(){if(started)return;started=true;
-  AU.mus=snd('hudba-dom1-pokoj-1',true,.35*(LSET.mus??1));AU.dazd=snd('amb-dazd',true,0);AU.ohen=snd('amb-ohen',true,0);
+  AU.mus=snd('hudba-dom1n-klavir',true,.4*(LSET.mus??1));AU.dazd=snd('amb-dazd',true,0);AU.ohen=snd('amb-ohen',true,0);
   for(const k of ['mus','dazd','ohen'])AU[k].play().catch(()=>{})}
 const kd=k=>{if(!keys[k])pressed[k]=true;keys[k]=true;audio()},ku=k=>{keys[k]=false};
 addEventListener('keydown',e=>{const k=MAP[e.code];if(k){kd(k);e.preventDefault()}});
