@@ -16,6 +16,28 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
+## PRIORITA 20 ⭐⭐⭐⭐⭐ – DOM 1 NANOVO: IZBY DO HĹBKY, NOČNÁ MORA V 2,5D (marti, 23. 12. 00:08)
+
+marti: „Domček v reze nedáva pocit 3D ani nočnej mory. Treba grafiku prekopať.“ Preto **končíme s domčekom v reze** (PRIORITA 16, 17 a 18 sú pozastavené). Kamera bude blízko pri Torovi a každá izba bude hlboký priestor v perspektíve, ako v hrách typu Little Nightmares (vlastný štýl, nekopírovať).
+
+**Štýl:** tmavá rozprávková nočná mora pre deti. Obrovské staré izby, malý Tor. Perspektíva do hĺbky (úbežník v strede izby, podlaha a strop sa zbiehajú dozadu). Málo predmetov, ale veľkých a s charakterom. Silné svetlo a tieň: mesačný lúč z okna, teplá lampa, prach vo vzduchu, hmla pri zemi. Žiadne kreslené obrysy, maľba.
+
+**Každá izba = 5 vrstiev PNG, 3840×1080 (široká, kamera sa posúva do strán), všetky zarovnané 1:1:**
+- `dom1-v2/<izba>-0-dalka.png` (RGB) – zadná stena, okná, úbežník, najvzdialenejšie veci
+- `dom1-v2/<izba>-1-stred.png` (RGBA) – veľký nábytok pri zadnej stene (skrine, krb, hodiny)
+- `dom1-v2/<izba>-2-podlaha.png` (RGBA) – podlaha a pás, po ktorom chodí Tor: **rovná vodorovná čiara chôdze vo výške y=880**, nábytok, pod ktorý sa dá vliezť (stôl, posteľ) stojí na tejto čiare
+- `dom1-v2/<izba>-3-blizko.png` (RGBA) – veci tesne pred kamerou (noha stola, kreslo, závesy), tmavé, kreslia sa pred Torom
+- `dom1-v2/<izba>-4-popredie.png` (RGBA) – takmer čierne siluety na okrajoch (rám dverí, stĺp, pavučina), rozmazané
+
+**Mierka:** Tor (chlapec) je vysoký 220 px. Stôl má dosku vo výške 150 px (Tor sa pod neho skrčí), dvere 500 px, okno 600 px. Tik je vysoký 300 px.
+
+**Izby (8):** `detska-izba` (posteľ, zrkadlo, hojdací koník, okno s Mesiacom), `chodba-hore` (závesy, malé hodiny, rebrík na povalu), `pracovna` (knihy, stôl s lampou), `dielna` (pracovný stôl s kolieskami, kukučka na stene, poklop v podlahe), `hala` (otcove veľké hodiny, schody hore, vstupné dvere), `obyvacka` (krb, stôl, kotlík), `povala` (truhlice, ozubené kolesá, okrúhle okno), `pivnica` (obrie kyvadlo, kotol, trezor).
+Prechody medzi izbami sú dvere alebo schody na okraji obrázka (vľavo/vpravo), na schody hore/dole nech je vidieť začiatok schodiska.
+
+**Najprv len jednu izbu na skúšku: `detska-izba` (všetkých 5 vrstiev).** Keď ju marti schváli v hre, pokračuj ďalšími.
+
+Stav: ⬜
+
 ## PRIORITA 19 ⭐⭐⭐⭐⭐ – OPRAVA: TIK CHÔDZA A NAHÁŇANIE + MESAČNÝ ÚLOMOK (marti, 21. 12. 12:45)
 
 1) `tik/sheet-tik-chodza.png` a `tik/sheet-tik-nahana.png` majú vo všetkých snímkach **tú istú rozkročenú pózu** – nohy sa nehýbu. Treba skutočný cyklus kroku (16 snímok chôdza, 12 naháňanie): kontakt (pravá vpredu) → dopad → prechod (nohy pri sebe, telo najvyššie) → odraz → kontakt (ľavá vpredu) → … Nohy sa musia striedať, telo sa mierne dvíha a klesá, ruka s lampášom sa jemne hojdá. Bunky 512×512, päty na y=481, rovnaká veľkosť a poloha ako doteraz. (Hra zatiaľ hýbe nohami sama, ale ručne kreslený cyklus bude krajší.)
