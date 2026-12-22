@@ -60,7 +60,7 @@ function musMix(dt){let want=0;const t=S.tik,p=S.p;
   TENS+=(want-TENS)*Math.min(1,dt*(want>TENS?1.6:.5));const base=.3*LSET.mus;MUS.volume=Math.max(0,base*(1-.85*TENS));MUT.volume=Math.max(0,Math.min(1,base*1.1*TENS));MUS.muted=MUT.muted=muted}
 
 // ================= obrázky =================
-const V3='?v=2102e';const BGI={H:img('img/dom1/l-dom-0.webp'+V3),B:img('img/dom1/l-pivnica-0.webp'+V3)},NAB={H:img('img/dom1/l-dom-1.webp'+V3),B:img('img/dom1/l-pivnica-1.webp'+V3)},FGL={H:img('img/dom1/l-dom-2.webp'+V3),B:img('img/dom1/l-pivnica-2.webp'+V3)},KRB=img('img/dom1/krb-ohen.webp'+V3),ULIK=img('img/efekty/ulomok-ikona.webp'+V3),PENDI=img('img/dom1/pivnica-kyvadlo.webp'+V3),ULOM=img('img/efekty/ulomok.webp'+V3);
+const V3='?v=2102f';const BGI={H:img('img/dom1/l-dom-0.webp'+V3),B:img('img/dom1/l-pivnica-0.webp'+V3)},NAB={H:img('img/dom1/l-dom-1.webp'+V3),B:img('img/dom1/l-pivnica-1.webp'+V3)},FGL={H:img('img/dom1/l-dom-2.webp'+V3),B:img('img/dom1/l-pivnica-2.webp'+V3)},KRB=img('img/dom1/krb-ohen.webp'+V3),ULIK=img('img/efekty/ulomok-ikona.webp'+V3),PENDI=img('img/dom1/pivnica-kyvadlo.webp'+V3),ULOM=img('img/efekty/ulomok.webp'+V3);
 const P1={};for(const k of ['lampa-olejova-zhasnuta','kukucka-1','kukucka-2','kukucka-3','zrkadlo-svietiace','kyvadlo','zavazie','maly-klucik','zosit-ela','zaves','kriedova-sipka','rucicka',
   'padacie-dvierka-zatvorene','padacie-dvierka-otvorene'])P1[k]=img('img/dom1/prop-'+k+'.webp'+V);
 const ok=i=>i&&i.complete&&i.naturalWidth>0;

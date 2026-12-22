@@ -18,6 +18,13 @@ def move(n,box,s,floor,anchor_x=None):
     base=Image.fromarray(n);base.alpha_composite(Image.fromarray(p),(nx,ny));n[:]=np.array(base)
     return [nx/2,ny/2,(nx+W)/2,(ny+H)/2]
 out={}
+# stĺpy a trámy idú ZA postavy (do vrstvy nábytku), pred postavami zostane len zábradlie schodov
+def split(n,f,rail,name):
+    keep=np.zeros(f.shape[:2],bool)
+    for (x0,y0,x1,y1) in rail:keep[y0:y1,x0:x1]=True
+    fr=f.copy();fr[~keep,3]=0;st=f.copy();st[keep,3]=0
+    b=Image.fromarray(n);b.alpha_composite(Image.fromarray(st));Image.fromarray(np.array(b)).save(O+f'l-{name}-1.webp',quality=88,method=5)
+    Image.fromarray(fr).save(O+f'l-{name}-2.webp',quality=88,method=5)
 # ---------- DOM ----------
 r=np.load('/tmp/pv/zadna.npy');Image.fromarray(r).save(O+'l-dom-0.webp',quality=86,method=5)
 n=np.array(Image.open(A+'2p5d-dom-1-nabytok.png').convert('RGBA'))
@@ -35,18 +42,18 @@ out['truhla']=move(n,(1006,1420,1142,1560),1.0,1552)
 n[945:1108,819:835,3]=0
 out['pracovna']=move(n,(832,830,1078,1112),.67,1104,anchor_x=939)
 out['obyvacka']=move(n,(2002,1290,2288,1560),.6,1552)
-n=defringe(n);Image.fromarray(n).save(O+'l-dom-1.webp',quality=88,method=5)
+n=defringe(n)
 f=np.array(Image.open(A+'2p5d-dom-2-popredie.png').convert('RGBA'))
 for (x0,y0,x1,y1) in [(800,930,1078,1098),(1180,890,1420,1098),(2290,950,2590,1098),(612,1290,1050,1538),(2000,1355,2290,1538)]:f[y0:y1,x0:x1,3]=0
-Image.fromarray(f).save(O+'l-dom-2.webp',quality=88,method=5)
+split(n,f,[(1650,1150,1960,1540)],'dom')
 # ---------- PIVNICA ----------
 n=np.array(Image.open(A+'2p5d-pivnica-1-nabytok.png').convert('RGBA'))
 for (y0,fl) in [(940,1470),(400,918)]:
     band=n[y0:fl+12].copy();a=band[:,:,3]>200;ys=np.where(a.any(1))[0];sb=y0+ys.max();d=fl-sb
     if d>0:n[y0:fl+12]=0;n[y0+d:fl+12]=band[:fl+12-y0-d]
     print('pband',fl,'shift',d)
-n=defringe(n);Image.fromarray(n).save(O+'l-pivnica-1.webp',quality=88,method=5)
+n=defringe(n)
 f=np.array(Image.open(A+'2p5d-pivnica-2-popredie.png').convert('RGBA'))
 for (x0,y0,x1,y1) in [(330,690,534,915),(745,730,1080,915),(390,1090,605,1436),(1590,1090,1965,1436)]:f[y0:y1,x0:x1,3]=0
-Image.fromarray(f).save(O+'l-pivnica-2.webp',quality=88,method=5)
+split(n,f,[(525,500,815,912)],'pivnica')
 json.dump(out,open('/tmp/fix/boxes.json','w'));print(out)
