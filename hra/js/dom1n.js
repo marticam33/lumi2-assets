@@ -8,7 +8,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2302p';
+const V='?v=2302q';
 const IMG={};for(const k of ['dom','kyvadlo','konik','kyv-hodiny','kyv-stena','lampa-vyp','kukucka-vtak','occ-postel','occ-kreslo','occ-sudy','occ-ozubene','occ-truhla','occ-skrina','occ-truhla3a','occ-truhla3b','truhla-otv','poklop-otv','poklop-zatv','schody-hore','zaber-truhla','hracky','zivot-on','zivot-off','paka','tor-chrbat','lampas','tik-hore','vedro'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
@@ -233,7 +233,7 @@ const OBJ=[
   {f:1,x:1790,r:60,vis:()=>!S.trap,lab:()=>'poklop',act(){sfx('s-wrong',.35);say('Poklop sa nedá otvoriť rukou. Na kraji má reťaz, ktorá vedie do dielne k páke.',4)}},
   {f:1,x:1310,r:40,vis:()=>!S.trap,lab:()=>'potiahnuť páku',act(){actLever(!!S.inv.kluc)}},
 
-  {f:0,x:1600,r:110,lab:()=>S.steam?'zatočiť ventilom':'kotol',act(){if(S.steam)actAt(1795,true,[{ks:REACH,d:.3},{ks:PULL,fps:5,d:1.5,on:()=>{S.valve=1.8;sfx('lever',.5,.8)}}],()=>{S.steam=false;S.inv.ruc=1;sfx('s-place',.4,.7);say('Para prestala syčať, z kotla vypadla veľká ručička hodín a obrie kyvadlo sa so škrípaním vyťahuje k stropu!',5)});else say('Kotol už len ticho tiká.')}},
+  {f:0,x:1865,r:45,lab:()=>S.steam?'zatočiť ventilom':'kotol',act(){if(S.steam)actAt(1795,true,[{ks:REACH,d:.3},{ks:PULL,fps:5,d:1.5,on:()=>{S.valve=1.8;sfx('lever',.5,.8)}}],()=>{S.steam=false;S.inv.ruc=1;sfx('s-place',.4,.7);say('Para prestala syčať, z kotla vypadla veľká ručička hodín a obrie kyvadlo sa so škrípaním vyťahuje k stropu!',5)});else say('Kotol už len ticho tiká.')}},
   {f:0,x:2810,r:120,lab:()=>S.used.zav||S.inv.zav?'studňa':'vytiahnuť vedro zo studne',act(){if(!S.used.zav&&!S.inv.zav)actAt(2625,false,[{ks:REACH,d:.3},{ks:PULL,fps:4,d:2,on:()=>sfx('rattle',.5,.8),tick:u=>{S.wellB=ease(u)}},{ks:PICK,d:.4}],()=>{S.inv.zav=1;sfx('pick',.45);say('Vytiahol si vedro. Na dne bolo ťažké mosadzné závažie!',4)});else say('Vedro si už vytiahol. Studňa je hlboká a tmavá.')}},
   {f:3,x:1950,r:55,lab:()=>S.inv.kyv||S.used.kyv?'truhlica':'otvoriť truhlicu',act(){if(!S.inv.kyv&&!S.used.kyv)actAt(1915,false,[{ks:PICK,d:.35},{ks:REACH,d:.45,on:()=>sfx('s-place',.35,.6),end:()=>{S.inv.kyv=1;sfx('secret',.45)}},{ks:PICK,d:.45}],()=>{S.cut={img:'zaber-truhla',t:0};say('V truhlici medzi starými hračkami ležalo kyvadielko!',4)});else say('Prázdna truhlica, len prach a pavučiny.')}},
   {f:1,x:1655,r:100,lab:()=>S.mid?'otcove hodiny':'otcove hodiny',act(){
