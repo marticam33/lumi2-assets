@@ -16,6 +16,55 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
+## PRIORITA 21 ⭐⭐⭐⭐⭐ – DOM 1: VŠETKY ČINNOSTI AKO ANIMÁCIE (marti, 23. 12. 23:10)
+
+marti: „Hra má byť ako AAA titul. Žiadne ‚len nápis a niečo sa stane‘. Každá činnosť musí byť animácia.“ Dom 1 už beží (namaľovaný dom v reze s hĺbkou, img/dom1n/dom.webp). Hra teraz skladá činnosti z mála snímok, ktoré sa na to nehodia (napríklad Tor „ťahá“ závažie snímkou z kľúča). Potrebujeme skutočné animácie.
+
+**Pravidlá pre všetky sheety (rovnaké ako v PRIORITE 15):**
+- Jeden PNG = celá animácia, snímky v jednom riadku, každá bunka **512×512**. Pri viac ako 8 snímkach môžu byť dva riadky po 8.
+- Päty na **y = 481**, postava v strede bunky, v každej bunke rovnaká veľkosť (ako doterajšie sheety Tora a Tika).
+- Čisto biele pozadie, bez tieňa na zemi, pohľad z boku, postava hľadí **doprava**.
+- Tor presne podľa `tor-chlapec/tor-karta.png` (biela košeľa, modrý motýlik, hnedé kraťasy s trakmi, podkolienky). Tik presne podľa `tik/tik-karta.png` (naťahovací vojačik, červená uniforma, vysoká čiapka s pierkom, kľúč na chrbte, lampáš).
+- **Aspoň 8 snímok.** Pohyb plynulý, s nádychom a dojazdom, nie dve-tri pózy.
+- Predmety, s ktorými postava pracuje (stôl, páka, studňa…), **nekresli**, len ruky a telo tak, akoby tam boli. Výnimka je uvedená v tabuľke.
+
+### A. Tor (priečinok `tor-chlapec/`)
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-tor-krci-sa.png` | 8 | Tor sa skrčí za nábytok: z postoja do hlbokého drepu, hlavu stiahne medzi plecia, ruky na kolenách. **Nezmenšuje sa**, je rovnako veľký ako v postoji. Posledná snímka = skrčený, tvár skrytá, navrchu trčí len chumáč vlasov. |
+| ⬜ | `sheet-tor-skryty.png` | 8 | Skrčený Tor v úkryte (slučka): dýcha, raz opatrne trochu zdvihne hlavu (vykukne očami), pozrie doľava aj doprava a znova sa stiahne. |
+| ⬜ | `sheet-tor-plazi.png` | 12 | Plazenie po štyroch dopredu (pod stôl): kolená a dlane na zemi, striedavo ruka a koleno, hlava nízko. Slučka. |
+| ⬜ | `sheet-tor-dviha.png` | 8 | Zohne sa, zdvihne zo zeme malú vec (kľúčik, zošit) a vystrie sa s ňou v ruke. Vec kresli ako malý tmavý predmet v ruke. |
+| ⬜ | `sheet-tor-tahá-retiazku.png` | 10 | Stojí, natiahne sa oboma rukami nad hlavu, chytí retiazku/závažie a celou váhou ho stiahne dolu (zohne kolená), potom pustí. |
+| ⬜ | `sheet-tor-paka.png` | 10 | Chytí oboma rukami páku vo výške pása pred sebou a s námahou ju potiahne k sebe (zaprie sa nohami, zakloní sa). |
+| ⬜ | `sheet-tor-ventil.png` | 12 | Točí veľkým kolesom ventilu pred sebou vo výške hrude: ruky sa striedajú na obvode kolesa, telo sa pri každom potočení zaprie. Slučka. |
+| ⬜ | `sheet-tor-studna.png` | 12 | Ťahá povraz zo studne: ruka cez ruku, povraz ide zhora dolu pred ním, telo sa pri každom ťahu zakloní. Slučka. Povraz kresli (svetlohnedý, ide zvislo pred Torom). |
+| ⬜ | `sheet-tor-truhla.png` | 10 | Kľakne si, chytí veko truhlice pred sebou vo výške kolien a zdvihne ho nad hlavu, nakukne dnu. |
+| ⬜ | `sheet-tor-leze-hore.png` | 10 | Vylezie na stôl (doska vo výške jeho hrude): ruky na dosku, vyšvihne koleno, postaví sa. Päty na prvej snímke na y=481, na poslednej o 230 px vyššie (y=251). |
+| ⬜ | `sheet-tor-zoskok.png` | 8 | Zoskočí zo stola dolu: drep na hrane, skok, dopad do drepu, vystrie sa. Päty na prvej snímke na y=251, na poslednej na y=481. |
+| ⬜ | `sheet-tor-chyteny.png` | 8 | Tik ho chytil zozadu za plecia: Tor sa zľakne, myká sa, nohy vo vzduchu (Tika nekresli). |
+
+### B. Tik (priečinok `tik/`) – **drobné krôčiky naťahovacieho vojačika**
+marti: „Robí strašne dlhé kroky, má predĺžené nohy. Mal by robiť úplne krátke krôčiky ako vojačik, maličké posuny.“
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-tik-cupita.png` | 16 | Strážna chôdza: nohy **rovné a stuhnuté** (kolená sa takmer neohýbajú), krok najviac na dĺžku jednej topánky, telo sa pri každom kroku trhane prehupne zo strany na stranu, kľúč na chrbte sa pomaly točí, lampáš sa kýve. Slučka. |
+| ⬜ | `sheet-tik-cupita-rychlo.png` | 12 | Naháňanie: **stále drobné krôčiky**, len rýchlejšie a v predklone, voľná ruka natiahnutá dopredu, kľúč na chrbte sa točí rýchlo, ústa otvorené. Žiadne dlhé skoky ani rozkrok. Slučka. |
+| ⬜ | `sheet-tik-pozera-hore.png` | 8 | Zastane, zakloní hlavu a zdvihne lampáš nad seba (svieti hore na rebrík), druhou rukou siaha hore. |
+| ⬜ | `sheet-tik-stahuje.png` | 8 | Natiahne sa hore oboma rukami a niečo strhne dolu k sebe (sťahuje Tora z rebríka; Tora nekresli). |
+| ⬜ | `sheet-tik-pocuva.png` | 8 | Zastane, nakloní hlavu, priloží ruku k uchu, pomaly sa otočí trupom doľava a doprava (počuje hodiny). |
+
+### C. Hračky a drobnosti (priečinok `dom1/`, bunky 256×256, biele pozadie, pohľad z boku)
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-hracka-mys.png` | 8 | Naťahovacia kovová myš beží po zemi doprava, nožičky cupkajú, kľúčik na chrbte sa točí. |
+| ⬜ | `sheet-hracka-kaca.png` | 8 | Drevená farebná káča sa točí a mierne kolíše. |
+| ⬜ | `sheet-hracka-lopta.png` | 8 | Stará kožená lopta sa kotúľa doprava (otáčanie). |
+| ⬜ | `sheet-kukucka-vtak.png` | 8 | Drevený vtáčik kukučky vyskočí z dvierok (dvierka nekresli), otvorí zobák, zatrepoce krídlami, stiahne sa späť. |
+| ⬜ | `sheet-klucik.png` | 8 | Malý mosadzný kľúčik sa otáča vo vzduchu (pád), jemný záblesk. |
+
+Stav: ⬜
+
 ## PRIORITA 20 ⭐⭐⭐⭐⭐ – DOM 1 NANOVO: IZBY DO HĹBKY, NOČNÁ MORA V 2,5D (marti, 23. 12. 00:08)
 
 marti: „Domček v reze nedáva pocit 3D ani nočnej mory. Treba grafiku prekopať.“ Preto **končíme s domčekom v reze** (PRIORITA 16, 17 a 18 sú pozastavené). Kamera bude blízko pri Torovi a každá izba bude hlboký priestor v perspektíve, ako v hrách typu Little Nightmares (vlastný štýl, nekopírovať).
