@@ -8,8 +8,8 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2302c';
-const IMG={};for(const k of ['dom','kyvadlo','konik','kyv-hodiny','kyv-stena','lampa-vyp','kukucka-vtak','occ-postel','occ-kreslo','occ-sudy','occ-lis','occ-ozubene','occ-truhla','occ-skrina','occ-stolik','occ-truhla3a','occ-truhla3b','occ-zabradlie','truhla-otv','poklop-otv','poklop-zatv','schody-hore','zaber-truhla','hracky','zivot-on','zivot-off','paka','tor-chrbat','lampas','tik-hore'])
+const V='?v=2302d';
+const IMG={};for(const k of ['dom','kyvadlo','konik','kyv-hodiny','kyv-stena','lampa-vyp','kukucka-vtak','occ-postel','occ-kreslo','occ-sudy','occ-lis','occ-ozubene','occ-truhla','occ-skrina','occ-stolik','occ-truhla3a','occ-truhla3b','occ-zabradlie','truhla-otv','poklop-otv','poklop-zatv','schody-hore','zaber-truhla','hracky','zivot-on','zivot-off','paka','tor-chrbat','lampas','tik-hore','vedro'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
 IMG.rebrik=new Image();IMG.rebrik.src='img/prostredie/rebrik-drevo.webp';
@@ -208,7 +208,7 @@ const OBJ=[
   {f:1,x:1300,r:50,vis:()=>!S.trap,lab:()=>'potiahnuť páku',act(){if(S.inv.kluc){actAt(1200,false,[{ks:REACH,d:.3,on:()=>{delete S.inv.kluc;S.used.kluc=1;sfx('s-place',.4,1.5)}},{ks:PULL,d:.8,on:()=>sfx('lever',.55,.8),tick:u=>{S.levT=Math.max(.001,ease(u))}},{ks:['tor-kluc-4'],d:.4,end:()=>{S.levT=1;S.trap=true;S.trapT=0;sfx('secret',.5);say('Páka cvakla a v hale sa s vŕzganím otvoril poklop do pivnice!',4)}}])}else actAt(1200,false,[{ks:REACH,d:.3},{ks:PULL,fps:6,d:.8,on:()=>{sfx('s-wrong',.35);S.levW=.8}}],()=>say('Páka je zaistená malým zámkom. Treba kľúčik.',3))}},
 
   {f:0,x:1600,r:110,lab:()=>S.steam?'zatočiť ventilom':'kotol',act(){if(S.steam)actAt(1795,true,[{ks:REACH,d:.3},{ks:PULL,fps:5,d:1.5,on:()=>{S.valve=1.8;sfx('lever',.5,.8)}}],()=>{S.steam=false;S.inv.ruc=1;sfx('s-place',.4,.7);say('Para prestala syčať, z kotla vypadla veľká ručička hodín a obrie kyvadlo sa so škrípaním vyťahuje k stropu!',5)});else say('Kotol už len ticho tiká.')}},
-  {f:0,x:2810,r:120,lab:()=>S.used.zav||S.inv.zav?'studňa':'vytiahnuť vedro zo studne',act(){if(!S.used.zav&&!S.inv.zav)actAt(2625,false,[{ks:REACH,d:.3},{ks:PULL,fps:4,d:2,on:()=>sfx('rattle',.5,.8)},{ks:PICK,d:.4}],()=>{S.inv.zav=1;sfx('pick',.45);say('Vytiahol si vedro. Na dne bolo ťažké mosadzné závažie!',4)});else say('Vedro si už vytiahol. Studňa je hlboká a tmavá.')}},
+  {f:0,x:2810,r:120,lab:()=>S.used.zav||S.inv.zav?'studňa':'vytiahnuť vedro zo studne',act(){if(!S.used.zav&&!S.inv.zav)actAt(2625,false,[{ks:REACH,d:.3},{ks:PULL,fps:4,d:2,on:()=>sfx('rattle',.5,.8),tick:u=>{S.wellB=ease(u)}},{ks:PICK,d:.4}],()=>{S.inv.zav=1;sfx('pick',.45);say('Vytiahol si vedro. Na dne bolo ťažké mosadzné závažie!',4)});else say('Vedro si už vytiahol. Studňa je hlboká a tmavá.')}},
   {f:3,x:1950,r:55,lab:()=>S.inv.kyv||S.used.kyv?'truhlica':'otvoriť truhlicu',act(){if(!S.inv.kyv&&!S.used.kyv)actAt(1915,false,[{ks:PICK,d:.35},{ks:REACH,d:.45,on:()=>sfx('s-place',.35,.6),end:()=>{S.inv.kyv=1;sfx('secret',.45)}},{ks:PICK,d:.45}],()=>{S.cut={img:'zaber-truhla',t:0};say('V truhlici medzi starými hračkami ležalo kyvadielko!',4)});else say('Prázdna truhlica, len prach a pavučiny.')}},
   {f:1,x:1655,r:100,lab:()=>S.mid?'otcove hodiny':'otcove hodiny',act(){
     const have=PARTS.filter(q=>S.inv[q[0]]);if(S.mid){say('Hodiny bijú polnoc. Rýchlo k zrkadlu!');return}
@@ -341,6 +341,7 @@ function render(){const Z=S.Z,cx=S.cam,cy=S.camY,t=S.t,p=S.p;
   if(ok(IMG.ohen)){const fr=Math.floor(t*10)%8,fw=183,fh=200;g.globalCompositeOperation='lighter';g.globalAlpha=.85;g.drawImage(IMG.ohen,fr*fw,0,fw,fh,2752,1338,112,124);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
   if(S.wOff>0&&ok(IMG.dom)){g.drawImage(IMG.dom,1179,1196,24,92,1179,1196+S.wOff,24,92)}
   if(S.keyF>0&&ok(IMG['ik-klucik'])){const u=S.keyF,x=lerp(1205,1243,u),y=lerp(1110,1626,u*u),b=u>.85?Math.sin((u-.85)/.15*Math.PI)*14:0;g.save();g.translate(x+12,y+18-b);g.rotate(u*9);g.drawImage(IMG['ik-klucik'],-12,-18,24,36);g.restore()}
+  if(S.wellB>0&&ok(IMG.vedro)){const yt=lerp(1965,1832,S.wellB)+Math.sin(S.t*2.3)*1.5,sw=Math.sin(S.t*1.7)*.04;g.save();g.beginPath();g.rect(2600,1700,300,246);g.clip();g.strokeStyle='#7a5c38';g.lineWidth=2.5;g.beginPath();g.moveTo(2697,1760);g.lineTo(2722,yt+3);g.stroke();g.translate(2722,yt);g.rotate(sw);g.drawImage(IMG.vedro,-36,0,72,102);g.restore()}
   // kukučka vyletí z dvierok
   if(S.cuck.out>0&&ok(IMG['kukucka-vtak'])){const u=S.cuck.out,o=Math.min(1,Math.min(2.2-u,u)*4);g.save();g.beginPath();g.rect(1100,1060,180,80);g.clip();g.drawImage(IMG['kukucka-vtak'],1202-26-o*30,1080,52,52);g.restore()}
   // predmety na zemi
