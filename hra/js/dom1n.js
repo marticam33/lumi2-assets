@@ -8,7 +8,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2301p';
+const V='?v=2301q';
 const IMG={};for(const k of ['dom','kyvadlo','konik','kyv-hodiny','kyv-stena','lampa-vyp','kukucka-vtak','occ-postel','occ-kreslo','occ-sudy','occ-lis','occ-ozubene','occ-truhla','occ-skrina','occ-stolik','occ-truhla3a','occ-truhla3b','occ-zabradlie','truhla-otv','poklop-otv','poklop-zatv','schody-hore','zaber-truhla','hracky'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
@@ -60,7 +60,8 @@ const TOYS=[
   {k:'kaca',f:2,x:2500,x0:2100,x1:2900,sp:70,dir:-1,w:34,h:52,lab:'Káča ťa podrazila!'},
   {k:'lopta',f:3,x:2100,x0:2010,x1:2365,sp:200,dir:1,w:44,h:44,lab:'Lopta ťa zvalila!'}];
 const FLAMES=[[1530, 341, 31], [2537, 743, 15], [1553, 757, 24], [2178, 1168, 7], [2312, 1325, 38], [950, 1326, 16], [887, 1331, 26], [2272, 1341, 23], [866, 1387, 12], [2973, 1411, 25], [2828, 1418, 5], [2839, 1437, 13], [3034, 1444, 21], [2490, 1915, 24], [2594, 1926, 17], [2378, 394, 12], [2492, 380, 12], [2786, 314, 14], [1566, 372, 12], [2576, 384, 10], [2048, 398, 10]];
-const SOLIDS=[{f:1,x0:905,x1:1075,h:42},{f:0,x0:1805,x1:1892,h:52},{f:3,x0:1849,x1:1973,h:50},{f:3,x0:2395,x1:2634,h:62}];
+let REFC=null;
+const SOLIDS=[{f:1,x0:905,x1:1075,h:42},{f:0,x0:1805,x1:1892,h:52}];
 const SHARDS=[{f:1,x:880},{f:0,x:3010},{f:3,x:2830}];
 function say(t,d=3.6){S.msg={t,d,a:0}}
 window.LUMI2={S};
@@ -280,7 +281,9 @@ function render(){const Z=S.Z,cx=S.cam,cy=S.camY,t=S.t,p=S.p;
   if(ok(IMG.dom)&&S.valve>0){const k=Math.cos(S.t*14);g.save();g.translate(1758,1912);g.scale(k,1);g.drawImage(IMG.dom,1745,1890,27,45,-13,-22,27,45);g.restore()}
   // odraz Tora v zrkadle na povale
   if(p.f===3&&p.mode==='walk'&&!p.hide&&Math.abs(p.x-1676)<230&&!(S.flash>.7)){g.save();g.translate(1676,250);g.rotate(.1);g.beginPath();g.ellipse(0,0,52,120,0,0,7);g.restore();g.save();g.translate(1676,250);g.rotate(.1);g.translate(-1676,-250);g.beginPath();g.ellipse(1676,250,52,120,0,0,7);g.clip();
-    g.globalAlpha=.6*clamp(1-Math.abs(p.x-1676)/230,0,1)+.15;g.filter='brightness(.75) saturate(.6) hue-rotate(10deg)';litSprite('boy',boyKey(p),1676-(p.x-1676)*.45,372-(p.jh||0)*.8,!(p.face<0),TORK*.8);g.filter='none';g.globalAlpha=1;
+    const oc=REFC||(REFC=document.createElement('canvas'));oc.width=220;oc.height=420;const o=oc.getContext('2d');sprDraw(o,'boy',boyKey(p),110,400,(p.face<0),TORK*.66);
+    o.globalCompositeOperation='source-atop';o.fillStyle='rgba(30,50,105,.5)';o.fillRect(0,0,220,420);o.globalCompositeOperation='destination-out';let fg=o.createLinearGradient(0,300,0,400);fg.addColorStop(0,'rgba(0,0,0,0)');fg.addColorStop(1,'rgba(0,0,0,1)');o.fillStyle=fg;o.fillRect(0,300,220,100);
+    g.globalAlpha=.85*clamp(1.15-Math.abs(p.x-1676)/260,0,1);g.filter='blur(.7px) brightness(.8) contrast(.9)';g.drawImage(oc,1676-(p.x-1676)*.22-110,372-400-(p.jh||0)*.6);g.filter='none';g.globalAlpha=1;
     g.globalCompositeOperation='lighter';const gr=g.createLinearGradient(1620,130,1730,370);gr.addColorStop(0,'rgba(170,200,255,.18)');gr.addColorStop(.5,'rgba(170,200,255,0)');gr.addColorStop(1,'rgba(170,200,255,.1)');g.fillStyle=gr;g.fillRect(1600,120,160,270);g.restore()}
   // postavy
   const t2=S.tik,tk=TIKK,ty2=tikY(t2);if(t2.mode!=='st')shadow(t2.x,ty2+2,90,.5);
