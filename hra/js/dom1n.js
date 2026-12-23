@@ -8,7 +8,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2302e';
+const V='?v=2302f';
 const IMG={};for(const k of ['dom','kyvadlo','konik','kyv-hodiny','kyv-stena','lampa-vyp','kukucka-vtak','occ-postel','occ-kreslo','occ-sudy','occ-lis','occ-ozubene','occ-truhla','occ-skrina','occ-stolik','occ-truhla3a','occ-truhla3b','occ-zabradlie','truhla-otv','poklop-otv','poklop-zatv','schody-hore','zaber-truhla','hracky','zivot-on','zivot-off','paka','tor-chrbat','lampas','tik-hore','vedro'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
@@ -20,10 +20,10 @@ if(typeof SPR!=='undefined')SPR.tik2={img:'img/tik2.webp?v=2102d',s:.5,fr:{"tik2
 const W=3840,H=2160;
 // ===== podlahy (y čiary chôdze v pixeloch obrázka) =====
 const FL=[
-  {n:'pivnica',y:2080,x0:1705,x1:3080},
-  {n:'prízemie',y:1605,x0:650,x1:2860,yf:x=>x<1525?1650:1605},
-  {n:'poschodie',y:935,x0:1440,x1:3050},
-  {n:'povala',y:416,x0:1330,x1:3020}];
+  {n:'pivnica',y:2080,x0:1760,x1:3080,yf:x=>2080+(x>2560&&x<2940?45*(.5-.5*Math.cos((x-2560)/380*2*Math.PI)):0)},
+  {n:'prízemie',y:1605,x0:1110,x1:2860,yf:x=>x<1525?1650:1605},
+  {n:'poschodie',y:935,x0:1440,x1:2985},
+  {n:'povala',y:416,x0:1520,x1:3020}];
 const FY=(f,x)=>FL[f].yf?FL[f].yf(x):FL[f].y;
 // schody v hale (prízemie → poschodie), rebrík na povalu, poklop do pivnice
 const LINKS=[
@@ -84,7 +84,7 @@ const FLAMES=[[1530, 341, 31], [2537, 743, 15], [1553, 757, 24], [2178, 1168, 7]
 let REFC=null;
 function drawHid(h,k,x0){const p=S.p,hs=S.hs,im0=IMG['occ-'+h.occ],e=k*k*(3-2*k);const x=x0+(h.hx-x0)*e,y0=FY(h.f,x0),y=y0+(h.hy-y0)*e,sc=TORK;
   g.save();
-  const br=1-(1-(h.dark?.3:.5))*e;g.filter='brightness('+br+') saturate('+(1-.4*e)+')';const key=k>=1?(h.pose?h.pose:'tor-plizenie-'+(1+hs.fr)):(k>.35?(h.pose||'tor-plizenie-1'):boyKey(p));
+  const br=1-(1-(h.dark?.3:.5))*e;g.filter='brightness('+br+') saturate('+(1-.4*e)+')';const key=k>=1?(h.pose?h.pose:'tor-plizenie-'+(1+hs.fr)):(k>.35||h.crawl?(h.pose||'tor-plizenie-'+(1+(Math.floor(k*8)&1))):boyKey(p));
   let yy=y;if(h.occ!=='skrina'){const fr=SPR.boy&&SPR.boy.fr[key];if(fr){const hh=-fr[5]*SPR.boy.s*sc;yy=y+Math.max(0,(h.top-9+hh)-y)*e}}sprDraw(g,'boy',key,x+(k>=1?Math.sin(hs.peek*4)*3:0),yy,k>=1?hs.flip:(h.hx<x0),sc);g.restore()}
 function hidD(h,k,x0){const e=k*k*(3-2*k),a=dFeet(x0,FY(h.f,x0)),b=h.d??(dMax(h.dx??h.hx,h.top+12,h.top+60)-.1);return a+(b-a)*e}
 const PUPC={chodza:{key:'tik2-chodza-1',cut:350,sx:237,lan:[325,0,512,438],pb:[222,352],pf:[252,352],bb:.30,bf:.30,L:125},
@@ -115,7 +115,7 @@ function pupToy(x,y,flip,k,ph,RB0,RF0,A){const P=pupBuild('chodza');if(!P)return
   g.rotate(Math.sin(ph)*.03);g.drawImage(P.torso,0,0);g.restore();return true}
 let TOYLIFT=0,TOYP=[-.8,.82,.2];
 function pathAt(P,lt){if(!P._l){let c=[0];for(let i=1;i<P.length;i++)c.push(c[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));P._l=c;P._fv=c[P.length-2]/c[P.length-1]}const L=P._l,d=lt*L[L.length-1];let i=0;while(i<P.length-2&&d>L[i+1])i++;const q=(d-L[i])/(L[i+1]-L[i]||1);return [P[i][0]+(P[i+1][0]-P[i][0])*q,P[i][1]+(P[i+1][1]-P[i][1])*q,P._fv]}
-const SOLIDS=[{f:1,x0:905,x1:1075,h:42}];
+const SOLIDS=[];
 const LANTS=[{f:1,x:2330},{f:2,x:2700},{f:0,x:2350}];
 const SHARDS=[{f:1,x:1135},{f:0,x:3010},{f:3,x:2830}];
 function say(t,d=3.6){S.msg={t,d,a:0}}
@@ -179,7 +179,7 @@ function boyKey(p){
 // ===== pohyb Tora =====
 function linkAt(p,dir){// dir +1 = hore, -1 = dole
   for(const L of LINKS){const e=dir>0?L.a:L.b;if(e.f===p.f&&Math.abs(p.x-e.x)<(L.k==='st'?60:45))return L}return null}
-function updTor(dt){const p=S.p;if(S.act){updAct(dt);return}if(S.levT>0&&S.levT<1)S.levT=Math.min(1,S.levT+dt/.6);if(S.levW>0)S.levW-=dt;if(S.trap&&(S.trapT??1)<1)S.trapT=Math.min(1,S.trapT+dt/.8);if(p.hide&&(p.hk??1)<1)p.hk=Math.min(1,p.hk+dt/.45);if(p.uk>0){p.uk-=dt/.4;p.mv=false;return}
+function updTor(dt){const p=S.p;if(S.act){updAct(dt);return}if(S.levT>0&&S.levT<1)S.levT=Math.min(1,S.levT+dt/.6);if(S.levW>0)S.levW-=dt;if(S.trap&&(S.trapT??1)<1)S.trapT=Math.min(1,S.trapT+dt/.8);if(p.hide&&(p.hk??1)<1)p.hk=Math.min(1,p.hk+dt/(p.hide.crawl?1.6:.45));if(p.uk>0){p.uk-=dt/(p.uh&&p.uh.crawl?1.4:.4);p.mv=false;return}
   const ax=(keys.R?1:0)-(keys.L?1:0);
   if(p.mode==='walk'){
     if(p.hide){p.mv=false;if(pressed.U||pressed.D||ax){if(pressed.D)interact();else unhide()}return}
@@ -233,7 +233,7 @@ const HIDES=[
   {f:1,x:2560,hx:2575,hy:1600,cb:1548,k:.8,top:1421,occ:'kreslo',d:4.865,lab:'za kreslo'},
   {f:1,x:2140,hx:2130,hy:1558,k:.7,top:1476,occ:'truhla',d:5.14,lab:'za truhlicu pod schodmi'},
   {f:0,x:2240,hx:2245,hy:1985,cb:2080,k:.8,top:1856,occ:'sudy',d:4.77,lab:'za sud'},
-  {f:1,x:820,hx:765,hy:1680,k:.8,top:1534,occ:'ozubene',d:5.68,dark:1,lab:'vliezť pod stôl so zverákom'}];
+  {f:1,x:1120,hx:765,hy:1680,k:.8,top:1534,occ:'ozubene',d:5.68,dark:1,crawl:1,lab:'vliezť pod stôl so zverákom'}];
 const FGOCC=['lis','ozubene']; // vždy pred postavami (Tor aj Tik chodia za nimi)
 function near(p){if(p.mode!=='walk'||S.act)return null;let best=null,bd=1e9;
   for(const o of OBJ){if(o.f!==p.f||(o.vis&&!o.vis()))continue;const d=Math.abs(p.x-o.x);if(d<o.r&&d<bd){bd=d;best=o}}
@@ -273,9 +273,9 @@ function updTik(dt){const t=S.tik,p=S.p,sp={patrol:95,lured:150,search:125,chase
   else if(t.st==='lured'){if(goTo(1,t.tx)){t.anim='hlada';t.face=-1;t.tt-=dt;if(t.tt<=0){t.st='patrol';t.anim=''}}}
   else if(t.st==='search'){if(goTo(t.tf,t.tx)){t.anim='hlada';t.tt-=dt;if(t.tt<=0){t.st='patrol';say('Tik to vzdal a vrátil sa na hliadku.',2.5)}}}
   else if(t.st==='chase'){const pf=(p.mode==='st')?(p.lt<.5?1:2):(p.mode==='lad'&&p.lk)?p.lk.a.f:p.f;
-    if(!torVisible()&&(p.hide||(t.tt-=dt)<=0||(pf!==1&&pf!==2))){t.st='search';t.tf=(pf===1||pf===2)?pf:(pf===3?2:1);t.tx=clamp(pf===t.tf&&p.f===t.tf?p.x:STX(t.tf),t.tf===1?700:TB[t.tf][0]-50,TB[t.tf][1]);if(pf===0)t.tx=1790;if(pf===3)t.tx=2985;t.tt=3}
+    if(!torVisible()&&(p.hide||(t.tt-=dt)<=0||(pf!==1&&pf!==2))){t.st='search';t.tf=(pf===1||pf===2)?pf:(pf===3?2:1);t.tx=clamp(pf===t.tf&&p.f===t.tf?p.x:STX(t.tf),t.tf===1?1130:TB[t.tf][0]-50,TB[t.tf][1]);if(pf===0)t.tx=1790;if(pf===3)t.tx=2985;t.tt=3}
     else{if(torVisible())t.tt=Math.max(t.tt,1.5);if(p.mode==='lad'&&p.lk&&p.lk.a.f===t.f&&t.f===pf){const tx=p.x+(t.x<p.x?-55:55);if(go(tx)){t.face=Math.sign(p.x-t.x)||1}}else goTo(pf,p.x);if(p.f===t.f&&p.mode==='walk'&&Math.abs(p.x-t.x)<60&&(p.jh||0)<70){t.grab=.6;sfx('h-lak',.5,.8)}else if(p.mode==='lad'&&p.lk&&p.lk.a.f===t.f&&Math.abs(p.x-t.x)<70&&FY(p.lk.a.f,p.lk.a.x)-p.y<190){t.grab=.6;p.mode='walk';p.f=p.lk.a.f;p.jh=Math.max(.01,FY(p.f,p.x)-p.y);p.jv=0;p.y=FY(p.f,p.x);sfx('h-lak',.6,.7);say('Tik ťa stiahol z rebríka!',2)}else if(p.mode==='st'&&t.f===1&&p.lt<.3&&Math.abs(p.x-t.x)<80){t.grab=.6;p.mode='walk';p.f=1;p.x=STL().a.x;p.y=FY(1,p.x);sfx('h-lak',.6,.7);say('Tik ťa stiahol zo schodov!',2)}}}
-  t.x=clamp(t.x,t.f===1?700:1400,3100)}
+  t.x=clamp(t.x,t.f===1?1130:1440,3000)}
 function tikKey(t){
   if(t.grab>0)return 'tik2-chyta-'+(1+Math.min(5,Math.floor((.6-t.grab)/.1)));
   if(t.turn>0)return 'tik2-otocka-'+(1+Math.min(5,Math.floor((.45-t.turn)/.075)));
