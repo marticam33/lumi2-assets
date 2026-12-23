@@ -58,6 +58,20 @@ marti: „Myška je perfektná, Grok trafil, len je sekaná.“
 |---|---|---|---|
 | ⬜ | `sheet-mys-16.png` | 16 | Rovnaká myška ako v Priorite 21, beh doprava, 16 snímok (medzi každé dve doterajšie dokresli jednu). Slučka. |
 
+### E. Plynulejšie pohyby pre všetky postavy (marti, 24. 12. 00:43: „viac grafík a plynulejších pohybov pre všetky postavy, nech to nie je odsekané, myška je zatiaľ najlepšia“)
+Rovnaká kvalita ako myška: mäkký, plynulý pohyb, medzisnímky. Pravidlá ako v PRIORITE 21.
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `tor-chlapec/sheet-tor-chodza-24.png` | 24 | Torova chôdza doprava, slučka, 24 snímok (dvojnásobok doterajších). |
+| ⬜ | `tor-chlapec/sheet-tor-beh-16.png` | 16 | Beh (keď uteká pred strašidlom), slučka. |
+| ⬜ | `tor-chlapec/sheet-tor-stoji-16.png` | 16 | Státie s dýchaním a žmurknutím, slučka. |
+| ⬜ | `tor-chlapec/sheet-tor-schody-16.png` | 16 | Chôdza hore po schodoch doprava (stúpanie 35°, schody nekresli), slučka. |
+| ⬜ | `tor-chlapec/sheet-tor-rebrik-16.png` | 16 | Lezenie po rebríku (chrbtom k divákovi), slučka. |
+| ⬜ | `tor-chlapec/sheet-tor-vykukne.png` | 12 | V úkryte skrčený, pomaly vystrčí hlavu nad hranu (jedno oko), rozhliadne sa a znova sa stiahne. |
+| ⬜ | `tor-chlapec/sheet-tor-naraz.png` | 12 | Hračka ho zrazí: náraz, pád na chrbát, hviezdičky okolo hlavy. |
+| ⬜ | `tor-chlapec/sheet-tor-zjedeny.png` | 10 | Strašidlo ho chytí: zľakne sa, zmrští sa, zdvihne ho to (strašidlo nekresli). |
+| ⬜ | `hracky/sheet-kaca-16.png` | 16 | Káča sa točí, 16 snímok. |
+| ⬜ | `hracky/sheet-lopta-16.png` | 16 | Lopta sa kotúľa, 16 snímok. |
 
 ## PRIORITA 21 ⭐⭐⭐⭐⭐ – DOM 1: VŠETKY ČINNOSTI AKO ANIMÁCIE (marti, 23. 12. 23:10)
 
