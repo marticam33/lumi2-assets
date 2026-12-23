@@ -42,6 +42,9 @@ marti: „Hra má byť ako AAA titul. Žiadne ‚len nápis a niečo sa stane‘
 | ⬜ | `sheet-tor-truhla.png` | 10 | Kľakne si, chytí veko truhlice pred sebou vo výške kolien a zdvihne ho nad hlavu, nakukne dnu. |
 | ⬜ | `sheet-tor-leze-hore.png` | 10 | Vylezie na stôl (doska vo výške jeho hrude): ruky na dosku, vyšvihne koleno, postaví sa. Päty na prvej snímke na y=481, na poslednej o 230 px vyššie (y=251). |
 | ⬜ | `sheet-tor-zoskok.png` | 8 | Zoskočí zo stola dolu: drep na hrane, skok, dopad do drepu, vystrie sa. Päty na prvej snímke na y=251, na poslednej na y=481. |
+| ⬜ | `sheet-tor-vlieza-pod-stol.png` | 12 | marti: „lezenie do skrýše prirodzenejšie“. Z postoja si kľakne, opatrne sa pozrie cez plece, prikrčí hlavu, vlezie po štyroch dopredu pod stôl a schúli sa (stôl nekresli). Posledná snímka = schúlený na zemi. |
+| ⬜ | `sheet-tor-vylieza.png` | 10 | Opačne: zo schúlenia sa opatrne vysunie po štyroch, rozhliadne sa, postaví sa a oprášia si kolená. |
+| ⬜ | `sheet-tor-za-postel.png` | 10 | Rýchlo si kľakne za posteľ: drep, ruky dopredu na okraj (posteľ nekresli), hlavu stiahne dolu, navrchu trčí len chumáč vlasov. |
 | ⬜ | `sheet-tor-chyteny.png` | 8 | Tik ho chytil zozadu za plecia: Tor sa zľakne, myká sa, nohy vo vzduchu (Tika nekresli). |
 
 ### B. Tik (priečinok `tik/`) – **drobné krôčiky naťahovacieho vojačika**
@@ -52,6 +55,8 @@ marti: „Robí strašne dlhé kroky, má predĺžené nohy. Mal by robiť úpln
 | ⬜ | `sheet-tik-cupita-rychlo.png` | 12 | Naháňanie: **stále drobné krôčiky**, len rýchlejšie a v predklone, voľná ruka natiahnutá dopredu, kľúč na chrbte sa točí rýchlo, ústa otvorené. Žiadne dlhé skoky ani rozkrok. Slučka. |
 | ⬜ | `sheet-tik-pozera-hore.png` | 8 | Zastane, zakloní hlavu a zdvihne lampáš nad seba (svieti hore na rebrík), druhou rukou siaha hore. |
 | ⬜ | `sheet-tik-stahuje.png` | 8 | Natiahne sa hore oboma rukami a niečo strhne dolu k sebe (sťahuje Tora z rebríka; Tora nekresli). |
+| ⬜ | `sheet-tik-hlada-okolo.png` | 12 | Prehľadáva izbu: zohne sa, posvieti lampášom nízko pod nábytok, vystrie sa, rozhliadne sa (marti: Tik potrebuje viac grafík). |
+| ⬜ | `sheet-tik-vzdava.png` | 10 | Sklamane mávne rukou, otočí sa chrbtom a vykročí preč drobnými krôčikmi (Tora nenašiel). |
 | ⬜ | `sheet-tik-pocuva.png` | 8 | Zastane, nakloní hlavu, priloží ruku k uchu, pomaly sa otočí trupom doľava a doprava (počuje hodiny). |
 
 ### C. Hračky a drobnosti (priečinok `dom1/`, bunky 256×256, biele pozadie, pohľad z boku)
