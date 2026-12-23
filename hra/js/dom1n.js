@@ -1,6 +1,12 @@
 // LUMI 2 – Dom 1 nanovo: dom v reze, každá izba má hĺbku (maľba ElevenLabs), oživené predmety, Tik hliadkuje
 (()=>{
-const cv=document.getElementById('c'),g=cv.getContext('2d'),VW=1280,VH=720;
+const cv=document.getElementById('c'),g=cv.getContext('2d'),VH=720;let VW=1280;
+// na celú obrazovku: šírka plátna podľa pomeru strán displeja (bez čiernych pásov a bez deformácie)
+function fit(){const a=innerWidth/innerHeight;VW=Math.round(Math.max(900,Math.min(1800,VH*a)));if(cv.width!==VW)cv.width=VW;cv.height=VH;
+  const s=Math.min(innerWidth/VW,innerHeight/VH);cv.style.width=Math.round(VW*s)+'px';cv.style.height=Math.round(VH*s)+'px'}
+addEventListener('resize',fit);fit();
+function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
+const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
 const V='?v=2301d';
 const IMG={};for(const k of ['dom','kyvadlo','konik','kyv-hodiny','kyv-stena','lampa-vyp','kukucka-vtak'])
@@ -28,15 +34,15 @@ const MAP={ArrowLeft:'L',KeyA:'L',ArrowRight:'R',KeyD:'R',ArrowUp:'U',KeyW:'U',A
 let AC=null,started=false;const AU={};
 function snd(n,loop,vol){const a=new Audio('snd/'+n+'.mp3');a.loop=!!loop;a.volume=vol||0;return a}
 function audio(){if(started)return;started=true;
-  AU.mus=snd('hudba-dom1n-klavir',true,.4*(LSET.mus??1));AU.dazd=snd('amb-dazd',true,0);AU.ohen=snd('amb-ohen',true,0);
-  for(const k of ['mus','dazd','ohen'])AU[k].play().catch(()=>{})}
+  const ML=['hudba-dom1-pokoj-1','hudba-dom1-pokoj-2'];let mi=0;AU.mus=snd(ML[0],false,.38*(LSET.mus??1));AU.mus.addEventListener('ended',()=>{mi=1-mi;AU.mus.src='snd/'+ML[mi]+'.mp3';AU.mus.play().catch(()=>{})});AU.ohen=snd('amb-ohen',true,0);
+  for(const k of ['mus','ohen'])AU[k].play().catch(()=>{})}
 const kd=k=>{if(!keys[k])pressed[k]=true;keys[k]=true;audio()},ku=k=>{keys[k]=false};
 addEventListener('keydown',e=>{const k=MAP[e.code];if(k){kd(k);e.preventDefault()}});
 addEventListener('keyup',e=>{const k=MAP[e.code];if(k)ku(k)});
 for(const b of document.querySelectorAll('#touch button,#touch2 button')){const k=MAP[b.dataset.k];
-  b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('on');kd(k)});
+  b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('on');kd(k);if(MOB)goFull()});
   for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>{b.classList.remove('on');ku(k)})}
-cv.addEventListener('pointerdown',()=>audio());
+cv.addEventListener('pointerdown',()=>{audio();if(MOB)goFull()});
 const SFX={};function sfx(n,vol=.4,rate=1){if(!started||LSET.mute)return;let a=SFX[n];if(!a)a=SFX[n]=new Audio('snd/'+n+'.mp3');const c=a.cloneNode();c.volume=Math.min(1,vol*(LSET.sfx??1));c.playbackRate=rate;c.play().catch(()=>{})}
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -105,9 +111,9 @@ function update(dt){S.t+=dt;if(pressed.X){location.hash='';location.reload();ret
   // kamera
   const vw=VW/S.Z,vh=VH/S.Z;const tx=clamp(p.x-vw/2+p.face*vw*.08,0,W-vw),ty=clamp(p.y-vh*.78,0,H-vh);
   S.cam+=(tx-S.cam)*Math.min(1,dt*3);S.camY+=(ty-S.camY)*Math.min(1,dt*3);
-  // zvuky okolia: oheň pri krbe, dážď pri oknách a na povale
+  // zvuk okolia: praskanie ohňa pri krbe
   if(started){const df=Math.hypot(p.x-2810,(p.y-1500)*1.5);AU.ohen.volume=clamp(.6-df/1400,0,.6)*(LSET.sfx??1);
-    AU.dazd.volume=clamp(p.f===3?.45:p.f===0?.12:.22,0,1)*(LSET.sfx??1)}
+}
   for(const q of S.dust){q.x+=q.vx*dt+Math.sin(S.t*.7+q.ph)*3*dt;q.y+=q.vy*dt;if(q.y<250){q.y=2100;q.x=600+Math.random()*2600}}
   for(const k in pressed)pressed[k]=false}
 
