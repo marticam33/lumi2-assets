@@ -8,7 +8,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2302j';
+const V='?v=2302k';
 const IMG={};for(const k of ['dom','kyvadlo','konik','kyv-hodiny','kyv-stena','lampa-vyp','kukucka-vtak','occ-postel','occ-kreslo','occ-sudy','occ-lis','occ-ozubene','occ-truhla','occ-skrina','occ-stolik','occ-truhla3a','occ-truhla3b','occ-zabradlie','truhla-otv','poklop-otv','poklop-zatv','schody-hore','zaber-truhla','hracky','zivot-on','zivot-off','paka','tor-chrbat','lampas','tik-hore','vedro'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
@@ -266,14 +266,14 @@ function updTik(dt){const t=S.tik,p=S.p,sp={patrol:95,lured:150,search:125,chase
   if(t.st!=='chase'&&see&&!S.end){t.st='chase';t.anim='';t.face=Math.sign(dx)||1;t.turn=.45;t.tt=5;sfx('h-lak',.55);say('Tik ťa zbadal! Rýchlo sa schovaj!',2.5)}
   if(S.mid&&t.st!=='chase'&&(p.f===1||p.f===2)&&!p.hide){t.st='chase';t.tt=99}
   const B=TB[t.f];
-  S.bell=(S.bell??40)-dt;if(S.bell<=0&&!S.end){S.bell=38+Math.random()*20;for(let i=0;i<3;i++)setTimeout(()=>sfx('gong',.35),i*600);if(t.st!=='chase'&&(p.f===1||p.f===2)){t.st='search';t.tf=p.f;t.tx=clamp(p.x+(Math.random()-.5)*700,p.f===1?700:1400,3080);t.tt=4;t.wait=0;sfx('tik-natiahnutie',.5);say('Hodiny odbili… Tik počuje, kde si!',3)}}
+  S.bell=(S.bell??40)-dt;if(S.bell<=0&&!S.end){S.bell=38+Math.random()*20;for(let i=0;i<3;i++)setTimeout(()=>sfx('gong',.35),i*600);if(t.st!=='chase'&&(p.f===1||p.f===2)){t.st='search';t.tf=p.f;t.tx=clamp(p.x+(Math.random()<.5?-1:1)*(p.hide?350+Math.random()*300:Math.random()*350),p.f===1?700:1400,3080);t.tt=4;t.wait=0;sfx('tik-natiahnutie',.5);say('Hodiny odbili… Tik počuje, kde si!',3)}}
   if(t.wait>0&&t.st!=='chase'){}
   else if(t.st==='patrol'){if(t.pf===t.f)t.pf=0;if(t.pf){goTo(t.pf,STX(t.pf))}
     else if(go(t.face>0?B[1]:B[0])){t.wait=2.8;t.anim='hlada';t.face*=-1;t.turn=.45;if(Math.random()<.45)t.pf=t.f===1?2:1}}
   else if(t.st==='lured'){if(goTo(1,t.tx)){t.anim='hlada';t.face=-1;t.tt-=dt;if(t.tt<=0){t.st='patrol';t.anim=''}}}
-  else if(t.st==='search'){if(goTo(t.tf,t.tx)){t.anim='hlada';t.tt-=dt;if(t.tt<=0){t.st='patrol';say('Tik to vzdal a vrátil sa na hliadku.',2.5)}}}
+  else if(t.st==='search'){if(goTo(t.tf,t.tx)){t.anim='hlada';t.tt-=dt;if(t.tt<=0){t.st='patrol';t.anim='';t.face=S.p.x>t.x?-1:1;t.turn=.45;say('Tik to vzdal a vrátil sa na hliadku.',2.5)}}}
   else if(t.st==='chase'){const pf=(p.mode==='st')?(p.lt<.5?1:2):(p.mode==='lad'&&p.lk)?p.lk.a.f:p.f;
-    if(!S.mid&&!see&&(p.hide||(t.lost=(t.lost||0)+dt)>.7||(pf!==1&&pf!==2))){t.st='search';t.tf=(pf===1||pf===2)?pf:(pf===3?2:1);t.tx=clamp(t.lsf===t.tf&&t.lsx!=null?t.lsx:STX(t.tf),t.tf===1?1130:TB[t.tf][0]-50,TB[t.tf][1]);if(pf===0)t.tx=1790;if(pf===3)t.tx=2985;t.tt=3}
+    if(!S.mid&&!see&&(p.hide||(t.lost=(t.lost||0)+dt)>.7||(pf!==1&&pf!==2))){t.st='search';t.tf=(pf===1||pf===2)?pf:(pf===3?2:1);t.tx=clamp(t.lsf===t.tf&&t.lsx!=null?t.lsx+(t.x<t.lsx?-1:1)*(p.hide?220:60):STX(t.tf),t.tf===1?1130:TB[t.tf][0]-50,TB[t.tf][1]);if(pf===0)t.tx=1790;if(pf===3)t.tx=2985;t.tt=p.hide?1.8:3}
     else{if(torVisible())t.tt=Math.max(t.tt,1.5);if(p.mode==='lad'&&p.lk&&p.lk.a.f===t.f&&t.f===pf){const tx=p.x+(t.x<p.x?-55:55);if(go(tx)){t.face=Math.sign(p.x-t.x)||1}}else goTo(pf,p.x);if(p.f===t.f&&p.mode==='walk'&&Math.abs(p.x-t.x)<60&&(p.jh||0)<70){t.grab=.6;sfx('h-lak',.5,.8)}else if(p.mode==='lad'&&p.lk&&p.lk.a.f===t.f&&Math.abs(p.x-t.x)<70&&FY(p.lk.a.f,p.lk.a.x)-p.y<190){t.grab=.6;p.mode='walk';p.f=p.lk.a.f;p.jh=Math.max(.01,FY(p.f,p.x)-p.y);p.jv=0;p.y=FY(p.f,p.x);sfx('h-lak',.6,.7);say('Tik ťa stiahol z rebríka!',2)}else if(p.mode==='st'&&t.f===1&&p.lt<.3&&Math.abs(p.x-t.x)<80){t.grab=.6;p.mode='walk';p.f=1;p.x=STL().a.x;p.y=FY(1,p.x);sfx('h-lak',.6,.7);say('Tik ťa stiahol zo schodov!',2)}}}
   t.x=clamp(t.x,t.f===1?1130:1440,3000)}
 function tikKey(t){
