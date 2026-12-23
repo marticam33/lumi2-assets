@@ -8,7 +8,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2301u';
+const V='?v=2301v';
 const IMG={};for(const k of ['dom','kyvadlo','konik','kyv-hodiny','kyv-stena','lampa-vyp','kukucka-vtak','occ-postel','occ-kreslo','occ-sudy','occ-lis','occ-ozubene','occ-truhla','occ-skrina','occ-stolik','occ-truhla3a','occ-truhla3b','occ-zabradlie','truhla-otv','poklop-otv','poklop-zatv','schody-hore','zaber-truhla','hracky','zivot-on','zivot-off','paka','tor-chrbat'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
@@ -22,7 +22,7 @@ const W=3840,H=2160;
 const FL=[
   {n:'pivnica',y:2080,x0:1705,x1:3080},
   {n:'prízemie',y:1605,x0:650,x1:2860,yf:x=>x<1525?1650:1605},
-  {n:'poschodie',y:935,x0:1765,x1:3050},
+  {n:'poschodie',y:935,x0:1440,x1:3050},
   {n:'povala',y:416,x0:1330,x1:3020}];
 const FY=(f,x)=>FL[f].yf?FL[f].yf(x):FL[f].y;
 // schody v hale (prízemie → poschodie), rebrík na povalu, poklop do pivnice
@@ -62,9 +62,9 @@ const TOYS=[
 const FLAMES=[[1530, 341, 31], [2537, 743, 15], [1553, 757, 24], [2178, 1168, 7], [2312, 1325, 38], [950, 1326, 16], [887, 1331, 26], [2272, 1341, 23], [866, 1387, 12], [2973, 1411, 25], [2828, 1418, 5], [2839, 1437, 13], [3034, 1444, 21], [2490, 1915, 24], [2594, 1926, 17], [2378, 394, 12], [2492, 380, 12], [2786, 314, 14], [1566, 372, 12], [2576, 384, 10], [2048, 398, 10]];
 let REFC=null;
 function drawHid(h,k,x0){const p=S.p,hs=S.hs,im0=IMG['occ-'+h.occ],e=k*k*(3-2*k);const x=x0+(h.hx-x0)*e,y0=FY(h.f,x0),y=y0+(h.hy-y0)*e,sc=TORK+(h.k*TORK-TORK)*e;
-  g.save();if(ok(im0)){const top=h.occ==='skrina'?OCC[h.occ][1]:h.top-16;g.beginPath();g.rect(OCC[h.occ][0]-200,top-(1-e)*500,im0.naturalWidth+400,9999);g.clip()}
+  g.save();if(ok(im0)){const top=h.occ==='skrina'?OCC[h.occ][1]:h.top-16;g.beginPath();g.rect(OCC[h.occ][0]-200,top-(1-e)*500,im0.naturalWidth+400,OCC[h.occ][1]+im0.naturalHeight-(top-(1-e)*500));g.clip()}
   const br=1-(1-(h.dark?.3:.5))*e;g.filter='brightness('+br+') saturate('+(1-.4*e)+')';const key=k>=1?(h.pose?h.pose:'tor-plizenie-'+(1+hs.fr)):(k>.35?(h.pose||'tor-plizenie-1'):boyKey(p));
-  sprDraw(g,'boy',key,x+(k>=1?Math.sin(hs.peek*4)*3:0),y,k>=1?hs.flip:(h.hx<x0),sc);g.restore();if(ok(im0))g.drawImage(im0,OCC[h.occ][0],OCC[h.occ][1])}
+  let yy=y;if(h.occ!=='skrina'){const fr=SPR.boy&&SPR.boy.fr[key];if(fr){const hh=-fr[5]*SPR.boy.s*sc;const want=h.top-9+hh;yy=y+(Math.max(y,want)-y)*e}}sprDraw(g,'boy',key,x+(k>=1?Math.sin(hs.peek*4)*3:0),yy,k>=1?hs.flip:(h.hx<x0),sc);g.restore();if(ok(im0))g.drawImage(im0,OCC[h.occ][0],OCC[h.occ][1])}
 function pathAt(P,lt){if(!P._l){let c=[0];for(let i=1;i<P.length;i++)c.push(c[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));P._l=c;P._fv=c[P.length-2]/c[P.length-1]}const L=P._l,d=lt*L[L.length-1];let i=0;while(i<P.length-2&&d>L[i+1])i++;const q=(d-L[i])/(L[i+1]-L[i]||1);return [P[i][0]+(P[i+1][0]-P[i][0])*q,P[i][1]+(P[i+1][1]-P[i][1])*q,P._fv]}
 const SOLIDS=[{f:1,x0:905,x1:1075,h:42}];
 const SHARDS=[{f:1,x:1135},{f:0,x:3010},{f:3,x:2830}];
@@ -293,7 +293,7 @@ function render(){const Z=S.Z,cx=S.cam,cy=S.camY,t=S.t,p=S.p;
   if(ok(IMG.dom)&&S.valve>0){const k=Math.cos(S.t*14);g.save();g.translate(1758,1912);g.scale(k,1);g.drawImage(IMG.dom,1745,1890,27,45,-13,-22,27,45);g.restore()}
   // odraz Tora v zrkadle na povale
   if(p.f===3&&p.mode==='walk'&&!p.hide&&Math.abs(p.x-1676)<230&&!(S.flash>.7)){g.save();g.translate(1676,250);g.rotate(.1);g.beginPath();g.ellipse(0,0,52,120,0,0,7);g.restore();g.save();g.translate(1676,250);g.rotate(.1);g.translate(-1676,-250);g.beginPath();g.ellipse(1676,250,52,120,0,0,7);g.clip();
-    const oc=REFC||(REFC=document.createElement('canvas'));oc.width=220;oc.height=420;const o=oc.getContext('2d');{const ib=IMG['tor-chrbat'];if(ok(ib)){const sc=SPR.boy.s*TORK*.66,w=ib.naturalWidth*sc,h=ib.naturalHeight*sc,bob=p.mv?Math.abs(Math.sin(p.wd/176*Math.PI))*3:0;o.drawImage(ib,110-w/2,400-h-bob,w,h)}}
+    const oc=REFC||(REFC=document.createElement('canvas'));oc.width=220;oc.height=420;const o=oc.getContext('2d');const toM=Math.sign(1676-p.x)===p.face;if(toM){sprDraw(o,'boy',boyKey(p),110,400,!(p.face<0),TORK*.66)}else{const ib=IMG['tor-chrbat'];if(ok(ib)){const sc=SPR.boy.s*TORK*.66,w=ib.naturalWidth*sc,h=ib.naturalHeight*sc,bob=p.mv?Math.abs(Math.sin(p.wd/176*Math.PI))*3:0;o.drawImage(ib,110-w/2,400-h-bob,w,h)}}
     o.globalCompositeOperation='source-atop';o.fillStyle='rgba(30,50,105,.5)';o.fillRect(0,0,220,420);o.globalCompositeOperation='destination-out';let fg=o.createLinearGradient(0,300,0,400);fg.addColorStop(0,'rgba(0,0,0,0)');fg.addColorStop(1,'rgba(0,0,0,1)');o.fillStyle=fg;o.fillRect(0,300,220,100);
     g.globalAlpha=.85*clamp(1.15-Math.abs(p.x-1676)/260,0,1);g.filter='blur(.7px) brightness(.8) contrast(.9)';g.drawImage(oc,1676-(p.x-1676)*.22-110,372-400-(p.jh||0)*.6);g.filter='none';g.globalAlpha=1;
     g.globalCompositeOperation='lighter';const gr=g.createLinearGradient(1620,130,1730,370);gr.addColorStop(0,'rgba(170,200,255,.18)');gr.addColorStop(.5,'rgba(170,200,255,0)');gr.addColorStop(1,'rgba(170,200,255,.1)');g.fillStyle=gr;g.fillRect(1600,120,160,270);g.restore()}
