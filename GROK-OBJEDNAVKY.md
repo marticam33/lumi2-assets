@@ -22,18 +22,27 @@ marti: „Musí to byť naháňačka po dome, niekto po mne pátra. Môže to by
 
 **Pravidlá:** rovnaké ako PRIORITA 21 (bunka 512×512, päty y=481, biele pozadie, pohľad doprava, aspoň 8 snímok, plynulo). **Referencie z hry** sú v `dom1/ref/` (`ref-dom-cely.jpg` je celý dom, ostatné sú výrezy predmetov presne tak, ako sú v hre). Mierka: Tor je v hre vysoký asi **210 px** v obrázku domu 3840×2160 (v bunke ho kresli ako doteraz, ~345 px).
 
-### A. Príšera Červ (priečinok `prisera/`) – hlavný nepriateľ
-Najprv karta, potom sheety podľa nej. Rozprávková nočná mora, nie krvavá: dlhý článkovaný červ zo starých hodinových súčiastok a tmavého dreva (ako z hodinárne), svietiace jantárové oči, namiesto úst mosadzné ozubené koliesko, ktoré cvaká. Telo dlhé asi ako 3 Torovia, hrubé ako Torovo telo. Pohľad z boku, hlava vpravo.
+### A. Príšera Červ (priečinok `prisera/`) – hlavný nepriateľ ⭐ NAJDÔLEŽITEJŠIE
+marti 24. 12. 00:58: „Červ musí byť úplne živý, nie statický, že ide doľava doprava. Musí sa vlniť, musí ňuchať. Je to hlavná záporná postava levelu, takže musí mať aspoň 20 pohybov, aby bol úplne plynulý.“
+
+**Vzhľad presne podľa `dom1/ref/ref-prisera-hra.png`** (tak vyzerá teraz v hre: článkovaný mechanický červ z mosadzných sudíkov a ozubených kolies, tenké kovové nožičky, hlava vpravo s jantárovými očami a zubami, chvost ako vrták). Telo dlhé asi ako 3 Torovia. Pohľad z boku, hlava vpravo. Priehľadné pozadie, bunka **1024×512**, spodok tela (nožičky) na y=481. Všetky sheety rovnaká mierka a rovnaké farby.
+
+Pohyb musí byť ŽIVÝ: telo sa vlní ako vlna od hlavy k chvostu (každý článok trochu inak vysoko a natočený), nožičky sa striedajú, hlava sa kýve a ňuchá, ozubené kolesá na článkoch sa točia. Žiadne dve susedné snímky rovnaké.
+
 | Stav | Súbor | Snímok | Čo kresliť |
 |---|---|---|---|
-| ⬜ | `prisera-karta.png` | 1 | Karta postavy: bok, spredu, detail hlavy. |
-| ⬜ | `sheet-prisera-plazi.png` | 16 | Plazí sa po podlahe doprava, vlnivo (článok za článkom), hlava sa jemne kýve. Slučka. Bunka môže byť **1024×512** (červ je dlhý), spodok tela na y=481. |
-| ⬜ | `sheet-prisera-hlada.png` | 12 | Zastaví sa, zdvihne prednú tretinu tela, otáča hlavou, oči svietia, ňuchá. |
-| ⬜ | `sheet-prisera-zanori.png` | 10 | Vnorí sa hlavou napred do steny (stenu nekresli, len telo mizne v jednej zvislej čiare x=600 bunky 1024, za čiarou nie je nič). |
-| ⬜ | `sheet-prisera-vynori.png` | 10 | Opačne: vynorí sa zo steny (rovnaká zvislá čiara) a dopadne na podlahu. |
-| ⬜ | `sheet-prisera-schody.png` | 12 | Plazí sa hore po šikmine 35° (schody nekresli, telo sleduje šikmú čiaru). |
-| ⬜ | `sheet-prisera-chyta.png` | 8 | Vymrští sa dopredu a chňapne (Tora nekresli). |
-| ⬜ | `sheet-prisera-otocka.png` | 8 | Otočí sa z doprava na doľava (telo sa stočí do oblúka). |
+| ⬜ | `prisera-karta.png` | 1 | Karta postavy podľa ref-prisera-hra.png: bok, spredu, detail hlavy. |
+| ⬜ | `sheet-prisera-plazi.png` | **24** | Plazí sa doprava. Vlna prechádza telom od hlavy po chvost, články sa dvíhajú a klesajú, nožičky sa striedajú, hlava sa jemne kýve. Plynulá slučka (snímka 24 nadväzuje na 1). |
+| ⬜ | `sheet-prisera-nucha.png` | **20** | Zastaví sa, zdvihne hlavu, ňuchá do vzduchu (hlava sa trhane pohne nahor a dopredu, čeľusť sa pootvorí, oči zažiaria), otočí hlavu doľava a doprava, potom ňuchá pri zemi. Telo pritom dýcha a jemne sa vlní. |
+| ⬜ | `sheet-prisera-hlada.png` | **20** | Zdvihne prednú tretinu tela vysoko ako kobra, pomaly otáča hlavou, nakukuje, oči svietia, potom sa spustí späť. |
+| ⬜ | `sheet-prisera-beh.png` | **20** | Rýchle naháňanie doprava: telo sa vlní výraznejšie, hlava nízko a dopredu, ústa otvorené. Slučka. |
+| ⬜ | `sheet-prisera-stoji.png` | **20** | Stojí na mieste a dýcha: telo sa jemne nadúva, kolesá sa pomaly točia, hlava sa kýve, občas cvakne zubami. Slučka. |
+| ⬜ | `sheet-prisera-zanori.png` | 16 | Vnorí sa hlavou napred do steny (stenu nekresli, telo mizne v zvislej čiare x=600 bunky 1024, za čiarou nič). |
+| ⬜ | `sheet-prisera-vynori.png` | 16 | Opačne: vynorí sa zo steny (rovnaká čiara) a dopadne na podlahu. |
+| ⬜ | `sheet-prisera-schody.png` | 20 | Plazí sa hore po šikmine 35° (schody nekresli), telo sa vlní po šikmej čiare. Slučka. |
+| ⬜ | `sheet-prisera-reve.png` | 16 | Zbadá Tora: vztýči sa, roztvorí čeľusť a zareve, kolesá sa roztočia. |
+| ⬜ | `sheet-prisera-chyta.png` | 12 | Vymrští sa dopredu a chňapne (Tora nekresli). |
+| ⬜ | `sheet-prisera-otocka.png` | 16 | Otočí sa z doprava na doľava (telo sa stočí do oblúka). |
 
 ### B. Malý Tik (priečinok `tik/`)
 Tik je teraz **maličký naťahovací vojačik, veľký asi ako myška** (siaha Torovi po koleno). Rovnaký vzhľad ako `tik/tik-karta.png`. V bunke 512×512 ho kresli **malého, vysokého ~120 px**, päty y=481.
