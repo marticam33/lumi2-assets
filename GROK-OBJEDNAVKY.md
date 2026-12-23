@@ -16,6 +16,49 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
+## PRIORITA 22 ⭐⭐⭐⭐⭐ – DOM 1: PRÍŠERA, MALÝ TIK, PREDMETY K POHYBOM (marti, 24. 12. 00:40)
+
+marti: „Musí to byť naháňačka po dome, niekto po mne pátra. Môže to byť príšera ako červ, ktorá lezie po dome aj po schodoch a občas sa zanorí do steny a vynorí sa na inom poschodí. Ja popri tom plním úlohy ako v adventúre a schovávam sa pred ňou.“ A: „Tik nech je maličký vojačik ako myška.“ A: „Grok nakreslil pohyb, ale nevedel, aká veľká je truhlica, studňa… Nech Grok dorobí aj ten predmet, aby sedel k pohybu rúk.“
+
+**Pravidlá:** rovnaké ako PRIORITA 21 (bunka 512×512, päty y=481, biele pozadie, pohľad doprava, aspoň 8 snímok, plynulo). **Referencie z hry** sú v `dom1/ref/` (`ref-dom-cely.jpg` je celý dom, ostatné sú výrezy predmetov presne tak, ako sú v hre). Mierka: Tor je v hre vysoký asi **210 px** v obrázku domu 3840×2160 (v bunke ho kresli ako doteraz, ~345 px).
+
+### A. Príšera Červ (priečinok `prisera/`) – hlavný nepriateľ
+Najprv karta, potom sheety podľa nej. Rozprávková nočná mora, nie krvavá: dlhý článkovaný červ zo starých hodinových súčiastok a tmavého dreva (ako z hodinárne), svietiace jantárové oči, namiesto úst mosadzné ozubené koliesko, ktoré cvaká. Telo dlhé asi ako 3 Torovia, hrubé ako Torovo telo. Pohľad z boku, hlava vpravo.
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `prisera-karta.png` | 1 | Karta postavy: bok, spredu, detail hlavy. |
+| ⬜ | `sheet-prisera-plazi.png` | 16 | Plazí sa po podlahe doprava, vlnivo (článok za článkom), hlava sa jemne kýve. Slučka. Bunka môže byť **1024×512** (červ je dlhý), spodok tela na y=481. |
+| ⬜ | `sheet-prisera-hlada.png` | 12 | Zastaví sa, zdvihne prednú tretinu tela, otáča hlavou, oči svietia, ňuchá. |
+| ⬜ | `sheet-prisera-zanori.png` | 10 | Vnorí sa hlavou napred do steny (stenu nekresli, len telo mizne v jednej zvislej čiare x=600 bunky 1024, za čiarou nie je nič). |
+| ⬜ | `sheet-prisera-vynori.png` | 10 | Opačne: vynorí sa zo steny (rovnaká zvislá čiara) a dopadne na podlahu. |
+| ⬜ | `sheet-prisera-schody.png` | 12 | Plazí sa hore po šikmine 35° (schody nekresli, telo sleduje šikmú čiaru). |
+| ⬜ | `sheet-prisera-chyta.png` | 8 | Vymrští sa dopredu a chňapne (Tora nekresli). |
+| ⬜ | `sheet-prisera-otocka.png` | 8 | Otočí sa z doprava na doľava (telo sa stočí do oblúka). |
+
+### B. Malý Tik (priečinok `tik/`)
+Tik je teraz **maličký naťahovací vojačik, veľký asi ako myška** (siaha Torovi po koleno). Rovnaký vzhľad ako `tik/tik-karta.png`. V bunke 512×512 ho kresli **malého, vysokého ~120 px**, päty y=481.
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-tik-maly-cupita.png` | 16 | Cupitá drobnými krôčikmi, stuhnuté nohy, kľúč na chrbte sa točí. Slučka. |
+| ⬜ | `sheet-tik-maly-trubi.png` | 10 | Zbadá Tora, zastane a zatrúbi na malú trúbku (privolá príšeru). |
+| ⬜ | `sheet-tik-maly-otocka.png` | 8 | Otočí sa. |
+
+### C. Predmety, ktoré sedia k pohybom Tora (priečinok `dom1/`)
+Každý sheet má **rovnaký počet snímok a rovnaké bunky ako Torov sheet z PRIORITY 21**, aby sa dali položiť cez seba: snímka 1 predmetu patrí k snímke 1 Tora atď. Kresli **len predmet** (bez Tora) na mieste, kde ho Tor drží, v rovnakej mierke ako Tor v bunke. Vzhľad podľa referencie.
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-truhla-otvara.png` | 10 | Truhlica podľa `ref-truhla-povala.png` pred kľačiacim Torom (k `sheet-tor-truhla.png`): veko sa dvíha presne s jeho rukami, na konci je otvorená, vnútri slabá žiara. |
+| ⬜ | `sheet-studna-povraz.png` | 12 | Povraz a kladka nad studňou (k `sheet-tor-studna.png`): povraz ide z kladky šikmo dolu presne do Torových rúk, pri každom ťahu sa posunie. Studňu kresli podľa `ref-studna.png`. |
+| ⬜ | `sheet-paka-tah.png` | 10 | Páka podľa `ref-paka-lis.png` (k `sheet-tor-paka.png`): rúčka je presne v Torových rukách na každej snímke. |
+| ⬜ | `sheet-kukucka-vtak.png` | 8 | Drevený vyrezávaný vtáčik kukučky, **v štýle hodín z `ref-kukucka-hodiny.png`** (hnedé drevo, nie kovový), vyletí z dvierok, zakuká (otvorí zobák, mávne krídlami) a zalezie späť. Pohľad spredu (z dvierok k divákovi). |
+
+### D. Myška – plynulejšie (priečinok `hracky/`)
+marti: „Myška je perfektná, Grok trafil, len je sekaná.“
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-mys-16.png` | 16 | Rovnaká myška ako v Priorite 21, beh doprava, 16 snímok (medzi každé dve doterajšie dokresli jednu). Slučka. |
+
+
 ## PRIORITA 21 ⭐⭐⭐⭐⭐ – DOM 1: VŠETKY ČINNOSTI AKO ANIMÁCIE (marti, 23. 12. 23:10)
 
 marti: „Hra má byť ako AAA titul. Žiadne ‚len nápis a niečo sa stane‘. Každá činnosť musí byť animácia.“ Dom 1 už beží (namaľovaný dom v reze s hĺbkou, img/dom1n/dom.webp). Hra teraz skladá činnosti z mála snímok, ktoré sa na to nehodia (napríklad Tor „ťahá“ závažie snímkou z kľúča). Potrebujeme skutočné animácie.
