@@ -7,7 +7,7 @@ const FY=[1200,960,720,480];
 const WHEEL=1700,MIRROR=140,M1=1200,M2=1800;
 const SPOOLS=[{id:'s1',f:3,x:1200,rope:'r1',txt:'Niť spadla až dolu do šijacej sály!'},{id:'s2',f:1,x:2550,rope:'r2',txt:'Niť sa spustila dolu do skladu. Cesta späť!'},{id:'s3',f:2,x:900,rope:'r3',txt:'Niť spadla do dielne. Teraz sa dá zliezť dolu.'}];
 const H={
-  n:5,name:'Krajčírsky dom',next:6,W:3000,FY,
+  floorStyle:'wood',fgHouse:[['figurina',0,260],['nite',1,200],['nozniky',0,220]],house:{k:'rez',fy:[980,762,508,265],x:[0,3072],sky:'#0b1226'},n:5,name:'Krajčírsky dom',next:6,W:3000,FY,
   SEGS:[[[400,2600]],[[70,2930]],[[70,1400],[1600,2930]],[[900,2900]]],
   ROOMS:[[0,400,2600,'Sklad látok'],[1,70,1500,'Krajčírska dielňa'],[1,1500,2930,'Šijacie stroje'],[2,70,1400,'Izba s gombíkmi'],[2,1600,2930,'Šijacia sála'],[3,900,2900,'Pradiareň na povale']],
   LADDERS:[{x:500,from:0,to:1},{x:2800,from:1,to:2},{x:2000,from:2,to:3},
@@ -19,9 +19,9 @@ const H={
   toys:[{f:0,x:620,k:'buttons',msg:'Elin náramok z gombíkov! Schovám ho.'},{f:2,x:1300,k:'thimble',msg:'Elin náprstok! Hrávala sa s ním na krajčírku.'},{f:3,x:2150,k:'scarf',msg:'Elin šálik! Mama jej ho uplietla.'}],
   names:{red:'červené klbko',gold:'zlaté klbko',blue:'modré klbko'},
   pickMsg:{red:'Červené klbko! Pradiarka ho určite hľadá.',gold:'Zlaté klbko! Ligoce sa ako slnko.',blue:'Mám ťa, ty utekajúce klbko!'},
-  images:{memory:'img/dom5/spomienka-mama.webp'},
+  images:{rez:'img/dom5/rez-domu.webp','cievka':'img/dom5/cievka.webp','ihla':'img/dom5/ihla.webp','klbko-cervene':'img/dom5/klbko-cervene.webp','klbko-zlate':'img/dom5/klbko-zlate.webp','klbko-modre':'img/dom5/klbko-modre.webp','kolovrat':'img/dom5/kolovrat.webp','sijaci-stroj':'img/dom5/sijaci-stroj.webp','pradiarka-pradie-1':'img/dom5/pradiarka-pradie-1.webp','pradiarka-pradie-2':'img/dom5/pradiarka-pradie-2.webp','pradiarka-usmev':'img/dom5/pradiarka-usmev.webp','figurina-1':'img/dom5/figurina-1.webp','figurina-2':'img/dom5/figurina-2.webp','figurina-3':'img/dom5/figurina-3.webp','figurina-4':'img/dom5/figurina-4.webp',bg_dielna:'img/dom5/dom5-dielna.webp',bg_povala:'img/dom5/dom5-povala.webp',memory:'img/dom5/spomienka-mama.webp'},
   intro:[[0,'Za zrkadlom bol krajčírsky dom.'],[1.4,'Všade látky, nite a tikot šijacích strojov.'],[2.8,'Hore na povale pradie mladá Pradiarka a nevie prestať.'],[4.2,'Jej ihly lietajú po dome a šijú všetko, čo sa pohne.']],
-  memory:{wait:7,lines:[[1.2,80,'Mama sedela pri okne a šila.','700 30px "Cinzel Decorative",serif'],[3.4,560,'„Modrý zamat, aby ti ladil s očami, Tor.“','500 24px Fredoka'],[5.4,600,'Motýlik nebol od otca. Ušila mu ho mama.','600 26px Fredoka']],draw(E,m){memScene(E,m)}},
+  memory:{wait:7,lines:[[1.2,80,'Mama sedela pri okne a šila.','700 30px "Cinzel Decorative",serif'],[3.4,560,'„Modrý zamat, aby ti ladil s očami, Tor.“','600 28px "EB Garamond"'],[5.4,600,'Motýlik nebol od otca. Ušila mu ho mama.','600 31px "EB Garamond"']],draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(4,3,8,.86)':'rgba(8,5,16,.72)'
 };
 H.init=E=>({rope:{r1:false,r2:false,r3:false},given:{red:false,gold:false,blue:false},done:false,
@@ -37,7 +37,7 @@ H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry;
   for(const sp of SPOOLS){if(!h.rope[sp.rope]&&near(sp,50))return{label:'↓ odvinúť cievku',act:()=>{h.rope[sp.rope]=true;E.sfx.secret();E.say(sp.txt,3);if(!S.seen.ropeh){S.seen.ropeh=1;E.hint('ropeh','Nová schopnosť: po niti sa dá liezť ako po rebríku (↑ ↓).',8)}}}}
   if(p.f===3&&Math.abs(p.x-WHEEL)<90&&!h.done){
     if(c&&h.given[c]===false)return{label:'↓ dať Pradiarke '+H.names[c],act:()=>{h.given[c]=true;p.carry=null;E.sfx.toy();const n=Object.values(h.given).filter(Boolean).length;
-      E.npcSay(['Moje červené klbko! Ďakujem…','Zlaté! Už sa mi chce menej priasť…','Modré… to posledné. Konečne!'][n-1],WHEEL-90,3,3,'#f4e0f0');if(n===3)setTimeout(()=>finale(E),2600)}};
+      E.npcSay(['Moje červené klbko! Ďakujem…','Zlaté! Už sa mi chce menej priasť…','Modré… to posledné. Konečne!'][n-1],WHEEL-90,3,3,'#f4e0f0');if(n===3)setTimeout(()=>E.mini(()=>finale(E)),2600)}};
     return{label:'↓ Pradiarka',act:()=>E.npcSay('Priadem a priadem a neviem prestať… Stratila som tri klbká. Kým ich nemám, kolovrat sa nezastaví.',WHEEL-90,3,4.4,'#f4e0f0')}}
   if(p.f===1&&Math.abs(p.x-MIRROR)<60)return{label:'↓ zrkadlo',act:()=>E.say('Zrkadlo, ktorým som prišiel. Ela je ďalej.',2.4)};
   return null};
@@ -76,12 +76,13 @@ function updSpools(E,dt){const S=E.S,h=S.h,p=S.p;if(p.f===0){h.spoolT-=dt;if(h.s
   h.spools=h.spools.filter(s=>s.x>420)}
 
 // ---------- kreslenie ----------
+const BGM={'Sklad látok':'bg_dielna','Krajčírska dielňa':'bg_dielna','Šijacie stroje':'bg_dielna','Izba s gombíkmi':'bg_povala','Šijacia sála':'bg_dielna','Pradiareň na povale':'bg_povala'};
 H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#0c0a12';b.fillRect(0,0,W,1230);
   const sky=b.createLinearGradient(0,0,0,FY[3]-216);sky.addColorStop(0,'#0a0a26');sky.addColorStop(1,'#1e1c4a');b.fillStyle=sky;b.fillRect(0,0,W,FY[3]-200);
   b.fillStyle='#fff6d8';for(let i=0;i<120;i++){b.globalAlpha=rnd(.2,.8);b.fillRect(rnd(0,W),rnd(0,FY[3]-230),2,2)}b.globalAlpha=1;
   b.fillStyle='#2a1a2a';b.beginPath();b.moveTo(860,FY[3]-216);b.lineTo(1900,FY[3]-330);b.lineTo(2940,FY[3]-216);b.fill();
   const WALL={'Sklad látok':'#261e24','Krajčírska dielňa':'#3a2630','Šijacie stroje':'#30283a','Izba s gombíkmi':'#2e2a3e','Šijacia sála':'#36283a','Pradiareň na povale':'#2e2228'};
-  for(const r of H.ROOMS){const [f,a,c,name]=r,top=FY[f]-216,bot=FY[f];b.fillStyle=WALL[name];b.fillRect(a,top,c-a,bot-top);
+  for(const r of H.ROOMS){const [f,a,c,name]=r,top=FY[f]-216,bot=FY[f];b.fillStyle=WALL[name];b.fillRect(a,top,c-a,bot-top);if(E.roomImg(b,r,BGM))continue;
     // tapety s ornamentom
     b.fillStyle='rgba(255,220,240,.05)';for(let x=a+20;x<c;x+=50)for(let y=top+20;y<bot-60;y+=50){b.beginPath();b.arc(x,y,6,0,TAU);b.fill();b.fillRect(x-1,y+8,2,14)}
     if(a>80){b.fillStyle='#160e14';b.fillRect(a-8,top,16,46)}}
@@ -109,16 +110,17 @@ H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;b.fillStyle='#0c0a12';b.fillR
   for(const l of H.LADDERS){if(!l.hide){b.fillStyle='#0a0608';b.fillRect(l.x-34,FY[l.to],68,24)}}
 };
 H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
-  {const x=MIRROR,bot=FY[1];g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,44,84,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,80);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,34,74,0,0,TAU);g.fill()}
+  {const x=MIRROR,bot=FY[1];if(!E.pic('_zrkadlo',x,bot+2,200)){g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,44,84,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,80);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,34,74,0,0,TAU);g.fill()}}
   // cievky a nite
-  for(const sp of SPOOLS){const on=h.rope[sp.rope],x=sp.x,y=FY[sp.f]-30;g.fillStyle='#8a5a2a';g.fillRect(x-16,y-22,32,6);g.fillRect(x-16,y+16,32,6);g.fillStyle=on?'#7a5a3a':['#e05a6a','#5ab0e0','#e0c05a'][SPOOLS.indexOf(sp)];g.fillRect(x-12,y-16,24,32)}
+  for(const sp of SPOOLS){const on=h.rope[sp.rope],x=sp.x,y=FY[sp.f]-30;if(E.IMG.cievka){g.save();if(on)g.filter='saturate(.2) brightness(.7)';E.pic('cievka',x,y+24,48);g.restore();continue}g.fillStyle='#8a5a2a';g.fillRect(x-16,y-22,32,6);g.fillRect(x-16,y+16,32,6);g.fillStyle=on?'#7a5a3a':['#e05a6a','#5ab0e0','#e0c05a'][SPOOLS.indexOf(sp)];g.fillRect(x-12,y-16,24,32)}
   for(const l of H.LADDERS){if(!l.hide||(l.off&&l.off(E)))continue;const col={r1:'#e05a6a',r2:'#5ab0e0',r3:'#e0c05a'}[l.id];g.strokeStyle=col;g.lineWidth=4;g.beginPath();g.moveTo(l.x,FY[l.to]-40);for(let y=FY[l.to]-40;y<FY[l.from];y+=20)g.lineTo(l.x+Math.sin(y/30+S.time*2)*3,y);g.stroke();g.fillStyle=col;for(let y=FY[l.to];y<FY[l.from];y+=40){g.beginPath();g.arc(l.x,y,5,0,TAU);g.fill()}}
   // šijacie stroje
-  for(const mx of [M1,M2]){const bot=FY[1],down=machDown(h.mach,mx);g.fillStyle='#2a2a30';g.fillRect(mx-70,bot-70,140,12);g.fillRect(mx-60,bot-58,10,58);g.fillRect(mx+50,bot-58,10,58);
+  for(const mx of [M1,M2]){const bot=FY[1],down=machDown(h.mach,mx);if(E.IMG['sijaci-stroj']){E.pic('sijaci-stroj',mx+46,bot+2,165);g.fillStyle='#d8dce4';g.fillRect(mx-3,bot-112,6,down?104:40);continue}g.fillStyle='#2a2a30';g.fillRect(mx-70,bot-70,140,12);g.fillRect(mx-60,bot-58,10,58);g.fillRect(mx+50,bot-58,10,58);
     g.fillStyle='#1a1a1e';g.beginPath();g.roundRect(mx-50,bot-160,110,30,10);g.fill();g.fillRect(mx+30,bot-140,30,70);g.fillStyle='#d9ad45';g.fillRect(mx-40,bot-150,60,4);
     g.fillStyle='#ccc';g.fillRect(mx-4,bot-130,8,down?120:50);g.fillStyle='#1a1a1e';g.fillRect(mx-12,bot-136,24,10)}
   // kolovrat a Pradiarka
-  {const x=WHEEL,bot=FY[3],spin=h.done?0:S.time*4;g.save();g.translate(x+70,bot-90);g.rotate(spin);g.strokeStyle='#8a5a2a';g.lineWidth=5;g.beginPath();g.arc(0,0,60,0,TAU);g.stroke();for(let i=0;i<8;i++){g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(i*TAU/8)*60,Math.sin(i*TAU/8)*60);g.stroke()}g.restore();
+  {const x=WHEEL,bot=FY[3],spin=h.done?0:S.time*4;if(E.IMG['pradiarka-pradie-1']){if(h.done){E.pic('kolovrat',x+80,bot+2,130);E.pic('pradiarka-usmev',x-70,bot+2,165)}else E.pic('pradiarka-pradie-'+(1+Math.floor(S.time*3)%2),x-20,bot+2,175);
+    if(!h.done){g.fillStyle='rgba(255,240,200,.8)';g.font='600 19px "EB Garamond"';g.textAlign='center';g.fillText('pradie, pradie…',x-90,bot-190)}}else{g.save();g.translate(x+70,bot-90);g.rotate(spin);g.strokeStyle='#8a5a2a';g.lineWidth=5;g.beginPath();g.arc(0,0,60,0,TAU);g.stroke();for(let i=0;i<8;i++){g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(i*TAU/8)*60,Math.sin(i*TAU/8)*60);g.stroke()}g.restore();
     g.fillStyle='#6a4a2a';g.fillRect(x+40,bot-30,70,8);g.fillRect(x+66,bot-90,8,60);
     g.strokeStyle='rgba(240,230,255,.7)';g.lineWidth=1.5;g.beginPath();g.moveTo(x+10,bot-120);g.lineTo(x+70,bot-90);g.stroke();
     // Pradiarka (dočasná kresba)
@@ -126,23 +128,25 @@ H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
     g.fillStyle='#f2d4b8';g.beginPath();g.arc(x,bot-130,20,0,TAU);g.fill();g.fillStyle='#d8b04a';g.beginPath();g.arc(x,bot-138,21,Math.PI,0);g.fill();g.fillRect(x-22,bot-138,8,70);
     g.fillStyle='#2a1a12';if(h.done){g.beginPath();g.arc(x+6,bot-130,2.5,0,TAU);g.arc(x-6,bot-130,2.5,0,TAU);g.fill()}else{g.fillRect(x+2,bot-131,8,2);g.fillRect(x-10,bot-131,8,2)}
     g.fillStyle='#f2d4b8';g.save();g.translate(x+12,bot-100);g.rotate(h.done?.5:-.3+Math.sin(S.time*8)*.3);g.fillRect(0,-3,34,7);g.restore();
-    if(!h.done){g.fillStyle='rgba(255,240,200,.8)';g.font='600 16px Fredoka';g.textAlign='center';g.fillText('pradie, pradie…',x,bot-170)}g.restore()}
+    if(!h.done){g.fillStyle='rgba(255,240,200,.8)';g.font='600 19px "EB Garamond"';g.textAlign='center';g.fillText('pradie, pradie…',x,bot-170)}g.restore()}}
   // modré klbko
-  {const b=h.blue;if(!b.caught&&!S.items.some(i=>i.id==='blue')&&S.p.carry!=='blue'){g.save();g.translate(b.x,FY[3]-16);g.rotate(b.x/16);g.shadowColor='#fff';g.shadowBlur=14;ball(g,'#4a8ae0',16);g.restore()}}
+  {const b=h.blue;if(!b.caught&&!S.items.some(i=>i.id==='blue')&&S.p.carry!=='blue'){g.save();g.translate(b.x,FY[3]-16);g.rotate(b.x/16);g.shadowColor='#fff';g.shadowBlur=14;if(!E.pic('klbko-modre',0,16,32))ball(g,'#4a8ae0',16);g.restore()}}
   // cievky v sklade
-  for(const s of h.spools){g.save();g.translate(s.x,FY[0]-22);g.rotate(s.r);g.fillStyle='#8a5a2a';g.beginPath();g.arc(0,0,22,0,TAU);g.fill();g.fillStyle='#c84a6a';g.beginPath();g.arc(0,0,15,0,TAU);g.fill();g.fillStyle='#3a2414';g.beginPath();g.arc(0,0,4,0,TAU);g.fill();g.restore()}
+  for(const s of h.spools){g.save();g.translate(s.x,FY[0]-22);g.rotate(s.r);if(E.pic('cievka',0,22,44)){g.restore();continue}g.fillStyle='#8a5a2a';g.beginPath();g.arc(0,0,22,0,TAU);g.fill();g.fillStyle='#c84a6a';g.beginPath();g.arc(0,0,15,0,TAU);g.fill();g.fillStyle='#3a2414';g.beginPath();g.arc(0,0,4,0,TAU);g.fill();g.restore()}
 };
 function ball(g,col,r){g.fillStyle=col;g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.fill();g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=2;for(let i=-1;i<=1;i++){g.beginPath();g.ellipse(0,0,r*.9,r*.4,i*.9,0,Math.PI*2);g.stroke()}}
 H.drawActors=(E,layer)=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
-  if(layer==='back'){const fg=h.fig,x=fg.x,y=FY[1];g.save();g.translate(x,y);if(fg.face<0)g.scale(-1,1);const sw=fg.state==='chase'?Math.sin(fg.st*14)*.15:Math.sin(fg.st*4)*.06;g.rotate(sw);
+  if(layer==='back'){const fg=h.fig,x=fg.x,y=FY[1];if(E.IMG['figurina-1']){const k='figurina-'+(1+Math.floor(fg.st*(fg.state==='chase'?9:4))%4);E.pic(k,x,y+2,185,fg.face<0);if(fg.state==='chase'){g.fillStyle='#ffe08a';g.font='600 26px "EB Garamond"';g.textAlign='center';g.fillText('!',x,y-205)}return}
+    g.save();g.translate(x,y);if(fg.face<0)g.scale(-1,1);const sw=fg.state==='chase'?Math.sin(fg.st*14)*.15:Math.sin(fg.st*4)*.06;g.rotate(sw);
     g.fillStyle='#5a3a24';g.fillRect(-3,-60,6,60);g.fillRect(-24,-4,48,6);g.fillStyle='#e8d8c0';g.beginPath();g.moveTo(-28,-160);g.quadraticCurveTo(-36,-110,-24,-60);g.lineTo(24,-60);g.quadraticCurveTo(36,-110,28,-160);g.closePath();g.fill();
     g.fillStyle='#c84a6a';g.fillRect(-28,-120,56,10);for(let i=0;i<4;i++){g.fillStyle='#ccc';g.fillRect(-20+i*12,-150+((i*7)%10),2,12)}
     g.fillStyle='#5a3a24';g.fillRect(-4,-176,8,16);g.fillStyle='#e8d8c0';g.beginPath();g.ellipse(0,-182,12,8,0,0,TAU);g.fill();
-    if(fg.state==='chase'){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('!',0,-200)}g.restore();return}
+    if(fg.state==='chase'){g.fillStyle='#ffe08a';g.font='600 26px "EB Garamond"';g.textAlign='center';g.fillText('!',0,-200)}g.restore();return}
   for(const n of h.needles){if(n.down&&!h.done)continue;const y=n.down?FY[n.f]-6:FY[n.f]-n.y;g.save();g.translate(n.x,y);if(n.dir<0)g.scale(-1,1);if(n.down)g.rotate(0);
+    if(E.IMG.ihla){g.save();g.rotate(-2.27);E.pic('ihla',0,40,80);g.restore();g.restore();continue}
     g.fillStyle='#d8dce4';g.beginPath();g.moveTo(34,0);g.lineTo(-30,-3);g.lineTo(-30,3);g.fill();g.strokeStyle='#555';g.lineWidth=1.5;g.beginPath();g.ellipse(-24,0,5,2,0,0,TAU);g.stroke();
     if(!n.down){g.strokeStyle='rgba(220,80,120,.8)';g.lineWidth=2;g.beginPath();g.moveTo(-24,0);for(let i=1;i<6;i++)g.lineTo(-24-i*14,Math.sin(S.time*10+i)*5);g.stroke()}g.restore()}};
-H.drawItem=(E,id,x,y,s=1)=>{const g=E.g;g.save();g.translate(x,y);g.scale(s,s);ball(g,{red:'#d84a4a',gold:'#e8c040',blue:'#4a8ae0'}[id]||'#ccc',14);g.restore()};
+H.drawItem=(E,id,x,y,s=1)=>{const g=E.g;g.save();g.translate(x,y);g.scale(s,s);const ik={red:'klbko-cervene',gold:'klbko-zlate',blue:'klbko-modre'}[id];if(ik&&E.pic(ik,0,15,30)){g.restore();return}ball(g,{red:'#d84a4a',gold:'#e8c040',blue:'#4a8ae0'}[id]||'#ccc',14);g.restore()};
 H.drawToy=(E,t,x,y)=>{const g=E.g,TAU=E.TAU;g.save();g.translate(x,y);g.shadowColor='#ffd6f0';g.shadowBlur=16;
   if(t.k==='buttons'){for(let i=0;i<5;i++){g.fillStyle=['#d84a4a','#4a8ae0','#e8c040','#6ac87a','#e05a8a'][i];g.beginPath();g.arc(Math.cos(i*1.25)*12,Math.sin(i*1.25)*12,5,0,TAU);g.fill()}}
   else if(t.k==='thimble'){g.fillStyle='#c0c0c8';g.beginPath();g.moveTo(-10,10);g.lineTo(-8,-8);g.quadraticCurveTo(0,-14,8,-8);g.lineTo(10,10);g.fill()}
