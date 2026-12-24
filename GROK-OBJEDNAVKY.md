@@ -16,6 +16,30 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
+## PRIORITA 24 ⭐⭐⭐⭐⭐ – DOM 1: TRUHLICA S KYVADIELKOM, ZELEKTRIZOVANIE, HRAČKY (marti, 24. 12. 01:53)
+
+marti: „A daj vyrobiť ešte raz tú truhlicu, v ktorej bude to kyvadlo, aby to sedelo s tým pohybom, otváraním.“ A o hračkách: „Keď ťa trafí hračka… ťa to zelektrizuje“ (Tor nepadá, stuhne, zasvieti a vráti sa k lampášu). Lopta sa pohne až po drgnutí a skáče dolu schodmi, káča sa natočí až po drgnutí.
+
+**Pravidlá:** ako PRIORITA 21 a 22 (bunka 512×512, päty y=481, priehľadné alebo biele pozadie, pohľad doprava, plynulo, žiadne dve susedné snímky rovnaké). Referencie sú v `dom1/ref/`.
+
+### A. Truhlica na povale s kyvadielkom (priečinok `dom1/`) ⭐ NAJDÔLEŽITEJŠIE
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-truhla-povala.png` | **10** (rovnako ako `tor-chlapec/sheet-tor-truhla.png`) | Truhlica **presne ako `dom1/ref/ref-truhla-povala.png`** (rovnaký tvar, drevo, kovanie, farba, pomer strán; v hre má šírku asi 300 px pri Torovi vysokom 210 px). Snímka N truhlice patrí k snímke N Tora z `sheet-tor-truhla.png`: veko sa dvíha presne tam a vtedy, kde ho Tor drží rukami (rovnaká bunka 5120×512, truhlica stojí na rovnakom mieste, kde ju Tor otvára, Tora nekresli). Vnútri leží **malé zlaté kyvadielko** (kyvadlo z hodín: tyčka a okrúhle závažie), pri otvorení jemne zažiari. Posledné snímky: veko úplne otvorené, kyvadielko vidieť. |
+| ⬜ | `truhla-povala-otvorena.png` | 1 | Tá istá truhlica otvorená, kyvadielko už vybraté (prázdna). |
+
+### B. Tor zelektrizovaný (priečinok `tor-chlapec/`)
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-tor-zelektrizovany.png` | **20** | Chlapec Tor (nie kostlivec) zasiahnutý elektrinou z naťahovacej hračky. Stuhne s roztiahnutými rukami, vlasy sa zježia, telo modro presvitá a obrys bliká, okolo neho modré iskry a blesky (namaľované v snímkach). Trhne sa 3 až 4 razy. Na konci stojí zadymený a omámený, z vlasov stúpa obláčik dymu, zakolíše sa, ale **nespadne**. Rozprávkové, nie strašidelné. |
+
+### C. Hračky (priečinok `dom1/hracky/`)
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-lopta-skace.png` | 12 | Tá istá lopta ako `lopta16` z P22: odraz od zeme so stlačením a natiahnutím (dopad, stlačenie, výskok, let). |
+| ⬜ | `sheet-kaca-natocenie.png` | 12 | Tá istá káča ako `kaca16`: leží na boku, niečo do nej drgne, postaví sa na hrot a roztočí sa (prechod do slučky kaca16). |
+| ⬜ | `sheet-kaca-dotocenie.png` | 12 | Opačne: točenie spomaľuje, káča sa kolíše čoraz viac a spadne na bok. |
+
 ## PRIORITA 22 ✅ HOTOVÉ A V HRE (24. 12. 02:15, ?v=2302z) ⭐⭐⭐⭐⭐ – DOM 1: PRÍŠERA, MALÝ TIK, PREDMETY K POHYBOM (marti, 24. 12. 00:40)
 
 > Stav v hre: červ (všetkých 12 sheetov), Tor (chôdza 24, beh, státie, schody, rebrík, vykukne, náraz, zjedený, za nohu), malý Tik, hračky 16, drevená kukučka, páka 1:1 a diera v podlahe sú zapojené. Truhlica a studňa zo sekcie C sa nepoužili: v dome sú namaľované iné (väčšie, iný tvar), takže by boli vidieť dve rôzne truhlice. Ak ich chceme, treba ich nakresliť presne podľa dom1/ref/ref-truhla-povala.png a ref-studna.png. Zošit ostáva Claudov (má na strane aj červa).
