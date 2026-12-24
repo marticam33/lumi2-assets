@@ -87,6 +87,47 @@ marti 24. 12. 01:01 o smrtiach: „Tor je stále sekaný ako sekačka, každý j
 | ⬜ | `hracky/sheet-kaca-16.png` | 16 | Káča sa točí, 16 snímok. |
 | ⬜ | `hracky/sheet-lopta-16.png` | 16 | Lopta sa kotúľa, 16 snímok. |
 
+## PRIORITA 23 ⭐⭐⭐⭐ – DOM 2 BÚDNY DVOR: HMLOVÝ PES A TOR S VECOU (24. 12. 01:30)
+
+Nahrádza PRIORITU 17. **Prierez Domu 2 už netreba kresliť**, dom je namaľovaný: `dom2/ref/ref-dom2-cely.jpg`. Najprv dokonči PRIORITU 22 (Dom 1), potom toto.
+
+Dej: Tora hľadá po dome obrovský pes z hmly, ktorý ide po jeho pachu. V skutočnosti je to jeho stratené šteňa Búrka, preto má pes červený obojok s mosadznou známkou. Pes je strašidelný, ale smutný, nie krvilačný. Žiadna krv.
+
+**Pravidlá:** ako PRIORITA 21 a 22 (biele alebo priehľadné pozadie, pohľad doprava, plynulo, žiadne dve susedné snímky rovnaké).
+
+### A. Hmlový pes (priečinok `pes/`) ⭐ NAJDÔLEŽITEJŠIE
+**Vzhľad presne podľa `dom2/dom2n-pes-elevenlabs.png`**: vychudnutý, strapatý sivomodrý pes, jantárové oči, červený obojok so známkou, zadné nohy a chvost sa rozplývajú do hmly. V hre je vysoký ako Tor a dlhý ako dvaja a pol Tora. Bunka **1024×512**, laby na y=481, vo všetkých sheetoch rovnaká mierka a farby.
+
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-pes-chodza.png` | **24** | Pomalá chôdza s hlavou pri zemi, každá laba ide zvlášť (štvordobý krok psa), lopatky sa dvíhajú, srsť sa vlní. Slučka. |
+| ⬜ | `sheet-pes-nucha.png` | **20** | Stojí a ňuchá pri zemi, hlava ide zľava doprava, ňufák sa trhane hýbe, uši sa natáčajú. Slučka. |
+| ⬜ | `sheet-pes-beh.png` | **20** | Beh pri naháňaní: telo sa natiahne a skrčí, hlava dopredu. Slučka. |
+| ⬜ | `sheet-pes-stoji.png` | **20** | Stojí a dýcha, z papule ide para, srsť sa jemne hýbe. Slučka. |
+| ⬜ | `sheet-pes-zbada.png` | 16 | Prudko zdvihne hlavu od zeme, uši hore, oči zažiaria, zabrechá. |
+| ⬜ | `sheet-pes-chyta.png` | 20 | Skočí dopredu, zastane a dýchne mrazivú hmlu (Tora nekresli). |
+| ⬜ | `sheet-pes-vytiahne.png` | 20 | Strčí hlavu nízko do úkrytu, chytí a cúvne s trhnutím (Tora nekresli). |
+| ⬜ | `sheet-pes-hmla.png` | 20 | Od chvosta k hlave sa rozplynie na hmlu, posledné zhasnú oči. V hre sa prehrá aj opačne. |
+| ⬜ | `sheet-pes-zavaha.png` | 16 | Zacíti deku: zastane, nakloní hlavu nabok, uši dole, smutné oči. |
+| ⬜ | `sheet-pes-zerie.png` | 16 | Leží a hryzie veľkú kosť, ktorú drží labami. Slučka. |
+| ⬜ | `sheet-pes-otocka.png` | 16 | Otočí sa sprava doľava. |
+| ⬜ | `sheet-pes-premena.png` | **24** | Sadne si, hmla sa z neho odlepuje a stráca, zmenší sa na šteňa Búrku (vzhľad podľa `burka/`), ktoré zavrtí chvostom. |
+
+### B. Tor v Dome 2 (priečinok `tor-chlapec/`, bunka 512×512, päty y=481)
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-tor-nesie-chodza.png` | **24** | Chôdza, pred sebou drží vec v oboch rukách (ruky v úrovni pása, vec nekresli). Nohy sa naozaj striedajú. Slučka. |
+| ⬜ | `sheet-tor-nesie-stoji.png` | 12 | Stojí s vecou v rukách a dýcha. Slučka. |
+| ⬜ | `sheet-tor-piska.png` | 12 | Zdvihne píšťalku na šnúrke k ústam, zapíska, spustí ruku. |
+| ⬜ | `sheet-tor-zamrzne.png` | **24** | Pes mu vzal teplo: zachveje sa, objíme sa rukami, od nôh hore zamodrie a pokryje ho inovať, klesne na kolená. |
+| ⬜ | `sheet-tor-studna-okraj.png` | 16 | Zozadu: vylezie na okraj studne, chytí lano a spustí sa dolu (studňa podľa `dom2/ref/ref-studna.png`, samotnú studňu nekresli). |
+
+### C. Predmety (priečinok `dom2/`)
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-truhla-sennik.png` | 10 | Truhlica presne podľa `dom2/ref/ref-truhla.png`, veko sa otvára, vnútri tma a slabá žiara. |
+| ⬜ | `sheet-vrana-16.png` | 16 | Vrana: 1–6 sedí a obzerá sa, 7–10 zakráka, 11–16 vzlietne. |
+
 ## PRIORITA 21 ⭐⭐⭐⭐⭐ – DOM 1: VŠETKY ČINNOSTI AKO ANIMÁCIE (marti, 23. 12. 23:10)
 
 marti: „Hra má byť ako AAA titul. Žiadne ‚len nápis a niečo sa stane‘. Každá činnosť musí byť animácia.“ Dom 1 už beží (namaľovaný dom v reze s hĺbkou, img/dom1n/dom.webp). Hra teraz skladá činnosti z mála snímok, ktoré sa na to nehodia (napríklad Tor „ťahá“ závažie snímkou z kľúča). Potrebujeme skutočné animácie.
@@ -172,6 +213,8 @@ Stav: ⬜
 
 ## PRIORITA 17 ⭐⭐⭐⭐⭐ – DOM 2 BÚDNY DVOR AKO PRIEREZ (ako Dom 1) (marti, 21. 12. 08:09)
 
+**ZRUŠENÉ 24. 12. – nahrádza ju PRIORITA 23, túto už nekresli.**
+
 Rovnaký postup ako Dom 1: dom/dvor je **prierez z boku** ako domček pre bábiky, kamera blízko, voľný pohyb medzi miestnosťami. Dom 2 má **dva prierezy** (dve rôzne „podlažia“): nad zemou a pod zemou. Hra je už postavená, súradnice nižšie sú v mriežke 1600×900 (dodaj 2× väčšie, 3200×1800).
 
 **Pravidlá pre všetky prierezy (aj domy 3–10):**
@@ -212,7 +255,7 @@ Pre každý dom dva prierezy po vrstvách (`domN/2p5d-<nazov>-0/1/2.png`, 3200×
 - **Dom 9 Výroba hračiek** – hore: Dielňa 40–1450 (y776); Šijacia linka 150–1350 (y552); Vysoká polica 300–990, Tajná komôrka 990–1325 (y324). Dole: Lakovňa 40–165, Sklad hračiek 165–1400. Sheety: Hračkár (chôdza 16, dielo 8), medvedíci 8, mechanická myš 8, pajác 8, pásový dopravník 16.
 - **Dom 10 Mesačná veža** – hore: Sieň zastavených hodín + Za mrežou 100–1400 (y776); Komnata banky + Schodisková galéria 100–1400 (y552); Hvezdáreň 100–450, Vrchol veže 450–1050 (y324). Dole: Mesačná záhrada 125–1400. Sheety: mesačný lúč 8, presýpacie hodiny 16, ďalekohľad 8, Mesiac (tvár, reč 8).
 
-Stav: ⬜ (najprv Dom 2 – PRIORITA 17)
+Stav: ⬜ (najprv Dom 2 – PRIORITA 23)
 
 ## PRIORITA 16 ⭐⭐⭐⭐⭐ – DOM 1: OSTRÝ 2.5D PRIEREZ PO VRSTVÁCH (marti, 21. 12. 07:36)
 
