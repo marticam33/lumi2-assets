@@ -91,7 +91,7 @@ marti 24. 12. 01:01 o smrtiach: „Tor je stále sekaný ako sekačka, každý j
 
 Nahrádza PRIORITU 17. **Prierez Domu 2 už netreba kresliť**, dom je namaľovaný: `dom2/ref/ref-dom2-cely.jpg`. Najprv dokonči PRIORITU 22 (Dom 1), potom toto.
 
-Dej: Tora hľadá po dome obrovský pes z hmly, ktorý ide po jeho pachu. V skutočnosti je to jeho stratené šteňa Búrka, preto má pes červený obojok s mosadznou známkou. Pes je strašidelný, ale smutný, nie krvilačný. Žiadna krv.
+Dej (marti vybral 24. 12. 02:10): dom stráži obrovský **cudzí** pes z hmly, starý strážny pes psiara, ktorý zamrzol pri čakaní na pána. Ide po Torovom pachu a na červenom obojku nosí kľúč od brány. **Búrka je niekto iný**: malé Torovo šteňa, menšie ako Tor, ktoré ostalo zavreté vonku v mraze za mrežou. Tor psa uloží spať do búdy, vezme kľúč a Búrku zachráni. Pes je strašidelný, ale smutný, nie krvilačný. Žiadna krv.
 
 **Pravidlá:** ako PRIORITA 21 a 22 (biele alebo priehľadné pozadie, pohľad doprava, plynulo, žiadne dve susedné snímky rovnaké).
 
@@ -111,7 +111,7 @@ Dej: Tora hľadá po dome obrovský pes z hmly, ktorý ide po jeho pachu. V skut
 | ⬜ | `sheet-pes-zavaha.png` | 16 | Zacíti deku: zastane, nakloní hlavu nabok, uši dole, smutné oči. |
 | ⬜ | `sheet-pes-zerie.png` | 16 | Leží a hryzie veľkú kosť, ktorú drží labami. Slučka. |
 | ⬜ | `sheet-pes-otocka.png` | 16 | Otočí sa sprava doľava. |
-| ⬜ | `sheet-pes-premena.png` | **24** | Sadne si, hmla sa z neho odlepuje a stráca, zmenší sa na šteňa Búrku (vzhľad podľa `burka/`), ktoré zavrtí chvostom. |
+| ⬜ | `sheet-pes-zaspi.png` | **24** | Zacíti deku a misku, zvesí uši, vojde do búdy (búdu nekresli), stočí sa do klbka, pomaly zavrie oči a zaspí. Z obojka mu spadne kľúč. |
 
 ### B. Tor v Dome 2 (priečinok `tor-chlapec/`, bunka 512×512, päty y=481)
 | Stav | Súbor | Snímok | Čo kresliť |
@@ -121,6 +121,13 @@ Dej: Tora hľadá po dome obrovský pes z hmly, ktorý ide po jeho pachu. V skut
 | ⬜ | `sheet-tor-piska.png` | 12 | Zdvihne píšťalku na šnúrke k ústam, zapíska, spustí ruku. |
 | ⬜ | `sheet-tor-zamrzne.png` | **24** | Pes mu vzal teplo: zachveje sa, objíme sa rukami, od nôh hore zamodrie a pokryje ho inovať, klesne na kolená. |
 | ⬜ | `sheet-tor-studna-okraj.png` | 16 | Zozadu: vylezie na okraj studne, chytí lano a spustí sa dolu (studňa podľa `dom2/ref/ref-studna.png`, samotnú studňu nekresli). |
+
+### Búrka v Dome 2 (priečinok `burka/`, rovnaká veľkosť a vzhľad ako doterajšie sheety Búrky)
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-burka-trasie.png` | 16 | Sedí v snehu, trasie sa od zimy, kňučí a labkou škriabe na mrežu (mrežu nekresli). Slučka. |
+| ⬜ | `sheet-burka-vita.png` | 20 | Zbadá Tora, rozbehne sa, vyskočí mu na nohy a vrtí chvostom (Tora nekresli). |
+| ⬜ | `sheet-burka-stopuje.png` | 16 | Beží s ňufákom pri zemi, zastane a zašteká dopredu. |
 
 ### C. Predmety (priečinok `dom2/`)
 | Stav | Súbor | Snímok | Čo kresliť |

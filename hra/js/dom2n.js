@@ -9,7 +9,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2402a';
+const V='?v=2402b';
 const IMG={};const im=(k,s)=>{IMG[k]=new Image();IMG[k].src=s+V};
 for(const k of ['dom','pes','stavy'])im(k,'img/dom2n/'+k+'.webp');
 for(const k of ['zivot-on','zivot-off','lampas'])im(k,'img/dom1n/'+k+'.webp');im('zosit','img/dom2n/zosit.webp');
@@ -63,11 +63,12 @@ const THINGS={
   kost:{n:'veľká kosť',info:'Kosť pes cíti cez celý dom. Polož ju (▼) a odlákaš ho.'},
   deka:{n:'stará deka',info:'Deka vonia domovom. Pes pri nej na chvíľu zaváha.'},
   piscalka:{n:'píšťalka',info:'Zapískaj (▼) a pes pribehne presne sem. Potom uteč!'},
-  kluc:{n:'hrdzavý kľúčik',info:'Malý hrdzavý kľúčik. Od nejakej truhly?'}};
+  kluc:{n:'hrdzavý kľúčik',info:'Malý hrdzavý kľúčik. Od nejakej truhly?'},
+  kbrana:{n:'kľúč od brány',info:'Kľúč od brány! Búrka, vydrž, už idem!'}};
 const LOOSE=[{id:'kost',f:3,x:2640}]; // veci položené na zemi
 function dropHeld(){if(!S.hold)return;const p=S.p;if(S.hold!=='mata')LOOSE.push({id:S.hold,f:p.f,x:clamp(p.x+p.face*34,FL[p.f].x0,FL[p.f].x1)});const h=S.hold;S.hold=null;return h}
 function takeThing(id){dropHeld();S.hold=id;sfx('pick',.45);say(THINGS[id].info,4)}
-function whistle(){const p=S.p;playAct([{d:.5,f:u=>({k:'tor-nesenie-1',x:p.x,y:FY(p.f,p.x),fl:p.face<0})}],()=>{});sfx('s-whistle',.6);
+function whistle(){if(S.fin){say('Strážny pes konečne spí. Nebudem ho budiť.',3);return}const p=S.p;playAct([{d:.5,f:u=>({k:'tor-nesenie-1',x:p.x,y:FY(p.f,p.x),fl:p.face<0})}],()=>{});sfx('s-whistle',.6);
   if(p.f===1&&p.x>2200&&p.x<3000&&S.put.kost&&S.put.deka){finale();return}
   lure({f:p.f,x:p.x,k:'pisk'});say(S.put.kost||S.put.deka?'Fííí! Pes to počul. Pri jeho búde by možno prišiel ako priateľ…':'Fííí! Pes to počul a beží sem. Rýchlo preč!',3)}
 
@@ -108,19 +109,22 @@ const OBJ=[
   {f:3,x:1705,r:60,lab:()=>'zrkadlo',act(){say('Tadiaľto som prišiel. Sklo zamrzlo, cesta späť nie je. Ela musí byť niekde tu.',4)}},
   {f:2,x:2095,r:62,hint:[2110,858],vis:()=>!S.used.kluc,lab:()=>has('kluc')?'odomknúť truhlicu kľúčikom':'truhlica',act(){
     if(!has('kluc')){actAt(2060,false,[{ks:TRUHLA1.slice(0,4),d:.45,end:()=>sfx('s-wrong',.35)},{ks:TRUHLA1.slice(0,4).reverse(),d:.3}],()=>say('Truhlica je zamknutá. Zámok je celý hrdzavý.',3));return}
-    actAt(2060,false,[{ks:TRUHLA1,d:.7,on:()=>sfx('s-place',.4,1.5)},{ks:TRUHLA2,d:.8,tick:u=>{S.lid=ease(u)},end:()=>{S.hold=null;S.used.kluc=1;S.lid=1;sfx('secret',.5)}},{ks:TRUHLA1.slice().reverse(),d:.5}],()=>{takeThing('piscalka');say('V truhlici je píšťalka na psa. Na šnúrke… takú som mal aj ja! Zapískaj ▼ a pes pribehne.',5)})}},
+    actAt(2060,false,[{ks:TRUHLA1,d:.7,on:()=>sfx('s-place',.4,1.5)},{ks:TRUHLA2,d:.8,tick:u=>{S.lid=ease(u)},end:()=>{S.hold=null;S.used.kluc=1;S.lid=1;sfx('secret',.5)}},{ks:TRUHLA1.slice().reverse(),d:.5}],()=>{takeThing('piscalka');say('V truhlici je píšťalka na psa. Psiar ňou volal svojho strážneho psa. Zapískaj ▼ a pribehne.',5)})}},
   {f:2,x:3040,r:55,hint:[3040,640],vis:()=>!has('mata'),lab:()=>'odtrhnúť vetvičku mäty',act(){actAt(3012,false,[{ks:REACH,d:.55,end:()=>takeThing('mata')},{ks:BACKR,d:.4}])}},
   {f:2,x:2480,r:45,hint:[2508,640],vis:()=>!has('mata'),lab:()=>'odtrhnúť vetvičku mäty',act(){actAt(2480,false,[{ks:REACH,d:.55,end:()=>takeThing('mata')},{ks:BACKR,d:.4}])}},
-  {f:2,x:2640,r:70,lab:()=>'obrázky psov',act(){say('Na každom obrázku je iný pes. Jeden rám je prázdny a je pod ním napísané: BÚRKA.',4.5)}},
-  {f:1,x:1240,r:60,lab:()=>'obojky na stene',act(){say('Jeden háčik je prázdny. Obojok, čo tu visel, bol červený.',4)}},
-  {f:1,x:WX,r:70,lab:()=>S.fin>=3&&!S.skel?'pozrieť sa do studne':'spustiť sa do studne',act(){if(S.fin>=3&&!S.skel)wellScene();else wellDown()}},
+  {f:2,x:2640,r:70,lab:()=>'obrázky psov',act(){say('Na každom obrázku je iný pes. Pod najväčším je napísané: STRÁŽCA. Asi stále čaká na svojho pána.',4.5)}},
+  {f:1,x:1240,r:60,lab:()=>'obojky na stene',act(){say('Jeden háčik je prázdny. Strážny pes má svoj obojok stále na krku a cinká na ňom kľúč.',4)}},
+  {f:1,x:WX,r:70,lab:()=>S.gate&&!S.skel?'pozrieť sa do studne':'spustiť sa do studne',act(){if(S.gate&&!S.skel)wellScene();else wellDown()}},
   {f:0,x:WX,r:55,lab:()=>'vyliezť po lane hore',act:wellUp},
   {f:0,x:2118,r:50,hint:[2118,1788],vis:()=>!S.bucket,lab:()=>'siahnuť do vedra',act(){bend(2085,false,()=>{S.bucket=1},()=>takeThing('kluc'))}},
   {f:0,x:2790,r:110,hint:[2780,1880],vis:()=>!S.nest,lab:()=>'vziať starú deku',act(){bend(2790,S.p.x>2790,()=>{S.nest=1;takeThing('deka')})}},
   {f:1,x:KX,r:38,lab:()=>'vliezť do malej búdy',act:kennelDrop},
   {f:1,x:2440,r:48,hint:[2390,1480],vis:()=>has('kost')&&!S.put.kost,lab:()=>'položiť kosť do misky',act(){bend(2425,true,()=>{S.hold=null;S.put.kost=1;sfx('s-place',.5)},()=>progress('Kosť je v miske.'))}},
   {f:1,x:2647,r:85,hint:[2650,1420],vis:()=>has('deka')&&!S.put.deka,lab:()=>'ustlať dekou veľkú búdu',act(){bend(2647,false,()=>{S.hold=null;S.put.deka=1;sfx('s-place',.4,.7)},()=>progress('Búda je zas ako domov.'))}},
-  {f:1,x:3150,r:70,lab:()=>S.gate?'prejsť bránou':'brána',act(){if(S.gate&&S.skel){S.end=.01;sfx('door',.5)}else{sfx('s-wrong',.35);say(S.gate?'Najprv studňa. Búrka tam na mňa čaká.':'Zamknutá. Kľúč od brány cinká niekomu na obojku…',4)}}}];
+  {f:1,x:3150,r:70,lab:()=>S.gate?'prejsť bránou':has('kbrana')?'odomknúť bránu':'brána',act(){
+    if(S.gate){if(S.skel){S.end=.01;sfx('door',.5)}else{sfx('s-wrong',.35);say('Bez Ely nejdem. Búrka niečo zacítil v studni.',4)}return}
+    if(!has('kbrana')){sfx('s-whine',.5,1.35);say(S.fin>=3?'Vydrž, Búrka! Kľúč leží niekde na zemi.':'Búrka! Skočil za nami a ostal v mraze. Kľúč od brány má strážny pes na obojku.',4.5);return}
+    actAt(3130,false,[{ks:REACH,d:.6,end:()=>{sfx('door',.5);S.hold=null;S.gate=1;S.burka={x:3165,dir:-1,a:1,st:'sit',ph:0}}},{ks:BACKR,d:.45}],burkaFree)}}];
 function progress(t){const m=[];if(!S.put.kost)m.push('kosť do misky');if(!S.put.deka)m.push('deka do búdy');
   say(m.length?t+' Ešte chýba: '+m.join(', ')+'.':t+' Teraz tu zapískaj na píšťalke!',4.5)}
 // ===== skrýše: seno a búda voňajú silno, tam pes Tora necíti. Inde ho nájde, ak ide po čerstvej stope =====
@@ -148,7 +152,7 @@ function interact(){const p=S.p;if(p.hide){unhide();return}const o=near(p);
   if(o.hide){p.hide=o.hide;p.hx0=p.x;p.vx=0;p.hk=0;p.x=o.hide.hx;S.hs={flip:p.face<0};sfx('s-place',.2,1.6);
     once('hide'+(o.hide.safe?1:0),o.hide.safe?'Tu to silno vonia. Tu ma pes nezacíti.':'Pes ma tu nevidí, ale ak ide po čerstvej stope, vyňuchá ma!',4);return}o.act()}
 function unhide(){const p=S.p;if(p.hide){p.uh=p.hide;p.uk=Math.min(1,p.hk??1);p.x=p.hide.x;p.y=FY(p.f);sfx('s-place',.18,1.3)}p.hide=null}
-const NOTE=['Za zrkadlom je zima. Tento svet živým berie teplo.','V dome chodí pes z hmly. Zle vidí, ale má dobrý nos. Ide presne tam, kade som išla ja.','V sene ma nenašiel. A s mätou v ruke prešiel rovno okolo mňa!','Na krku má červený obojok. Odkiaľ ho poznám?','Myslím, že nie je zlý. Je mu len zima a je sám. Keby mal svoju deku, plnú misku a niekto naňho zapískal…'];
+const NOTE=['Za zrkadlom je zima. Tento svet živým berie teplo.','Dom stráži pes z hmly. Zle vidí, ale má dobrý nos. Ide presne tam, kade som išla ja.','V sene ma nenašiel. A s mätou v ruke prešiel rovno okolo mňa!','Kľúč od brány nosí na obojku a nikomu ho nedá.','Kedysi mal svoju deku, plnú misku a pána, ktorý naňho pískal. Keby to všetko zase mal, možno by konečne zaspal…'];
 function openNote(){S.note={a:0};for(const k in pressed)pressed[k]=false}
 
 // ===== svetlá v dome =====
@@ -175,7 +179,7 @@ function boyKey(p){const st=S.skel?'kost-':'tor-',set=S.skel?'kost':'boy';
   const n=nfr(set,st+'stoji-');return st+'stoji-'+(1+Math.floor(S.t*4*n/6)%n)}
 // Tor s vecou v ruke: nohy idú z chôdze, trup a ruky zo snímky nesenia
 function drawThing(id,x,y,k=1,rot=0){const q=ST[id];g.save();g.translate(x,y);g.rotate(rot);g.scale(k,k);if(q){if(ok(IMG.stavy))g.drawImage(IMG.stavy,q[0],q[1],q[2],q[3],-q[2]*.21,-q[3]*(id==='mata'?.36:.21),q[2]*.42,q[3]*.42)}
-  else{const i=IMG[id==='kluc'?'ik-klucik':id],h={kost:34,piscalka:40,kluc:34}[id];if(ok(i)){const w=i.naturalWidth/i.naturalHeight*h;g.drawImage(i,-w/2,-h/2,w,h)}}g.restore()}
+  else{const i=IMG[id==='kluc'||id==='kbrana'?'ik-klucik':id],h={kost:34,piscalka:40,kluc:34,kbrana:40}[id];if(ok(i)){const w=i.naturalWidth/i.naturalHeight*h;g.drawImage(i,-w/2,-h/2,w,h)}}g.restore()}
 function drawTor(x,y,face){const p=S.p,set=S.skel?'kost':'boy',key=boyKey(p);if(S.skel||!S.hold||p.mode==='lad'||p.jh){litSprite(set,key,x,y,p.mode==='lad'?false:face<0,TORK);if(S.hold&&p.mode==='lad')drawThing(S.hold,x+26,y-70,.7,.4);else if(S.hold)drawThing(S.hold,x+face*40,y-100,.9);return}
   const wy=y-100,bob=p.mv?Math.abs(Math.sin(p.wd/88*Math.PI))*2.5:0;g.save();g.beginPath();g.rect(x-120,wy,240,130);g.clip();litSprite('boy',key,x,y,face<0,TORK);g.restore();
   g.save();g.beginPath();g.rect(x-120,y-260,240,160.5);g.clip();litSprite('boy','tor-nesenie-1',x,y,face<0,TORK);g.restore();drawThing(S.hold,x+face*38,y-(S.hold==='deka'?112:122)+bob,.95,S.hold==='mata'?face*.35:0)}
@@ -271,10 +275,23 @@ function caught(){S.flash=1.4;S.lives--;S.death=null;dropHeld();setTimeout(()=>{
 function respawn(){const p=S.p,C=S.cp!=null?LANTS[S.cp]:{f:3,x:1790};p.mode='walk';p.f=C.f;p.x=C.x;p.y=FY(C.f);p.vx=0;p.face=1;p.hide=null;p.uk=0;p.jh=0;S.camSnap=1;S.safeT=3;S.trail.length=0;D.st='roam';D.goF=null;D.gone=0;D.form=1;D.lure=null;D.eat=0;D.det=0;D.wait=0;D.f=C.f===1?2:C.f===0?2:0;const [a,b]=DB(D.f);D.x=(a+b)/2;D.tx=a;D.next=16}
 
 // ===== záver: pes spozná svoju deku, misku a píšťalku → Búrka → studňa → Tor dá svoje teplo =====
-function finale(){const p=S.p;S.finX=p.x<2650?p.x+250:p.x-250;p.face=Math.sign(S.finX-p.x);p.vx=0;p.mv=false;S.fin=1;S.finT=0;S.trail.length=0;say('Fííí! …Búrka? Si to ty?',4);D.st='fin';D.lure=null;D.eat=0;D.hes=0;D.wait=0;if(D.f!==1||Math.abs(D.x-2900)>500||D.goF!=null){D.goF=null;D.gone=0;travel(1,2990)}}
-function finDog(dt){const p=S.p;S.finT+=dt;if(S.fin===1){const tx=S.finX,d=tx-D.x;if(Math.abs(d)>8){D.dir=Math.sign(d);const s=Math.min(Math.abs(d),85*dt);D.x+=D.dir*s;D.ph+=s/62;D.v=85;S.finT=0}else{D.dir=Math.sign(p.x-D.x);D.v=0;D.sniff=1;if(S.finT>1.6&&!S.seen.f1){S.seen.f1=1;sfx('s-whine',.5,.8);say('Ňuchá deku… misku… a pozerá na mňa.',3.5)}if(S.finT>4.6){S.fin=2;S.finT=0;sfx('memory',.6)}}}
-  else if(S.fin===2){D.form=Math.max(.02,1-S.finT/2.6);mist(D.x,FY(1),dt,60);if(S.finT>1.2&&!S.burka)S.burka={x:lerp(p.x,D.x,.75),dir:Math.sign(p.x-D.x),a:0,st:'sit',ph:0};if(S.finT>3){D.st='calm';D.form=0;S.fin=3;sfx('bark',.5,1.3);
-    S.cut={img:'sp-burka',t:0,L:[[.4,'Búrka. Môj Búrka.'],[2.6,'Skočil za nami do zrkadla. Zrkadlový svet mu vzal teplo a ostala z neho hmla.']],d:7,done(){S.burka.st='well';S.gate=1;say('Na obojku mu cinká kľúč od brány. Ale Búrka beží k studni!',4.5)}}}}}
+function finale(){const p=S.p;S.finX=p.x<2650?p.x+250:p.x-250;p.face=Math.sign(S.finX-p.x);p.vx=0;p.mv=false;S.fin=1;S.finT=0;S.trail.length=0;say('Fííí! …Strážca, poď domov.',4);D.st='fin';D.lure=null;D.eat=0;D.hes=0;D.wait=0;if(D.f!==1||Math.abs(D.x-2900)>500||D.goF!=null){D.goF=null;D.gone=0;travel(1,2990)}}
+// strážny pes má zas misku, deku aj pána, čo naňho zapískal: vojde ako hmla do búdy, zaspí a z obojka mu spadne kľúč
+function finDog(dt){const p=S.p;S.finT+=dt;
+  if(S.fin===1){const d=S.finX-D.x;if(Math.abs(d)>8){D.dir=Math.sign(d);const s=Math.min(Math.abs(d),85*dt);D.x+=D.dir*s;D.ph+=s/62;D.v=85;S.finT=0;return}
+    D.dir=Math.sign(p.x-D.x);D.v=0;D.sniff=1;if(S.finT>1.6&&!S.seen.f1){S.seen.f1=1;sfx('s-whine',.5,.6);say('Ňuchá deku… misku… Nevrčí na mňa.',3.5)}if(S.finT>4.6){S.fin=2;S.finT=0;sfx('memory',.6)}return}
+  if(S.fin===2){D.form=Math.max(.02,1-S.finT/2.6);if(Math.random()<dt*70){const x=D.x+(Math.random()-.5)*320,y=FY(1)-20-Math.random()*190,l=1.5;S.fog.push({x,y,vx:(2647-x)/l*.8,vy:(1395-y)/l*.8,r:34+Math.random()*50,t:0,l})}
+    if(S.finT>3.4){D.st='calm';D.form=0;S.fin=3;S.sleepT=0;sfx('pick',.5,.8);LOOSE.push({id:'kbrana',f:1,x:clamp(D.x,2470,2560)});say('Zaspal vo svojej búde. A z obojka mu spadol kľúč!',4.5)}}}
+function burkaFree(){sfx('bark',.5,1.3);S.cut={img:'sp-burka',t:0,L:[[.4,'Búrka! Môj Búrka!'],[2.8,'Skočil za nami do zrkadla, taký maličký. Už ťa nikdy nestratím.']],d:7,done(){S.burka.st='well';say('Búrka niečo zacítil! Beží k studni.',4.5)}}}
+// Búrka za mrežou: stojí vonku v snehu, mreže namaľovanej brány ho zakrývajú
+const MR=[[3141,1380,3147,3133,1510,3140],[3160,1380,3167,3149,1522,3156],[3175.5,1390,3182,3166,1530,3173],[3195,1395,3203,3184,1545,3191],[3212,1405,3223,3202,1555,3214],[3125,1380,3130,3116,1500,3122]];
+let BMC=null;function drawBurkaGate(){if(S.gate||!sprReady('burka'))return;const c=BMC||(BMC=document.createElement('canvas'));c.width=170;c.height=220;const o=c.getContext('2d'),G=g;o.setTransform(1,0,0,1,-3070,-1360);
+  o.save();o.beginPath();o.moveTo(3098,1380);o.lineTo(3222,1400);o.lineTo(3212,1549);o.lineTo(3090,1478);o.closePath();o.clip();o.filter='brightness(.85) saturate(.85)';
+  const near_=S.p.f===1&&Math.abs(S.p.x-3170)<620,hop=near_?Math.max(0,Math.sin(S.t*5))*3:0;sprDraw(o,'burka','burka-sedi',3172+Math.sin(S.t*31)*.7,1521-hop,S.p.x<3172,.5);o.restore();
+  o.globalCompositeOperation='destination-out';o.fillStyle='#000';const P=q=>{o.beginPath();q.forEach((v,i)=>o[i?'lineTo':'moveTo'](v[0],v[1]));o.fill()};
+  for(const [a,y,b,d,z,e] of MR)P([[a,y],[b,y],[e,z],[d,z]]);P([[3090,1437],[3216,1512],[3216,1526],[3090,1451]]);o.globalCompositeOperation='source-over';
+  g.drawImage(c,3070,1360)}
+function drawSleep(){if(S.fin<3)return;const u=S.sleepT,a=clamp(1.2-u/5,0,1)*(.75+.25*Math.sin(u*2));if(a<=0)return;g.save();g.globalCompositeOperation='lighter';for(const x of [2634,2660]){const gr=g.createRadialGradient(x,1372,0,x,1372,13);gr.addColorStop(0,'rgba(255,200,110,'+.9*a+')');gr.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=gr;g.fillRect(x-13,1359,26,26)}g.restore()}
 function updBurka(dt){const b=S.burka;if(!b)return;b.a=Math.min(1,b.a+dt*.7);let tx=null;if(b.st==='well')tx=2060;else if(b.st==='follow')tx=S.p.x-S.p.face*120;b.mv=0;if(tx!=null&&S.p.f===1){const d=tx-b.x;if(Math.abs(d)>(b.mv?10:40)){b.dir=Math.sign(d);const s=Math.min(Math.abs(d),(Math.abs(d)>400?330:240)*dt);b.x+=b.dir*s;b.ph+=s/17;b.mv=1}else b.dir=Math.sign((b.st==='well'?WX:S.p.x)-b.x)||b.dir}}
 function drawBurka(){const b=S.burka;if(!b)return;const k=b.mv?'burka-bezi-'+(1+Math.floor(b.ph)%8):'burka-sedi';g.save();g.globalAlpha=b.a;shadow(b.x,FY(1)+2,46,.4);litSprite('burka',k,b.x,FY(1)+5,b.dir<0,.56);g.restore()}
 function wellScene(){const p=S.p;p.vx=0;p.face=-1;sfx('memory',.5);S.cut={img:'sp-teplo',t:0,L:[[.4,'Na dne studne sa zaligotalo. Je tam Ela! Mrzne a bledne v mesačnom svetle.'],[4.4,'Mesiac: „Živý tu nevydrží. Dám ti cestu k nej… ale tvoje teplo si nechám ja!“'],[9.4,'Tor: „Vezmi si ho. Len nech Ela nezamrzne.“']],d:13,done(){S.trans=.01;sfx('ice',.5,.7)}}}
@@ -291,6 +308,8 @@ function update(dt){const p=S.p,clr=()=>{for(const k in pressed)pressed[k]=false
   else if(S.death){S.death.t+=dt;if(S.death.t>1.7)caught()}
   else{if(S.fin===1||S.fin===2)updAct(dt);else updTor(dt);updTrail(dt)}
   if(!S.death&&!(S.flash>.7))updDog(dt);updFog(dt);updBurka(dt);
+  if(S.fin>=3){S.sleepT+=dt;if(Math.random()<dt*1.6)S.fog.push({x:2647+(Math.random()-.5)*40,y:1410,vx:(Math.random()-.5)*12,vy:-7,r:22+Math.random()*18,t:0,l:2})}
+  if(!S.gate&&p.f===1&&!S.death){S.whT=(S.whT??1)-dt;if(p.x>2300&&S.whT<=0){S.whT=9+Math.random()*6;sfx('s-whine',clamp(.5-(3170-p.x)/2200,.1,.45),1.35)}if(p.x>2720&&p.mode==='walk')once('burka','Búrka! Skočil za nami do zrkadla a ostal vonku v mraze. Musím mu otvoriť!',4.5)}
   // vrana v holubníku: keď okolo nej bežíš, zakráka a privolá psa
   {const c=S.crow;c.t+=dt;c.cd-=dt;if(c.s==='sit'&&!S.fin&&p.f===3&&p.mode==='walk'&&p.mv&&Math.abs(p.x-c.x)<190&&!S.death){c.s='fly';c.t=0;c.dir=p.x<c.x?1:-1;sfx('s-caw',.6);if(D.st!=='chase'&&D.goF==null){lure({f:3,x:c.x,k:'pisk'})}say('Vrana zakrákala! Pes to počul.',2.5)}
    if(c.s==='fly'&&c.t>14){c.s='sit';c.t=0}}
@@ -329,7 +348,7 @@ function drawHints(){const L=[];for(const o of OBJ)if(o.hint&&!(o.vis&&!o.vis())
 const hudX=()=>MOB?Math.max(0,74*VH/(cv.clientHeight||VH)-64):0; // na mobile je vľavo hore tlačidlo pauzy
 function render(){const Z=S.Z,t=S.t,p=S.p,cx=S.cam,cy=S.camY;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#05040a';g.fillRect(0,0,VW,VH);g.setTransform(Z,0,0,Z,-cx*Z,-cy*Z);
   if(ok(IMG.dom))g.drawImage(IMG.dom,0,0);
-  if(S.nest)stav('hniezdo');if(S.put.deka)stav('buda');if(S.gate)stav('brana');
+  if(S.nest)stav('hniezdo');if(S.put.deka)stav('buda');if(S.gate)stav('brana');else drawBurkaGate();drawSleep();
   if(S.lid>0){g.fillStyle='#0a0608';g.beginPath();g.moveTo(2004,866);g.lineTo(2022,842);g.lineTo(2190,840);g.lineTo(2200,872);g.lineTo(2120,878);g.closePath();g.fill();const q=patch('veko',LIDP,1);if(q){g.save();g.translate(q.x,840-S.lid*30);g.scale(1,1-S.lid*.25);g.drawImage(q.c,0,-6);g.restore()}}
   if(S.put.kost)drawThing('kost',2390,1476,1.35,-.12);
   for(const L of LINKS)ladder(L);
@@ -369,9 +388,9 @@ function render(){const Z=S.Z,t=S.t,p=S.p,cx=S.cam,cy=S.camY;g.setTransform(1,0,
     const gr=g.createLinearGradient(0,VH*.62,0,VH);gr.addColorStop(0,'rgba(4,3,12,0)');gr.addColorStop(1,'rgba(4,3,12,.92)');g.fillStyle=gr;g.fillRect(0,0,VW,VH);let l=null;for(const q of c.L)if(c.t>q[0])l=q;if(l){g.globalAlpha=a*clamp((c.t-l[0])*2.5,0,1);g.font='600 28px "EB Garamond",serif';g.textAlign='center';g.fillStyle='#f6ecd6';g.fillText(l[1],VW/2,VH-60,VW-80)}g.restore()}
   if(S.end>0){const a=Math.min(1,S.end/1.5);g.fillStyle='rgba(230,238,255,'+a+')';g.fillRect(0,0,VW,VH);if(S.end>1.5){g.fillStyle='rgba(20,16,40,'+Math.min(1,S.end-1.5)+')';g.textAlign='center';g.font='700 40px "Cinzel Decorative",serif';g.fillText('Koniec Domu 2',VW/2,VH/2-30);g.font='600 24px "EB Garamond",serif';g.fillText('Tor dal Mesiacu svoje teplo, aby Ela nezamrzla. Úlomky Mesiaca: '+S.shards.length+'/3',VW/2,VH/2+20);if(S.end>3.5)g.fillText('▼ späť',VW/2,VH/2+70)}}
   if(S.flash>0){const a=S.flash>.7?(1.4-S.flash)/.7:S.flash/.7,e=ease(clamp(a,0,1));g.fillStyle=S.flashK==='mes'?'rgba(200,220,255,'+e+')':'rgba(6,12,26,'+e+')';g.fillRect(0,0,VW,VH);if(S.flash<=.02)S.flashK=null}
-  if(t<9&&!S.note){g.globalAlpha=Math.min(1,(9-t)/2);g.font='600 19px "EB Garamond",serif';g.textAlign='center';g.fillStyle='#d8cdee';g.fillText('Nájdi cestu cez dom za Elou. V ruke unesieš len jednu vec. ▼ použiť / položiť / schovať sa, ▲ hore a skok, '+(MOB?'zošit hore':'Z')+' = Elin zošit',VW/2,VH-20,VW-40);g.globalAlpha=1}}
+  if(t<9&&!S.note){g.globalAlpha=Math.min(1,(9-t)/2);g.font='600 19px "EB Garamond",serif';g.textAlign='center';g.fillStyle='#d8cdee';g.fillText('Zachráň Búrku a nájdi cestu za Elou. V ruke unesieš len jednu vec. ▼ použiť / položiť / schovať sa, ▲ hore a skok, '+(MOB?'zošit hore':'Z')+' = Elin zošit',VW/2,VH-20,VW-40);g.globalAlpha=1}}
 window.LUMI2={S,D,LOOSE,THINGS,OBJ,HIDES,near:()=>near(S.p),update,render,tp(f,x){S.p.f=f;S.p.x=x;S.p.y=FY(f);S.p.mode='walk';S.p.hide=null;S.camSnap=1},hold(k){S.hold=k},travel,lure};
-say('Au… kde to som? Je tu strašná zima.',4);
+say('Au… kde to som? Je tu zima. A dole niekto kňučí… to je predsa Búrka!',5);
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!window.LUMI2.stop){update(dt);render()}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
