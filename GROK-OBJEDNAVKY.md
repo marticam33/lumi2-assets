@@ -50,10 +50,11 @@ marti: „Treba dať dorobiť pohyby červovi, lebo furt vlastne robí to isté�
 
 ---
 
-## PRIORITA 25 ⬜ ⭐⭐⭐⭐⭐ – DOM 1: PÁKA V KRBE, LANO DO STUDNE, OTCOVE HODINY (marti, 24. 12. 03:12–03:14)
+## PRIORITA 25 ✅ V HRE (24. 12. 14:59, ?v=2303o) ⭐⭐⭐⭐⭐ – DOM 1: PÁKA V KRBE, LANO DO STUDNE, OTCOVE HODINY (marti, 24. 12. 03:12–03:14)
 
 marti: „…keby sa dalo ešte spustiť tým vedrom dole… po tom lane… a ešte tam rozvinúť ten príbeh toho prvého domu. A samozrejme nastaviť tie hodiny, ten ciferník.“ A: „…pohnúť nejakú páčku pri krbe, aby sa ti tá studňa odkryla… keď tam nasadíš to kývadlo, tak aby všetko zapadlo ako má.“
 
+> ✅ 2303o: Tor po lane (na lano, dole, hore, z lana), Tor pri pohrabáči a Tor pri hodinách sú v hre. Stojan s pohrabáčom a mechanizmus hodín (🟡) zatiaľ nie, v hre sa hýbe namaľovaný stojan a hodiny z obrazu domu.
 > Stav v hre (?v=2303f): reťaz už funguje s dočasnými snímkami. Pohrabáč v stojane pri krbe je skrytá páka (odistí rumpál studne), Tor sa spustí po lane do otcovej tajnej dielne pod studňou (`dom1/ref/ref-komora-pod-studnou.jpg`), nájde otcov list, závažie a úlomok Mesiaca, vylezie späť. Pri otcových hodinách nasadí 3 časti a na ciferníku nastaví 23:59 (`dom1/ref/ref-cifernik-otcove-hodiny.png`). Teraz Tor lezie po lane so snímkami z rebríka a hodiny „zapadnú“ len zvukom a kolieskami v okienku. Tieto snímky to urobia naozaj.
 
 **Pravidlá:** ako PRIORITA 21, 22 a 24 (bunka 512×512, päty y=481, priehľadné alebo biele pozadie, pohľad doprava, plynulo, žiadne dve susedné snímky rovnaké, chlapec Tor ako v `tor-chlapec/`). Referencie sú v `dom1/ref/`.
@@ -61,22 +62,22 @@ marti: „…keby sa dalo ešte spustiť tým vedrom dole… po tom lane… a e�
 ### A. Tor a lano v studni (priečinok `tor-chlapec/`) ⭐ NAJDÔLEŽITEJŠIE
 | Stav | Súbor | Snímok | Čo kresliť |
 |---|---|---|---|
-| ⬜ | `sheet-tor-lano-dole.png` | **16** (slučka) | Tor sa spúšťa po hrubom lane dole, chrbtom k nám, ruky striedavo pod sebou, nohy obopínajú lano. Lano ide zvislo stredom bunky cez celú výšku. |
-| ⬜ | `sheet-tor-lano-hore.png` | **16** (slučka) | To isté, ale šplhá hore (ruky striedavo nad hlavou, kolená sa dvíhajú). |
-| ⬜ | `sheet-tor-na-lano.png` | **12** | Tor stojí pred studňou (`dom1/ref/ref-studna.png`), chytí lano, vyšvihne sa na okraj studne, prekročí ho a visí na lane nad otvorom. Posledná snímka nadväzuje na prvú snímku `sheet-tor-lano-dole`. |
-| ⬜ | `sheet-tor-z-lana.png` | **10** | Dole v dielni: zoskočí z lana na drevenú podlahu, prikrčí sa a narovná sa (pohľad doprava). |
+| ✅ | `sheet-tor-lano-dole.png` | **16** (slučka) | Tor sa spúšťa po hrubom lane dole, chrbtom k nám, ruky striedavo pod sebou, nohy obopínajú lano. Lano ide zvislo stredom bunky cez celú výšku. |
+| ✅ | `sheet-tor-lano-hore.png` | **16** (slučka) | To isté, ale šplhá hore (ruky striedavo nad hlavou, kolená sa dvíhajú). |
+| ✅ | `sheet-tor-na-lano.png` | **12** | Tor stojí pred studňou (`dom1/ref/ref-studna.png`), chytí lano, vyšvihne sa na okraj studne, prekročí ho a visí na lane nad otvorom. Posledná snímka nadväzuje na prvú snímku `sheet-tor-lano-dole`. |
+| ✅ | `sheet-tor-z-lana.png` | **10** | Dole v dielni: zoskočí z lana na drevenú podlahu, prikrčí sa a narovná sa (pohľad doprava). |
 
 ### B. Páka v krbe (priečinok `tor-chlapec/` a `dom1/`)
 | Stav | Súbor | Snímok | Čo kresliť |
 |---|---|---|---|
-| ⬜ | `tor-chlapec/sheet-tor-pohrabac.png` | **12** | Tor stojí vpravo od stojana s krbovým náradím a pozerá doľava. Natiahne sa, chytí prostredný pohrabáč oboma rukami, zaprie sa a potiahne ho k sebe ako páku (pohrabáč sa sklopí asi o 25°), cvakne to, Tor sa prekvapene strhne a pozrie dole na podlahu. |
-| ⬜ | `dom1/sheet-pohrabac-paka.png` | **12** | Iba stojan s náradím **presne ako `dom1/ref/ref-krb-pohrabac.png`** (rovnaké kovanie, farba, pomer strán). Snímka N patrí k snímke N Tora: prostredný pohrabáč sa sklápa presne tam, kde ho Tor drží. |
+| ✅ | `tor-chlapec/sheet-tor-pohrabac.png` | **12** | Tor stojí vpravo od stojana s krbovým náradím a pozerá doľava. Natiahne sa, chytí prostredný pohrabáč oboma rukami, zaprie sa a potiahne ho k sebe ako páku (pohrabáč sa sklopí asi o 25°), cvakne to, Tor sa prekvapene strhne a pozrie dole na podlahu. |
+| 🟡 | `dom1/sheet-pohrabac-paka.png` | **12** | Iba stojan s náradím **presne ako `dom1/ref/ref-krb-pohrabac.png`** (rovnaké kovanie, farba, pomer strán). Snímka N patrí k snímke N Tora: prostredný pohrabáč sa sklápa presne tam, kde ho Tor drží. |
 
 ### C. Otcove hodiny zapadnú (priečinok `dom1/`)
 | Stav | Súbor | Snímok | Čo kresliť |
 |---|---|---|---|
-| ⬜ | `sheet-otcove-hodiny-mechanizmus.png` | **16** | Otcove hodiny **presne ako `dom1/ref/ref-otcove-hodiny.png`**, sklenené dvierka otvorené, vidno dovnútra. Postupne: kyvadielko zapadne na háčik a pomaly sa rozhojdá, závažie klesne na reťazi o kúsok nižšie, kolieska za ciferníkom sa jedno po druhom roztočia (svetlo sa od nich zablysne), ručičky preskočia na 12 a celé hodiny jemne zažiaria. Posledné 4 snímky sú slučka hojdajúceho sa kyvadla. |
-| ⬜ | `tor-chlapec/sheet-tor-hodiny.png` | **12** | Tor stojí pred vysokými hodinami (pohľad doprava, hodiny sú vpravo mimo bunky), otvorí sklenené dvierka, vloží do nich predmet a prstom posunie veľkú ručičku. Ruka končí vo výške asi 170 px nad pätami. |
+| 🟡 | `sheet-otcove-hodiny-mechanizmus.png` | **16** | Otcove hodiny **presne ako `dom1/ref/ref-otcove-hodiny.png`**, sklenené dvierka otvorené, vidno dovnútra. Postupne: kyvadielko zapadne na háčik a pomaly sa rozhojdá, závažie klesne na reťazi o kúsok nižšie, kolieska za ciferníkom sa jedno po druhom roztočia (svetlo sa od nich zablysne), ručičky preskočia na 12 a celé hodiny jemne zažiaria. Posledné 4 snímky sú slučka hojdajúceho sa kyvadla. |
+| ✅ | `tor-chlapec/sheet-tor-hodiny.png` | **12** | Tor stojí pred vysokými hodinami (pohľad doprava, hodiny sú vpravo mimo bunky), otvorí sklenené dvierka, vloží do nich predmet a prstom posunie veľkú ručičku. Ruka končí vo výške asi 170 px nad pätami. |
 
 ---
 
