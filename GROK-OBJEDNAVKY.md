@@ -37,11 +37,13 @@ Pohyb musí byť ŽIVÝ: telo sa vlní ako vlna od hlavy k chvostu (každý čl�
 | ⬜ | `sheet-prisera-hlada.png` | **20** | Zdvihne prednú tretinu tela vysoko ako kobra, pomaly otáča hlavou, nakukuje, oči svietia, potom sa spustí späť. |
 | ⬜ | `sheet-prisera-beh.png` | **20** | Rýchle naháňanie doprava: telo sa vlní výraznejšie, hlava nízko a dopredu, ústa otvorené. Slučka. |
 | ⬜ | `sheet-prisera-stoji.png` | **20** | Stojí na mieste a dýcha: telo sa jemne nadúva, kolesá sa pomaly točia, hlava sa kýve, občas cvakne zubami. Slučka. |
-| ⬜ | `sheet-prisera-zanori.png` | 16 | Vnorí sa hlavou napred do steny (stenu nekresli, telo mizne v zvislej čiare x=600 bunky 1024, za čiarou nič). |
-| ⬜ | `sheet-prisera-vynori.png` | 16 | Opačne: vynorí sa zo steny (rovnaká čiara) a dopadne na podlahu. |
+| ⬜ | `sheet-prisera-zanori.png` | 20 | marti 01:00: zanorenie musí vyzerať inak. **Zavŕta sa do PODLAHY**: vzoprie sa, hlava sa otočí nadol, zahryzne do dosiek, odletujú triesky, telo článok za článkom mizne pod vodorovnou čiarou y=481 (pod čiarou nič), chvost-vrták sa nakoniec zatočí a zmizne. |
+| ⬜ | `sheet-prisera-vynori.png` | 20 | Opačne: z podlahy (rovnaká čiara y=481) vybuchnú triesky, vynorí sa hlava, vytiahne telo a dopadne na podlahu. |
+| ⬜ | `dom1/diera-podlaha.png` | 1 | Rozbitá diera v drevenej podlahe zboku v perspektíve (polámané dosky, tma vnútri), priehľadné pozadie, šírka 300 px. |
 | ⬜ | `sheet-prisera-schody.png` | 20 | Plazí sa hore po šikmine 35° (schody nekresli), telo sa vlní po šikmej čiare. Slučka. |
 | ⬜ | `sheet-prisera-reve.png` | 16 | Zbadá Tora: vztýči sa, roztvorí čeľusť a zareve, kolesá sa roztočia. |
-| ⬜ | `sheet-prisera-chyta.png` | 12 | Vymrští sa dopredu a chňapne (Tora nekresli). |
+| ⬜ | `sheet-prisera-chyta.png` | 20 | Vymrští sa dopredu a chňapne (Tora nekresli). |
+| ⬜ | `sheet-prisera-za-nohu.png` | 20 | marti 01:00: aj keď sa Tor schová, ak ho červ videl vliezť, siahne do úkrytu, chytí ho za nohu a vytiahne. Hlava vnikne nízko pri zemi dopredu, zahryzne a cúvne s trhnutím (Tora nekresli). |
 | ⬜ | `sheet-prisera-otocka.png` | 16 | Otočí sa z doprava na doľava (telo sa stočí do oblúka). |
 
 ### B. Malý Tik (priečinok `tik/`)
@@ -77,8 +79,11 @@ Rovnaká kvalita ako myška: mäkký, plynulý pohyb, medzisnímky. Pravidlá ak
 | ⬜ | `tor-chlapec/sheet-tor-schody-16.png` | 16 | Chôdza hore po schodoch doprava (stúpanie 35°, schody nekresli), slučka. |
 | ⬜ | `tor-chlapec/sheet-tor-rebrik-16.png` | 16 | Lezenie po rebríku (chrbtom k divákovi), slučka. |
 | ⬜ | `tor-chlapec/sheet-tor-vykukne.png` | 12 | V úkryte skrčený, pomaly vystrčí hlavu nad hranu (jedno oko), rozhliadne sa a znova sa stiahne. |
-| ⬜ | `tor-chlapec/sheet-tor-naraz.png` | 12 | Hračka ho zrazí: náraz, pád na chrbát, hviezdičky okolo hlavy. |
-| ⬜ | `tor-chlapec/sheet-tor-zjedeny.png` | 10 | Strašidlo ho chytí: zľakne sa, zmrští sa, zdvihne ho to (strašidlo nekresli). |
+| ⬜ | `tor-chlapec/sheet-tor-naraz.png` | **24** | Hračka ho zrazí: náraz, pád na chrbát, hviezdičky okolo hlavy. Plynulo, každá fáza pádu má medzisnímky. |
+| ⬜ | `tor-chlapec/sheet-tor-zjedeny.png` | **24** | Červ ho chytí spredu: zľakne sa, cúvne, zmrští sa, zdvihne ho to do vzduchu a myká nohami (červa nekresli). |
+| ⬜ | `tor-chlapec/sheet-tor-za-nohu.png` | **24** | Skrčený Tor v úkryte: niečo ho chytí za členok a stiahne. Zľakne sa, spadne na chrbát, nohy ťahané doprava, rukami sa márne drží podlahy, kĺže doprava (červa nekresli, ťah ide vždy doprava). |
+
+marti 24. 12. 01:01 o smrtiach: „Tor je stále sekaný ako sekačka, každý jeho pohyb je trápenie. Smrť od červa je celá trhaná, zosekaná z pár snímok.“ → Smrti Tora musia mať **24 snímok**, mäkké medzisnímky ako pri myške, žiadne skoky medzi pózami.
 | ⬜ | `hracky/sheet-kaca-16.png` | 16 | Káča sa točí, 16 snímok. |
 | ⬜ | `hracky/sheet-lopta-16.png` | 16 | Lopta sa kotúľa, 16 snímok. |
 
