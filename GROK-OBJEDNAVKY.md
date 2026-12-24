@@ -16,6 +16,40 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
+## PRIORITA 26 ⬜ ⭐⭐⭐⭐⭐ – DOM 1: ŽIVŠÍ ČERV (ÚTOKY, OTOČKA, TYKADLÁ), TOR ZBIERA PREDMETY, VEDRO DO STUDNE (marti, 24. 12. 14:18)
+
+marti: „Treba dať dorobiť pohyby červovi, lebo furt vlastne robí to isté… Snímky červa musia byť ešte proste viac útokov a pohybov. Aj keď sa otáča, aby nestrácal svoju plnosť.“ A o Torovi: „Keď berie nejaké predmety… je to len na 2–3 zábery a nie je tam tá plynulosť toho zbierania predmetu. Lezenie do studne, keď sa spúšťa na tom vedre, tiež treba krajšie vykresliť.“
+
+> Stav v hre (?v=2303m): červ je menší a pri útoku narastie, Tor zdvíha predmety zo starého sheetu `sheet-tor-dviha` (zohnutie a narovnanie, pôsobí sekane), do studne sa spúšťa snímkami z rebríka. Tieto snímky to nahradia.
+
+**Pravidlá:** červ ako PRIORITA 22 A (vzhľad presne podľa `dom1/ref/ref-prisera-hra.png` a `prisera/prisera-karta.png`, bunka **1024×512**, nožičky na y=481, hlava vpravo, priehľadné pozadie). Tor ako PRIORITA 21, 22, 24 (bunka 512×512, päty y=481, pohľad doprava, chlapec Tor ako v `tor-chlapec/`). Všetko plynulo, **žiadne dve susedné snímky rovnaké**, pohyb mäkký so zrýchlením a dobehnutím (nie skoky medzi pózami).
+
+### A. Červ – nové pohyby (priečinok `prisera/`) ⭐ NAJDÔLEŽITEJŠIE
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-prisera-otocka2.png` | **24** | Otočka z pohľadu doprava na pohľad doľava, **telo ostáva celé a plné** (žiadne zúženie ani zmiznutie článkov): hlava sa stočí do oblúka smerom k nám, telo za ňou ide v slučke ako had, chvíľu vidieť červa spredu-zboku (3/4 pohľad, oči a čeľusť k nám), potom sa článok po článku dotočí. Posledná snímka je zrkadlová k prvej. |
+| ⬜ | `sheet-prisera-utok-vypad.png` | **20** | Výpad: stiahne sa ako pružina (články sa natlačia k sebe), hlava ide dozadu, potom prudko vystrelí hlavu a prednú tretinu tela dopredu, čeľusť doširoka otvorená, cvakne naprázdno, a pomaly sa stiahne späť. |
+| ⬜ | `sheet-prisera-utok-skok.png` | **20** | Skok: vzoprie sa, odrazí sa chvostom-vrtákom, celé telo preletí oblúkom dopredu (asi 1,5 dĺžky hlavy), dopadne, články sa zvlnia od nárazu. |
+| ⬜ | `sheet-prisera-utok-zhora.png` | **20** | Zdvihne prednú polovicu vysoko ako kobra, zasyčí (oči zažiaria naplno, kolieska sa roztočia), potom udrie hlavou dolu na zem pred sebou a zahryzne do dosiek. |
+| ⬜ | `sheet-prisera-tykadla.png` | **20** | Na hlave má dve tenké kovové tykadlá (ako na karte). Stojí, skloní hlavu, tykadlá striedavo ťukajú o podlahu pred ním (ťuk, ťuk… každé ťuknutie je jasná snímka dotyku), hlava sa pritom nakláňa za zvukom. Slučka. |
+| ⬜ | `sheet-prisera-plazi-pomaly.png` | **24** | Pomalé zákerné plazenie: telo nízko pri zemi, hlava sa kýve zo strany na stranu, tykadlá šmátrajú po zemi pred ním. Slučka. |
+| ⬜ | `sheet-prisera-trhne.png` | **16** | Prekvapene sa strhne (niečo začul): telo sa zvlní spredu dozadu, hlava sa prudko otočí nahor, potom sa upokojí. |
+
+### B. Tor zbiera predmety plynulo (priečinok `tor-chlapec/`)
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-tor-zdvihne-zem.png` | **20** | Tor stojí, pozrie dolu, pokrčí kolená a zohne sa (jedna ruka sa oprie o koleno), druhou rukou zdvihne malý predmet zo zeme pred sebou (v bunke je vidieť len ruka, predmet nekresli), narovná sa, pozrie si dlaň, vloží si vec do vrecka a usmeje sa. |
+| ⬜ | `sheet-tor-zdvihne-stol.png` | **16** | To isté, ale predmet leží na stole vo výške pása: natiahne ruku, vezme vec, pritiahne si ju k hrudi, prezrie si ju a vloží do vrecka. |
+| ⬜ | `sheet-tor-zdvihne-zosit.png` | **16** | Zdvihne zo zeme zošit (zošit kresli: hnedý kožený denník), otvorí ho v rukách a pozrie doň. |
+
+### C. Do studne po vedre a lane (priečinok `tor-chlapec/`)
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-tor-vedro-dole.png` | **20** | Tor stojí jednou nohou vo vedre (drevené vedro ako `dom1/ref/ref-studna.png`), oboma rukami drží lano nad sebou a pomaly klesá: vedro sa jemne kýve, Tor sa obzerá nadol do tmy, ruky sa striedavo posúvajú po lane. Lano ide zvislo stredom bunky. Slučka. |
+| ⬜ | `sheet-tor-do-vedra.png` | **12** | Tor stojí pri okraji studne, chytí lano, opatrne prekročí okraj, postaví sa do vedra a zakolíše sa. Posledná snímka nadväzuje na `sheet-tor-vedro-dole`. |
+
+---
+
 ## PRIORITA 25 ⬜ ⭐⭐⭐⭐⭐ – DOM 1: PÁKA V KRBE, LANO DO STUDNE, OTCOVE HODINY (marti, 24. 12. 03:12–03:14)
 
 marti: „…keby sa dalo ešte spustiť tým vedrom dole… po tom lane… a ešte tam rozvinúť ten príbeh toho prvého domu. A samozrejme nastaviť tie hodiny, ten ciferník.“ A: „…pohnúť nejakú páčku pri krbe, aby sa ti tá studňa odkryla… keď tam nasadíš to kývadlo, tak aby všetko zapadlo ako má.“

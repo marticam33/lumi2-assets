@@ -1,3 +1,4 @@
+if(location.hash==='#dom1')history.replaceState(null,'','#dom1n');
 // LUMI 2 – mapa domov a nahrávanie jednotlivých domov
 {
 const HOUSES=[
@@ -14,7 +15,7 @@ const HOUSES=[
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 window.LUMI2HUB={
   houses:HOUSES,
-  go(n){if(n)store.set('lumi2.last',n);location.hash=n?'dom'+n:'mapa';location.reload()},
+  go(n){if(n)store.set('lumi2.last',n);location.hash=n?(n===1?'dom1n':'dom'+n):'mapa';location.reload()},
   done(n){const d=store.get('lumi2.done')||[];if(!d.includes(n)){d.push(n);store.set('lumi2.done',d)}},
   isDone(n){return (store.get('lumi2.done')||[]).includes(n)},
   shards(n){const a=store.get('lumi2.shards')||{};return n?(a[n]||[]).length:Object.values(a).reduce((s,x)=>s+x.length,0)}
@@ -52,7 +53,7 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
   // hlavné menu na úvodnej obrazovke
   const M={sel:0,hover:-1,modal:null,ss:0,cs:1};
   const hasSave=()=>(store.get('lumi2.done')||[]).length>0||!!store.get('lumi2.last');
-  const items=()=>{const a=[];if(hasSave())a.push(['Pokračovať','cont']);a.push(['Nová hra','new'],['Výber domu','map'],['Nový Dom 1 (skúška)','izba'],['Nastavenia','set']);return a};
+  const items=()=>{const a=[];if(hasSave())a.push(['Pokračovať','cont']);a.push(['Nová hra','new'],['Výber domu','map'],['Nastavenia','set']);return a};
   const BX=VW-350,BW=300,BH=54,BY=()=>VH-40-items().length*(BH+12);
   const btnRect=i=>[BX,BY()+i*(BH+12),BW,BH];
   const nextHouse=()=>{const l=store.get('lumi2.last');if(l&&!LUMI2HUB.isDone(l))return l;const h=HOUSES.find(h=>h.ready&&!LUMI2HUB.isDone(h.n));return h?h.n:1};
