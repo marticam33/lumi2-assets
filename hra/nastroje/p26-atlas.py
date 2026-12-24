@@ -33,9 +33,10 @@ def old(name,drop=()):
 TS=344/424*.5;TN=('tor-zdvzem','tor-zdvst','tor-zdvzo','tor-dovedra','tor-vedrod')
 T={'tor22':old('tor22',TN)+frames('tor-chlapec/sheet-tor-zdvihne-zem.png','tor-zdvzem',20,5,TS)+frames('tor-chlapec/sheet-tor-zdvihne-stol.png','tor-zdvst',16,8,TS)
    +frames('tor-chlapec/sheet-tor-zdvihne-zosit.png','tor-zdvzo',16,8,TS)+frames('tor-chlapec/sheet-tor-do-vedra.png','tor-dovedra',12,12,TS)+frames('tor-chlapec/sheet-tor-vedro-dole.png','tor-vedrod',20,5,TS)}
-WS=.39*.6;PN=('pr-otocka2','pr-vypad','pr-skok','pr-zhora')
+WS=.39*.6;PN=('pr-otocka2','pr-vypad','pr-skok','pr-zhora','pr-tykadla','pr-pomaly','pr-trhne')
 P={'pris':old('pris',PN)+frames('prisera/sheet-prisera-otocka2.png','pr-otocka2',24,6,WS,1024,512,rgba=True,norm=281)+frames('prisera/sheet-prisera-utok-vypad.png','pr-vypad',20,5,WS,1024,512,rgba=True,norm=281)
-   +frames('prisera/sheet-prisera-utok-skok.png','pr-skok',20,5,WS,1024,512,rgba=True,norm=281)+frames('prisera/sheet-prisera-utok-zhora.png','pr-zhora',20,5,WS,1024,512,rgba=True,norm=281)}
+   +frames('prisera/sheet-prisera-utok-skok.png','pr-skok',20,5,WS,1024,512,rgba=True,norm=281)+frames('prisera/sheet-prisera-utok-zhora.png','pr-zhora',20,5,WS,1024,512,rgba=True,norm=281)
+   +frames('prisera/sheet-prisera-tykadla.png','pr-tykadla',20,5,WS,1024,512,rgba=True,norm=281)+frames('prisera/sheet-prisera-plazi-pomaly.png','pr-pomaly',24,6,WS,1024,512,rgba=True,norm=281)+frames('prisera/sheet-prisera-trhne.png','pr-trhne',16,4,WS,1024,512,rgba=True,norm=281)}
 R={}
 if 'tor' in sys.argv[1:]:R.update(pack(T,G+'img/tor22.webp',2048))
 R.update(pack(P,G+'img/prisera2.webp'))

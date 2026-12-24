@@ -16,7 +16,7 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
-## PRIORITA 26 🟡 (A čiastočne, B a C ✅, v hre ?v=2303s) ⭐⭐⭐⭐⭐ – DOM 1: ŽIVŠÍ ČERV (ÚTOKY, OTOČKA, TYKADLÁ), TOR ZBIERA PREDMETY, VEDRO DO STUDNE (marti, 24. 12. 14:18)
+## PRIORITA 26 ✅ (všetkých 12 sheetov v hre, ?v=2303t) ⭐⭐⭐⭐⭐ – DOM 1: ŽIVŠÍ ČERV (ÚTOKY, OTOČKA, TYKADLÁ), TOR ZBIERA PREDMETY, VEDRO DO STUDNE (marti, 24. 12. 14:18)
 
 marti: „Treba dať dorobiť pohyby červovi, lebo furt vlastne robí to isté… Snímky červa musia byť ešte proste viac útokov a pohybov. Aj keď sa otáča, aby nestrácal svoju plnosť.“ A o Torovi: „Keď berie nejaké predmety… je to len na 2–3 zábery a nie je tam tá plynulosť toho zbierania predmetu. Lezenie do studne, keď sa spúšťa na tom vedre, tiež treba krajšie vykresliť.“
 
@@ -31,9 +31,9 @@ marti: „Treba dať dorobiť pohyby červovi, lebo furt vlastne robí to isté�
 | ✅ | `sheet-prisera-utok-vypad.png` | **20** | Výpad: stiahne sa ako pružina (články sa natlačia k sebe), hlava ide dozadu, potom prudko vystrelí hlavu a prednú tretinu tela dopredu, čeľusť doširoka otvorená, cvakne naprázdno, a pomaly sa stiahne späť. |
 | ✅ | `sheet-prisera-utok-skok.png` | **20** | Skok: vzoprie sa, odrazí sa chvostom-vrtákom, celé telo preletí oblúkom dopredu (asi 1,5 dĺžky hlavy), dopadne, články sa zvlnia od nárazu. |
 | ✅ | `sheet-prisera-utok-zhora.png` | **20** | Zdvihne prednú polovicu vysoko ako kobra, zasyčí (oči zažiaria naplno, kolieska sa roztočia), potom udrie hlavou dolu na zem pred sebou a zahryzne do dosiek. |
-| ⬜ | `sheet-prisera-tykadla.png` | **20** | Na hlave má dve tenké kovové tykadlá (ako na karte). Stojí, skloní hlavu, tykadlá striedavo ťukajú o podlahu pred ním (ťuk, ťuk… každé ťuknutie je jasná snímka dotyku), hlava sa pritom nakláňa za zvukom. Slučka. |
-| ⬜ | `sheet-prisera-plazi-pomaly.png` | **24** | Pomalé zákerné plazenie: telo nízko pri zemi, hlava sa kýve zo strany na stranu, tykadlá šmátrajú po zemi pred ním. Slučka. |
-| ⬜ | `sheet-prisera-trhne.png` | **16** | Prekvapene sa strhne (niečo začul): telo sa zvlní spredu dozadu, hlava sa prudko otočí nahor, potom sa upokojí. |
+| ✅ | `sheet-prisera-tykadla.png` | **20** | Na hlave má dve tenké kovové tykadlá (ako na karte). Stojí, skloní hlavu, tykadlá striedavo ťukajú o podlahu pred ním (ťuk, ťuk… každé ťuknutie je jasná snímka dotyku), hlava sa pritom nakláňa za zvukom. Slučka. |
+| ✅ | `sheet-prisera-plazi-pomaly.png` | **24** | Pomalé zákerné plazenie: telo nízko pri zemi, hlava sa kýve zo strany na stranu, tykadlá šmátrajú po zemi pred ním. Slučka. |
+| ✅ | `sheet-prisera-trhne.png` | **16** | Prekvapene sa strhne (niečo začul): telo sa zvlní spredu dozadu, hlava sa prudko otočí nahor, potom sa upokojí. |
 
 ### B. Tor zbiera predmety plynulo (priečinok `tor-chlapec/`)
 | Stav | Súbor | Snímok | Čo kresliť |
