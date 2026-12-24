@@ -76,12 +76,14 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
     const n=items().length;if(c==='ArrowUp'||c==='KeyW')M.sel=(M.sel+n-1)%n;else if(c==='ArrowDown'||c==='KeyS')M.sel=(M.sel+1)%n;else if(c==='Enter'||c==='Space'||c==='ArrowRight')act(items()[M.sel][1])}
   const inR=(x,y,r)=>x>r[0]&&x<r[0]+r[2]&&y>r[1]&&y<r[1]+r[3];
   // horná lišta ako v LUMI 1: zvuk, celá obrazovka, nastavenia
-  const TOP=()=>{const x0=title?VW-200:VW-430;return [['snd',x0],['full',x0+62],['set',x0+124]].map(([k,x])=>({k,r:[x,14,52,48]}))};
+  const TOP=()=>{const x0=title?VW-200:VW-430;const L=[['snd',x0],['full',x0+62],['set',x0+124]].map(([k,x])=>({k,r:[x,14,52,48]}));if(!title)L.push({k:'menu',r:[18,14,150,48]});return L};
   let topHover=-1;
-  function topAct(k){if(k==='snd')setMute(!muted);else if(k==='full'){const d=document;if(d.fullscreenElement)d.exitFullscreen&&d.exitFullscreen();else{const el=d.documentElement;(el.requestFullscreen||el.webkitRequestFullscreen||(()=>{})).call(el)}}else if(k==='izba'){location.hash='#dom1n';location.reload()}else if(k==='set'){M.modal='set';M.ss=0}}
+  function topAct(k){if(k==='snd')setMute(!muted);else if(k==='full'){const d=document;if(d.fullscreenElement)d.exitFullscreen&&d.exitFullscreen();else{const el=d.documentElement;(el.requestFullscreen||el.webkitRequestFullscreen||(()=>{})).call(el)}}else if(k==='izba'){location.hash='#dom1n';location.reload()}else if(k==='set'){M.modal='set';M.ss=0}else if(k==='menu')toTitle()}
+  function toTitle(){gal=false;big=false;title=true;fade=0;MUS.pause();if(!muted)MUSM.play().catch(()=>{});if(location.hash==='#mapa')history.replaceState(null,'',location.pathname+location.search)}
   function topDraw(){TOP().forEach((b,i)=>{const [x,y,w,h]=b.r,on=i===topHover;panel(x,y,w,h,on);g.save();g.translate(x+w/2,y+h/2);g.strokeStyle=g.fillStyle=on?'#ffe3a3':'#e9dcc0';g.lineWidth=2.4;g.lineCap='round';
     if(b.k==='snd'){g.beginPath();g.moveTo(-12,-5);g.lineTo(-6,-5);g.lineTo(1,-12);g.lineTo(1,12);g.lineTo(-6,5);g.lineTo(-12,5);g.closePath();g.fill();
       if(muted){g.beginPath();g.moveTo(6,-6);g.lineTo(15,6);g.moveTo(15,-6);g.lineTo(6,6);g.stroke()}else{g.beginPath();g.arc(3,0,8,-.8,.8);g.stroke();g.beginPath();g.arc(3,0,14,-.8,.8);g.stroke()}}
+    else if(b.k==='menu'){g.beginPath();g.moveTo(-50,0);g.lineTo(-40,-9);g.moveTo(-50,0);g.lineTo(-40,9);g.moveTo(-50,0);g.lineTo(-30,0);g.stroke();g.font='600 22px "EB Garamond"';g.textAlign='left';g.textBaseline='middle';g.fillText('Menu',-20,1)}
     else if(b.k==='full'){for(const [sx,sy] of [[-1,-1],[1,-1],[1,1],[-1,1]]){g.beginPath();g.moveTo(sx*12,sy*5);g.lineTo(sx*12,sy*12);g.lineTo(sx*5,sy*12);g.stroke()}}
     else{g.beginPath();g.arc(0,0,6,0,TAU);g.stroke();for(let a=0;a<8;a++){g.beginPath();g.moveTo(Math.cos(a*TAU/8)*9,Math.sin(a*TAU/8)*9);g.lineTo(Math.cos(a*TAU/8)*13,Math.sin(a*TAU/8)*13);g.stroke()}}
     g.restore()})}
@@ -107,7 +109,7 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
       g.font='600 21px "EB Garamond"';g.fillStyle='#cdb9e6';g.fillText('Doterajší postup a úlomky sa vymažú.',VW/2,VH/2-20);
       [['Áno',VW/2-200],['Nie',VW/2+20]].forEach(([l,x],i)=>{panel(x,VH/2+10,180,54,M.cs===i);g.font='700 27px "EB Garamond"';g.fillStyle=M.cs===i?'#ffe3a3':'#e9dcc0';g.fillText(l,x+90,VH/2+46)})}}
   addEventListener('keydown',e=>{if(e.code==='KeyM'&&title){setMute(!muted);return}if(title){if(!fade)menuKey(e.code==='KeyW'?'ArrowUp':e.code==='KeyS'?'ArrowDown':e.code==='NumpadEnter'?'Enter':e.code);e.preventDefault();return}if(e.code==='KeyM'){setMute(!muted)}
-    if(M.modal){menuKey(e.code);e.preventDefault();return}if(e.code==='KeyG'||(gal&&e.code==='Escape')){gal=!gal;big=false;e.preventDefault();return}
+    if(M.modal){menuKey(e.code);e.preventDefault();return}if(e.code==='KeyG'||(gal&&e.code==='Escape')){gal=!gal;big=false;e.preventDefault();return}if(e.code==='Escape'||e.code==='Backspace'){toTitle();e.preventDefault();return}
     if(gal){if(e.code==='ArrowRight')gsel=Math.min(9,gsel+1);if(e.code==='ArrowLeft')gsel=Math.max(0,gsel-1);if(e.code==='ArrowDown')gsel=Math.min(9,gsel+5);if(e.code==='ArrowUp'){if(big)big=false;else if(gsel<5)gal=false;else gsel-=5}
       if(e.code==='Enter'||e.code==='Space'){if(done(HOUSES[gsel].n))big=!big}e.preventDefault();return}
     if(e.code==='ArrowRight'||e.code==='KeyD'){sel=Math.min(9,sel+1);e.preventDefault()}if(e.code==='ArrowLeft'||e.code==='KeyA'){sel=Math.max(0,sel-1);e.preventDefault()}
@@ -199,7 +201,7 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
     g.textAlign='center';g.fillStyle='#f0e2bf';g.shadowColor='#bcd4ff';g.shadowBlur=20;g.font='700 52px "Cinzel Decorative",serif';g.fillText('LUMI 2',VW/2,70);g.shadowBlur=0;
     g.font='600 26px "EB Garamond"';g.fillStyle='#cdb9e6';g.fillText('vyber dom',VW/2,100);
     g.fillStyle='rgba(12,8,20,.8)';g.beginPath();g.roundRect(VW-240,14,224,48,24);g.fill();g.font='600 21px "EB Garamond"';g.fillStyle='#ffe3a3';g.fillText('🖼 Galéria (G)',VW-128,44);
-    g.textAlign='left';g.fillStyle='#bfe0ff';g.font='600 21px "EB Garamond"';g.fillText('◆ '+LUMI2HUB.shards()+'/30 mesačných úlomkov',24,44);g.textAlign='center';
+    g.textAlign='left';g.fillStyle='#bfe0ff';g.font='600 21px "EB Garamond"';g.fillText('◆ '+LUMI2HUB.shards()+'/30 mesačných úlomkov',184,44);g.textAlign='center';
     const h=HOUSES[sel];g.fillStyle='rgba(12,8,20,.8)';g.beginPath();g.roundRect(VW/2-300,VH-92,600,64,32);g.fill();
     g.font='600 31px "EB Garamond"';g.fillStyle='#ffe3a3';g.fillText('Dom '+h.n+' · '+h.name,VW/2,VH-54);
     g.font='600 19px "EB Garamond"';g.fillStyle=h.ready?'#9fe0a0':'#a99bb8';
