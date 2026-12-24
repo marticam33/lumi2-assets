@@ -1,4 +1,14 @@
 if(location.hash==='#dom1')history.replaceState(null,'','#dom1n');
+// herný ovládač (Gamepad API): tlačidlá sa prekladajú na klávesy, ktoré už hra pozná
+(()=>{if(window.__lumiPad||!navigator.getGamepads)return;window.__lumiPad=1;const st={};
+const send=(code,down)=>{if(!!st[code]===down)return;st[code]=down;try{dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code,key:code,bubbles:true}))}catch(e){}};
+const toast=t=>{const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);background:rgba(10,8,20,.82);color:#f3e9d2;font:600 18px Georgia,serif;padding:8px 18px;border-radius:10px;z-index:99999;pointer-events:none';document.body.append(d);setTimeout(()=>d.remove(),2600)};
+addEventListener('gamepadconnected',e=>toast('🎮 Ovládač pripojený'));addEventListener('gamepaddisconnected',()=>toast('Ovládač odpojený'));
+const loop=()=>{let ps=[];try{ps=navigator.getGamepads()||[]}catch(e){}const want={};
+for(const g of ps){if(!g)continue;const b=i=>!!(g.buttons[i]&&g.buttons[i].pressed),ax=g.axes||[];
+ if(b(14)||ax[0]<-.5)want.ArrowLeft=1;if(b(15)||ax[0]>.5)want.ArrowRight=1;if(b(12)||ax[1]<-.6)want.ArrowUp=1;if(b(13)||ax[1]>.6)want.ArrowDown=1;
+ if(b(0)){want.KeyE=1;want.Enter=1}if(b(1)||b(9))want.Escape=1;if(b(2)||b(3))want.Space=1;if(b(8))want.KeyZ=1}
+for(const c of ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyE','Enter','Escape','Space','KeyZ'])send(c,!!want[c]);requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
 // LUMI 2 – mapa domov a nahrávanie jednotlivých domov
 {
 const HOUSES=[
