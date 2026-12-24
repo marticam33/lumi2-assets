@@ -87,53 +87,54 @@ marti 24. 12. 01:01 o smrtiach: „Tor je stále sekaný ako sekačka, každý j
 | ⬜ | `hracky/sheet-kaca-16.png` | 16 | Káča sa točí, 16 snímok. |
 | ⬜ | `hracky/sheet-lopta-16.png` | 16 | Lopta sa kotúľa, 16 snímok. |
 
-## PRIORITA 23 ⭐⭐⭐⭐ – DOM 2 BÚDNY DVOR: HMLOVÝ PES A TOR S VECOU (24. 12. 01:30)
+## PRIORITA 27 ⭐⭐⭐⭐ – DOM 2: MRAZIVÁ PANI, TOR S LAMPÁŠOM, BÚRKA POMOCNÍK (marti vybral 25. 12. 00:00)
 
-Nahrádza PRIORITU 17. **Prierez Domu 2 už netreba kresliť**, dom je namaľovaný: `dom2/ref/ref-dom2-cely.jpg`. Najprv dokonči PRIORITU 22 (Dom 1), potom toto.
+Nahrádza PRIORITY 17 a 23. **Hmlového psa už nekresli**, marti ho zamietol. Dom, pece aj veci sú namaľované, netreba ich kresliť: `dom2/ref/ref-dom2-cely.jpg`, `dom2/dom2n-zamrznuty-dom-elevenlabs.png`, `dom2/dom2n-pece-veci-elevenlabs.png`. Najprv dokonči PRIORITU 26 (Dom 1).
 
-Dej (marti vybral 24. 12. 02:10): dom stráži obrovský **cudzí** pes z hmly, starý strážny pes psiara, ktorý zamrzol pri čakaní na pána. Ide po Torovom pachu a na červenom obojku nosí kľúč od brány. **Búrka je niekto iný**: malé Torovo šteňa, menšie ako Tor, ktoré ostalo zavreté vonku v mraze za mrežou. Tor psa uloží spať do búdy, vezme kľúč a Búrku zachráni. Pes je strašidelný, ale smutný, nie krvilačný. Žiadna krv.
+Dej: v zamrznutom dome býva Mrazivá pani, ktorej je večne zima, preto ide za každým teplom. Tor nesie v lampáši chladnúci uhlík, zapáli tri pece a dom sa roztopí. Šteňa Búrka (menšie ako Tor) prelezie dierami, kam sa Tor nezmestí, a nosí veci. Pani je strašidelná, ale smutná. Žiadna krv.
 
 **Pravidlá:** ako PRIORITA 21 a 22 (biele alebo priehľadné pozadie, pohľad doprava, plynulo, žiadne dve susedné snímky rovnaké).
 
-### A. Hmlový pes (priečinok `pes/`) ⭐ NAJDÔLEŽITEJŠIE
-**Vzhľad presne podľa `dom2/dom2n-pes-elevenlabs.png`**: vychudnutý, strapatý sivomodrý pes, jantárové oči, červený obojok so známkou, zadné nohy a chvost sa rozplývajú do hmly. V hre je vysoký ako Tor a dlhý ako dvaja a pol Tora. Bunka **1024×512**, laby na y=481, vo všetkých sheetoch rovnaká mierka a farby.
+### A. Mrazivá pani (priečinok `pani/`) ⭐ NAJDÔLEŽITEJŠIE
+**Vzhľad presne podľa `dom2/dom2n-mraziva-pani-elevenlabs.png`**: vysoká chudá ľadová žena, koruna z cencúľov, dlhé biele vlasy, otrhané šaty z ľadu, žiariace oči, namiesto nôh vír snehu. V hre je takmer dvakrát vyššia ako Tor. Bunka **768×768**, spodok víru na y=737, vo všetkých sheetoch rovnaká mierka.
 
 | Stav | Súbor | Snímok | Čo kresliť |
 |---|---|---|---|
-| ⬜ | `sheet-pes-chodza.png` | **24** | Pomalá chôdza s hlavou pri zemi, každá laba ide zvlášť (štvordobý krok psa), lopatky sa dvíhajú, srsť sa vlní. Slučka. |
-| ⬜ | `sheet-pes-nucha.png` | **20** | Stojí a ňuchá pri zemi, hlava ide zľava doprava, ňufák sa trhane hýbe, uši sa natáčajú. Slučka. |
-| ⬜ | `sheet-pes-beh.png` | **20** | Beh pri naháňaní: telo sa natiahne a skrčí, hlava dopredu. Slučka. |
-| ⬜ | `sheet-pes-stoji.png` | **20** | Stojí a dýcha, z papule ide para, srsť sa jemne hýbe. Slučka. |
-| ⬜ | `sheet-pes-zbada.png` | 16 | Prudko zdvihne hlavu od zeme, uši hore, oči zažiaria, zabrechá. |
-| ⬜ | `sheet-pes-chyta.png` | 20 | Skočí dopredu, zastane a dýchne mrazivú hmlu (Tora nekresli). |
-| ⬜ | `sheet-pes-vytiahne.png` | 20 | Strčí hlavu nízko do úkrytu, chytí a cúvne s trhnutím (Tora nekresli). |
-| ⬜ | `sheet-pes-hmla.png` | 20 | Od chvosta k hlave sa rozplynie na hmlu, posledné zhasnú oči. V hre sa prehrá aj opačne. |
-| ⬜ | `sheet-pes-zavaha.png` | 16 | Zacíti deku: zastane, nakloní hlavu nabok, uši dole, smutné oči. |
-| ⬜ | `sheet-pes-zerie.png` | 16 | Leží a hryzie veľkú kosť, ktorú drží labami. Slučka. |
-| ⬜ | `sheet-pes-otocka.png` | 16 | Otočí sa sprava doľava. |
-| ⬜ | `sheet-pes-zaspi.png` | **24** | Zacíti deku a misku, zvesí uši, vojde do búdy (búdu nekresli), stočí sa do klbka, pomaly zavrie oči a zaspí. Z obojka mu spadne kľúč. |
+| ⬜ | `sheet-pani-plavi.png` | **24** | Pláva dopredu, nekráča. Vlasy a šaty vejú dozadu, predná ruka hľadá teplo. Slučka. |
+| ⬜ | `sheet-pani-hlada.png` | **24** | Skloní sa nízko, pomaly otáča hlavu a šmátra rukami. Slučka. |
+| ⬜ | `sheet-pani-stoji.png` | 20 | Stojí a dýcha mráz, smutný pohľad. Slučka. |
+| ⬜ | `sheet-pani-zbada.png` | 16 | Prudko sa vztýči, oči zažiaria, vykríkne. |
+| ⬜ | `sheet-pani-nahana.png` | **24** | Letí naklonená dopredu, obe ruky natiahnuté, vlasy divoko vejú. Slučka. |
+| ⬜ | `sheet-pani-chyti.png` | 20 | Schmatne pred sebou (Tora nekresli), z prstov vyrazí ľad. |
+| ⬜ | `sheet-pani-ohen.png` | 16 | Zakryje si tvár pred ohňom a cúvne. |
+| ⬜ | `sheet-pani-otocka.png` | 16 | Otočí sa sprava doľava. |
+| ⬜ | `sheet-pani-vanica.png` | **24** | Od spodku ku korune sa rozplynie na snehovú víchricu, posledné zhasnú oči. V hre sa prehrá aj opačne. |
+| ⬜ | `sheet-pani-koniec.png` | **24** | Siaha po Torovi, nič nenájde, prekvapene pozrie na dlane, zvesí ramená a pokojne sa rozsype na kopu snehu. |
 
 ### B. Tor v Dome 2 (priečinok `tor-chlapec/`, bunka 512×512, päty y=481)
+V ľavej alebo pravej ruke drží mosadzný lampáš s uhlíkom podľa `dom2/dom2n-pece-veci-elevenlabs.png` (vľavo dole). Lampáš kresli.
 | Stav | Súbor | Snímok | Čo kresliť |
 |---|---|---|---|
-| ⬜ | `sheet-tor-nesie-chodza.png` | **24** | Chôdza, pred sebou drží vec v oboch rukách (ruky v úrovni pása, vec nekresli). Nohy sa naozaj striedajú. Slučka. |
-| ⬜ | `sheet-tor-nesie-stoji.png` | 12 | Stojí s vecou v rukách a dýcha. Slučka. |
-| ⬜ | `sheet-tor-piska.png` | 12 | Zdvihne píšťalku na šnúrke k ústam, zapíska, spustí ruku. |
-| ⬜ | `sheet-tor-zamrzne.png` | **24** | Pes mu vzal teplo: zachveje sa, objíme sa rukami, od nôh hore zamodrie a pokryje ho inovať, klesne na kolená. |
-| ⬜ | `sheet-tor-studna-okraj.png` | 16 | Zozadu: vylezie na okraj studne, chytí lano a spustí sa dolu (studňa podľa `dom2/ref/ref-studna.png`, samotnú studňu nekresli). |
+| ⬜ | `sheet-tor-lampas-chodza.png` | **24** | Chôdza s lampášom, lampáš sa kýve. Slučka. |
+| ⬜ | `sheet-tor-lampas-beh.png` | 16 | Beh s lampášom. Slučka. |
+| ⬜ | `sheet-tor-lampas-stoji.png` | 16 | Stojí, dýcha, z úst ide para. Slučka. |
+| ⬜ | `sheet-tor-nesie-chodza.png` | **24** | Chôdza, v oboch rukách pred sebou drží vec (vec nekresli), lampáš má na opasku. Slučka. |
+| ⬜ | `sheet-tor-hreje.png` | 20 | Kľakne si a priloží lampáš nízko pred seba, aby niečo zohrial, potom vstane. |
+| ⬜ | `sheet-tor-priklada.png` | 20 | Vloží niečo do pece v úrovni pása a zapáli to od lampáša (pec nekresli). |
+| ⬜ | `sheet-tor-mrzne.png` | 16 | Trasie sa, objíma sa, pery modré. Slučka. |
+| ⬜ | `sheet-tor-zamrzne.png` | **24** | Od nôh hore ho pokryje ľad, ostane stáť v ľadovom kvádri, ktorý na konci praskne. |
 
-### Búrka v Dome 2 (priečinok `burka/`, rovnaká veľkosť a vzhľad ako doterajšie sheety Búrky)
+### C. Búrka (priečinok `burka/`, rovnaká veľkosť a vzhľad ako doterajšie sheety Búrky)
 | Stav | Súbor | Snímok | Čo kresliť |
 |---|---|---|---|
-| ⬜ | `sheet-burka-trasie.png` | 16 | Sedí v snehu, trasie sa od zimy, kňučí a labkou škriabe na mrežu (mrežu nekresli). Slučka. |
-| ⬜ | `sheet-burka-vita.png` | 20 | Zbadá Tora, rozbehne sa, vyskočí mu na nohy a vrtí chvostom (Tora nekresli). |
-| ⬜ | `sheet-burka-stopuje.png` | 16 | Beží s ňufákom pri zemi, zastane a zašteká dopredu. |
-
-### C. Predmety (priečinok `dom2/`)
-| Stav | Súbor | Snímok | Čo kresliť |
-|---|---|---|---|
-| ⬜ | `sheet-truhla-sennik.png` | 10 | Truhlica presne podľa `dom2/ref/ref-truhla.png`, veko sa otvára, vnútri tma a slabá žiara. |
-| ⬜ | `sheet-vrana-16.png` | 16 | Vrana: 1–6 sedí a obzerá sa, 7–10 zakráka, 11–16 vzlietne. |
+| ⬜ | `sheet-burka-mrzne.png` | 16 | Stočený do klbka sa trasie od zimy. Slučka. |
+| ⬜ | `sheet-burka-ozije.png` | 20 | Zohreje sa, strasie sneh, vstane a radostne poskočí. |
+| ⬜ | `sheet-burka-vrci.png` | 16 | Odvážne vrčí dopredu, srsť zježená, na konci zašteká. |
+| ⬜ | `sheet-burka-hrabe.png` | 16 | Hrabe prednými labkami. Slučka. |
+| ⬜ | `sheet-burka-lezie.png` | 16 | Plazí sa nízkou dierou. Slučka. |
+| ⬜ | `sheet-burka-nesie.png` | 16 | Beží s brezovým polenom v zuboch (poleno kresli). Slučka. |
+| ⬜ | `sheet-burka-taha.png` | 16 | Cúva a zubami ťahá vedierko uhlia (vedierko kresli). Slučka. |
+| ⬜ | `sheet-burka-chrbat.png` | 12 | Drží sa Torovi na chrbte, keď lezie po rebríku (Tora nekresli). Slučka. |
 
 ## PRIORITA 21 ⭐⭐⭐⭐⭐ – DOM 1: VŠETKY ČINNOSTI AKO ANIMÁCIE (marti, 23. 12. 23:10)
 
@@ -220,7 +221,7 @@ Stav: ⬜
 
 ## PRIORITA 17 ⭐⭐⭐⭐⭐ – DOM 2 BÚDNY DVOR AKO PRIEREZ (ako Dom 1) (marti, 21. 12. 08:09)
 
-**ZRUŠENÉ 24. 12. – nahrádza ju PRIORITA 23, túto už nekresli.**
+**ZRUŠENÉ 24. 12. – nahrádza ju PRIORITA 27, túto už nekresli.**
 
 Rovnaký postup ako Dom 1: dom/dvor je **prierez z boku** ako domček pre bábiky, kamera blízko, voľný pohyb medzi miestnosťami. Dom 2 má **dva prierezy** (dve rôzne „podlažia“): nad zemou a pod zemou. Hra je už postavená, súradnice nižšie sú v mriežke 1600×900 (dodaj 2× väčšie, 3200×1800).
 
@@ -262,7 +263,7 @@ Pre každý dom dva prierezy po vrstvách (`domN/2p5d-<nazov>-0/1/2.png`, 3200×
 - **Dom 9 Výroba hračiek** – hore: Dielňa 40–1450 (y776); Šijacia linka 150–1350 (y552); Vysoká polica 300–990, Tajná komôrka 990–1325 (y324). Dole: Lakovňa 40–165, Sklad hračiek 165–1400. Sheety: Hračkár (chôdza 16, dielo 8), medvedíci 8, mechanická myš 8, pajác 8, pásový dopravník 16.
 - **Dom 10 Mesačná veža** – hore: Sieň zastavených hodín + Za mrežou 100–1400 (y776); Komnata banky + Schodisková galéria 100–1400 (y552); Hvezdáreň 100–450, Vrchol veže 450–1050 (y324). Dole: Mesačná záhrada 125–1400. Sheety: mesačný lúč 8, presýpacie hodiny 16, ďalekohľad 8, Mesiac (tvár, reč 8).
 
-Stav: ⬜ (najprv Dom 2 – PRIORITA 23)
+Stav: ⬜ (najprv Dom 2 – PRIORITA 27)
 
 ## PRIORITA 16 ⭐⭐⭐⭐⭐ – DOM 1: OSTRÝ 2.5D PRIEREZ PO VRSTVÁCH (marti, 21. 12. 07:36)
 
