@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUMI 2</title>
+<meta name="claude:search" content="Hrateľný prototyp detskej adventúrnej plošinovky LUMI 2 o kostlivcovi Torovi, ktorý hľadá svoju sestru Elu v zrkadlovom svete. Na nočnej mape si hráč vyberie dom: Stará hodináreň, Búdny dvor a ďalšie. V každom dome rieši úlohy, hľadá tajné chodby a uniká strážcom. Tmavá rozprávková atmosféra, bočný pohľad, ovládanie šípkami alebo dotykom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Fredoka:wght@500;600&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0b0812;color:#f3e9d2;font:17px/1.5 'EB Garamond',Georgia,serif,sans-serif;overflow:hidden}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+canvas{display:block;background:#07050c;touch-action:none}
+#touch{position:fixed;inset:auto 0 0 0;display:none;justify-content:space-between;padding:0 18px 18px;pointer-events:none}
+#touch div{display:flex;gap:14px}
+#touch button{pointer-events:auto;width:72px;height:72px;border-radius:50%;border:2px solid #f3e9d266;background:#1b1426aa;color:#f3e9d2;font:600 28px Fredoka,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#touch button:active,#touch button.on{background:#d9a441aa}
+#touch2{position:fixed;top:10px;left:10px;display:none}
+#touch2 button{width:56px;height:56px;border-radius:50%;border:2px solid #f3e9d266;background:#1b1426aa;color:#f3e9d2;font:600 24px Fredoka,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#touch2 button.on{background:#d9a441aa}
+@media (pointer:coarse){#touch{display:flex}#touch2{display:block}}
+#rot{display:none;position:fixed;left:50%;top:14px;transform:translateX(-50%);padding:8px 16px;border-radius:14px;background:#1b1426e6;color:#f3e9d2;font:600 18px 'EB Garamond',Georgia,serif;pointer-events:none;z-index:5;white-space:nowrap}
+@media (pointer:coarse) and (orientation:portrait){#rot{display:block}}
+#load{position:fixed;inset:0;display:grid;place-items:center;font:600 24px 'EB Garamond',Georgia,serif;color:#cdb9e6;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="c" width="1280" height="720" aria-label="LUMI 2, hra"></canvas></div>
+<div id="load">Načítavam…</div>
+<div id="rot">↻ Otoč mobil na šírku – hra bude väčšia</div>
+<div id="touch">
+  <div><button data-k="ArrowLeft" aria-label="doľava">◀</button><button data-k="ArrowRight" aria-label="doprava">▶</button></div>
+  <div><button data-k="ArrowDown" aria-label="použiť / rozpad / dole">▼</button><button data-k="ArrowUp" aria-label="skok / hore">▲</button></div>
+</div>
+<div id="touch2"><button data-k="Escape" aria-label="pauza / späť">❚❚</button></div>
+<script src="js/hub.js?v=2303n2"></script>
+</body>
+</html>
