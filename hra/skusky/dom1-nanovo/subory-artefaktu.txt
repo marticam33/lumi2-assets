@@ -114,3 +114,4 @@ snd/tik-strojcek.mp3
 snd/vo/list-otca.mp3
 snd/vo/zosit-ely.mp3
 video/intro.mp4
+img/prostredie/rebrik-tmavy.webp
