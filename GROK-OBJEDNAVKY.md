@@ -16,7 +16,7 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
-## PRIORITA 33 ⬜ ⭐⭐⭐⭐ – DOM 1: PLNŠIA PIVNICA (marti, 26. 12. 03:36)
+## PRIORITA 34 ⬜ ⭐⭐⭐⭐ – DOM 1: PLNŠIA PIVNICA (marti, 26. 12. 03:36)
 Pivnica má byť plná vecí, aby bolo jasné, že je to stará hodinárova pivnica a že dolu vedie cesta do studne. Každý predmet zvlášť, spredu, s miernym pohľadom zhora ako nábytok z PRIORITY 28, spodok presne na spodnom okraji obrázka, priehľadné pozadie, bez tieňa. Mierka ako `dom1/nabytok/` (Tor 420 px v bunke 512). Do `dom1/pivnica/`.
 
 | Stav | Súbor | Čo kresliť |
