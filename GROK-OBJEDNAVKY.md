@@ -16,6 +16,82 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
+## PRIORITA 28 ⬜ ⭐⭐⭐⭐⭐ – DOM 1: POVALA AKO V ÚVODNOM FILME, NÁBYTOK V 3D PERSPEKTÍVE, PLNŠÍ DOM (marti, 26. 12. 02:42)
+
+marti: „Hlavne tú povalu, nech vyzerá ako v tom filme. Čiže nech sú tam presne ten typ hodín.“ A k nábytku: nábytok musí sedieť do 3D perspektívy pozadia, nie byť skladaný naplocho, a dom má byť plnší doplnkov. Žiadna vec sa nesmie prekrývať s inou.
+
+> Stav v hre: pozadie je `dom1/dom1-prierez-cisty.png` (3840×2160, prázdny prierez domu). Nábytok sú samostatné obrázky postavené pri zadnej stene každej izby, ale sú kreslené rovno spredu, takže pôsobia ako nálepky. Tor chodí v popredí podláh, nábytok stojí vzadu za ním.
+
+**Predloha povaly = úvodný film** (snímky v `dom1/ref/`):
+- `ref-film-povala-1.jpg` – povala s posteľami a vysokým zrkadlom v zdobenom ráme,
+- `ref-film-povala-2.jpg`, `-3.jpg`, `-4.jpg` – zrkadlo, sviečky na komodách, steny plné hodín, vysoké gotické stojacie hodiny s kyvadlom, pavučiny,
+- `ref-film-povala-5.jpg` – hodiny a ozubené kolesá zblízka.
+Presne tento typ hodín (tmavé drevo, vyrezávané gotické vršky, mosadzné ciferníky, kyvadlá) chceme v hre.
+
+**Pravidlá pre celú prioritu:**
+- Perspektíva ako na `dom1-prierez-cisty.png`: na každú izbu sa pozeráme spredu, kamera je trochu nad podlahou. Je teda vidieť trochu vrchné plochy (dosky stolov, veká). Vec naľavo od stredu izby ukazuje kúsok pravého boku, vec napravo od stredu kúsok ľavého boku. Nič nie je čisto ploché spredu.
+- Svetlo ako v pozadí: teplé sviečky a lampáše, chladné mesačné svetlo z okien, tmavé drevo. Nie presvetlené.
+- Samostatné predmety: **priehľadné pozadie** (alebo čisto biele), bez tieňa na zemi, celý predmet v obrázku, spodok predmetu = podlaha.
+- Mierka: chlapec Tor (ako v `tor-chlapec/`) je vysoký asi ako 2/3 dverí v pozadí. Stôl mu siaha po pás, stojace hodiny sú vyššie ako on.
+
+### A. Povala ako vo filme (priečinok `dom1/`) ⭐ NAJDÔLEŽITEJŠIE
+| Stav | Súbor | Čo kresliť |
+|---|---|---|
+| ⬜ | `dom1-prierez-povala-film.png` | **Celé pozadie 3840×2160 presne ako `dom1-prierez-cisty.png`** (rovnaký výrez, rovnaké podlahy, trámy, okno a rebrík), ale **povala (najvyššie poschodie pod strechou) zariadená ako vo filme**: vľavo vysoké zrkadlo v zdobenom striebornom ráme so žiarou hviezd, pri ňom komoda so sviečkami, zadná stena celá posiata nástennými hodinami rôznych veľkostí, 2–3 vysoké gotické stojacie hodiny s kyvadlom, pavučiny, staré kufre. **Ostatné poschodia nemeniť.** V strede povaly nechať voľné miesto na truhlicu (asi x 1780–1980) a podlaha v popredí musí ostať prázdna, chodí tam Tor. |
+| ⬜ | `povala-hodiny-stojace-1.png`, `-2.png`, `-3.png` | Tri samostatné gotické stojacie hodiny presne ako vo filme (`ref-film-povala-3.jpg` vpravo), každé trochu iné (výška, vrchol, ciferník). Každé hodiny ešte raz aj **s prázdnym okienkom kyvadla** (`…-bez-kyvadla.png`) a samotné kyvadlo zvlášť (`povala-kyvadlo-1.png` …), aby sa kyvadlo mohlo hojdať. Perspektíva podľa pravidiel. |
+| ⬜ | `povala-hodiny-stena.png` | Zhluk 8–12 nástenných hodín rôznych veľkostí (okrúhle, oválne, kukučkové, s vyrezávaným rámom), ako na zadnej stene vo filme. Široký zhluk, približne 600×400 px. |
+| ⬜ | `povala-zrkadlo.png` | Vysoké stojace zrkadlo v striebornom ozdobnom ráme presne ako vo filme (`ref-film-povala-1.jpg`), sklo tmavomodré s hviezdami. Mierne natočené k stredu izby. Zvlášť ešte samotné sklo bez rámu (`povala-zrkadlo-sklo.png`), aby ho hra mohla rozžiariť. |
+| ⬜ | `povala-komoda-sviecky.png` | Nízka tmavá komoda so 4–5 horiacimi sviečkami a voskom stečeným po hranách. |
+| ⬜ | `sheet-povala-sviecka-plamen.png` | 8 snímok plameňa jednej sviečky (mihotanie, slučka), bunka 128×256. |
+
+### B. Nábytok izieb v 3D perspektíve (priečinok `dom1/nabytok/`)
+Každý kus je samostatný obrázok. V zátvorke je miesto v pozadí `dom1-prierez-cisty.png` (x v pixeloch zľava), podľa toho, z ktorej strany ho vidíme. Skrýše (označené 🙈) musia byť také veľké, aby sa za ne Tor schoval (prikrčený, trčia mu len vlasy).
+| Stav | Súbor | Kde (x) | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `nab-truhla-povala.png` 🙈 | povala 1880 | Veľká drevená truhlica s kovaním (ako `sheet-truhla-povala`), vidieť aj veko zhora. |
+| ⬜ | `nab-krabice-kufre.png` 🙈 | povala 1330 | Kopa starých kufrov a krabíc, previazané remene. |
+| ⬜ | `nab-postel.png` 🙈 | poschodie 1265 | Detská drevená posteľ s prešívanou dekou (ako vo filme), Tor vlezie pod ňu: pod posteľou musí byť voľné miesto. |
+| ⬜ | `nab-konik.png` | poschodie 1020 | Drevený hojdací koník. |
+| ⬜ | `nab-policka-hracky.png` 🙈 | poschodie 1530 | Nízka polička s hračkami (plechový vojačik, kocky, bábika). |
+| ⬜ | `nab-stol-pracovna.png` 🙈 | poschodie 2600 | Masívny písací stôl s lampou a papiermi, pod stolom voľné miesto na Tora. |
+| ⬜ | `nab-skrina.png` 🙈 | prízemie 1135 | Vysoká šatníková skriňa s dvoma dvierkami. |
+| ⬜ | `nab-stol-dielna.png` 🙈 | prízemie 1395 | Hodinársky pracovný stôl s náradím, lupou, rozobratými hodinkami. |
+| ⬜ | `nab-kreslo.png` 🙈 | prízemie 2460 | Ušiak (kreslo) z tmavočervenej kože pri krbe, vysoké operadlo. |
+| ⬜ | `nab-kniznica.png` 🙈 | prízemie 3040 | Vysoká knižnica plná starých kníh. |
+| ⬜ | `nab-sudy.png` 🙈 | pivnica 1980 | Dva drevené sudy vedľa seba, jeden na boku. |
+| ⬜ | `nab-regal-pivnica.png` 🙈 | pivnica 2460 | Kamenno-drevený regál s fľašami a zaváraninami. |
+| ⬜ | `nab-otcove-hodiny.png` | prízemie 1790 | **Otcove hodiny pri schodoch**: veľké, najkrajšie hodiny v dome, vyrezávané drevo, mesačný ciferník, presklené okienko s kyvadlom. Zvlášť verzia bez kyvadla a samotné kyvadlo. |
+
+### C. Doplnky, aby bol dom plnší (priečinok `dom1/doplnky/`)
+Menšie veci, ktoré nikomu nezavadzajú, stoja na zemi pri stene alebo visia na stene. Každý samostatne, priehľadné pozadie.
+| Stav | Súbor | Čo kresliť |
+|---|---|---|
+| ⬜ | `dop-obraz-rodina.png` | Zarámovaný starý obraz na stenu (rodina pred domom, zašlý). |
+| ⬜ | `dop-obraz-mesiac.png` | Obraz mesiaca s tvárou v oválnom ráme. |
+| ⬜ | `dop-kukucky-stena.png` | 3 malé kukučkové hodiny vedľa seba na stenu. |
+| ⬜ | `dop-koberec-predsien.png` | Starý vyšúchaný koberec (pohľad zhora-spredu, ako leží na podlahe v perspektíve). |
+| ⬜ | `dop-vesiak-kabat.png` | Stojanový vešiak s kabátom a klobúkom. |
+| ⬜ | `dop-lampas-stena.png` | Nástenný lampáš so sviečkou. |
+| ⬜ | `dop-hodiny-krb.png` | Malé hodiny a svietnik na rímsu krbu. |
+| ⬜ | `dop-hromada-kolies.png` | Kopa starých ozubených koliesok a pružín v debničke (dielňa). |
+| ⬜ | `dop-pavucina-roh-l.png`, `-p.png` | Pavučiny do ľavého a pravého horného rohu izby. |
+| ⬜ | `dop-zavaraniny.png` | Pár pohárov so zaváraninami na zem do pivnice. |
+| ⬜ | `dop-hracky-zem.png` | Rozhádzané kocky a plyšový medvedík na zem do detskej izby. |
+
+### D. Páka pri poklope a nástup do vedra (priečinok `dom1/`)
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-paka-poklop.png` | **12** | Železná páka zapustená v podlahe hneď vedľa poklopu do pivnice, so zámkou na kľúčik. Snímky: páka hore → cvaknutie zámky → páka sa preklopí dolu. Bunka 256×512, spodok páky na y 481. |
+| ⬜ | `sheet-tor-do-vedra2.png` | **16** | Tor (bunka 512×512, päty y 481, pohľad doprava) pri okraji kamennej studne: chytí lano oboma rukami, prehodí jednu nohu cez okraj, opatrne sa postaví do vedra, vedro sa zhupne, Tor sa pritúli k lanu. Studňu NEkresliť, len Tora, lano a vedro. Lano ide zvislo stredom bunky, vedro sedí presne pod ním. Nadväzuje na `sheet-tor-vedro-dole.png`. |
+
+### E. Príšera: ozubené kolieska (priečinok `dom1/`)
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-koliesko-prisera.png` | **16** | Veľké mosadzné ozubené koleso so zlovestnými žiariacimi očami v strede (strašidelné, ale pre deti), kotúľa sa doprava: 16 snímok jednej otáčky, pri každej trochu odskočí a zasvieti iskra pri zube. Bunka 512×512, koleso sa dotýka spodku na y 481. |
+| ⬜ | `sheet-koliesko-vynori.png` | **12** | Koleso sa vykotúľa zo škáry v stene (najprv len zuby, potom celé), kúsky omietky a prach. |
+
+---
+
 ## PRIORITA 26 ✅ (všetkých 12 sheetov v hre, ?v=2303t) ⭐⭐⭐⭐⭐ – DOM 1: ŽIVŠÍ ČERV (ÚTOKY, OTOČKA, TYKADLÁ), TOR ZBIERA PREDMETY, VEDRO DO STUDNE (marti, 24. 12. 14:18)
 
 marti: „Treba dať dorobiť pohyby červovi, lebo furt vlastne robí to isté… Snímky červa musia byť ešte proste viac útokov a pohybov. Aj keď sa otáča, aby nestrácal svoju plnosť.“ A o Torovi: „Keď berie nejaké predmety… je to len na 2–3 zábery a nie je tam tá plynulosť toho zbierania predmetu. Lezenie do studne, keď sa spúšťa na tom vedre, tiež treba krajšie vykresliť.“
