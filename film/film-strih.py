@@ -26,4 +26,4 @@ f.append(f"{m}amix=inputs={len(p['zvuky'])}:normalize=0[zz];[sc]apad[sp];[zz][sp
 if os.environ.get('OBRAZ'): # len nový zvuk k už zostrihanému obrazu
     au=[x for x in f if not x.endswith('[v]') and not x.split('setsar')[0].endswith('yuv420p,')]
     subprocess.run(['ffmpeg','-v','error','-y',*inp,'-i',os.environ['OBRAZ'],'-filter_complex',';'.join(au),'-map',f'{k}:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','128k','-movflags','+faststart','-t',str(t),O],check=True);sys.exit()
-subprocess.run(['ffmpeg','-v','error','-y',*inp,'-filter_complex',';'.join(f),'-map','[v]','-map','[a]','-c:v','libx264','-profile:v','main','-pix_fmt','yuv420p','-crf','23','-maxrate','2600k','-bufsize','5200k','-preset','slow','-c:a','aac','-b:a','128k','-movflags','+faststart','-t',str(t),O],check=True)
+subprocess.run(['ffmpeg','-v','error','-y',*inp,'-filter_complex',';'.join(f),'-map','[v]','-map','[a]','-c:v','libx264','-profile:v','main','-pix_fmt','yuv420p','-crf','23','-maxrate','2600k','-bufsize','5200k','-preset','medium','-c:a','aac','-b:a','128k','-movflags','+faststart','-t',str(t),O],check=True)
