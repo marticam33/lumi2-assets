@@ -16,6 +16,28 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
+## PRIORITA 31 ⬜ ⭐⭐⭐⭐⭐ – DOM 1: HODINOVÝ ČERV Z KOLIESOK (marti, 26. 12. 03:46)
+Strašiak Domu 1: zo štrbiny v stene vypadne veľké ozubené koleso s očami v strede. Oči sa netočia so zubami: keď zbadá Tora, otvorí ich, pri rozbehu ich privrie. Keď sa rozbehne, spoza neho sa rozbalí reťaz 4 menších koliesok so pružinkovým chvostom, ktoré sa kotúľajú za ním vo vlne ako mechanický červ. Keď zastane, zbalia sa späť za veľké koleso. Detská hra, milé, ale strašidelné (Little Nightmares). Mosadz a tmavé železo, teplé svetlo sviečok zľava hore, maľovaný štýl ako nábytok z PRIORITY 28.
+
+Všetko na priehľadnom pozadí, bez tieňa a bez podlahy. Otáčanie, kotúľanie a rozbaľovanie robí hra sama, preto **každý diel kresli zvlášť, v pohľade spredu, presne v strede bunky**. Na zuboch a ramenách nesmie byť nič, čo by pri otáčaní vyzeralo hore nohami (žiadne svetlé odlesky len na jednej strane, žiadne iskry).
+
+Už máme z PRIORITY 28 E: `sheet-koliesko-prisera.png` (celé koleso, oči sa točia so zubami, preto ho už nepoužijeme) a `sheet-koliesko-vynori.png` (vynorenie zo steny robí hra sama). Netreba ich prekresľovať.
+
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `dom1/cerv/cerv-kolo-prstenec.png` | 1 | Veľké ozubené koleso BEZ stredu: vonkajší veniec so 16 zubami a 6 ramien. Bunka 512×512, stred kolesa presne (256, 256), priemer po špičky zubov 440 px. V strede kruhový otvor s priemerom 170 px, úplne priehľadný (tam príde tvár). |
+| ⬜ | `dom1/cerv/sheet-cerv-tvar.png` | 12 | Stredový kotúč s očami, ktorý sa neotáča. Bunka 256×256, stred (128, 128), kotúč s priemerom 180 px (prekryje okraj otvoru v prstenci), tmavé kované železo s nitmi. Snímky: 1 oči zatvorené (len štrbiny), 2–4 pomaly sa otvárajú, 5 otvorené, svietia červenooranžovo, 6–7 zlomyseľne privreté (škodoradostný pohľad), 8–10 žmurknutie (zavrie a otvorí), 11–12 privretie pri rozbehu. Žiadne ústa. Oči na rovnakom mieste vo všetkých snímkach. |
+| ⬜ | `dom1/cerv/cerv-clanok-1.png` | 1 | Článok tela: menšie ozubené koliesko so stredom bez očí (len matica). Bunka 512×512, stred (256, 256), priemer po zuby 330 px, 14 zubov. |
+| ⬜ | `dom1/cerv/cerv-clanok-2.png` | 1 | To isté menšie: bunka 512×512, stred (256, 256), priemer 250 px, 12 zubov. |
+| ⬜ | `dom1/cerv/cerv-clanok-3.png` | 1 | Bunka 256×256, stred (128, 128), priemer 180 px, 10 zubov. |
+| ⬜ | `dom1/cerv/cerv-clanok-4.png` | 1 | Bunka 256×256, stred (128, 128), priemer 130 px, 8 zubov. |
+| ⬜ | `dom1/cerv/cerv-spojka.png` | 1 | Mosadzná spojka medzi kolieskami (krátka tyčka s okami na oboch koncoch, ako článok hodinovej reťaze). Bunka 256×64, stredy ôk presne (32, 32) a (224, 32), vodorovne. |
+| ⬜ | `dom1/cerv/cerv-chvost.png` | 1 | Chvost: stočená hodinová pružinka, na konci malá hodinová ručička. Bunka 256×128, miesto pripojenia k poslednému kolieska vľavo v (16, 64), chvost smeruje doprava. |
+
+Mierka: Tor má v bunke 512×512 výšku asi 420 px, veľké koleso s priemerom 440 px je teda o niečo vyššie ako Tor (v hre ho zmenšíme podľa potreby). Názvy súborov presne podľa tabuľky, priečinok `dom1/cerv/` na `main`.
+
+---
+
 ## PRIORITA 28 ⬜ ⭐⭐⭐⭐⭐ – DOM 1: POVALA AKO V ÚVODNOM FILME, NÁBYTOK V 3D PERSPEKTÍVE, PLNŠÍ DOM (marti, 26. 12. 02:42)
 
 marti: „Hlavne tú povalu, nech vyzerá ako v tom filme. Čiže nech sú tam presne ten typ hodín.“ A k nábytku: nábytok musí sedieť do 3D perspektívy pozadia, nie byť skladaný naplocho, a dom má byť plnší doplnkov. Žiadna vec sa nesmie prekrývať s inou.
