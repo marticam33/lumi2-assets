@@ -8,7 +8,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2304w';
+const V='?v=2304x';
 const IMG={};for(const k of ['dom','kyvadlo','zivot','paka','tor-chrbat','lampas','zosit','vedro','poklop-diera','g-kukucka','g-zavazie','g-zrkadlo3','g-komoda','nab-truhla-povala','nab-postel','nab-stol-pracovna','nab-skrina','nab-kreslo','piv-vinica','piv-regal','piv-uhlie','piv-debny','piv-retaz','nab-policka-hracky','nab-stol-dielna','nab-kniznica','nab-regal-pivnica','nab-konik','nab-otcove-hodiny-bez-kyvadla','nab-otcove-kyvadlo','cerv','zamok','dop-zavaraniny','mreza-ram','mreza-mriez','mreza-rura','p28-kufre','p28-hodiny2','nab-truhla-telo','nab-truhla-veko'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
@@ -447,10 +447,10 @@ function pzUpdate(dt){if(S.end<1.6)return false;if(!S.pz){S.pz=pzMake();loadPZ()
 function filmUpdate(dt){if(!(S.pz&&S.pz.fin)||S.filmDone)return false;if(!S.film){const v=document.createElement('video');v.src='video/dom1-film.mp4'+V;v.playsInline=true;v.preload='auto';v.volume=Math.min(1,LSET.mute?0:(LSET.sfx??1));
     v.onended=()=>{S.filmDone=1};v.onerror=()=>{S.filmDone=1};S.film={v,t:0};v.play().catch(()=>{v.muted=true;v.play().catch(()=>{S.filmDone=1})})}
   if(started)musUpd(dt);const f=S.film;f.t+=dt;if(f.t>1.2&&(pressed.X||pressed.D)){S.filmDone=1}if(S.filmDone){try{f.v.pause()}catch(e){}}return !S.filmDone}
-const FTIT1=[[1.1,"Všetky hodiny v dome zastali…"],[3.0,"minútu pred polnocou."],[5.1,"Vtedy som ho začul."],[6.6,"V stenách."],[7.8,"Kým hodiny tikali, červ spal."],[9.9,"Keď stíchli… začal hľadať všetko, čo dýcha."],[13.6,"Zadržal som dych."],[15.3,"Lenže srdce…"],[17.0,"to tiká tiež."],[18.4,"Utekal som!"],[19.7,"A on za mnou!"],[22.2,"Vrátil som hodinám ich čas…"],[25.0,"a polnoc konečne odbila."],[27.4,"Zrkadlo sa otvorilo."],[29.2,"A v ňom… Ela."],[31.5,"Mesiac sa mi smial."],[33.1,"Myslel si, že sa budem báť."],[35.0,"Bál som sa…"],[36.2,"Ale skočil som."],[40.0,"Idem po teba, sestrička."]];
+const FTIT1=[[1.5,"Počuješ to ticho?…"],[3.1,"V našom dome… je to zlé znamenie."],[5.9,"Kým hodiny tikajú, červ v stenách spí."],[9.7,"Lenže tej noci… zastali."],[12.8,"A on… otvoril oči."],[15.3,"Nehýb sa…"],[16.4,"Nedýchaj…"],[17.9,"Lenže moje srdce búšilo!"],[20.2,"Tik… tak."],[21.5,"Ako hodiny."],[22.8,"Počul ma!"],[24.3,"Musel som rozbehnúť otcove hodiny!"],[26.5,"Skôr, než ma chytí!"],[29.8,"Prehľadal som celý dom…"],[31.5,"Ela nikde."],[33.5,"A potom… sa zrkadlo rozsvietilo."],[36.2,"Ela?…"],[37.7,"Prešla na druhú stranu…"],[40.0,"Mesiac sa uškrnul."],[41.8,"Myslel si, že sa budem báť."],[43.9,"A mal pravdu…"],[45.1,"Ale skočil som."],[49.3,"Idem po teba… sestrička."]];
 function filmDraw(){const v=S.film.v;g.setTransform(1,0,0,1,0,0);g.fillStyle='#000';g.fillRect(0,0,VW,VH);if(v.readyState>=2){const k=Math.min(VW/1280,VH/720),w=1280*k,h=720*k;g.drawImage(v,(VW-w)/2,(VH-h)/2,w,h)}
-  // titulky filmu (strih 4, film/README.md vlákna filmov)
-  {const ct=v.currentTime||0;let tx='';for(let i=0;i<FTIT1.length;i++){const e=i+1<FTIT1.length?FTIT1[i+1][0]:41.6;if(ct>=FTIT1[i][0]&&ct<e){tx=FTIT1[i][1];break}}
+  // titulky filmu (strih 5, film/README.md vlákna filmov)
+  {const ct=v.currentTime||0;let tx='';for(let i=0;i<FTIT1.length;i++){const e=i+1<FTIT1.length?FTIT1[i+1][0]:51.5;if(ct>=FTIT1[i][0]&&ct<e){tx=FTIT1[i][1];break}}
    if(tx){const fs=Math.round(Math.max(18,Math.min(34,VH*.042)));g.font='600 '+fs+'px "EB Garamond",Georgia,serif';g.textAlign='center';const tw=g.measureText(tx).width,y=VH-fs*2.2;g.fillStyle='rgba(0,0,0,.55)';g.fillRect(VW/2-tw/2-fs*.8,y-fs*1.05,tw+fs*1.6,fs*1.55);g.fillStyle='#f3e9d2';g.fillText(tx,VW/2,y)}}
   if(S.film.t>1.2){g.globalAlpha=.55;g.fillStyle='#f3e9d2';g.font='600 18px "EB Garamond",Georgia,serif';g.textAlign='right';g.fillText('Esc / ▼ preskočiť',VW-24,VH-22);g.globalAlpha=1}}
 function loadPZ(){if(!IMG.pz){IMG.pz=new Image();IMG.pz.src='img/dom1n/puzzle-dom1.webp'+V}}
