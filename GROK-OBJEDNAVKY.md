@@ -16,6 +16,20 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
+## PRIORITA 33 ⬜ ⭐⭐⭐⭐ – DOM 1: PLNŠIA PIVNICA (marti, 26. 12. 03:36)
+Pivnica má byť plná vecí, aby bolo jasné, že je to stará hodinárova pivnica a že dolu vedie cesta do studne. Každý predmet zvlášť, spredu, s miernym pohľadom zhora ako nábytok z PRIORITY 28, spodok presne na spodnom okraji obrázka, priehľadné pozadie, bez tieňa. Mierka ako `dom1/nabytok/` (Tor 420 px v bunke 512). Do `dom1/pivnica/`.
+
+| Stav | Súbor | Čo kresliť |
+|---|---|---|
+| ⬜ | `piv-vinica-sudy.png` | Drevený stojan s tromi ležiacimi sudmi nad sebou ako vo vinici (asi 1,5 m vysoký). |
+| ⬜ | `piv-regal-naradie.png` | Nízky pracovný regál s hodinárskym náradím, starými kolieskami a plechovkami. |
+| ⬜ | `piv-uhlie.png` | Kôpka uhlia s lopatou opretou o ňu. |
+| ⬜ | `piv-debny.png` | Dve až tri drevené debny na sebe, na vrchu stará lampa. |
+| ⬜ | `piv-retaz-kladka.png` | Kladka s reťazou visiaca zo stropu (reťaz ide hore mimo obrázka), pre vedro nad studňou. |
+| ⬜ | `piv-vedro-hore.png` | Drevené vedro zavesené na háku so západkou (západka zatvorená), spredu. |
+
+---
+
 ## PRIORITA 32 ⬜ ⭐⭐⭐⭐ – DOM 1: FILM NA KONCI DOMU (Tor rozpráva sám za seba) (marti, 26. 12. 03:58)
 Po každom dome príde krátky film, ktorý posúva dej. Tor v ňom rozpráva sám za seba, z vlastného pohľadu: čo v dome zažil, čo ho asi čaká a kam ide. Hlas nahrá Claude (ElevenLabs), od teba prosím len obraz (Grok Imagine), bez hovoreného slova, bez titulkov a bez hudby (jemné zvuky prostredia môžu ostať). Štýl ako úvodný film `lumi2-intro-v9.mp4`: maľovaný, teplé svetlo sviečok proti studenému mesiacu, detská hra milá, ale strašidelná (Little Nightmares). Tor je 9-ročný chlapec s modrými očami a tmavomodrým zamatovým motýlikom (Dom 1 je celý za chlapca, žiadny kostlivec).
 
