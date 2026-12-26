@@ -30,21 +30,21 @@ Pivnica má byť plná vecí, aby bolo jasné, že je to stará hodinárova pivn
 
 ---
 
-## PRIORITA 32 ⬜ ⭐⭐⭐⭐ – DOM 1: FILM NA KONCI DOMU (Tor rozpráva sám za seba) (marti, 26. 12. 03:58)
-Po každom dome príde krátky film, ktorý posúva dej. Tor v ňom rozpráva sám za seba, z vlastného pohľadu: čo v dome zažil, čo ho asi čaká a kam ide. Hlas nahrá Claude (ElevenLabs), od teba prosím len obraz (Grok Imagine), bez hovoreného slova, bez titulkov a bez hudby (jemné zvuky prostredia môžu ostať). Štýl ako úvodný film `lumi2-intro-v9.mp4`: maľovaný, teplé svetlo sviečok proti studenému mesiacu, detská hra milá, ale strašidelná (Little Nightmares). Tor je 9-ročný chlapec s modrými očami a tmavomodrým zamatovým motýlikom (Dom 1 je celý za chlapca, žiadny kostlivec).
+## PRIORITA 32 ⬜ ⭐⭐⭐⭐ – DOM 1: FILM NA KONCI DOMU (Tor rozpráva sám za seba, z vlastných očí) (marti, 26. 12. 03:58)
+Po každom dome príde krátky film, ktorý posúva dej. Celý film je **z Torovho pohľadu (prvá osoba)**: kamera sú Torove oči, vidno najviac jeho ruky, nikdy celého Tora zvonka. Tor rozpráva sám za seba, čo v dome zažil, čo ho asi čaká a kam ide. Hlas nahrá Claude (ElevenLabs), od teba prosím len obraz (Grok Imagine), bez hovoreného slova, bez titulkov a bez hudby (jemné zvuky prostredia môžu ostať). Štýl ako úvodný film `lumi2-intro-v9.mp4`: maľovaný, teplé svetlo sviečok proti studenému mesiacu, detská hra milá, ale strašidelná (Little Nightmares). Ruky sú ruky 9-ročného chlapca (biela košeľa, Dom 1 je celý za chlapca, žiadny kostlivec).
 
-Dĺžka spolu asi 40 s, 16:9, 1920×1080. Pokojne ako 6 samostatných klipov, Claude ich zostrihá:
+Dĺžka spolu asi 40 s, 16:9, 1920×1080, 6 samostatných klipov, Claude ich zostrihá:
 
-| Stav | Súbor | Dĺžka | Čo má byť v zábere |
+| Stav | Súbor | Dĺžka | Čo má byť v zábere (všetko z Torových očí) |
 |---|---|---|---|
-| ⬜ | `dom1/film/dom1-film-1.mp4` | 6–7 s | Otcove stojace hodiny v hale ukazujú 23:59, kyvadlo sa rozhojdá, kolieska v okienku sa roztočia. Tor stojí pred nimi malý, zozadu, svetlo sviečok. |
-| ⬜ | `dom1/film/dom1-film-2.mp4` | 6–7 s | Prechod tmavou chodbou domu: v stene sa mihne veľké ozubené koleso s červenými očami a zájde späť do škáry. Tor sa pritisne k stene a zadrží dych. |
-| ⬜ | `dom1/film/dom1-film-3.mp4` | 6–7 s | Detail Torových rúk: drží šesť strieborných kúskov Mesiaca, ktoré jemne svietia a k sebe sa priťahujú. |
-| ⬜ | `dom1/film/dom1-film-4.mp4` | 6–7 s | Povala ako v úvodnom filme: veľké zrkadlo, hladina skla sa zvlní ako voda, v nej sa na chvíľu mihne Ela, ktorá na Tora mávne a zmizne. |
-| ⬜ | `dom1/film/dom1-film-5.mp4` | 6–7 s | Mesiac za oknom povaly sa pomaly otočí a na Tora sa usmeje, nie zlo, ale tajomne, akoby vedel viac. |
-| ⬜ | `dom1/film/dom1-film-6.mp4` | 6–7 s | Tor vkročí do zrkadla, mäkký biely záblesk, za zrkadlom sa otvorí zasnežená mesačná krajina s malým dvorom a búdou (Dom 2). |
+| ⬜ | `dom1/film/dom1-film-1.mp4` | 6–7 s | Pohľad zdola na otcove stojace hodiny v hale: ručičky skočia na 23:59, kyvadlo sa rozhojdá, kolieska v okienku sa roztočia. Torova ruka sa dotkne skrinky hodín. |
+| ⬜ | `dom1/film/dom1-film-2.mp4` | 6–7 s | Tmavá chodba, pohľad spoza rohu nábytku: v stene sa mihne veľké ozubené koleso s červenými očami a zájde späť do škáry. Torove ruky sa zachytia hrany nábytku, kamera sa jemne trasie (zadržaný dych). |
+| ⬜ | `dom1/film/dom1-film-3.mp4` | 6–7 s | Torove dlane, v nich šesť strieborných kúskov Mesiaca, ktoré jemne svietia a priťahujú sa k sebe. |
+| ⬜ | `dom1/film/dom1-film-4.mp4` | 6–7 s | Povala ako v úvodnom filme: veľké zrkadlo pred Torom, sklo sa zvlní ako voda, na chvíľu sa v ňom mihne Ela, zamáva a zmizne. |
+| ⬜ | `dom1/film/dom1-film-5.mp4` | 6–7 s | Pohľad cez okno povaly na Mesiac, ktorý sa pomaly otočí a tajomne sa usmeje, akoby vedel viac. |
+| ⬜ | `dom1/film/dom1-film-6.mp4` | 6–7 s | Torova ruka sa dotkne zrkadla a prejde sklom, mäkký biely záblesk. Za zrkadlom zasnežená mesačná noc: starý zamrznutý dom lekárnika so skleníkom, v oknách ľad, v skleníku slabé modré svetlo (Dom 2). |
 
-Pripravený text rozprávania (Claude ho nahrá Torovým hlasom a položí na klipy): „Hodiny odbili polnoc… a dom stíchol. Kolieska v stenách ma hľadali, ale ja som bol rýchlejší. Šesť kúskov Mesiaca… a v zrkadle som ju videl. Ela. Mesiac sa na mňa usmial, akoby vedel, kam idem. Za zrkadlom je zima. Ale ja sa nebojím. Idem po teba, Ela.“
+Pripravený text rozprávania (Claude ho nahrá Torovým hlasom a položí na klipy): „Hodiny odbili polnoc… a dom stíchol. Kolieska v stenách ma hľadali, ale ja som bol rýchlejší. Šesť kúskov Mesiaca… a v zrkadle som ju videl. Ela. Mesiac sa na mňa usmial, akoby vedel, kam idem. Za zrkadlom je mráz a dom, kde všetko zamrzlo. Ale ja sa nebojím. Idem po teba, Ela.“
 
 ---
 
