@@ -9,12 +9,16 @@ const VB=(()=>{const P=(x,y)=>[x,y*AS],b=[P(.005,.37),P(.24,.41),P(.5,.345),P(.7
   return [[...obl(1,.5,14),v1,b[2],b[1],b[0]],[...obl(.5,0,14),b[4],b[3],b[2],v1],[b[0],b[1],b[2],v2,c[2],c[1],c[0]],[b[2],b[3],b[4],c[4],c[3],c[2],v2],[c[0],c[1],c[2],v3,d[1],d[0]],[c[2],c[3],c[4],d[2],d[1],v3]]})();
 const VC=VB.map(p=>{const X=p.map(q=>q[0]),Y=p.map(q=>q[1]);return [(Math.min(...X)+Math.max(...X))/2,(Math.min(...Y)+Math.max(...Y))/2]});
 const cesta=(P,x=0,y=0,m=1)=>{g.beginPath();P.forEach((q,j)=>g[j?'lineTo':'moveTo'](x+q[0]*m,y+q[1]*m));g.closePath()};
-const GLA=[{k:'kvetinac',s:1},{k:'postel',s:-1},{k:'kreslo',s:1},{k:'kredenc',s:-1},{k:'pult',s:1},{k:'regal',s:1}].map((q,i)=>({...q,i,n:NB.find(n=>n.k===q.k)})),glaN=()=>GLA.filter(q=>q.got).length;
+const GLA=[{k:'kvetinac',s:1},{k:'postel',s:-1},{k:'kreslo',s:1},{k:'kredenc',s:-1},{k:'pult',s:1},{k:'regal',s:1}].map((q,i)=>{const n=NB.find(n=>n.k===q.k);return {...q,i,n,f:n.f,x:n.x+q.s*(n.w/2+7)}}),glaN=()=>GLA.filter(q=>q.got).length;
 function sklo(i,x,y,m,r=0,tma=0){const I=IMG.vitraz;if(!ok(I))return;const c=VC[i];g.save();g.translate(x,y);g.rotate(r);g.scale(m,m);g.translate(-c[0],-c[1]);g.beginPath();VB[i].forEach((q,j)=>j?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.save();g.clip();g.drawImage(I,0,0,1,AS);if(tma){g.fillStyle='rgba(8,12,34,'+tma+')';g.fillRect(0,0,1,AS)}g.restore();g.lineJoin='round';g.strokeStyle='#17131c';g.lineWidth=.016;g.stroke();g.strokeStyle='rgba(205,220,255,.28)';g.lineWidth=.004;g.stroke();g.restore()}
 // sklíčko opreté o nábytok, polovica je schovaná za ním
-function drawSkla(){for(const q of GLA)if(!q.got)sklo(q.i,q.n.x+q.s*(q.n.w/2+7),q.n.y-21,92,q.s*.5,.2)}
+function drawSkla(){for(const q of GLA)if(!q.got&&!q.ruka)sklo(q.i,q.x,q.n.y-21,92,q.s*.5,.2)}
 function drawLesk(){const t=S.t;for(const q of GLA){const n=q.n;if(q.got)continue;const x=n.x+q.s*(n.w/2+7),y=n.y-21;const u=Math.max(0,Math.sin(t*1.4+q.i*1.9))**8;if(u>.02){g.save();g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(x+q.s*6,y-4,0,x+q.s*6,y-4,36);gr.addColorStop(0,'rgba(190,215,255,'+.6*u+')');gr.addColorStop(1,'rgba(150,190,255,0)');g.fillStyle=gr;g.fillRect(x-42,y-42,90,84);g.restore()}}}
-function updGla(dt){const p=S.p;for(const q of GLA)if(q.got)q.gt+=dt;if(!p.hide||(p.hk??1)<1)return;const q=GLA.find(v=>v.n===p.hide&&!v.got);if(!q)return;q.got=1;q.gt=0;sfx('mirror',.3,1.5);const n=glaN();say(n===1?'Farebné sklíčko! Odkiaľ sa asi vylomilo?':n===6?'Posledné sklíčko. Už viem, kam patria.':'Ďalšie sklíčko. ('+n+'/6)',3.2)}
+function updGla(dt){const p=S.p;for(const q of GLA)if(q.got)q.gt+=dt;if(!p.hide||(p.hk??1)<.6)return;const q=GLA.find(v=>v.n===p.hide&&!v.got);if(!q)return;q.got=1;q.gt=0;sfx('mirror',.3,1.5);sklSprava()}
+function sklSprava(){const n=glaN();say(n===1?'Farebné sklíčko! Odkiaľ sa asi vylomilo?':n===6?'Posledné sklíčko. Už viem, kam patria.':'Ďalšie sklíčko. ('+n+'/6)',3.2)}
+// sklíčko vidno vedľa nábytku, preto ho Tor môže aj priamo zdvihnúť zo zeme
+function sklNear(p){return GLA.find(q=>!q.got&&q.f===p.f&&Math.abs(q.x-p.x)<Math.min(62,Math.abs(q.n.x-p.x)))}
+function sklZdvih(q){vezmi(q,()=>{q.gt=9;sfx('mirror',.3,1.5);sklSprava()})}
 function drawGlaLet(){for(const q of GLA)if(q.got&&q.gt<.9){const k=q.gt/.9;g.save();g.globalAlpha=1-k*k;sklo(q.i,q.n.x+q.s*(1-k)*q.n.w/2,topOf(q.n)-20-k*110,92+40*k,q.s*.5*(1-k));g.restore()}}
 // rám so sklom v scéne; O = otvor rámu v obrázku (zlomky šírky a výšky)
 const RO=[.1066,.0556,.8967,.9376];
