@@ -16,18 +16,18 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
-## PRIORITA 36 ⬜ ⭐⭐⭐⭐ – DOM 1: DOPLNKOVÝ NÁBYTOK NA HOLÉ STENY (marti, 26. 12. 21:41)
+## PRIORITA 36 ✅ ⭐⭐⭐⭐ – DOM 1: DOPLNKOVÝ NÁBYTOK NA HOLÉ STENY (marti, 26. 12. 21:41)
 Dom 1 má na 2. poschodí (chodba a pracovňa) a vľavo na prízemí holé steny. Každý kus kresli **zvlášť, ROVNO SPREDU** (pohľad presne spredu, nie zboku, nie zhora, nič natočené), aby stál rovno pri zadnej stene ako nový nábytok v hre. Gotický štýl starej hodinárovej rodiny, tmavé drevo, mosadz, teplé svetlo sviečok zľava hore, maľovaný štýl ako `dom1/nabytok/`. Detská hra, milá, ale strašidelná (Little Nightmares). **Priehľadné pozadie, bez tieňa, bez podlahy**, spodok nôh presne na spodnom okraji obrázka (pri obrazoch na stenu len rám). Mierka ako `dom1/nabytok/`: Tor (9-ročný chlapec) má 420 px, výšky nižšie sú v rovnakej mierke. Nič, čo by vyzeralo ako miesto na schovanie (Tor sa za tieto kusy neskrýva). Do priečinka `dom1/nabytok-doplnky/`.
 
 | Stav | Súbor | Výška (Tor 420 px) | Kde v hre | Čo kresliť |
 |---|---|---|---|---|
-| ⬜ | `dop-konzola.png` | 260 px, šírka asi 240 px | 2. posch., chodba, vpravo od dverí | Úzky konzolový stolík na tenkých vyrezávaných nohách, na ňom svietnik s dohorenou sviečkou a malé stolové hodiny. |
-| ⬜ | `dop-vesiak.png` | 560 px, šírka asi 170 px | 2. posch., chodba, pri pravom stĺpe | Stojaci drevený vešiak, na ňom starý tmavý kabát, šál a klobúk (otcove), dole dáždnik. |
-| ⬜ | `dop-obraz-chodba.png` | 300 px, šírka asi 230 px | 2. posch., chodba, na stene vľavo od dverí | Obraz v zlatom vyrezávanom ráme: starý portrét hodinára s fúzikmi a vreckovými hodinkami. Mierne strašidelný, oči tmavé. |
-| ⬜ | `dop-stolicka.png` | 300 px, šírka asi 170 px | 2. posch., pracovňa, vľavo od písacieho stola | Drevená stolička s vysokým operadlom, spredu, na sedadle zložená deka. |
-| ⬜ | `dop-globus.png` | 320 px, šírka asi 200 px | 2. posch., pracovňa, medzi stolom a rebríkom | Starý glóbus na drevenom stojane s mosadzným poludníkom. |
-| ⬜ | `dop-komoda.png` | 280 px, šírka asi 280 px | prízemie, dielňa, úplne vľavo | Nízka komoda s tromi zásuvkami a mosadznými úchytkami, na vrchu dóza s kolieskami a lupa. |
-| ⬜ | `dop-obraz-dielna.png` | 260 px, šírka asi 200 px | prízemie, dielňa, nad komodou | Obraz v tmavom ráme: technický náčrt veľkých hodín s kolieskami na zažltnutom papieri. |
+| ✅ | `dop-konzola.png` | 260 px, šírka asi 240 px | 2. posch., chodba, vpravo od dverí | Úzky konzolový stolík na tenkých vyrezávaných nohách, na ňom svietnik s dohorenou sviečkou a malé stolové hodiny. |
+| ✅ | `dop-vesiak.png` | 560 px, šírka asi 170 px | 2. posch., chodba, pri pravom stĺpe | Stojaci drevený vešiak, na ňom starý tmavý kabát, šál a klobúk (otcove), dole dáždnik. |
+| ✅ | `dop-obraz-chodba.png` | 300 px, šírka asi 230 px | 2. posch., chodba, na stene vľavo od dverí | Obraz v zlatom vyrezávanom ráme: starý portrét hodinára s fúzikmi a vreckovými hodinkami. Mierne strašidelný, oči tmavé. |
+| ✅ | `dop-stolicka.png` | 300 px, šírka asi 170 px | 2. posch., pracovňa, vľavo od písacieho stola | Drevená stolička s vysokým operadlom, spredu, na sedadle zložená deka. |
+| ✅ | `dop-globus.png` | 320 px, šírka asi 200 px | 2. posch., pracovňa, medzi stolom a rebríkom | Starý glóbus na drevenom stojane s mosadzným poludníkom. |
+| ✅ | `dop-komoda.png` | 280 px, šírka asi 280 px | prízemie, dielňa, úplne vľavo | Nízka komoda s tromi zásuvkami a mosadznými úchytkami, na vrchu dóza s kolieskami a lupa. |
+| ✅ | `dop-obraz-dielna.png` | 260 px, šírka asi 200 px | prízemie, dielňa, nad komodou | Obraz v tmavom ráme: technický náčrt veľkých hodín s kolieskami na zažltnutom papieri. |
 
 ---
 
@@ -135,17 +135,17 @@ Každý kus je samostatný obrázok. V zátvorke je miesto v pozadí `dom1-prier
 Menšie veci, ktoré nikomu nezavadzajú, stoja na zemi pri stene alebo visia na stene. Každý samostatne, priehľadné pozadie.
 | Stav | Súbor | Čo kresliť |
 |---|---|---|
-| ⬜ | `dop-obraz-rodina.png` | Zarámovaný starý obraz na stenu (rodina pred domom, zašlý). |
-| ⬜ | `dop-obraz-mesiac.png` | Obraz mesiaca s tvárou v oválnom ráme. |
-| ⬜ | `dop-kukucky-stena.png` | 3 malé kukučkové hodiny vedľa seba na stenu. |
-| ⬜ | `dop-koberec-predsien.png` | Starý vyšúchaný koberec (pohľad zhora-spredu, ako leží na podlahe v perspektíve). |
-| ⬜ | `dop-vesiak-kabat.png` | Stojanový vešiak s kabátom a klobúkom. |
-| ⬜ | `dop-lampas-stena.png` | Nástenný lampáš so sviečkou. |
-| ⬜ | `dop-hodiny-krb.png` | Malé hodiny a svietnik na rímsu krbu. |
-| ⬜ | `dop-hromada-kolies.png` | Kopa starých ozubených koliesok a pružín v debničke (dielňa). |
-| ⬜ | `dop-pavucina-roh-l.png`, `-p.png` | Pavučiny do ľavého a pravého horného rohu izby. |
-| ⬜ | `dop-zavaraniny.png` | Pár pohárov so zaváraninami na zem do pivnice. |
-| ⬜ | `dop-hracky-zem.png` | Rozhádzané kocky a plyšový medvedík na zem do detskej izby. |
+| ✅ | `dop-obraz-rodina.png` | Zarámovaný starý obraz na stenu (rodina pred domom, zašlý). |
+| ✅ | `dop-obraz-mesiac.png` | Obraz mesiaca s tvárou v oválnom ráme. |
+| ✅ | `dop-kukucky-stena.png` | 3 malé kukučkové hodiny vedľa seba na stenu. |
+| ✅ | `dop-koberec-predsien.png` | Starý vyšúchaný koberec (pohľad zhora-spredu, ako leží na podlahe v perspektíve). |
+| ✅ | `dop-vesiak-kabat.png` | Stojanový vešiak s kabátom a klobúkom. |
+| ✅ | `dop-lampas-stena.png` | Nástenný lampáš so sviečkou. |
+| ✅ | `dop-hodiny-krb.png` | Malé hodiny a svietnik na rímsu krbu. |
+| ✅ | `dop-hromada-kolies.png` | Kopa starých ozubených koliesok a pružín v debničke (dielňa). |
+| ✅ | `dop-pavucina-roh-l.png`, `-p.png` | Pavučiny do ľavého a pravého horného rohu izby. |
+| ✅ | `dop-zavaraniny.png` | Pár pohárov so zaváraninami na zem do pivnice. |
+| ✅ | `dop-hracky-zem.png` | Rozhádzané kocky a plyšový medvedík na zem do detskej izby. |
 
 ### D. Páka pri poklope a nástup do vedra (priečinok `dom1/`)
 | Stav | Súbor | Snímok | Čo kresliť |
