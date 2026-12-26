@@ -16,6 +16,17 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
+## PRIORITA 37 ⬜ ⭐⭐⭐⭐⭐ – DOM 1: PARNÁ BRÁNA K STUDNI V PIVNICI, ŠIKMO V 3D (marti, 26. 12. 22:20)
+V pivnici vedie cesta k studni (cez studňu sa Tor spustí do otcovej dielne). Dnes je pred studňou rovná mreža nakreslená naplocho a k maľbe vôbec nesedí. Marti chce **bránu nakreslenú šikmo, v perspektíve ako 3D**, aby bolo jasné, že oddeľuje priestor so studňou od zvyšku pivnice. Bránu otvára **parný stroj**: z kotla vedie medené potrubie (prichádza zľava pod stropom), para tlačí piest a ten bránu zdvihne alebo odsunie. Referencia, ako pivnica a studňa vyzerajú v hre: `dom1/ref/ref-pivnica-studna.jpg` na vetve `claude/project-thread-2wmple` (studňa je vpravo, brána má stáť medzi kamennou stenou vľavo a studňou, šikmo od zadnej steny dopredu). Štýl ako pivnica v hre: kameň, staré železo, mosadz, teplé svetlo sviečok, detská hra, milá, ale strašidelná (Little Nightmares). Priehľadné pozadie, bez podlahy, spodok brány presne na spodnom okraji obrázka. Mierka ako `dom1/nabytok/` (Tor 420 px), brána je vysoká asi 1,6× Tor. Do priečinka `dom1/pivnica/`.
+
+| Stav | Súbor | Čo kresliť |
+|---|---|---|
+| ⬜ | `piv-brana-sikmo.png` | Kamenný oblúk alebo železný rám s mrežou, natočený šikmo (asi 45°, ľavý okraj vzadu pri stene, pravý vpredu), mreža zatvorená. Na ráme parný piest s mosadzným valcom a manometrom, napojený na medenú rúrku, ktorá odchádza hore doľava mimo obrázka. |
+| ⬜ | `sheet-brana-otvara.png` | Sheet 8 snímok 4×2, rovnaký záber a mierka ako `piv-brana-sikmo.png`: piest sa vysunie, zo spojov unikne para a mreža sa postupne zdvihne do rámu, posledná snímka úplne otvorená (prejde sa popod ňu). |
+| ⬜ | `piv-brana-para.png` | 3 obláčiky pary zvlášť vedľa seba (malý, stredný, veľký), biele, mäkké, priehľadné okraje. |
+
+---
+
 ## PRIORITA 36 ✅ ⭐⭐⭐⭐ – DOM 1: DOPLNKOVÝ NÁBYTOK NA HOLÉ STENY (marti, 26. 12. 21:41)
 Dom 1 má na 2. poschodí (chodba a pracovňa) a vľavo na prízemí holé steny. Každý kus kresli **zvlášť, ROVNO SPREDU** (pohľad presne spredu, nie zboku, nie zhora, nič natočené), aby stál rovno pri zadnej stene ako nový nábytok v hre. Gotický štýl starej hodinárovej rodiny, tmavé drevo, mosadz, teplé svetlo sviečok zľava hore, maľovaný štýl ako `dom1/nabytok/`. Detská hra, milá, ale strašidelná (Little Nightmares). **Priehľadné pozadie, bez tieňa, bez podlahy**, spodok nôh presne na spodnom okraji obrázka (pri obrazoch na stenu len rám). Mierka ako `dom1/nabytok/`: Tor (9-ročný chlapec) má 420 px, výšky nižšie sú v rovnakej mierke. Nič, čo by vyzeralo ako miesto na schovanie (Tor sa za tieto kusy neskrýva). Do priečinka `dom1/nabytok-doplnky/`.
 
