@@ -8,7 +8,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2304f';
+const V='?v=2304g';
 const IMG={};for(const k of ['dom','kyvadlo','kyv-hodiny','kyv-stena','lampa-vyp','zivot','paka','tor-chrbat','lampas','zosit','vedro','poklop-diera','skr-truhla','skr-postel','skr-stol','skr-skrina','skr-kreslo','skr-sudy','p-hodiny','p-kyvadlo','g-stol','g-kniznica','g-konik','g-regal','g-policka','g-hodiny3','g-krabice','g-sviecky','g-zrkadlo','g-kukucka','g-zavazie','g-zrkadlo2','g-hodiny-stena','g-otcove','g-koliesko'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
@@ -47,9 +47,21 @@ let AC=null,started=false;const AU={};
 function snd(n,loop,vol){const a=new Audio('snd/'+n+'.mp3');a.loop=!!loop;a.volume=vol||0;return a}
 for(const ev of ['pointerdown','keydown','touchstart'])addEventListener(ev,()=>{try{audio()}catch(e){}},{capture:true,passive:true});
 function audio(){if(started)return;started=true;setTimeout(()=>{if(!S.elaSaid){S.elaSaid=1;vo('tor-ela');say('Ela! Elaaa! Kde si?',3.5)}},900);if(acx())for(const n of SFXN)loadBuf(n);
-  AU.mus=snd(MUS_CALM,true,.4*(LSET.mus??1));AU.chase=snd(MUS_CHASE,true,0);AU.tens=snd('hudba-dom1n-cerv-blizi',true,0);AU.ohen=snd('amb-ohen',true,0);AU.tik=snd('tik-strojcek',true,0);
-  for(const k of ['mus','chase','tens','ohen','tik'])AU[k].play().catch(()=>{})}
-let MUS_CALM=localStorage.getItem('lumi2.dom1n.hudba')==='b'?'hudba-dom1n-temna-b':'hudba-dom1n-temna-a';const MUS_CHASE='hudba-dom1n-nahanacka2';
+  musStart();AU.ohen=snd('amb-ohen',true,0);AU.tik=snd('tik-strojcek',true,0);
+  for(const k of ['ohen','tik'])AU[k].play().catch(()=>{})}
+// Hudba Domu 1 (26. 12., odvodená od hudby v menu): pokojná slučka 168 s a dramatická 72 s na tej istej mriežke 80 BPM.
+// Hrajú naraz od rovnakého času, prelína sa len hlasitosť (cos/sin): do dramatickej ~1,5 s pri kolieskach, späť ~3 s.
+const MZ={k:0,on:localStorage.getItem('lumi2.dom1n.hudbaOff')!=='1',g:null,el:null};
+function musStart(){const a=acx(),N=['dom1-menu-pokojna','dom1-menu-dramaticka'],L=[168,72];
+  if(!a){MZ.el=N.map((n,i)=>{const e=snd(n,true,0);e.play().catch(()=>{});return e});return}
+  const mg=a.createGain();mg.connect(a.destination);MZ.m=mg;
+  Promise.all(N.map(n=>fetch('snd/'+n+'.mp3'+V).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>a.decodeAudioData(b,ok,no))))).then(bs=>{
+    const t0=a.currentTime+.1;MZ.g=bs.map((b,i)=>{const s=a.createBufferSource(),gn=a.createGain();s.buffer=b;s.loop=true;s.loopStart=0;s.loopEnd=Math.min(L[i],b.duration);gn.gain.value=0;s.connect(gn);gn.connect(mg);s.start(t0);return gn})}).catch(()=>{MZ.el=N.map(n=>{const e=snd(n,true,0);e.play().catch(()=>{});return e})})}
+function musUpd(dt){const want=(GR.st==='warn'||GR.st==='roll')&&!S.room?1:0;MZ.k+=want>MZ.k?Math.min(want-MZ.k,dt/1.5):-Math.min(MZ.k-want,dt/3);
+  const v=(MZ.on?1:0)*(LSET.mus??1),c=Math.cos(MZ.k*Math.PI/2)*.55*v,d=Math.sin(MZ.k*Math.PI/2)*.6*v;
+  if(MZ.g){const t=AC.currentTime;MZ.g[0].gain.setTargetAtTime(c,t,.05);MZ.g[1].gain.setTargetAtTime(d,t,.05)}
+  else if(MZ.el){MZ.el[0].volume=clamp(c,0,1);MZ.el[1].volume=clamp(d,0,1);S.muT=(S.muT||0)-dt;if(S.muT<=0){S.muT=2;for(const e of MZ.el)if(e.paused)e.play().catch(()=>{})}}}
+
 const kd=k=>{if(!keys[k])pressed[k]=true;keys[k]=true;audio()},ku=k=>{keys[k]=false};
 addEventListener('keydown',e=>{if(e.code==='KeyH'){S.dbgD=!S.dbgD;return}if(e.code==='KeyZ'&&S.inv.zosit&&!S.note){openNote();return}const k=MAP[e.code];if(k){kd(k);e.preventDefault()}});
 addEventListener('keyup',e=>{const k=MAP[e.code];if(k)ku(k)});
@@ -58,7 +70,7 @@ for(const b of document.querySelectorAll('#touch button,#touch2 button')){const 
   for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>{b.classList.remove('on');ku(k)})}
 cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*VW/r.width,y=(e.clientY-r.top)*VH/r.height;
   if(started&&x>VW-200&&y<58){FPS.on=!FPS.on;localStorage.setItem('lumi2.fps',FPS.on?'1':'0');return}
-  if(started&&x>VW-345&&x<VW-265&&y<58){const b=MUS_CALM.endsWith('-a');MUS_CALM=b?'hudba-dom1n-temna-b':'hudba-dom1n-temna-a';localStorage.setItem('lumi2.dom1n.hudba',b?'b':'a');AU.mus.pause();AU.mus=snd(MUS_CALM,true,0);AU.mus.play().catch(()=>{});say('Hudba '+(b?'B':'A'),1.5);return}
+  if(started&&x>VW-345&&x<VW-265&&y<58){MZ.on=!MZ.on;localStorage.setItem('lumi2.dom1n.hudbaOff',MZ.on?'0':'1');say(MZ.on?'Hudba zapnutá':'Hudba vypnutá',1.5);return}
   if(S.note&&S.note.a>.4){S.note=null;voStop();return}if(S.letter&&S.letter.a>.5){S.letter=null;voStop();return}if(started&&S.inv.zosit&&x>60&&x<120&&y<70){openNote();return}
   audio();if(MOB)goFull()});
 // zvuky cez Web Audio: každý súbor sa dekóduje raz, prehrá sa ako buffer (nový <audio> pri každom kroku na Androide sekal)
@@ -262,7 +274,7 @@ const NOTE=['Všetky hodiny v dome zastali minútu pred polnocou. Aj otcove v ha
 let VO=null;function vo(n){voStop();if(!started||LSET.mute)return;VO=new Audio('snd/vo/'+n+'.mp3'+V);VO.volume=.95;VO.play().catch(()=>{});for(const k of['mus','tens','chase'])if(AU[k]){AU[k]._v=AU[k].volume;AU[k].volume=AU[k].volume*.3}}
 function voStop(){if(!VO)return;VO.pause();VO=null;for(const k of['mus','tens','chase'])if(AU[k]&&AU[k]._v!=null){AU[k].volume=Math.max(AU[k].volume,AU[k]._v*.9);AU[k]._v=null}}
 function openNote(){S.note={a:0};vo('zosit-ely');for(const k in pressed)pressed[k]=false}
-window.LUMI2={M:()=>M,S,die:(a,b,c)=>die(a,b,c),enterRoom:()=>{loadLate();enterRoom()},openDial:()=>{loadLate();openDial()},TOYS,GR:()=>GR,caught:w=>caught(w),setToy:(a,b,c,l)=>{TOYP=[a,b,c];TOYLIFT=l||0}};
+window.LUMI2={M:()=>M,S,die:(a,b,c)=>die(a,b,c),enterRoom:()=>{loadLate();enterRoom()},openDial:()=>{loadLate();openDial()},TOYS,GR:()=>GR,MZ:()=>MZ,caught:w=>caught(w),setToy:(a,b,c,l)=>{TOYP=[a,b,c];TOYLIFT=l||0}};
 for(let i=0;i<120;i++)S.dust.push({x:600+Math.random()*2600,y:300+Math.random()*1800,r:.8+Math.random()*1.8,vx:(Math.random()-.5)*5,vy:-2-Math.random()*4,ph:Math.random()*6});
 
 // ===== svetlá v dome (pre žiaru aj farbu postáv) =====
@@ -770,7 +782,7 @@ function update(dt){if(S.note){S.note.a+=dt;if(S.note.a>.4&&Object.keys(pressed)
   // skrytý Tor sa občas pohne a otočí
   if(S.p.hide){const h=S.hs;h.t-=dt;h.st-=dt;if(h.t<=0){h.t=6+Math.random()*7}if(h.st<=0){h.fr=(h.fr+1+Math.floor(Math.random()*2))%8;h.st=3+Math.random()*4;h.peek=.8}h.peek=Math.max(0,h.peek-dt)}
   // hudba: pokojná ↔ naháňačka
-  {const want=M.st==='chase'&&!M.away?1:0,wt=!want&&(M.warn>0||(!M.away&&!M.leave))?1:0;S.chase+=(want-S.chase)*Math.min(1,dt*(want?3:.6));S.tens=(S.tens||0)+(wt-(S.tens||0))*Math.min(1,dt*(wt?.8:.35));if(started){const mv=LSET.mus??1;AU.mus.volume=clamp(.4*(1-S.chase)*(1-S.tens),0,1)*mv;AU.chase.volume=clamp(.5*S.chase,0,1)*mv;AU.tens.volume=clamp(.6*S.tens,0,1)*mv;S.muT=(S.muT||0)-dt;if(S.muT<=0){S.muT=2;for(const k of ['mus','chase','tens'])if(AU[k]&&AU[k].paused)AU[k].play().catch(()=>{})}}}
+  if(started)musUpd(dt);
   // koník sa rozhojdá, keď okolo neho Tor prejde
   const h=S.horse,p=S.p;if(p.f===2&&p.mode==='walk'&&p.mv&&Math.abs(p.x-1020)<80&&Math.abs(h.v)<.3&&Math.abs(h.a)<.03){h.v=(p.face>0?1:-1)*.55;sfx('konik-vrzanie',.4)}
   h.v+=(-h.a*9-h.v*.55)*dt;h.a+=h.v*dt;
@@ -945,7 +957,7 @@ function renderScreen(t,p,Z,cx,cy,inRoom){
   for(let i=0;i<3;i++){const x=VW-62-i*50,on=i<S.lives,im=IMG.zivot;if(!ok(im))continue;const fl=on?1+.03*Math.sin(t*9+i*2):1;g.save();if(on){g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(x+18,20,0,x+18,20,26);gr.addColorStop(0,'rgba(255,180,90,'+(.28+.06*Math.sin(t*7+i))+')');gr.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=gr;g.fillRect(x-10,-6,56,52);g.globalCompositeOperation='source-over'}g.drawImage(im,on?0:128,0,128,128,x,8,50*fl,50);g.restore()}
   {g.save();g.font='600 13px "EB Garamond",serif';g.textAlign='center';g.fillStyle='rgba(8,6,16,.6)';rr(VW-172,58,150,18,9);g.fill();rr(VW-262,58,82,18,9);g.fill();rr(VW-346,58,82,18,9);g.fill();g.fillStyle='#e9dcc0';g.fillText('pokusy (sviečky)',VW-97,71);g.fillText('úlomky',VW-221,71);g.fillText('hudba',VW-305,71);if(Object.keys(S.inv).some(k=>S.inv[k])){g.fillStyle='rgba(8,6,16,.6)';rr(82,70,90,18,9);g.fill();g.fillStyle='#e9dcc0';g.fillText('vrecko',127,83)}g.restore()}
   if(ok(IMG.ulik)){g.drawImage(IMG.ulik,VW-250,16,36,36);g.font='700 22px "EB Garamond",serif';g.textAlign='left';g.fillStyle='#dfe8ff';g.fillText(S.shards.length+'/3',VW-210,42)}
-  {g.font='700 20px "EB Garamond",serif';g.textAlign='center';g.fillStyle='rgba(10,8,20,.55)';g.fillRect(VW-340,16,70,36);g.fillStyle='#dfe8ff';g.fillText('♪ '+(MUS_CALM.endsWith('-b')?'B':'A'),VW-305,41)}
+  {g.font='700 20px "EB Garamond",serif';g.textAlign='center';g.fillStyle='rgba(10,8,20,.55)';g.fillRect(VW-340,16,70,36);g.fillStyle='#dfe8ff';g.fillText(MZ.on?'♪':'♪̸',VW-305,41)}
   {let x=90;for(const [k,ik] of [['zosit','zosit'],['kluc','klucik'],['kyv','kyvadlo'],['ruc','rucicka'],['zav','zavazie']]){if(!S.inv[k])continue;const im=IMG['ik-'+ik];if(ok(im)){const h=44,w=im.naturalWidth/im.naturalHeight*h;g.fillStyle='rgba(10,8,20,.5)';g.beginPath();g.arc(x+22,38,28,0,7);g.fill();g.drawImage(im,x+22-w/2,16,w,h)}x+=62}}
   if(S.msg){const a=Math.min(1,S.msg.a*4,(S.msg.d-S.msg.a)*3);g.save();g.globalAlpha=a;g.font='600 22px "EB Garamond",serif';g.textAlign='center';const mw=Math.min(VW-120,900),ws=S.msg.t.split(' '),L=[''];for(const w of ws){const c=L[L.length-1]?L[L.length-1]+' '+w:w;if(g.measureText(c).width>mw-40&&L[L.length-1])L.push(w);else L[L.length-1]=c}const h=22+L.length*28,low=(p.y-cy)*Z>VH*.62,y0=low&&!inRoom?92:VH-80-h;g.fillStyle='rgba(8,6,16,.86)';rr(VW/2-mw/2,y0,mw,h,12);g.fill();g.fillStyle='#f3e9d2';L.forEach((l,i)=>g.fillText(l,VW/2,y0+33+i*28));g.restore()}
   if(S.note){const a=Math.min(1,S.note.a*3);g.save();g.globalAlpha=a*.75;g.fillStyle='#05030a';g.fillRect(0,0,VW,VH);g.globalAlpha=a;
