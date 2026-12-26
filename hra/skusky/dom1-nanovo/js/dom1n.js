@@ -8,7 +8,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2305h';
+const V='?v=2305i';
 const IMG={};for(const k of ['dom','kyvadlo','zivot','paka','paka-stena','tor-chrbat','lampas','zosit','vedro','poklop-diera','g-kukucka','g-zavazie','g-zrkadlo3','g-komoda','nab-truhla-povala','nab-postel','nab-stol-pracovna','nab-skrina','nab-kreslo','piv-vinica','piv-regal','piv-uhlie','piv-debny','piv-retaz','nab-policka-hracky','nab-stol-dielna','nab-konik','nab-otcove-hodiny-bez-kyvadla','nab-otcove-kyvadlo','cerv','zamok','dop-zavaraniny','mreza-mriez','mreza-rura','p28-kufre','p28-hodiny2','nab-truhla-telo','nab-truhla-veko'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
@@ -442,14 +442,14 @@ const OCC={skrina:[1636,559],stolik:[2860,1400],truhla3a:[1820,330],truhla3b:[23
 // hx/hy kde Tor sedí schovaný (za nábytkom), top = horná hrana nábytku (vykuknú len vlasy), idle = Grokove pózy schovaného Tora
 const HIDES=[
   {f:3,x:1880,r:125,img:'nab-truhla-povala',fy:472,h:150,hx:1880,hy:468,top:322,idle:'skr-cupi',lab:'za truhlicu'},
-  {f:2,x:1265,r:120,img:'nab-postel',fy:990,h:190,hx:1280,hy:986,top:903,clipY:942,idle:'skr-cupi',lab:'za posteľ'},
+  {f:2,x:1265,r:120,img:'nab-postel',fy:1002,h:190,hx:1280,hy:998,top:915,clipY:954,idle:'skr-cupi',lab:'za posteľ'},
   {f:2,x:2600,r:120,img:'nab-stol-pracovna',fy:990,h:195,hx:2600,hy:986,top:838,clipY:968,idle:'skr-cupi',lab:'za stôl'},
   {svk:1,f:1,x:1135,r:75,img:'nab-skrina',fy:1476,h:320,hx:1145,hy:1472,top:1156,occ:'skrina',idle:'skr-skrina',side:1,lab:'za skriňu'},
   {svk:1,f:1,x:2460,r:60,img:'nab-kreslo',fy:1490,h:195,hx:2460,hc:28,clipW:96,cx:-22,hy:1486,top:1295,idle:'skr-cupi',lab:'za kreslo'},
   {svk:1,f:0,x:1770,r:110,img:'piv-vinica',fy:1985,h:300,hx:1770,hy:1980,top:1685,occ:'skrina',idle:'skr-skrina',side:1,lab:'za vínicu so sudmi'},
   {f:3,x:2651,r:90,img:'p28-kufre',fy:472,h:200,hx:2651,hy:468,top:286,clipY:472,idle:'skr-cupi',lab:'za kufre'},
   {f:3,x:2265,r:70,img:'p28-hodiny2',fy:472,h:328,hx:2265,hy:468,top:172,occ:'skrina',idle:'skr-skrina',side:1,lab:'za hodiny'},
-  {f:2,x:1530,r:65,img:'nab-policka-hracky',fy:990,h:170,hx:1530,hy:986,top:820,idle:'skr-cupi',lab:'za poličku'},
+  {f:2,x:1530,r:65,img:'nab-policka-hracky',fy:996,h:170,hx:1530,hy:992,top:826,idle:'skr-cupi',lab:'za poličku'},
   {f:1,x:1395,r:110,img:'nab-stol-dielna',fy:1476,h:180,hx:1395,hy:1472,top:1342,clipY:1452,idle:'skr-cupi',lab:'za pracovný stôl'},
   {f:3,x:1166,r:60,img:'g-zrkadlo3',fy:466,h:215,hx:1166,hy:462,top:262,occ:'skrina',idle:'skr-skrina',side:1,sw:28,lab:'za zrkadlo'},
   {f:3,x:1310,r:70,img:'g-komoda',fy:474,h:165,hx:1310,hy:470,top:372,clipY:448,idle:'skr-cupi',lab:'za stolík so sviečkami'},
@@ -1002,7 +1002,7 @@ function drawFurn(){const P=PROPS;
 }}
   // gotické kukučky visia na stene dielne (spodok kyvadla y1400, bez tieňa); ľavé závažie sa ťahá samostatne
   {const im=IMG['g-kukucka'],zv=IMG['g-zavazie'];if(ok(im)){const w=im.naturalWidth*KUK.h/im.naturalHeight,y0=KUK.y-KUK.h;g.drawImage(im,KUK.x-w/2,y0,w,KUK.h);if(ok(zv))g.drawImage(zv,KUK.x-w/2,y0+(S.wOff||0)*.6,w,KUK.h)}}
-  for(const h of HIDES){if(h.own)continue;const im=IMG[h.img];if(!ok(im))continue;const w=im.naturalWidth*h.h/im.naturalHeight;if(!h.cut)fshadow(h.x,h.fy,w*.85);drawHideSpr(h)}}
+  for(const h of HIDES){if(h.own)continue;const im=IMG[h.img];if(!ok(im))continue;const w=im.naturalWidth*h.h/im.naturalHeight;if(!h.cut){fshadow(h.x,h.fy,w*.85);fshadow(h.x,h.fy-2,w*.6)}drawHideSpr(h)}}
 // DVERE: izby sú oddelené stenou (stĺp vpredu = rez steny). Tor prejde len dverami v bočnej stene chodby:
 // z chodby dôjde k dverám (do hĺbky), dvere sa otvoria, vojde dnu (zakryje ho zárubňa), za stĺpom vyjde v susednej izbe.
 const DOORS=[
