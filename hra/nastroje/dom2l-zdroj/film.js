@@ -1,6 +1,6 @@
-// ===== film na konci domu (Grokova PRIORITA 33): Tor rozpráva zo svojho pohľadu =====
-// strih a zvuk: hra/nastroje/dom2-film.sh, časy titulkov v sekundách
-const FTIT=[[3.2,5.9,'Myslel som, že ten dom je mŕtvy.'],[5.9,7.9,'On iba mrzol.'],[12.3,15.4,'Hľadala teplo. Tak ako ja.'],[19.1,20.4,'Búrka!'],[20.4,23.2,'Ty si tu čakala celý ten čas?'],[26.6,28.4,'Nebolí to.'],[28.4,31.2,'Len mi je zrazu akosi ľahko.'],[32,34.1,'Ty ma spoznáš aj takto.'],[34.1,37,'Tak poď. Ela je niekde tam.']];
+// ===== film na konci domu (strih 5 z klipov dom2/film2): Tor rozpráva zo svojho pohľadu =====
+// strih a zvuk robí filmové vlákno (vetva claude/project-thread-5cvohh, film/), časy titulkov v sekundách
+const FTIT=[[0.7,4.1,'Za zrkadlom… všetko spalo pod ľadom.'],[4.5,8.2,'A ona strážila… aby sa nikto nezobudil.'],[9.8,11.4,'Tak som zakúril.'],[11.4,14.2,'A celý dom… sa zrazu nadýchol.'],[15.8,18.9,'Fifo? Aj ty si tu? V tomto svete?'],[19.3,21.9,'Lenže Mesiac teplo neznesie.'],[21.9,25.6,'Zavolal ma do svojho svetla… a bolo to krásne.'],[25.6,27,'Nevedel som… čo si za to vezme.'],[27,29.4,'Čo… čo sa to so mnou stalo?!'],[29.4,31.4,'Mesiac ma začaroval.'],[31.6,34.6,'Vzal mi to najdôležitejšie… moje telo.'],[34.6,36.3,'Nechal mi len kosti.'],[36.3,39.1,'Fifo… ty ma spoznávaš? Aj takto?'],[39.1,40.2,'Dobrý pes…'],[40.2,44.4,'Musíme nájsť Elu… skôr, než si Mesiac vezme aj ju.']];
 let FILM=null;const filmPreskoc=(x,y)=>x>VW-230&&y<74;
 // začne sa sťahovať už pri skladaní vitráže, aby sa na koniec nečakalo
 function pripravFilm(){if(FILM)return;const v=document.createElement('video');v.playsInline=true;v.preload='auto';v.src='video/dom2-film'+(v.canPlayType('video/mp4; codecs="avc1.64001f"')?'.mp4':'.webm')+V;FILM={v,t:0,stoji:0,c:-1,hra:0,koniec:0};v.onended=v.onerror=()=>{FILM.koniec=1;if(S.kon>0)TOU('')};v.load()}
