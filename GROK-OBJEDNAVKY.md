@@ -19,9 +19,11 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
-## PRIORITA 30 ⬜ ⭐⭐⭐⭐⭐ – DOM 2: DOM LEKÁRNIKA A SKLENÍK (marti, 26. 12. 03:06)
+## PRIORITA 30 🟡 ⭐⭐⭐⭐⭐ – DOM 2: DOM LEKÁRNIKA A SKLENÍK (marti, 26. 12. 03:06)
 
-Nahrádza PRIORITY 17 a 23 a všetky staršie objednávky pre Dom 2 (Búdny dvor, hmlový pes). **Najprv urob len časť A** a daj ju martimu pozrieť. Časti B až F rob až potom, lebo nábytok musí sedieť do perspektívy hotového prierezu.
+Nahrádza PRIORITY 17 a 23 a všetky staršie objednávky pre Dom 2 (Búdny dvor, hmlový pes). **Časť A je hotová a v hre, ďakujem. Teraz urob časť B.** Časti C až F potom.
+
+**Tón (marti, 26. 12.):** detská hra, milá, ale strašidelná ako Little Nightmares. Trochu krivé, preveľké a tajomné veci, žiadna krv ani hnus.
 
 **Dej v troch vetách:** Tor (ešte živý chlapec) príde zrkadlom do zamrznutého domu starého bylinkára, kde býva Mrazivá pani, ktorá ide za každým teplom. Tor namieša tri oleje a zapáli tri veľké zlaté lampy, v skleníku pod strechou rozmrazí šteňa Búrku a skrýva sa pred paňou. Po tretej lampe ho cez sklenenú strechu zasiahne lúč škeriaceho sa Mesiaca a zmení ho na kostlivca.
 
@@ -33,10 +35,12 @@ Nahrádza PRIORITY 17 a 23 a všetky staršie objednávky pre Dom 2 (Búdny dvor
 ### A. Prierez domu (priečinok `dom2/`) ⭐ NAJDÔLEŽITEJŠIE
 | Stav | Súbor | Čo kresliť |
 |---|---|---|
-| ⬜ | `dom2-prierez-teplo.png` | Celý dom, 3840×2160, nepriehľadný. Všetky tri lampy svietia zlatom, v krbe horí oheň, drevo je teplé. Vonku ostáva modrá zimná noc. |
-| ⬜ | `dom2-prierez-mraz.png` | **Ten istý obrázok pixel na pixel** (urob ho úpravou prvého), len zamrznutý: lampy zhasnuté, krb studený, na stenách a oknách námraza, cencúle pod stropmi, sneh na podlahách, studené modré svetlo. Žiadna stena, schod ani predmet sa neposunie. |
+| ✅ | `dom2-prierez-teplo.png` | Celý dom, 3840×2160, nepriehľadný. Všetky tri lampy svietia zlatom, v krbe horí oheň, drevo je teplé. Vonku ostáva modrá zimná noc. |
+| ✅ | `dom2-prierez-mraz.png` | **Ten istý obrázok pixel na pixel** (urob ho úpravou prvého), len zamrznutý: lampy zhasnuté, krb studený, na stenách a oknách námraza, cencúle pod stropmi, sneh na podlahách, studené modré svetlo. Žiadna stena, schod ani predmet sa neposunie. |
 
 Hra začína zamrznutým domom a po každej lampe sa jej časť domu prelne do teplého, preto sa musia oba obrázky úplne kryť.
+
+*(Pôvodné zadanie prierezu. Hra sa odteraz riadi hotovým obrázkom, platné súradnice sú v časti B.)*
 
 **Podlahy, po ktorých Tor chodí (predná hrana, vodorovne):** skleník y 476 (x 1150–3020), poschodie y 1008 (x 850–3230), prízemie y 1532 (x 850–3230), pivnica y 2042 (x 950–3120). Zadná stena sa podlahy dotýka na y 470 / 990 / 1476 / 1985.
 
@@ -49,25 +53,36 @@ Hra začína zamrznutým domom a po každej lampe sa jej časť domu prelne do t
 
 **Nekresli:** postavy, posteľ, kreslo, pult, sudy, zrkadlo, kredenc, kvetináče ani iný nábytok z časti B. Predná časť každej podlahy ostane prázdna, chodí tam Tor.
 
-### B. Nábytok (priečinok `dom2/nabytok/`), až po schválení prierezu
-Každý kus samostatne, priehľadné pozadie, bez tieňa. **Perspektíva a svetlo podľa hotového prierezu**: vec vľavo od stredu izby ukazuje kúsok pravého boku, vec vpravo kúsok ľavého, vidno trochu vrchnú plochu. Žiadna vec sa nesmie prekrývať s inou. Tor je vysoký 210 px. Kresli aspoň 3× väčšie, než je šírka v tabuľke. Námrazu nekresli, tú pridá hra. 🙈 = skrýša, prikrčený Tor sa za ňu zmestí a trčia mu len vlasy.
+### B. Nábytok (priečinok `dom2/nabytok/`) ⭐ TERAZ NAJDÔLEŽITEJŠIE
+**Predlohy:** `dom2/dom2-prierez-teplo.png` (štýl, svetlo, perspektíva) a `dom2/ref/ref-dom2-nabytok-rozlozenie.jpg` (kde presne čo stojí, čísla sedia s tabuľkou, modré = skrýša). Obdĺžniky a čísla nekresli.
 
-| Stav | Súbor | Kde (x), šírka × výška | Čo kresliť |
-|---|---|---|---|
-| ⬜ | `nab2-kvetinac.png` 🙈 | skleník 1480, 170×150 | Veľký hlinený kvetináč s hustým kríkom. |
-| ⬜ | `nab2-lavica.png` 🙈 | skleník 2690, 200×120 | Záhradnícky stôl s debničkami a krhlou, plný až po zem. |
-| ⬜ | `nab2-zahon.png` a `sheet-mesacny-kvet.png` | skleník 1750, 150×110 | Kamenný záhon s jedným zatvoreným mesačným kvetom. Sheet: 16 snímok, kvet sa otvorí a rozžiari. |
-| ⬜ | `nab2-postel.png` 🙈 | poschodie 1430, 300×150 | Stará posteľ, pod ňou voľné miesto. |
-| ⬜ | `nab2-vaza-slnecnica.png` | poschodie 1220, 60×110 | Stolík s vázou a sušenou slnečnicou. Aj verzia bez slnečnice `…-prazdna.png` a samotná slnečnica. |
-| ⬜ | `nab2-kreslo.png` 🙈 | poschodie 2500, 170×210 | Zelené ušiakové kreslo. |
-| ⬜ | `nab2-kniha.png` | poschodie 3040, 130×190 | Drevený stojan s otvorenou knihou receptov (obrázky bylín, bez písmen). |
-| ⬜ | `nab2-kredenc.png` 🙈 | prízemie 1120, 170×290 | Kuchynský kredenc s pohármi medu. Aj zvlášť jeden pohár medu. |
-| ⬜ | `nab2-pult.png` 🙈 | prízemie 2550, 280×150 | Lekárnický pult s váhami a mažiarom. |
-| ⬜ | `nab2-zrkadlo.png` | prízemie 3060, 140×290 | Vysoké zamrznuté zrkadlo v striebornom ráme. |
-| ⬜ | `nab2-regal.png` 🙈 | pivnica 1650, 200×260 | Regál so súdkami a fľašami. Aj zvlášť fľaška jantárovej živice. |
-| ⬜ | `nab2-sudy.png` 🙈 | pivnica 2420, 260×170 | Dva sudy pri sebe. |
-| ⬜ | `sheet-korene.png` | pivnica 2940, 240×250 | 20 snímok: hradba živých koreňov sa od tepla rozostúpi a odkryje výklenok s kúskom knôtu na háčiku. |
-| ⬜ | `dom2-ohnivy-koren.png`, `dom2-knot.png`, `dom2-olej-1.png`, `-2.png`, `-3.png` | | Ohnivý koreň (svieti oranžovo), knôt, tri fľaštičky oleja (zlatý, červený, strieborný). |
+**Pravidlá:**
+- Každý kus samostatne, **priehľadné pozadie**, bez tieňa na zemi, bez podlahy a steny, celý v zábere.
+- Stojí na podlahe pri zadnej stene. Spodné hrany nôh ležia na jednej vodorovnej čiare, len zadné nohy sú o kúsok vyššie, tak ako podlaha v priereze.
+- Kamera ako v priereze: spredu, mierne zhora, vidno úzky pás vrchnej plochy. Vec vľavo od stredu izby ukazuje kúsok pravého boku, vec vpravo kúsok ľavého.
+- Teplé svetlo lampy, farby a hrúbka detailov ako v priereze. Námrazu nekresli, pridá ju hra.
+- Šírka × výška je veľkosť v obraze 3840×2160. Kresli **aspoň 3× väčšie** a dodrž pomer strán. Tor má 210 px.
+- 🙈 = skrýša. Vec je vpredu plná až po zem, aby za ňou prikrčeného Tora nebolo vidno.
+
+| Č. | Stav | Súbor | Kde (stred x, spodok y) | Šírka × výška | Čo kresliť |
+|---|---|---|---|---|---|
+| 1 | ⬜ | `nab2-kvetinac.png` 🙈 | skleník 1400, 474 | 170×150 | Veľký hlinený kvetináč s hustým, trochu strapatým kríkom. |
+| 2 | ⬜ | `nab2-zahon.png` | skleník 1680, 474 | 150×110 | Kamenný záhon s hlinou, bez kvetu. |
+| 2 | ⬜ | `sheet-mesacny-kvet.png` | v záhone | bunka 512×512 | 16 snímok: zatvorený bledý púčik na stonke sa otvorí a rozžiari do modra. Spodok stonky vždy na y 481. |
+| 3 | ⬜ | `nab2-lavica.png` 🙈 | skleník 2480, 474 | 200×120 | Záhradnícky stôl s debničkami a krhlou, dopredu zakrytý doskami až po zem. |
+| 4 | ⬜ | `nab2-vaza.png`, `dom2-slnecnica.png` | poschodie 1160, 1006 | 60×110 | Úzky stolík s prázdnou vázou. Sušená slnečnica zvlášť, hra ju do vázy vloží. |
+| 5 | ⬜ | `nab2-postel.png` 🙈 | poschodie 1400, 1006 | 300×150 | Stará posteľ s prikrývkou visiacou až po zem. |
+| 6 | ⬜ | `nab2-kreslo.png` 🙈 | poschodie 2470, 1006 | 170×210 | Zelené ušiakové kreslo s vysokým operadlom. |
+| 7 | ⬜ | `nab2-kniha.png` | poschodie 2905, 1006 | 110×190 | Drevený stojan s otvorenou knihou receptov, len obrázky bylín, bez písmen. |
+| 8 | ⬜ | `nab2-kredenc.png` 🙈, `dom2-med.png` | prízemie 1525, 1490 | 125×270 | Úzky vysoký kuchynský kredenc s jednou prázdnou poličkou v strede. Pohár medu zvlášť. |
+| 9 | ⬜ | `nab2-zrkadlo.png` | prízemie 2085, 1490 | 130×290 | Vysoké zrkadlo v kovovom ráme s motívom bylín, sklo tmavomodré, bez odrazu. |
+| 10 | ⬜ | `nab2-pult.png` 🙈 | prízemie 2500, 1490 | 280×150 | Lekárnický pult s váhami a mažiarom. |
+| 11 | ⬜ | `nab2-diera.png` | pivnica 870, 2047 | 80×110 | Diera pri zemi v **ľavej bočnej stene** pivnice, vylámané kamene, vnútri tma. Kresli ju v skrátenej perspektíve tej steny (bližšia hrana vľavo je väčšia). Vedie do nory, prelezie ňou len šteňa. |
+| 12 | ⬜ | `nab2-regal.png` 🙈, `dom2-zivica.png` | pivnica 1240, 1995 | 200×260 | Regál so súdkami dole a fľašami hore, jedno miesto prázdne. Fľaška jantárovej živice zvlášť. |
+| 13 | ⬜ | `nab2-rebrik.png` | pivnica 1935, 2050 | 80×420 | Zvislý drevený rebrík k poklopu, presne spredu, drevo ako rebrík na poschodí. |
+| 14 | ⬜ | `sheet-korene.png` | pivnica 2085, 1995 | 190×250, bunka 512×674 | 20 snímok: hradba živých koreňov sa od tepla rozostúpi a odkryje výklenok v stene s kúskom knôtu na háčiku. Okraje a spodok sa nehýbu. |
+| 15 | ⬜ | `nab2-sudy.png` 🙈 | pivnica 2640, 1995 | 260×170 | Dva sudy tesne pri sebe. |
+| | ⬜ | `dom2-ohnivy-koren.png`, `dom2-knot.png`, `dom2-olej-1.png`, `-2.png`, `-3.png` | do ruky | 512×512 | Ohnivý koreň svietiaci oranžovo, knôt, tri fľaštičky oleja (zlatý, červený, strieborný). |
 
 ### C. Mrazivá pani (priečinok `pani/`)
 Vysoká chudá ľadová žena, koruna z cencúľov, dlhé biele vlasy, otrhané šaty z ľadu, namiesto nôh vír snehu. Takmer dvakrát vyššia ako Tor. Je strašidelná, ale smutná, žiadna krv. Bunka **768×768**, spodok víru y 737, pohľad doprava, priehľadné pozadie, všade rovnaká mierka.
