@@ -15,7 +15,9 @@ function prehladaj(q){const l=S.p.x<=q.x;actAt(q.x+(l?-52:52),!l,[{ks:['tor-vent
 // prečo Mesiac Tora premení: zápisok lekárnika v knihe a Mesiac, ktorý sa po rozkúrení vážne otočí k domu
 function updMesiac(dt){if(S.zap>0&&!S.act&&!S.death){S.zap-=dt;if(S.zap<=0)say('Lekárnikov zápisok: „Mesiac dom uspal. Kto zobudí, čo má spať, draho zaplatí.“',7)}
   if(S.vitr){if(!S.divV){S.divV=1;S.divM=99;Object.assign(FMOON,{ph:'in',t:0,len:3.2,a:180,sm:0})}if(FMOON.ph==='hold')FMOON.t=0;return}// pri premene sa Mesiac pomaly usmeje
-  if(!S.divM&&lit(PEC)&&!(S.show>0)&&S.p.f===3&&S.p.mode==='walk'&&!S.act){S.divM=1;Object.assign(FMOON,{ph:'in',t:0,len:3.2,a:180,sm:0});sfx('memory',.25)}if(S.divM&&S.divM<14){const o=S.divM;S.divM+=dt;if(o<3.6&&S.divM>=3.6)say('Prečo sa na mňa Mesiac tak díva?',4.5);if(FMOON.ph==='calm')FMOON.t=0;if(S.divM>=14)Object.assign(FMOON,{ph:'out',t:0,len:3.2,sm:0})}}
+  if(!S.divM&&lit(PEC)&&!(S.show>0)&&S.p.f===3&&S.p.mode==='walk'&&!S.act){S.divM=1;Object.assign(FMOON,{ph:'in',t:0,len:3.2,a:180,sm:0});sfx('memory',.25)}if(S.divM&&S.divM<14){const o=S.divM;S.divM+=dt;if(o<3.6&&S.divM>=3.6)say('Prečo sa na mňa Mesiac tak díva?',4.5);if(FMOON.ph==='calm')FMOON.t=0}
+  // kým dom spí, Mesiac sa často otočí a zaškerí. Keď ho Tor zobudí, už z neho tvár neodvráti
+  if(S.divM>=14){if(FMOON.ph==='out'||FMOON.ph==='plain'||FMOON.ph==='in')Object.assign(FMOON,{ph:'calm',t:0,len:4+Math.random()*4,a:360,sm:0})}else if(FMOON.ph==='plain'&&FMOON.len>11)FMOON.len=S.t<9?5:7+Math.random()*4}
 // ---- páčidlo v tajnej dielni ----
 const PAC={f:KOM,x:1128,y:806,lad:1};
 function vezmi(o,hot){const l=S.p.x<o.x;actAt(o.x+(l?-46:46),!l,[{ks:['tor-dviha-1','tor-dviha-2','tor-dviha-3'],d:.45,end:()=>{o.ruka=.01}},{ks:['tor-dviha-4','tor-dviha-5','tor-dviha-6'],d:.6,on:()=>sfx('s-place',.3,1.2),tick:u=>{o.ruka=Math.max(.01,u)}},{ks:['tor-dviha-7','tor-dviha-8'],d:.4,end:()=>{o.ruka=0;o.got=1}}],hot)}
