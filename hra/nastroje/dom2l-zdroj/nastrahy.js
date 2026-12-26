@@ -1,18 +1,19 @@
 // ===== malé nástrahy: baňky, skúmavky, cencúle, ľad na podlahe a chňapajúca rastlina =====
 const CEIL=[1628,1086,548,178],CH=[104,104,104,84];
-const CEN=[{f:2,x:1580},{f:2,x:1960},{f:2,x:2580},{f:1,x:1180},{f:1,x:1510},{f:1,x:2700},{f:0,x:1120},{f:0,x:1660},{f:0,x:2440},{f:3,x:1760},{f:3,x:2400}].map(q=>({...q,s:0,t:0,y:0,v:0}));
+const CEN=[{f:2,x:1580},{f:2,x:1960},{f:2,x:2580},{f:1,x:1180},{f:1,x:1510},{f:0,x:1120},{f:0,x:1660},{f:0,x:2440},{f:3,x:1760},{f:3,x:2400}].map(q=>({...q,s:0,t:0,y:0,v:0}));
 const KAL=[{f:1,x:1260,w:210},{f:2,x:1950,w:230},{f:0,x:1420,w:200},{f:3,x:1500,w:200}],naLade=(f,x)=>KAL.some(q=>q.f===f&&Math.abs(q.x-x)<q.w*.42&&warmAt(q.f,q.x)<.5);
 const BAN=[{f:1,a:1800,b:2050,x:1860,d:1},{f:2,a:2410,b:2590,x:2500,d:-1},{f:0,a:2190,b:2500,x:2260,d:1}].map((q,i)=>({...q,t:i*.23}));
 const SKU={f:1,x0:3030,x1:2290,t:7,s:0,x:0},RAS={x:1922,y:478,s:0,t:0,fl:true};
 const zasah=(x,r,h,d=0)=>{const p=S.p;return p.mode==='walk'&&!p.hide&&!(p.uk>0)&&!S.act&&!S.death&&!(S.safeT>0)&&!(S.poAkte>S.t)&&Math.abs(p.x-x)<r&&(p.jh||0)<h&&(p.jh||0)+205>d};
 const crepy=(x,y,c=0)=>{for(let i=0;i<7;i++)S.fog.push({x,y:y-8,vx:(Math.random()-.5)*230,vy:-50-Math.random()*90,r:5+Math.random()*8,t:0,l:.7,c})};
-function updNastrahy(dt){if(ROOM())return;if(S.act)S.poAkte=S.t+.9;const p=S.p,cis=!(S.show>0),bl=f=>pFloor()===f;
+function updNastrahy(dt){if(ROOM())return;if(S.act)S.poAkte=S.t+.9;if(S.rx!=null&&(S.p.f!==1||Math.abs(S.p.x-S.rx)>90))S.rx=null; // kým Tor po smrti stojí pri lampe, skúmavka sa nekotúľa
+  const p=S.p,cis=!(S.show>0),bl=f=>pFloor()===f;
   for(const q of CEN){const w=warmAt(q.f,q.x)>.45;if(q.s===0){if(w){q.t=0;continue}if(q.t>0){q.t-=dt;continue}if(cis&&bl(q.f)&&p.mode==='walk'&&!p.hide&&!S.act&&Math.abs(p.x-q.x)<120){q.s=1;q.t=0;sfx('ice',.22,1.7)}}
     else if(q.s===1){q.t+=dt;if(q.t>.75){q.s=2;q.v=0;q.y=0}}else{q.v+=1700*dt;q.y+=q.v*dt;const y=CEIL[q.f]+q.y+CH[q.f]-12;if(q.f===p.f&&y>FY(q.f)-(p.jh||0)-190&&zasah(q.x,28,999)){q.s=0;q.t=16;crepy(q.x,y);die('cencul');continue}if(y>FY(q.f)-4){q.s=0;q.t=15;crepy(q.x,FY(q.f));sfx('ice',.35,1.3)}}}
   if(lit(PEC)){SKU.s=0}else{
     for(const q of BAN){q.t+=dt;const u=q.t%.72/.72;q.h=Math.sin(Math.PI*clamp((u-.18)/.82,0,1))*30;if(u>.18){q.x+=q.d*115*dt;if(q.x>q.b||q.x<q.a){q.x=clamp(q.x,q.a,q.b);q.d*=-1}}const k=Math.floor(q.t/.72);if(k!==q.k){q.k=k;if(bl(q.f)&&Math.abs(q.x-p.x)<700)sfx('s-place',.09,2.1)}if(cis&&p.f===q.f&&zasah(q.x,28,q.h+38,q.h)){crepy(q.x,FY(q.f)-q.h);sfx('mirror',.4,1.4);q.x=p.x<(q.a+q.b)/2?q.b:q.a;die('banka')}}
     if(SKU.s){SKU.t+=dt;if(SKU.s===1){if(SKU.t>1){SKU.s=2;SKU.x=SKU.x0;SKU.r=0}}else{SKU.x-=235*dt;SKU.r-=dt*5.2;if(cis&&p.f===1&&zasah(SKU.x,38,46)){crepy(SKU.x,FY(1));sfx('mirror',.4,1.7);SKU.s=0;SKU.t=12;die('skum')}else if(SKU.x<SKU.x1){crepy(SKU.x,FY(1));sfx('mirror',.22,1.8);SKU.s=0;SKU.t=9+Math.random()*6}}}
-    else if(cis&&p.f===1&&p.x>2230&&!p.hide){SKU.t-=dt;if(SKU.t<=0){SKU.s=1;SKU.t=0;sfx('s-rattleup',.25,1.6)}}}
+    else if(cis&&P.st==='away'&&p.f===1&&p.x>2230&&!p.hide&&!S.act&&S.rx==null){SKU.t-=dt;if(SKU.t<=0){SKU.s=1;SKU.t=0;sfx('s-rattleup',.25,1.6)}}}
   const T=RAS,w=warmAt(3,T.x)>.6&&B.st==='lad';T.t+=dt;const near1=p.f===3&&p.mode==='walk'&&!p.hide&&!S.act&&Math.abs(p.x-T.x)<130;if(!w){T.s=0;return}
   if(T.s===0&&near1&&T.t>.4){T.s=1;T.t=0;T.fl=p.x<T.x;sfx('squeak',.2,.6)}else if(T.s===1&&T.t>.6){T.s=2;T.t=0;T.fl=p.x<T.x}else if(T.s===2&&T.t>.2){T.s=3;T.t=0;sfx('bonk',.3,1.3)}else if(T.s===3){if(T.t<.16&&cis&&p.f===3&&(p.x<T.x)===T.fl&&zasah(T.x+(T.fl?-46:46),58,88))die('rast');if(T.t>.45){T.s=4;T.t=0}}else if(T.s===4&&T.t>2.3){T.s=0;T.t=0}}
 function drawKaluze(){for(const q of KAL){const k=1-clamp(warmAt(q.f,q.x)*1.8,0,1);if(k>.02)vec2('kaluza',q.x,FY(q.f)+12,27,{w:q.w,a:.7*k,jas:.8})}}
