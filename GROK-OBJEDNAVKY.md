@@ -11,8 +11,114 @@
 
 Stav: ⬜ čaká · 🟡 nahraté, Claude vkladá · ✅ v hre
 
-Aktuálna verzia tohto súboru je vždy na vetve `claude/project-thread-2wmple`:
+**PRIORITA 35 (nové filmy Domov 1 a 2) je tu, na vetve `claude/project-thread-5cvohh`.** Ostatné objednávky pre Dom 1 sú na vetve `claude/project-thread-2wmple` a pre Dom 2 na `claude/project-thread-v0zbeu`:
 https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GROK-OBJEDNAVKY.md
+
+---
+
+## PRIORITA 35 ⬜ ⭐⭐⭐⭐⭐ – FILMY DOMOV 1 A 2 NANOVO: TOR AKO HRDINA, NIE RUKY (marti, 26. 12. 10:23)
+
+marti k filmom z PRIORITY 32 a 33: ako krátke prestrihy sú v poriadku, ale nemôžu niesť príbeh. Zábery na ruky sú dlhé, stoja na mieste a pôsobia neprirodzene. Kostlivec nemá mať košeľu.
+
+**Čo sa mení:**
+1. **Toto nahrádza pravidlo „celý film z Torových očí“.** Tora teraz vidíme celého, ako v úvodnom filme `lumi2-intro-v9.mp4`. Z jeho pohľadu je už len rozprávanie.
+2. **V každom zábere sa niečo deje od prvej sekundy** a kamera sa hýbe s dejom (beží s ním, letí za ním, obchádza ho). Žiadny záber, kde Tor iba stojí a pozerá.
+3. **Žiadne nové detaily na ruky.** Staré klipy Claude použije len ako prestrihy na 1 až 2,5 sekundy.
+4. **Kostlivec je úplne bez oblečenia.** Holé kosti, tmavomodrý motýlik na krku a modré oči. Žiadna košeľa, rukávy, traky, nohavice ani topánky.
+
+**Technicky:** každý záber ako samostatné video, 5–6 s, 16:9, 1920×1080, 24 fps, H.264 yuv420p, bez reči, titulkov a hudby. Claude z každého vystrihne 2,5 až 5,5 s, preto nech je hlavný pohyb v strede klipu. Jeden klip = jeden záber, bez strihu vnútri.
+
+**Postup, aby sa postavy nemenili:** ku každému záberu najprv urob prvú snímku ako obrázok podľa predlôh a až z nej video. **Začni zábermi `film1-2` a `film2-7` a daj ich martimu pozrieť. Ostatné rob až po jeho súhlase.**
+
+**Predlohy:**
+| Kto / čo | Súbor |
+|---|---|
+| Tor chlapec | `tor-chlapec/tor-karta.png`, `film/ref/ref-tor-bezi.jpg`, `film/ref/ref-tor-spredu.jpg`, `film/ref/ref-tor-skok-zrkadlo.jpg` |
+| Tor kostlivec | `film/ref/ref-kostlivec.jpg`, `tor-kostlivec/sheet-stoji.png` |
+| Ela | `ela/ela-karta.png` (ružové šaty, ako v zrkadle v `dom1-film-4.mp4`) |
+| Búrka | `burka/burka-karta.png`, `dom2/film/film-dom2-3.mp4` |
+| Hodinový červ z koliesok | `dom1/cerv/` |
+| Mrazivá pani | `dom2/film/film-dom2-2.mp4` |
+| Dom 1 | `dom1/film/dom1-film-1.mp4` (hala), `dom1/film/dom1-film-4.mp4` (povala, zrkadlo) |
+| Dom 2 | `dom2/dom2-prierez-teplo.png`, `dom2/dom2-prierez-mraz.png`, `film/ref/ref-dom2-pec.jpg`, `film/ref/ref-dom2-koleso.jpg`, `film/ref/ref-dom2-vitraz.jpg` |
+
+Súbory `film/ref/` sú na vetve `claude/project-thread-5cvohh`, ostatné na `main`.
+
+**Spoločný začiatok promptu [TOR]:** *9-year-old boy Tor, messy brown hair, big blue eyes, freckles, cream shirt with rolled-up sleeves, brown suspenders, brown shorts, grey knee socks, brown shoes, dark blue bow tie.*
+
+**Spoločný začiatok promptu [KOSTLIVEC]:** *small friendly cartoon child skeleton, completely bare bones from skull to toes, big blue eyes, a dark blue bow tie around the neck and nothing else. No shirt, no sleeves, no suspenders, no trousers, no shoes, no cloth on the arms.*
+
+**Spoločný koniec promptu [FILM]:** *Cinematic 3D animated fairy-tale film, same look as the LUMI 2 intro. Warm candlelight against cold blue moonlight, cute but spooky like Little Nightmares, no blood. Dynamic moving camera, natural weight and speed, continuous single shot, no text, no speech.*
+
+### A. Film Domu 1 (priečinok `dom1/film2/`) – 8 záberov
+
+| Stav | Súbor | Čo sa deje | Prompt medzi [TOR] a [FILM] |
+|---|---|---|---|
+| ⬜ | `film1-1.mp4` | Tor uteká halou k otcovým hodinám, zošmykne sa a pri odbití polnoci sa strasie prach. | *He sprints through the dark hall toward a huge grandfather clock, camera running beside him at his height. He skids to a stop, the pendulum swings, dust falls from the beams with the strike, candles flicker.* |
+| ⬜ | `film1-2.mp4` ⭐ prvý | Zo steny vyletí koleso s červenými očami, Tor skočí za kreslo, koleso s reťazou prefrčí okolo. | *A giant brass cogwheel with glowing red eyes, trailing a chain of smaller cogs, bursts out of a crack in the wall. He dives behind an armchair, low camera follows him down. The cogwheel thunders past in the foreground, only his hair sticks out above the armchair.* |
+| ⬜ | `film1-3.mp4` | Koleso ho naháňa chodbou, Tor na poslednú chvíľu uskočí, koleso sa zaborí do steny. Tor sa zasmeje a beží ďalej. | *He runs toward the camera down a narrow corridor, the red-eyed cogwheel rolling right behind him, camera pulling back. At the last moment he leaps aside, the cogwheel crashes into the wall and gets stuck, cogs scatter. He grins and runs on.* |
+| ⬜ | `film1-4.mp4` | Na povale mu z náručia vyletí šesť kúskov Mesiaca, krúžia okolo neho a letia k zrkadlu. | *In the attic full of clocks, exactly six glowing silver moon shards fly up from his arms and spiral around him. He turns after them in wonder, light sweeps across his face, camera circles him. The shards rush toward a tall ornate mirror, which lights up.* |
+| ⬜ | `film1-5.mp4` | V zrkadle je Ela. Tor k nej dobehne, ona naňho zavolá, ale vír ju odtiahne do tmy. | *His little sister Ela, 5, brown pigtails with pink ribbons, pink pinafore dress, appears inside the tall mirror. He runs to the glass, camera follows over his shoulder. She reaches out to him, then a swirl of moonlight pulls her back into the dark and she fades. He bangs on the glass.* |
+| ⬜ | `film1-6.mp4` | Tor sa obráti od okna, bojí sa, potom zovrie obočie a rozhodne sa. | *Moonlight slides across his face at the attic window as he looks up at the moon. Fear in his eyes slowly turns into determination, he frowns, wipes his nose with his forearm, turns and strides out of frame. Slow push-in, then the camera whips after him.* |
+| ⬜ | `film1-7.mp4` | Rozbehne sa a skočí do zrkadla, sklo vystrekne ako voda. | *Side view. He takes a run across the attic and jumps headfirst into the glowing mirror. The glass splashes like water, silver drops hang in the air, a bright white flash fills the frame at the end.* |
+| ⬜ | `film1-8.mp4` | Vypadne do snehu, vstane, vytrasie si sneh z vlasov a pred ním stojí zamrznutý dom lekárnika. Vykročí k nemu. | *He tumbles out of a flash of light into deep snow at night, gets up, shakes snow out of his hair, his breath steams. The camera rises behind him and reveals an old frozen apothecary house with a glass greenhouse on top, icicles, a faint blue light inside. He walks toward it through the snow.* |
+
+**Strih, 37 s, rozprávanie je martim vybraná nahrávka A, text sa nemení:**
+
+| Dĺžka | Obraz | Tor hovorí |
+|---|---|---|
+| 2,5 s | film1-1 | |
+| 1,5 s | prestrih: hodiny (starý klip 1) | „Hodiny odbili polnoc…“ |
+| 3,5 s | film1-2 | „…a dom stíchol. Kolieska v stenách ma hľadali,“ |
+| 1,2 s | prestrih: červené oči (starý klip 2) | |
+| 3 s | film1-3 | „ale ja som bol rýchlejší.“ |
+| 3 s | film1-4 | „Šesť kúskov Mesiaca…“ |
+| 1,2 s | prestrih: kúsky v dlaniach (starý klip 3) | |
+| 4 s | film1-5 | „…a v zrkadle som ju videl.“ |
+| 1,8 s | prestrih: Ela v zrkadle (starý klip 4) | „Ela.“ |
+| 2,5 s | prestrih: Mesiac sa usmeje (starý klip 5) | „Mesiac sa na mňa usmial,“ |
+| 2,5 s | film1-6 | „akoby vedel, kam idem.“ |
+| 3,5 s | film1-7 | „Za zrkadlom je mráz a dom,“ |
+| 1,5 s | prestrih: zamrznutý dom (koniec starého klipu 6) | „kde všetko zamrzlo.“ |
+| 5,5 s | film1-8 | „Ale ja sa nebojím. Idem po teba, sestrička.“ |
+
+### B. Film Domu 2 (priečinok `dom2/film2/`) – 9 záberov
+
+Zábery 1 až 6 začínajú [TOR], zábery 7 až 9 začínajú [KOSTLIVEC]. **Samotnú premenu nekresli.** Záber 6 sa skončí v bielom svetle, záber 7 sa z bieleho svetla začne a Claude ich spojí. Tak sa košeľa nemôže na kosti „prelievať“.
+
+| Stav | Súbor | Čo sa deje | Prompt pred [FILM] |
+|---|---|---|---|
+| ⬜ | `film2-1.mp4` | Tor sa v pivnici celým telom zaprie do kolesa na peci. Pec zahučí a rozhorí sa, on odskočí. | *In a frozen stone cellar with thick roots he throws his whole weight against a big valve wheel on a huge old furnace. It gives way, the furnace roars to life, orange light bursts out, he jumps back shielding his face, his hair blown by the heat. Camera swings around him.* |
+| ⬜ | `film2-2.mp4` | Beží hore schodmi, teplo letí domom s ním, okolo padajú cencúle. | *He runs up the wooden stairs of the frozen house while a wave of warm golden light rushes up with him. Icicles fall and shatter around him, frost melts off the walls, he jumps over a puddle. Camera chases him from behind.* |
+| ⬜ | `film2-3.mp4` | Mrazivá pani letí chodbou za ním, zaženie ho do kúta, Tor zdvihne lampáš. | *A tall thin ice queen with a crown of icicles, long white hair and a swirl of snow instead of feet flies down the corridor after him, frost spreading on the floor. He is cornered, spins around and raises a brass lantern. She stops right in front of him, her hair floating.* |
+| ⬜ | `film2-4.mp4` | Svetlo jej padne na tvár, prestane byť zlá, usmeje sa a rozsype sa na sneh, ktorý ho obkrúži. | *The warm lantern light touches the face of the tall ice queen. Her anger melts into a sad gentle smile, she closes her eyes and dissolves into thousands of soft snowflakes that whirl around him. He turns after them and a single flake lands on his nose. Camera slowly circles.* |
+| ⬜ | `film2-5.mp4` | V skleníku vyskočí Búrka z ľadu, zvalí Tora na zem a oblizuje ho, Tor sa smeje. | *In a greenhouse at night a block of ice bursts and a small grey-and-white puppy with a red collar leaps out straight at him, knocks him onto his back into the leaves and licks his face. He laughs and hugs it. Handheld camera at floor level.* |
+| ⬜ | `film2-6.mp4` | Cez vitráž padne mesačné svetlo. Zdvihne Tora kúsok nad zem, je čoraz silnejšie, až je obraz biely. | *Full figure. Moonlight pours through a tall stained glass window and hits him. Coloured light spins around him, he slowly rises a little above the floor, arms open, hair and suspenders floating. The light grows until the whole frame is pure white. He stays a normal boy the entire shot.* |
+| ⬜ | `film2-7.mp4` ⭐ prvý | Biele svetlo opadne a na zemi pristane kostlivec. Zatacká sa, pozrie si na rebrá, poťuká si po lebke a zasmeje sa. | *Starts in pure white light that fades. The little skeleton lands lightly on the floor in front of a tall stained glass window, wobbles, looks down at his bare ribs, knocks on his own skull, spins around once and laughs. Full figure, camera moves gently around him.* |
+| ⬜ | `film2-8.mp4` | Búrka naňho najprv vrčí, oňuchá ho, spozná ho a skočí mu do náručia. Kosti zahrkajú. | *In the snowy garden the small grey-and-white puppy with a red collar growls at the little skeleton, sniffs him, tilts its head, recognises him, wags its tail and jumps into his arms. He staggers back and hugs it happily. Full figures, camera at puppy height.* |
+| ⬜ | `film2-9.mp4` | Spolu bežia bránou von do snehu. Kamera vystúpi hore, v diaľke je stará škola so zvonicou (Dom 3) a nad ňou sa Mesiac usmieva. | *The little skeleton and the puppy run side by side through an open garden gate into the snowy night. Camera follows, then rises high and reveals an old dark school building with a small bell tower and one lit window far away. A big moon with a sly smiling face hangs above it.* |
+
+**Strih, 41 s, text je Claudov návrh, marti ho ešte môže zmeniť:**
+
+| Dĺžka | Obraz | Tor hovorí |
+|---|---|---|
+| 3,5 s | film2-1 | „Myslel som, že ten dom je mŕtvy.“ |
+| 1,5 s | prestrih: hala sa rozmrazuje (starý klip 1) | |
+| 3 s | film2-2 | „On iba mrzol.“ |
+| 3,5 s | film2-3 | |
+| 1,5 s | prestrih: pani priloží dlaň na sklo (starý klip 2) | „Hľadala teplo.“ |
+| 4 s | film2-4 | „Tak ako ja.“ |
+| 1,3 s | prestrih: ľad praská (starý klip 3) | |
+| 4 s | film2-5 | „Búrka! Ty si tu čakala celý ten čas?“ |
+| 1,2 s | prestrih: farebné svetlo na dlaniach (prvých 1,5 s starého klipu 4, ešte bez kostí) | |
+| 3,5 s | film2-6 | |
+| 5 s | film2-7 | „Nebolí to. Len mi je zrazu akosi ľahko.“ |
+| 4 s | film2-8 | „Ty ma spoznáš aj takto.“ |
+| 5 s | film2-9 | „Tak poď. Ela je niekde tam.“ |
+
+Zvyšok starého klipu 4 a celý starý klip 5 sa už nepoužijú, lebo na kostených rukách sú rukávy.
+
+**Kontrola pred nahratím:** kostlivec nemá nikde kúsok látky okrem motýlika. Tor má vždy ten istý účes, motýlik a traky. Ani jeden záber nie je len na ruky.
 
 ---
 
