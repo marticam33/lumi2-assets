@@ -88,11 +88,11 @@ Zábery 1 až 6 začínajú [TOR], zábery 7 až 9 začínajú [KOSTLIVEC]. **Sa
 
 | Stav | Súbor | Čo sa deje | Prompt pred [FILM] |
 |---|---|---|---|
-| ⬜ | `film2-1.mp4` | Tor sa v pivnici celým telom zaprie do kolesa na peci. Pec zahučí a rozhorí sa, on odskočí. | *In a frozen stone cellar with thick roots he throws his whole weight against a big valve wheel on a huge old furnace. It gives way, the furnace roars to life, orange light bursts out, he jumps back shielding his face, his hair blown by the heat. Camera swings around him.* |
-| ⬜ | `film2-2.mp4` | Beží hore schodmi, teplo letí domom s ním, okolo padajú cencúle. | *He runs up the wooden stairs of the frozen house while a wave of warm golden light rushes up with him. Icicles fall and shatter around him, frost melts off the walls, he jumps over a puddle. Camera chases him from behind.* |
-| ⬜ | `film2-3.mp4` | Mrazivá pani letí chodbou za ním, zaženie ho do kúta, Tor zdvihne lampáš. | *A tall thin ice queen with a crown of icicles, long white hair and a swirl of snow instead of feet flies down the corridor after him, frost spreading on the floor. He is cornered, spins around and raises a brass lantern. She stops right in front of him, her hair floating.* |
-| ⬜ | `film2-4.mp4` | Svetlo jej padne na tvár, prestane byť zlá, usmeje sa a rozsype sa na sneh, ktorý ho obkrúži. | *The warm lantern light touches the face of the tall ice queen. Her anger melts into a sad gentle smile, she closes her eyes and dissolves into thousands of soft snowflakes that whirl around him. He turns after them and a single flake lands on his nose. Camera slowly circles.* |
-| ⬜ | `film2-5.mp4` | V skleníku vyskočí Búrka z ľadu, zvalí Tora na zem a oblizuje ho, Tor sa smeje. | *In a greenhouse at night a block of ice bursts and a small grey-and-white puppy with a red collar leaps out straight at him, knocks him onto his back into the leaves and licks his face. He laughs and hugs it. Handheld camera at floor level.* |
+| ⬜ | `film2-1.mp4` | V skleníku Tor zohreje ľad lampášom, Búrka vyskočí, zvalí ho na zem a oblizuje ho, Tor sa smeje. | *In a frozen greenhouse at night he holds a brass lantern close to a block of ice. The ice bursts and a small grey-and-white puppy with a red collar leaps out straight at him, knocks him onto his back into the leaves and licks his face. He laughs and hugs it. Handheld camera at floor level.* |
+| ⬜ | `film2-2.mp4` | Tor a Búrka utekajú chodbou, za nimi letí Mrazivá pani a zem zamŕza. Tor sa zvrtne a mávne lampášom, pani cúvne a oni ujdú. | *He and the small grey-and-white puppy run down a frozen corridor. A tall thin ice queen with a crown of icicles, long white hair and a swirl of snow instead of feet flies after them, frost spreading on the floor. He spins around and swings a brass lantern, she recoils from the light, they escape around the corner. Camera races ahead of them.* |
+| ⬜ | `film2-3.mp4` | Tor sa v pivnici celým telom zaprie do kolesa na peci. Pec zahučí a rozhorí sa, on odskočí, Búrka zašteká. | *In a frozen stone cellar with thick roots he throws his whole weight against a big valve wheel on a huge old furnace, the small grey-and-white puppy jumping beside him. It gives way, the furnace roars to life, orange light bursts out, he jumps back shielding his face, his hair blown by the heat. Camera swings around him.* |
+| ⬜ | `film2-4.mp4` | Beží s Búrkou hore schodmi, teplo letí domom s nimi, okolo padajú cencúle. | *He and the small grey-and-white puppy run up the wooden stairs of the frozen house while a wave of warm golden light rushes up with them. Icicles fall and shatter around them, frost melts off the walls, he jumps over a puddle. Camera chases them from behind.* |
+| ⬜ | `film2-5.mp4` | Teplo z pece dôjde až k Mrazivej panej. Prestane byť zlá, usmeje sa a pokojne sa rozsype na sneh, ktorý Tora obkrúži. | *A wave of warm golden light reaches the tall ice queen standing in front of him. Her anger melts into a sad gentle smile, she closes her eyes and calmly dissolves into thousands of soft snowflakes that whirl around him. He turns after them and a single flake lands on his nose. Camera slowly circles.* |
 | ⬜ | `film2-6.mp4` | Cez vitráž padne mesačné svetlo. Zdvihne Tora kúsok nad zem, je čoraz silnejšie, až je obraz biely. | *Full figure. Moonlight pours through a tall stained glass window and hits him. Coloured light spins around him, he slowly rises a little above the floor, arms open, hair and suspenders floating. The light grows until the whole frame is pure white. He stays a normal boy the entire shot.* |
 | ⬜ | `film2-7.mp4` ⭐ prvý | Biele svetlo opadne a na zemi pristane kostlivec. Zatacká sa, pozrie si na rebrá, poťuká si po lebke a zasmeje sa. | *Starts in pure white light that fades. The little skeleton lands lightly on the floor in front of a tall stained glass window, wobbles, looks down at his bare ribs, knocks on his own skull, spins around once and laughs. Full figure, camera moves gently around him.* |
 | ⬜ | `film2-8.mp4` | Búrka naňho najprv vrčí, oňuchá ho, spozná ho a skočí mu do náručia. Kosti zahrkajú. | *In the snowy garden the small grey-and-white puppy with a red collar growls at the little skeleton, sniffs him, tilts its head, recognises him, wags its tail and jumps into his arms. He staggers back and hugs it happily. Full figures, camera at puppy height.* |
@@ -102,14 +102,14 @@ Zábery 1 až 6 začínajú [TOR], zábery 7 až 9 začínajú [KOSTLIVEC]. **Sa
 
 | Dĺžka | Obraz | Tor hovorí |
 |---|---|---|
-| 3,5 s | film2-1 | „Myslel som, že ten dom je mŕtvy.“ |
-| 1,5 s | prestrih: hala sa rozmrazuje (starý klip 1) | |
-| 3 s | film2-2 | „On iba mrzol.“ |
-| 3,5 s | film2-3 | |
-| 1,5 s | prestrih: pani priloží dlaň na sklo (starý klip 2) | „Hľadala teplo.“ |
-| 4 s | film2-4 | „Tak ako ja.“ |
 | 1,3 s | prestrih: ľad praská (starý klip 3) | |
-| 4 s | film2-5 | „Búrka! Ty si tu čakala celý ten čas?“ |
+| 4 s | film2-1 | „Búrka! Ty si tu čakala celý ten čas?“ |
+| 3,5 s | film2-2 | |
+| 3,5 s | film2-3 | „Myslel som, že ten dom je mŕtvy.“ |
+| 1,5 s | prestrih: hala sa rozmrazuje (starý klip 1) | |
+| 3 s | film2-4 | „On iba mrzol.“ |
+| 1,5 s | prestrih: pani priloží dlaň na sklo (starý klip 2) | „Hľadala teplo.“ |
+| 4 s | film2-5 | „Tak ako ja.“ |
 | 1,2 s | prestrih: farebné svetlo na dlaniach (prvých 1,5 s starého klipu 4, ešte bez kostí) | |
 | 3,5 s | film2-6 | |
 | 5 s | film2-7 | „Nebolí to. Len mi je zrazu akosi ľahko.“ |
