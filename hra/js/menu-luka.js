@@ -1,8 +1,8 @@
-// LUMI 2 – úvodné menu: Tor, Ela a Búrka sa hrajú na lúke pri mesačnom svite.
+// LUMI 2 – úvodné menu: Tor, Ela a Fifo sa hrajú na lúke pri mesačnom svite.
 // Hra je krátky príbeh s pevným poradím scénok (PLAN), ktorý sa dookola opakuje. Medzi scénkami stojí každý na svojom mieste (HOME).
 // Každá postava má v scénke svoj zoznam krokov (go/pose/wait/…), pohyb medzi nimi je plynulý.
 // Mesiac je obyčajný; keď sa otočí tvárou, usmeje sa a zasvieti, premení Tora na kostlivca. Tor sa zľakne, potom sa hrajú ďalej.
-// Ťuknutie: Mesiac = otočí sa, Tor zamáva, Ela vyskočí od radosti, Búrka sa hrá.
+// Ťuknutie: Mesiac = otočí sa, Tor zamáva, Ela vyskočí od radosti, Fifo sa hrá.
 {
 const VW=1280,VH=720,TAU=Math.PI*2,V='?v=2612k',R=Math.random;
 const img=n=>{const i=new Image();i.src='img/menu/'+n+'.webp'+V;return i};
@@ -12,7 +12,7 @@ const BG=img('luka'),MIR=img('zrkadlo'),MIRX=910,MIRY=120,FG=img('trava');
 const S=(n,step)=>({n,c:12,step,b:12,m:1/1.1});
 const SH={'tor-beh':S(60,2.7),'tor-lak':S(73),'tor-smiech':S(73),'kost-beh':S(60,2.7),'kost-lak':S(121),'ela-beh':S(69,1.9),'ela-smiech':S(113),'burka-beh':S(72,2.9),'burka-hra':S(121)};
 for(const n in SH)SH[n].i=img(n);
-const snd={};let vol=0;function play(n,v){if(!v)return;const a=snd[n]||(snd[n]=new Audio('snd/'+n+'.mp3'));a.volume=Math.min(1,v);try{a.currentTime=0}catch(e){}a.play().catch(()=>{})}
+const snd={};let vol=0;function play(n,v){if(!v)return;const a=snd[n]||(snd[n]=new Audio('snd/'+n+'.mp3?v=2612t'));a.volume=Math.min(1,v);try{a.currentTime=0}catch(e){}a.play().catch(()=>{})}
 function glow(g,x,y,r,c,a){if(a<=0)return;const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'rgba('+c+','+a+')');q.addColorStop(1,'rgba('+c+',0)');g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}
 
 /* ---------- lúka ako plocha s hĺbkou: x doprava, z k divákovi (0 = kopec, DZ = popredie) ---------- */
@@ -24,7 +24,7 @@ const ids=Object.keys(A);let kost=0,morph=-1e9,last=0,parts=[];
 const F=(sh,a,b,r=1)=>[sh,[a,b],Math.max(60,Math.abs(b-a)/24*1000/r)];
 const seq={};function pose(id,list,t){seq[id]={list,i:-1,next:t};stepPose(id,t)}
 function stepPose(id,t){const q=seq[id];while(q&&t>=q.next){q.i++;const p=q.list[q.i];if(!p){delete seq[id];A[id].pose=null;A[id].stT=t-9e3;return}A[id].pose=p;A[id].pt=q.next;q.next+=p[2]}}
-// Tor zamáva a smeje sa; Ela sa chichoce do dlane a len raz za čas vyskočí od radosti; Búrka sa prikrčí k hre, vrtí chvostom a sadne si
+// Tor zamáva a smeje sa; Ela sa chichoce do dlane a len raz za čas vyskočí od radosti; Fifo sa prikrčí k hre, vrtí chvostom a sadne si
 const wave=()=>[F('tor-smiech',71,63,1.2),F('tor-smiech',24,60,1.1),F('tor-smiech',62,71,1.2)];
 const bones=()=>[F('kost-lak',117,100,1.4),F('kost-lak',82,97,1),F('kost-lak',98,117,1.3)];
 const giggles=()=>[F('ela-smiech',13,25,1.3),F('ela-smiech',33,51,1.1),F('ela-smiech',51,36,1.1),F('ela-smiech',25,13,1.3)];
@@ -33,7 +33,7 @@ const bow=()=>[F('burka-hra',14,64,1.15),F('burka-hra',28,12,1.2)],sit=()=>[F('b
 const torJoy=()=>kost?bones():wave();
 const TAP={tor:torJoy,ela:hopEla,burka:bow};
 const giggle=(id,k)=>{if(id==='burka')bark(k);else play(id==='tor'&&kost?'rattle':'h-chichot',vol*(k||.2))};
-// Búrka zabreše dvakrát za sebou, ale nie príliš často; Ela šepká
+// Fifo zabreše dvakrát za sebou, ale nie príliš často; Ela šepká
 let barkT=-1e9,sayT=-1e9;const bark=k=>{if(last-barkT<3500)return;barkT=last;play('bark',vol*(k||.2))};
 // hlasy sa neprekrývajú a tá istá veta sa neopakuje často
 const said={};const say=(n,gap=16000)=>{if(gap&&(last-sayT<3200||last-(said[n]||-1e9)<gap))return;sayT=said[n]=last;play(n,vol*(n[0]==='t'?.6:.55))};
@@ -43,13 +43,13 @@ function face(id,dx,t){const a=A[id],d=dx<0?-1:1;if(d!==a.f&&t-a.turn>560){a.f=d
 const others=id=>ids.filter(i=>i!==id),val=v=>typeof v==='function'?v():v;
 let beat=null,synced={};
 const star=(x,z)=>{for(let i=0;i<9;i++)parts.push({x:x+(R()-.5)*50,y:KY(z)-(60+R()*80)*KK(z),vx:(R()-.5)*.08,vy:-.03-R()*.05,t:last,l:600+R()*500,r:1.4+R()*1.6,c:'255,226,140'})};
-// svoje miesta: Ela vľavo, Tor v strede, Búrka vpravo; okolo nich vedie jedna trasa, zadnou stranou doprava a prednou doľava
+// svoje miesta: Ela vľavo, Tor v strede, Fifo vpravo; okolo nich vedie jedna trasa, zadnou stranou doprava a prednou doľava
 const HOME={ela:[462,185],tor:[645,175],burka:[828,190]},BACK=38,FRONT=316,XL=440,XR=905;
 const home=(i,v=.8)=>['go',HOME[i][0],HOME[i][1],v];
 // každá scénka začína tým, že sú všetci na svojom mieste
 const all=f=>Object.fromEntries(ids.map(i=>[i,[home(i),['face',i==='burka'?0:VW],['sync'],...f[i],['sync2']]]));
 const BEATS={
-  // 1. a 5. naháňačka: beží Ela, za ňou Tor (alebo kostlivec), posledná Búrka; jedno kolo a na konci Tor Elu chytí
+  // 1. a 5. naháňačka: beží Ela, za ňou Tor (alebo kostlivec), posledný Fifo; jedno kolo a na konci Tor Elu chytí
   chyt(){return all({
     ela:[['run',()=>say('ela-chyt-ma',0)],['do',giggles],['go',560,BACK,1.1],['go',745,BACK,1.1],['mark','tor'],['go',XR-20,BACK+25,1.1],['go',XR,170,1.1],['go',XR-60,FRONT-10,1.1],['go',640,FRONT,1.1],['go',520,FRONT-40,1],home('ela',.9),['face',VW],['mark','stoji'],['until','chyteny'],['do',giggles]],
     tor:[['wait',900],['face',0],['until','tor'],['face',VW],['run',()=>kost?play('rattle',vol*.3):say('tor-ela',0)],['go',730,BACK+20,1.02],['go',XR-20,BACK+30,1.02],['go',XR,170,1.02],['go',XR-60,FRONT-10,1.02],['go',745,FRONT,1.02],['mark','burka'],['go',680,FRONT,1.02],['until','stoji'],['go',595,215,.9],['face',0],['run',()=>{star(A.ela.x+40,A.ela.z);giggle('ela')}],['mark','chyteny'],['do',torJoy],home('tor',.6),['face',VW]],
@@ -59,7 +59,7 @@ const BEATS={
     ela:[['go',560,BACK,1.1],['go',MX-150,BACK,1.1],['go',MX-6,12,1],['face',0],['mark','skryta'],['until','vola'],['wait',2300],['run',()=>say('ela-tu-som',0)],['wait',2700],['mark','ozvala'],['until','hlada'],['go',MX-128,20,.75],['face',0],['run',()=>giggle('ela')],['mark','nasiel'],['wait',900],['go',700,BACK,1],['mark','domov'],home('ela',1),['face',VW]],
     tor:[['face',0],['until','skryta'],['wait',500],['face',VW],['wait',400],['run',()=>say('tor-ela',0)],['mark','vola'],['wait',1300],['face',0],['wait',900],['face',VW],['until','ozvala'],['go',790,95,.95],['mark','hlada'],['until','nasiel'],['do',torJoy],['until','domov'],home('tor'),['face',VW]],
     burka:[['do',sit],['until','ozvala'],['run',()=>bark(.2)],['until','domov'],['face',0]]})},
-  // 3. Búrka je na rade: obehne Tora a uteká doprava, za ňou Tor a posledná Ela; Tor ju dobehne pred zrkadlom
+  // 3. Fifo je na rade: obehne Tora a uteká doprava, za ňou Tor a posledná Ela; Tor ho dobehne pred zrkadlom
   burka(){return all({
     burka:[['run',()=>bark(.2)],['do',bow],['go',740,FRONT-5,.95],['go',600,FRONT-10,.95],['go',553,175,.95],['go',600,BACK+5,.95],['go',720,BACK,.95],['mark','tor'],['go',XR-20,BACK+40,.95],['go',XR,200,.95],['go',XR-50,FRONT-30,.9],['face',0],['mark','stoji'],['until','chyteny'],['do',sit],home('burka',.6),['face',0]],
     tor:[['wait',2600],['face',0],['wait',1500],['face',VW],['until','tor'],['run',()=>say('tor-burka',0)],['wait',250],['go',735,70,1],['mark','ela'],['go',790,150,1],['until','stoji'],['go',735,240,.9],['face',VW],['run',()=>{star(A.burka.x-40,A.burka.z);bark(.2)}],['mark','chyteny'],['do',torJoy],home('tor',.8),['face',VW]],
@@ -90,7 +90,7 @@ function step(id,t){const a=A[id];for(let guard=0;guard<12;guard++){const c=a.q[
 function sim(t,dt){const ds=dt/1000;
   if(!shock&&ids.every(i=>!A[i].q.length&&!A[i].pose))start(PLAN[plan++%PLAN.length],t);
   for(const id of ids){if(seq[id])stepPose(id,t);const a=A[id];let wx=0,wz=0,sp=0;let g=shock?null:step(id,t);
-    // keď sa Mesiac usmeje, Ela a Búrka od Tora cúvnu, aby bola premena dobre viditeľná
+    // keď sa Mesiac usmeje, Ela a Fifo od Tora cúvnu, aby bola premena dobre viditeľná
     if(id!=='tor'&&!kost&&!a.pose&&!(a.z<50&&Math.abs(a.x-MX)<150)&&(moon.ph==='calm'||moon.ph==='smile'||moon.ph==='shine')&&Math.abs(a.x-A.tor.x)<130)g=leave(id,'tor');
     if(!g)a.away=0;
     if(g){const dx=g[0]-a.x,dz=g[1]-a.z,d=Math.hypot(dx,dz)||1;wx=dx/d;wz=dz/d;sp=g[2];

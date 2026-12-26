@@ -41,10 +41,10 @@ T.gears={
     for(let k=0;k<4;k++){const x=cx[k],y=cy[k],a=st.need[k]*TAU/4;g.fillStyle='rgba(159,224,160,.5)';g.beginPath();g.arc(x+Math.cos(a)*126,y+Math.sin(a)*126,8,0,TAU);g.fill()}}
 };
 
-// Dom 2: Búrka chytá kosti, šišky nie
+// Dom 2: Fifo chytá kosti, šišky nie
 T.catch={
   init(st){st.x=640;st.items=[];st.t=0;st.got=0;st.next=.4;st.face=1;st.anim=0;st.bad=0},
-  help:'← → behaj s Búrkou. Chyť 8 kostí za 35 sekúnd, šišky nechaj tak!',
+  help:'← → behaj s Fifom. Chyť 8 kostí za 35 sekúnd, šišky nechaj tak!',
   update(st,dt,i){st.t+=dt;st.anim+=dt;const d=(i.keys.R?1:0)-(i.keys.L?1:0);if(d)st.face=d;st.x=clamp(st.x+d*560*dt,220,1060);
     if((st.next-=dt)<=0){st.next=rnd(.35,.7)*(st.t>15?.8:1);st.items.push({x:rnd(240,1040),y:150,v:rnd(220,320)+st.t*6,bad:Math.random()<.28,r:rnd(-3,3)})}
     for(const it of st.items){it.y+=it.v*dt;it.r+=dt*3;
@@ -306,7 +306,7 @@ function wrap(g,s,x,y,w,f,c){g.font=f;const words=s.split(' '),lines=[];let cur=
 // hotové minihry pre jednotlivé domy
 const HOUSE={
   1:['gears',{title:'Rozbehni koliesko po koliesku'}],
-  2:['catch',{title:'Búrka chytá kosti'}],
+  2:['catch',{title:'Fifo chytá kosti'}],
   3:['trace',{title:'Nakresli dvere kriedou'}],
   4:['rhythm',{title:'Zahraj na flašinete'}],
   5:['timing',{title:'Navleč niť do ihly',...NEEDLE,need:5}],
