@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Zostrihá film domu: film-strih.py plan.json koren_repozitara priecinok_zvukov vystup.mp4
 Obraz musí ostať yuv420p (Main), yuv444p telefóny neprehrajú.
-zabery: [subor, od, do, rychlost, vyrez[x,y,sirka] v zlomkoch alebo null]; zvuky: [subor, cas, hlasitost, od, do, nabeh, dobeh]; hlas: [od, do, cas]"""
+zabery: [subor, od, do, rychlost, vyrez[x,y,sirka] v zlomkoch alebo null, nepovinné 1 = dopočítať medzisnímky spomaleného záberu]; zvuky: [subor, cas, hlasitost, od, do, nabeh, dobeh]; hlas: [od, do, cas]"""
 import json,subprocess,sys,os
 p=json.load(open(sys.argv[1]));R,Z,O=sys.argv[2:5]
 inp=[];f=[];t=0;v=''
-for i,(s,a,b,r,c) in enumerate(p['zabery']):
+for i,(s,a,b,r,c,*plyn) in enumerate(p['zabery']):
     inp+=['-ss',str(a),'-t',str(b-a),'-i',os.path.join(R,s)]
     crop=f"crop=iw*{c[2]}:ih*{c[2]}:iw*{c[0]}:ih*{c[1]}," if c else ''
     d=(b-a)/r;print(f'{t:6.2f}  {d:.2f}  {s}');t+=d
-    f.append(f"[{i}:v]setpts=(PTS-STARTPTS)/{r},{crop}scale=1280:720:flags=lanczos,fps=24,format=yuv420p,setsar=1,trim=duration={d}[v{i}]");v+=f'[v{i}]'
+    f.append(f"[{i}:v]setpts=(PTS-STARTPTS)/{r},{crop}scale=1280:720:flags=lanczos,{'minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc,' if plyn else ''}fps=24,format=yuv420p,setsar=1,trim=duration={d}[v{i}]");v+=f'[v{i}]'
 n=len(p['zabery']);print('spolu',t)
 f.append(f"{v}concat=n={n}:v=1,fade=in:d=0.4,fade=out:st={t-.9}:d=0.9[v]")
 m='';k=n
