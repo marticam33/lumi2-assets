@@ -131,6 +131,16 @@ Mosadzný lampáš kresli v ruke, vzor `dom2/dom2n-pece-veci-elevenlabs.png` vľ
 |---|---|---|---|
 | ⬜ | `sheet-mesacny-luc.png` | 12 | Šikmý modrý lúč s poletujúcim prachom, priehľadné pozadie, bunka 512×1024. Slučka. |
 
+### G. Videá rozmrazovania (priečinok `dom2/video/`) ⭐ PO ČASTI B
+marti 26. 12.: rozmrazenie má byť pomalá animácia, nie rýchle prepnutie. Hra ho už kreslí sama, tvoje video ju nahradí, ak bude krajšie.
+
+**Pravidlá:** kamera stojí úplne na mieste, žiadny zoom, žiadne postavy, žiadny text. Nič v dome sa neposunie, mení sa len ľad, svetlo a voda. Prvá snímka je presne obrázok `…-zaciatok.jpg`. Ak vieš zadať aj poslednú snímku, daj `…-koniec.jpg`; ak nie, stačí začiatok a hra koniec prelne sama. MP4, 16:9, najvyššie rozlíšenie, aké vieš, bez zvuku. Najprv urob prvé video a daj ho martimu pozrieť.
+
+| Stav | Súbor | Dĺžka | Čo sa deje |
+|---|---|---|---|
+| ⬜ | `anim-lekaren-topenie.mp4` | 8–10 s | Z `lekaren-zaciatok.jpg` do `lekaren-koniec.jpg`. Lampa sa rozhorí, teplo sa od nej pomaly šíri, námraza sa sťahuje do kútov, cencúle odkvapkávajú a padajú, fľaštičky sa jedna po druhej rozžiaria farbami, stúpa para. |
+| ⬜ | `anim-dom-topenie.mp4` | 10–15 s | Z `dom-zaciatok.jpg` do `dom-koniec.jpg`. Veľká pec v pivnici sa rozhorí a teplo stúpa cez korene a schody hore celým domom, zdola nahor, až po skleník. Z trámov padajú cencúle, steká voda, stúpa para. |
+
 ## PRIORITA 22 ⭐⭐⭐⭐⭐ – DOM 1: PRÍŠERA, MALÝ TIK, PREDMETY K POHYBOM (marti, 24. 12. 00:40)
 
 marti: „Musí to byť naháňačka po dome, niekto po mne pátra. Môže to byť príšera ako červ, ktorá lezie po dome aj po schodoch a občas sa zanorí do steny a vynorí sa na inom poschodí. Ja popri tom plním úlohy ako v adventúre a schovávam sa pred ňou.“ A: „Tik nech je maličký vojačik ako myška.“ A: „Grok nakreslil pohyb, ale nevedel, aká veľká je truhlica, studňa… Nech Grok dorobí aj ten predmet, aby sedel k pohybu rúk.“
