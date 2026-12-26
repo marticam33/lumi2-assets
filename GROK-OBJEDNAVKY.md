@@ -23,6 +23,8 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 Nahrádza PRIORITY 17 a 23 a všetky staršie objednávky pre Dom 2 (Búdny dvor, hmlový pes). **Časť A je hotová a v hre, ďakujem. Teraz urob časť B.** Časti C až F potom.
 
+**Zmena (marti, 26. 12. 03:40):** v dome je päť lámp a v pivnici veľká pec, ktorá nakoniec roztopí celý dom. Preto sa v tabuľke B posunula váza, posteľ a sudy. Platí tabuľka a obrázok rozloženia nižšie.
+
 **Tón (marti, 26. 12.):** detská hra, milá, ale strašidelná ako Little Nightmares. Trochu krivé, preveľké a tajomné veci, žiadna krv ani hnus.
 
 **Dej v troch vetách:** Tor (ešte živý chlapec) príde zrkadlom do zamrznutého domu starého bylinkára, kde býva Mrazivá pani, ktorá ide za každým teplom. Tor namieša tri oleje a zapáli tri veľké zlaté lampy, v skleníku pod strechou rozmrazí šteňa Búrku a skrýva sa pred paňou. Po tretej lampe ho cez sklenenú strechu zasiahne lúč škeriaceho sa Mesiaca a zmení ho na kostlivca.
@@ -54,7 +56,7 @@ Hra začína zamrznutým domom a po každej lampe sa jej časť domu prelne do t
 **Nekresli:** postavy, posteľ, kreslo, pult, sudy, zrkadlo, kredenc, kvetináče ani iný nábytok z časti B. Predná časť každej podlahy ostane prázdna, chodí tam Tor.
 
 ### B. Nábytok (priečinok `dom2/nabytok/`) ⭐ TERAZ NAJDÔLEŽITEJŠIE
-**Predlohy:** `dom2/dom2-prierez-teplo.png` (štýl, svetlo, perspektíva) a `dom2/ref/ref-dom2-nabytok-rozlozenie.jpg` (kde presne čo stojí, čísla sedia s tabuľkou, modré = skrýša). Obdĺžniky a čísla nekresli.
+**Predlohy:** `dom2/dom2-prierez-teplo.png` (štýl, svetlo, perspektíva) a `dom2/ref/ref-dom2-nabytok-rozlozenie.jpg` (kde presne čo stojí, čísla sedia s tabuľkou, modré = skrýša, zelené = už hotové, **nekresli**). Obdĺžniky a čísla nekresli.
 
 **Pravidlá:**
 - Každý kus samostatne, **priehľadné pozadie**, bez tieňa na zemi, bez podlahy a steny, celý v zábere.
@@ -70,8 +72,8 @@ Hra začína zamrznutým domom a po každej lampe sa jej časť domu prelne do t
 | 2 | ⬜ | `nab2-zahon.png` | skleník 1680, 474 | 150×110 | Kamenný záhon s hlinou, bez kvetu. |
 | 2 | ⬜ | `sheet-mesacny-kvet.png` | v záhone | bunka 512×512 | 16 snímok: zatvorený bledý púčik na stonke sa otvorí a rozžiari do modra. Spodok stonky vždy na y 481. |
 | 3 | ⬜ | `nab2-lavica.png` 🙈 | skleník 2480, 474 | 200×120 | Záhradnícky stôl s debničkami a krhlou, dopredu zakrytý doskami až po zem. |
-| 4 | ⬜ | `nab2-vaza.png`, `dom2-slnecnica.png` | poschodie 1160, 1006 | 60×110 | Úzky stolík s prázdnou vázou. Sušená slnečnica zvlášť, hra ju do vázy vloží. |
-| 5 | ⬜ | `nab2-postel.png` 🙈 | poschodie 1400, 1006 | 300×150 | Stará posteľ s prikrývkou visiacou až po zem. |
+| 4 | ⬜ | `nab2-vaza.png`, `dom2-slnecnica.png` | poschodie 1215, 1006 | 60×110 | Úzky stolík s prázdnou vázou. Sušená slnečnica zvlášť, hra ju do vázy vloží. |
+| 5 | ⬜ | `nab2-postel.png` 🙈 | poschodie 1420, 1006 | 300×150 | Stará posteľ s prikrývkou visiacou až po zem. |
 | 6 | ⬜ | `nab2-kreslo.png` 🙈 | poschodie 2470, 1006 | 170×210 | Zelené ušiakové kreslo s vysokým operadlom. |
 | 7 | ⬜ | `nab2-kniha.png` | poschodie 2905, 1006 | 110×190 | Drevený stojan s otvorenou knihou receptov, len obrázky bylín, bez písmen. |
 | 8 | ⬜ | `nab2-kredenc.png` 🙈, `dom2-med.png` | prízemie 1525, 1490 | 125×270 | Úzky vysoký kuchynský kredenc s jednou prázdnou poličkou v strede. Pohár medu zvlášť. |
@@ -81,7 +83,9 @@ Hra začína zamrznutým domom a po každej lampe sa jej časť domu prelne do t
 | 12 | ⬜ | `nab2-regal.png` 🙈, `dom2-zivica.png` | pivnica 1240, 1995 | 200×260 | Regál so súdkami dole a fľašami hore, jedno miesto prázdne. Fľaška jantárovej živice zvlášť. |
 | 13 | ⬜ | `nab2-rebrik.png` | pivnica 1935, 2050 | 80×420 | Zvislý drevený rebrík k poklopu, presne spredu, drevo ako rebrík na poschodí. |
 | 14 | ⬜ | `sheet-korene.png` | pivnica 2085, 1995 | 190×250, bunka 512×674 | 20 snímok: hradba živých koreňov sa od tepla rozostúpi a odkryje výklenok v stene s kúskom knôtu na háčiku. Okraje a spodok sa nehýbu. |
-| 15 | ⬜ | `nab2-sudy.png` 🙈 | pivnica 2640, 1995 | 260×170 | Dva sudy tesne pri sebe. |
+| 15 | ⬜ | `nab2-sudy.png` 🙈 | pivnica 1790, 1995 | 180×170 | Dva sudy tesne za sebou, jeden vyšší. |
+| 16, 17 | ✅ | lampy v spálni a vo varni | 1135, 1010 a 985, 1512 | 95×282 | Hotové, kreslí ich Claude. **Nekresli.** |
+| 18 | ✅ | veľká pec v pivnici | pivnica 2640, 2005 | 330×320 | Hotová, kreslí ju Claude. **Nekresli.** |
 | | ⬜ | `dom2-ohnivy-koren.png`, `dom2-knot.png`, `dom2-olej-1.png`, `-2.png`, `-3.png` | do ruky | 512×512 | Ohnivý koreň svietiaci oranžovo, knôt, tri fľaštičky oleja (zlatý, červený, strieborný). |
 
 ### C. Mrazivá pani (priečinok `pani/`)
