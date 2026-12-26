@@ -11,10 +11,106 @@
 
 Stav: ⬜ čaká · 🟡 nahraté, Claude vkladá · ✅ v hre
 
-Aktuálna verzia tohto súboru je vždy na vetve `claude/project-thread-2wmple`:
+Objednávky pre **Dom 2** (PRIORITA 30) sú na vetve `claude/project-thread-v0zbeu`:
+https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-v0zbeu/GROK-OBJEDNAVKY.md
+
+Objednávky pre **Dom 1** sú na vetve `claude/project-thread-2wmple`:
 https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GROK-OBJEDNAVKY.md
 
 ---
+
+## PRIORITA 30 ⬜ ⭐⭐⭐⭐⭐ – DOM 2: DOM LEKÁRNIKA A SKLENÍK (marti, 26. 12. 03:06)
+
+Nahrádza PRIORITY 17 a 23 a všetky staršie objednávky pre Dom 2 (Búdny dvor, hmlový pes). **Najprv urob len časť A** a daj ju martimu pozrieť. Časti B až F rob až potom, lebo nábytok musí sedieť do perspektívy hotového prierezu.
+
+**Dej v troch vetách:** Tor (ešte živý chlapec) príde zrkadlom do zamrznutého domu starého bylinkára, kde býva Mrazivá pani, ktorá ide za každým teplom. Tor namieša tri oleje a zapáli tri veľké zlaté lampy, v skleníku pod strechou rozmrazí šteňa Búrku a skrýva sa pred paňou. Po tretej lampe ho cez sklenenú strechu zasiahne lúč škeriaceho sa Mesiaca a zmení ho na kostlivca.
+
+**Predlohy:**
+- `dom1/dom1-prierez-cisty.png`: **presne tento štýl, kamera a hĺbka izieb**, 3840×2160, dom z diaľky, prierez cez 4 poschodia.
+- `dom2/ref/ref-dom2-lekarnik-rozlozenie.jpg`: náčrt rozloženia (schody a rebrík sú zrkadlovo oproti Domu 1). Farebné obdĺžniky sú len miesta, **nekresli ich** a nekresli ani texty. Náčrt je zmenšený na polovicu, čísla v ňom aj nižšie sú pixely plného obrázka 3840×2160.
+- `dom2/dom2n-mraziva-pani-elevenlabs.png`: vzhľad Mrazivej panej.
+
+### A. Prierez domu (priečinok `dom2/`) ⭐ NAJDÔLEŽITEJŠIE
+| Stav | Súbor | Čo kresliť |
+|---|---|---|
+| ⬜ | `dom2-prierez-teplo.png` | Celý dom, 3840×2160, nepriehľadný. Všetky tri lampy svietia zlatom, v krbe horí oheň, drevo je teplé. Vonku ostáva modrá zimná noc. |
+| ⬜ | `dom2-prierez-mraz.png` | **Ten istý obrázok pixel na pixel** (urob ho úpravou prvého), len zamrznutý: lampy zhasnuté, krb studený, na stenách a oknách námraza, cencúle pod stropmi, sneh na podlahách, studené modré svetlo. Žiadna stena, schod ani predmet sa neposunie. |
+
+Hra začína zamrznutým domom a po každej lampe sa jej časť domu prelne do teplého, preto sa musia oba obrázky úplne kryť.
+
+**Podlahy, po ktorých Tor chodí (predná hrana, vodorovne):** skleník y 476 (x 1150–3020), poschodie y 1008 (x 850–3230), prízemie y 1532 (x 850–3230), pivnica y 2042 (x 950–3120). Zadná stena sa podlahy dotýka na y 470 / 990 / 1476 / 1985.
+
+- **Skleník (najvyššie, namiesto povaly):** celá strecha aj zadná stena sú zo skla v tenkých železných rámoch, cez ktoré vidno nočnú oblohu. Na okrajoch popínavé rastliny. V strede x 2040 **veľká zlatá lampa 3** na kamennom podstavci (výška asi 230 px, najväčšia z troch). Úplne vpravo x 2960 sklenené dvere von na kovové schodíky.
+- **Poschodie:** vľavo izba lekárnika (okno, tapeta s bylinami), rebrík na x 1145 od podlahy poschodia až cez otvor do skleníka. V strede chodba s dverami. Vpravo knižnica bylín: zadná stena s vysokými policami kníh a sušenými bylinami, x 2780 **zlatá lampa 1** (stojanová, výška 280 px).
+- **Prízemie:** vľavo varňa s murovaným krbom na x 1395 a čiernym kotlíkom nad ohniskom. V strede hala, schody idú od x 2115 dole doľava hore k x 1870, pred nimi zatvorený poklop v podlahe x 2088. Vpravo lekáreň: zadná stena plná políc so svietiacimi farebnými fľaštičkami, x 2830 **zlatá lampa 2** (stojanová, výška 280 px).
+- **Pivnica:** kamenné steny, cez ktoré prerastajú hrubé korene. Okolo x 2088 voľné miesto, hra tam kreslí rebrík z poklopu. Bez studne a bez kotla.
+- **Nora vľavo od pivnice v zemi:** nízka chodbička pre šteňa, x 300–820, dno y 2042, strop asi y 1870, do pivnice vedie dierou pri zemi na x 820–960. Vidno ju v reze ako kryt pod záhradou.
+- **Vonku:** zasnežená bylinková záhrada, kamenný múr, vzadu mestečko. **Mesiac NEKRESLI.** Obloha vľavo hore (x 250–650, y 60–420) musí byť čistá, bez vetiev a mrakov, hra tam dáva svoj filmový Mesiac s tvárou.
+
+**Nekresli:** postavy, posteľ, kreslo, pult, sudy, zrkadlo, kredenc, kvetináče ani iný nábytok z časti B. Predná časť každej podlahy ostane prázdna, chodí tam Tor.
+
+### B. Nábytok (priečinok `dom2/nabytok/`), až po schválení prierezu
+Každý kus samostatne, priehľadné pozadie, bez tieňa. **Perspektíva a svetlo podľa hotového prierezu**: vec vľavo od stredu izby ukazuje kúsok pravého boku, vec vpravo kúsok ľavého, vidno trochu vrchnú plochu. Žiadna vec sa nesmie prekrývať s inou. Tor je vysoký 210 px. Kresli aspoň 3× väčšie, než je šírka v tabuľke. Námrazu nekresli, tú pridá hra. 🙈 = skrýša, prikrčený Tor sa za ňu zmestí a trčia mu len vlasy.
+
+| Stav | Súbor | Kde (x), šírka × výška | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `nab2-kvetinac.png` 🙈 | skleník 1480, 170×150 | Veľký hlinený kvetináč s hustým kríkom. |
+| ⬜ | `nab2-lavica.png` 🙈 | skleník 2690, 200×120 | Záhradnícky stôl s debničkami a krhlou, plný až po zem. |
+| ⬜ | `nab2-zahon.png` a `sheet-mesacny-kvet.png` | skleník 1750, 150×110 | Kamenný záhon s jedným zatvoreným mesačným kvetom. Sheet: 16 snímok, kvet sa otvorí a rozžiari. |
+| ⬜ | `nab2-postel.png` 🙈 | poschodie 1430, 300×150 | Stará posteľ, pod ňou voľné miesto. |
+| ⬜ | `nab2-vaza-slnecnica.png` | poschodie 1220, 60×110 | Stolík s vázou a sušenou slnečnicou. Aj verzia bez slnečnice `…-prazdna.png` a samotná slnečnica. |
+| ⬜ | `nab2-kreslo.png` 🙈 | poschodie 2500, 170×210 | Zelené ušiakové kreslo. |
+| ⬜ | `nab2-kniha.png` | poschodie 3040, 130×190 | Drevený stojan s otvorenou knihou receptov (obrázky bylín, bez písmen). |
+| ⬜ | `nab2-kredenc.png` 🙈 | prízemie 1120, 170×290 | Kuchynský kredenc s pohármi medu. Aj zvlášť jeden pohár medu. |
+| ⬜ | `nab2-pult.png` 🙈 | prízemie 2550, 280×150 | Lekárnický pult s váhami a mažiarom. |
+| ⬜ | `nab2-zrkadlo.png` | prízemie 3060, 140×290 | Vysoké zamrznuté zrkadlo v striebornom ráme. |
+| ⬜ | `nab2-regal.png` 🙈 | pivnica 1650, 200×260 | Regál so súdkami a fľašami. Aj zvlášť fľaška jantárovej živice. |
+| ⬜ | `nab2-sudy.png` 🙈 | pivnica 2420, 260×170 | Dva sudy pri sebe. |
+| ⬜ | `sheet-korene.png` | pivnica 2940, 240×250 | 20 snímok: hradba živých koreňov sa od tepla rozostúpi a odkryje výklenok s kúskom knôtu na háčiku. |
+| ⬜ | `dom2-ohnivy-koren.png`, `dom2-knot.png`, `dom2-olej-1.png`, `-2.png`, `-3.png` | | Ohnivý koreň (svieti oranžovo), knôt, tri fľaštičky oleja (zlatý, červený, strieborný). |
+
+### C. Mrazivá pani (priečinok `pani/`)
+Vysoká chudá ľadová žena, koruna z cencúľov, dlhé biele vlasy, otrhané šaty z ľadu, namiesto nôh vír snehu. Takmer dvakrát vyššia ako Tor. Je strašidelná, ale smutná, žiadna krv. Bunka **768×768**, spodok víru y 737, pohľad doprava, priehľadné pozadie, všade rovnaká mierka.
+
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-pani-plavi.png` | 24 | Pláva dopredu, vlasy a šaty vejú. Slučka. |
+| ⬜ | `sheet-pani-hlada.png` | 24 | Skloní sa a rukami hľadá teplo. Slučka. |
+| ⬜ | `sheet-pani-nahana.png` | 24 | Letí naklonená dopredu, ruky natiahnuté. Slučka. |
+| ⬜ | `sheet-pani-chyti.png` | 20 | Schmatne pred sebou (Tora nekresli), z prstov vyrazí ľad. |
+| ⬜ | `sheet-pani-ohen.png` | 16 | Zakryje si tvár pred svetlom lampy a cúvne. |
+| ⬜ | `sheet-pani-otocka.png` | 16 | Otočí sa sprava doľava. |
+| ⬜ | `sheet-pani-vanica.png` | 24 | Rozplynie sa na víchricu, posledné zhasnú oči. Hra to prehrá aj opačne. |
+| ⬜ | `sheet-pani-koniec.png` | 24 | Siahne po teple, nič nenájde, pozrie na dlane a pokojne sa rozsype na sneh. |
+
+### D. Tor (priečinok `tor-chlapec/`, bunka 512×512, päty y 481, pohľad doprava, priehľadné pozadie)
+Mosadzný lampáš kresli v ruke, vzor `dom2/dom2n-pece-veci-elevenlabs.png` vľavo dole.
+
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-tor-lampas-chodza.png` | 24 | Chôdza s lampášom. Slučka. |
+| ⬜ | `sheet-tor-lampas-beh.png` | 16 | Beh s lampášom. Slučka. |
+| ⬜ | `sheet-tor-lampas-stoji.png` | 16 | Stojí, z úst ide para. Slučka. |
+| ⬜ | `sheet-tor-hreje.png` | 20 | Kľakne si a lampášom zohrieva niečo pred sebou, potom vstane. |
+| ⬜ | `sheet-tor-miesa.png` | 20 | Hodí bylinu do kotlíka v úrovni pása a mieša (kotlík nekresli). |
+| ⬜ | `sheet-tor-zapali-lampu.png` | 20 | Naleje olej hore do lampy a priloží plameň (lampu nekresli). |
+| ⬜ | `sheet-tor-zamrzne.png` | 24 | Od nôh hore ho pokryje ľad. |
+| ⬜ | `sheet-tor-premena-luc.png` | **32** | Stojí v mesačnom lúči, najprv mu cez kožu presvitajú kosti, potom je z neho kostlivec podľa `tor-kostlivec/`. **Modré oči a tmavomodrý motýlik ostanú.** Prvých 10 snímok hra použije aj ako krátke prebliknutie. |
+
+### E. Búrka (priečinok `burka/`, veľkosť a vzhľad ako doteraz, malé šteňa)
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `burka-v-lade.png` | 1 | Stočená v priezračnom ľadovom kvádri. |
+| ⬜ | `sheet-burka-ozije.png` | 20 | Ľad sa roztopí, strasie sa a radostne poskočí. |
+| ⬜ | `sheet-burka-vrci.png` | 16 | Odvážne vrčí, na konci zašteká. |
+| ⬜ | `sheet-burka-lezie.png` | 16 | Plazí sa nízkou norou. Slučka. |
+| ⬜ | `sheet-burka-hrabe.png` | 16 | Hrabe labkami. Slučka. |
+| ⬜ | `sheet-burka-nesie.png` | 16 | Beží so svietiacim koreňom v zuboch. Slučka. |
+
+### F. Mesačný lúč (priečinok `efekty/`)
+| Stav | Súbor | Snímok | Čo kresliť |
+|---|---|---|---|
+| ⬜ | `sheet-mesacny-luc.png` | 12 | Šikmý modrý lúč s poletujúcim prachom, priehľadné pozadie, bunka 512×1024. Slučka. |
 
 ## PRIORITA 22 ⭐⭐⭐⭐⭐ – DOM 1: PRÍŠERA, MALÝ TIK, PREDMETY K POHYBOM (marti, 24. 12. 00:40)
 
@@ -86,55 +182,6 @@ Rovnaká kvalita ako myška: mäkký, plynulý pohyb, medzisnímky. Pravidlá ak
 marti 24. 12. 01:01 o smrtiach: „Tor je stále sekaný ako sekačka, každý jeho pohyb je trápenie. Smrť od červa je celá trhaná, zosekaná z pár snímok.“ → Smrti Tora musia mať **24 snímok**, mäkké medzisnímky ako pri myške, žiadne skoky medzi pózami.
 | ⬜ | `hracky/sheet-kaca-16.png` | 16 | Káča sa točí, 16 snímok. |
 | ⬜ | `hracky/sheet-lopta-16.png` | 16 | Lopta sa kotúľa, 16 snímok. |
-
-## PRIORITA 27 ⭐⭐⭐⭐ – DOM 2: MRAZIVÁ PANI, TOR S LAMPÁŠOM, BÚRKA POMOCNÍK (marti vybral 25. 12. 00:00)
-
-Nahrádza PRIORITY 17 a 23. **Hmlového psa už nekresli**, marti ho zamietol. Dom, pece aj veci sú namaľované, netreba ich kresliť: `dom2/ref/ref-dom2-cely.jpg`, `dom2/dom2n-zamrznuty-dom-elevenlabs.png`, `dom2/dom2n-pece-veci-elevenlabs.png`. Najprv dokonči PRIORITU 26 (Dom 1).
-
-Dej: v zamrznutom dome býva Mrazivá pani, ktorej je večne zima, preto ide za každým teplom. Tor nesie v lampáši chladnúci uhlík, zapáli tri pece a dom sa roztopí. Šteňa Búrka (menšie ako Tor) prelezie dierami, kam sa Tor nezmestí, a nosí veci. Pani je strašidelná, ale smutná. Žiadna krv.
-
-**Pravidlá:** ako PRIORITA 21 a 22 (biele alebo priehľadné pozadie, pohľad doprava, plynulo, žiadne dve susedné snímky rovnaké).
-
-### A. Mrazivá pani (priečinok `pani/`) ⭐ NAJDÔLEŽITEJŠIE
-**Vzhľad presne podľa `dom2/dom2n-mraziva-pani-elevenlabs.png`**: vysoká chudá ľadová žena, koruna z cencúľov, dlhé biele vlasy, otrhané šaty z ľadu, žiariace oči, namiesto nôh vír snehu. V hre je takmer dvakrát vyššia ako Tor. Bunka **768×768**, spodok víru na y=737, vo všetkých sheetoch rovnaká mierka.
-
-| Stav | Súbor | Snímok | Čo kresliť |
-|---|---|---|---|
-| ⬜ | `sheet-pani-plavi.png` | **24** | Pláva dopredu, nekráča. Vlasy a šaty vejú dozadu, predná ruka hľadá teplo. Slučka. |
-| ⬜ | `sheet-pani-hlada.png` | **24** | Skloní sa nízko, pomaly otáča hlavu a šmátra rukami. Slučka. |
-| ⬜ | `sheet-pani-stoji.png` | 20 | Stojí a dýcha mráz, smutný pohľad. Slučka. |
-| ⬜ | `sheet-pani-zbada.png` | 16 | Prudko sa vztýči, oči zažiaria, vykríkne. |
-| ⬜ | `sheet-pani-nahana.png` | **24** | Letí naklonená dopredu, obe ruky natiahnuté, vlasy divoko vejú. Slučka. |
-| ⬜ | `sheet-pani-chyti.png` | 20 | Schmatne pred sebou (Tora nekresli), z prstov vyrazí ľad. |
-| ⬜ | `sheet-pani-ohen.png` | 16 | Zakryje si tvár pred ohňom a cúvne. |
-| ⬜ | `sheet-pani-otocka.png` | 16 | Otočí sa sprava doľava. |
-| ⬜ | `sheet-pani-vanica.png` | **24** | Od spodku ku korune sa rozplynie na snehovú víchricu, posledné zhasnú oči. V hre sa prehrá aj opačne. |
-| ⬜ | `sheet-pani-koniec.png` | **24** | Siaha po Torovi, nič nenájde, prekvapene pozrie na dlane, zvesí ramená a pokojne sa rozsype na kopu snehu. |
-
-### B. Tor v Dome 2 (priečinok `tor-chlapec/`, bunka 512×512, päty y=481)
-V ľavej alebo pravej ruke drží mosadzný lampáš s uhlíkom podľa `dom2/dom2n-pece-veci-elevenlabs.png` (vľavo dole). Lampáš kresli.
-| Stav | Súbor | Snímok | Čo kresliť |
-|---|---|---|---|
-| ⬜ | `sheet-tor-lampas-chodza.png` | **24** | Chôdza s lampášom, lampáš sa kýve. Slučka. |
-| ⬜ | `sheet-tor-lampas-beh.png` | 16 | Beh s lampášom. Slučka. |
-| ⬜ | `sheet-tor-lampas-stoji.png` | 16 | Stojí, dýcha, z úst ide para. Slučka. |
-| ⬜ | `sheet-tor-nesie-chodza.png` | **24** | Chôdza, v oboch rukách pred sebou drží vec (vec nekresli), lampáš má na opasku. Slučka. |
-| ⬜ | `sheet-tor-hreje.png` | 20 | Kľakne si a priloží lampáš nízko pred seba, aby niečo zohrial, potom vstane. |
-| ⬜ | `sheet-tor-priklada.png` | 20 | Vloží niečo do pece v úrovni pása a zapáli to od lampáša (pec nekresli). |
-| ⬜ | `sheet-tor-mrzne.png` | 16 | Trasie sa, objíma sa, pery modré. Slučka. |
-| ⬜ | `sheet-tor-zamrzne.png` | **24** | Od nôh hore ho pokryje ľad, ostane stáť v ľadovom kvádri, ktorý na konci praskne. |
-
-### C. Búrka (priečinok `burka/`, rovnaká veľkosť a vzhľad ako doterajšie sheety Búrky)
-| Stav | Súbor | Snímok | Čo kresliť |
-|---|---|---|---|
-| ⬜ | `sheet-burka-mrzne.png` | 16 | Stočený do klbka sa trasie od zimy. Slučka. |
-| ⬜ | `sheet-burka-ozije.png` | 20 | Zohreje sa, strasie sneh, vstane a radostne poskočí. |
-| ⬜ | `sheet-burka-vrci.png` | 16 | Odvážne vrčí dopredu, srsť zježená, na konci zašteká. |
-| ⬜ | `sheet-burka-hrabe.png` | 16 | Hrabe prednými labkami. Slučka. |
-| ⬜ | `sheet-burka-lezie.png` | 16 | Plazí sa nízkou dierou. Slučka. |
-| ⬜ | `sheet-burka-nesie.png` | 16 | Beží s brezovým polenom v zuboch (poleno kresli). Slučka. |
-| ⬜ | `sheet-burka-taha.png` | 16 | Cúva a zubami ťahá vedierko uhlia (vedierko kresli). Slučka. |
-| ⬜ | `sheet-burka-chrbat.png` | 12 | Drží sa Torovi na chrbte, keď lezie po rebríku (Tora nekresli). Slučka. |
 
 ## PRIORITA 21 ⭐⭐⭐⭐⭐ – DOM 1: VŠETKY ČINNOSTI AKO ANIMÁCIE (marti, 23. 12. 23:10)
 
@@ -221,7 +268,7 @@ Stav: ⬜
 
 ## PRIORITA 17 ⭐⭐⭐⭐⭐ – DOM 2 BÚDNY DVOR AKO PRIEREZ (ako Dom 1) (marti, 21. 12. 08:09)
 
-**ZRUŠENÉ 24. 12. – nahrádza ju PRIORITA 27, túto už nekresli.**
+**ZRUŠENÉ 24. 12. – nahrádza ju PRIORITA 30, túto už nekresli.**
 
 Rovnaký postup ako Dom 1: dom/dvor je **prierez z boku** ako domček pre bábiky, kamera blízko, voľný pohyb medzi miestnosťami. Dom 2 má **dva prierezy** (dve rôzne „podlažia“): nad zemou a pod zemou. Hra je už postavená, súradnice nižšie sú v mriežke 1600×900 (dodaj 2× väčšie, 3200×1800).
 
@@ -263,7 +310,7 @@ Pre každý dom dva prierezy po vrstvách (`domN/2p5d-<nazov>-0/1/2.png`, 3200×
 - **Dom 9 Výroba hračiek** – hore: Dielňa 40–1450 (y776); Šijacia linka 150–1350 (y552); Vysoká polica 300–990, Tajná komôrka 990–1325 (y324). Dole: Lakovňa 40–165, Sklad hračiek 165–1400. Sheety: Hračkár (chôdza 16, dielo 8), medvedíci 8, mechanická myš 8, pajác 8, pásový dopravník 16.
 - **Dom 10 Mesačná veža** – hore: Sieň zastavených hodín + Za mrežou 100–1400 (y776); Komnata banky + Schodisková galéria 100–1400 (y552); Hvezdáreň 100–450, Vrchol veže 450–1050 (y324). Dole: Mesačná záhrada 125–1400. Sheety: mesačný lúč 8, presýpacie hodiny 16, ďalekohľad 8, Mesiac (tvár, reč 8).
 
-Stav: ⬜ (najprv Dom 2 – PRIORITA 27)
+Stav: ⬜ (najprv Dom 2 – PRIORITA 30)
 
 ## PRIORITA 16 ⭐⭐⭐⭐⭐ – DOM 1: OSTRÝ 2.5D PRIEREZ PO VRSTVÁCH (marti, 21. 12. 07:36)
 
