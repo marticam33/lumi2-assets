@@ -7,11 +7,11 @@ i=head.index('for(const k of [\'dom\'');j=head.index('const ok=i=>')
 head=head[:i]+"for(const k of ['teplo','mraz'])im(k,'img/dom2l/'+k+'.webp');im('veci','img/dom2n/veci.webp');im('zivot','img/dom1n/zivot.webp');im('ulomok','img/efekty/ulomok.webp');im('ulik','img/efekty/ulomok-ikona.webp');im('lampa6','img/dom2l/lampa.webp');im('pec','img/dom2l/pec.webp');\n"+head[j:]
 # Tik v Dome 2 nie je
 head=re.sub(r"SPR\.tik2[12]=\{.*?\}\};?","",head);head=re.sub(r"SPR\.drob=\{.*?\}\}(?=\})","",head)
-head=head.replace("img/tor21.webp?v=2302p","img/dom2l/tor21.webp?v=2612r").replace("img/tor22.webp?v=2302y","img/dom2l/tor22.webp?v=2612r") # Dom 1 si vlastné atlasy skladá inak, Dom 2 má svoje kópie
-head=head.replace("['boy','tor21','tor22','kost','premena','burka']","['boy','tor21','tor22']").replace('?v=2501b','?v=2612r')
+head=head.replace("img/tor21.webp?v=2302p","img/dom2l/tor21.webp?v=2612s").replace("img/tor22.webp?v=2302y","img/dom2l/tor22.webp?v=2612s") # Dom 1 si vlastné atlasy skladá inak, Dom 2 má svoje kópie
+head=head.replace("['boy','tor21','tor22','kost','premena','burka']","['boy','tor21','tor22']").replace('?v=2501b','?v=2612s')
 out="""// LUMI 2 – Dom 2: dom lekárnika a skleník (Grokov prierez PRIORITA 30, časť A)
 // Dve maľby tej istej scény: zamrznutá a teplá. Päť lámp rozohreje okolie, veľká pec v pivnici nakoniec roztopí celý dom.
-// Šesť úlomkov Mesiaca, skrýše a návštevy Mrazivej panej. Psík zamrznutý v skleníku sa zobudí po rozkúrení pece.
+// Šesť úlomkov Mesiaca, skrýše a návštevy Mrazivej panej. Fifo, pes zamrznutý v skleníku, sa zobudí po rozkúrení pece.
 (()=>{
 """+head+'\n'+n('new.js')
 keys=rng('const keys={}','const S={t:0')
@@ -36,6 +36,6 @@ def V(a,b):
 V("  const L=lightAt(x,y-80);tg.globalCompositeOperation='source-atop';","  tonuj(x,y)}\n// farba svetla v izbe, námraza a zlatenie na postave\nfunction tonuj(x,y){const ox=300,oy=580,L=lightAt(x,y-80);tg.globalCompositeOperation='source-atop';")
 V("function drawLamp(x,y,rot,k=1){","function drawLamp(x,y,rot,k=1,bez=0){");V("vec('lampa',0,0,46*k,{ay:0});g.filter","if(!bez)vec('lampa',0,0,46*k,{ay:0});g.filter")
 open(R+'js/dom2l.js','w').write(out)
-h=open(R+'dom2n.html').read().replace('dom2n.js','dom2l.js').replace('2501b','2612r').replace('{done(){}}','{done(){},go(){location.reload()}}')
+h=open(R+'dom2n.html').read().replace('dom2n.js','dom2l.js').replace('2501b','2612s').replace('{done(){}}','{done(){},go(){location.reload()}}')
 h=re.sub(r'content="Skúšobná verzia[^"]*"','content="Skúšobná verzia druhého domu detskej hry LUMI 2, dom lekárnika so skleníkom. Chlapec Tor prechádza zamrznutým domom, rozsvecuje päť starých lámp a veľkú pec v pivnici a dom sa po izbách rozmrazuje. Tmavá rozprávka z boku, ovládanie šípkami alebo dotykom."',h)
 open(R+'dom2l.html','w').write(h)

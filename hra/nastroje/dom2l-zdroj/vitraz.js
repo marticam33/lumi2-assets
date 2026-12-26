@@ -20,7 +20,7 @@ function drawLuc(){if(!(S.luc>0))return;const a=Math.min(1,S.luc/2)*(.85+.1*Math
 // mesačný lúč cez sklenenú strechu: za Torom silný, pred ním len jemný závoj
 function lucM(a){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=a;g.translate(LUCX,VIT.y+12);pohyb(g,'luc','luc',S.t*9%12,PMR.luc);g.restore()}
 const LUCX=1810;
-function kOknu(){const n=glaN();actAt(VIT.x-70,false,[{ks:['tor-ventil-1'],d:.5}],()=>{if(n<6){say(n?'Ešte '+(n>1?'chýbajú nejaké':'jedno nestačí, chýbajú aj ďalšie')+' sklíčka. Niekde sa zakotúľali…':'Rám bez skla. Sklíčka sa museli rozkotúľať po celom dome…',4.5);return}if(lit(PEC)&&B.st==='lad'){say('Počkaj… Najprv k tomu psíkovi v ľade. Teraz by to už šlo.',4.5);return}if(!lit(PEC)){say('Rám je celý primrznutý. Kým bude v dome zima, nič do neho nevložím.',4.5);return}otvorPz()})}
+function kOknu(){const n=glaN();actAt(VIT.x-70,false,[{ks:['tor-ventil-1'],d:.5}],()=>{if(n<6){say(n?'Ešte '+(n>1?'chýbajú nejaké':'jedno nestačí, chýbajú aj ďalšie')+' sklíčka. Niekde sa zakotúľali…':'Rám bez skla. Sklíčka sa museli rozkotúľať po celom dome…',4.5);return}if(lit(PEC)&&B.st==='lad'){say('Počkaj… Najprv k Fifovi, je ešte v ľade. Teraz by to už šlo.',4.5);return}if(!lit(PEC)){say('Rám je celý primrznutý. Kým bude v dome zima, nič do neho nevložím.',4.5);return}otvorPz()})}
 
 // ===== obrazovka skladania: ťuk = otočiť, potiahnuť = vložiť; klávesy ◀ ▶ vybrať, ▲ otočiť, ▼ vložiť =====
 const PQ=400,TOU=v=>{for(const i of ['touch','touch2'])document.getElementById(i).style.display=v};
