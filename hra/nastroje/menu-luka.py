@@ -79,10 +79,8 @@ hgt=lambda f:(lambda b:b[3]-b[1])(f.getchannel('A').point(lambda v:255*(v>40)).g
 # beh, státie a skoky postáv robí menu-postavy.py; tu sú len Eline pózy a sediaca Búrka
 E0=(.80,.93,1.13)
 ep=[one('ela/ela-'+n) for n in ('otocka-1','otocka-2','otocka-3','radost-1','radost-2','radost-3','strach-1','strach-2')]+[one('ela/ela-mava')]
-sheet('ela-poz',[ghost(f) for f in ep],136,E0,.35,hgt(ep[1]))
 bp=[one('burka/burka-ovoniava'),one('burka/burka-sedi')]
 w0,w1=[f.getchannel('A').getbbox() for f in bp];k=(w1[3]-w1[1])/(w0[3]-w0[1])*.74;bp[0]=bp[0].resize((round(bp[0].width*k),round(bp[0].height*k)))
-sheet('burka-poz',bp,106,BD,.6)
 # Mesiac ako guľa: predná pologuľa = tvár (pokojná / úškrn), zadná = obyčajný Mesiac; textúra v súradniciach dĺžka × šírka
 def disc(a,cx,cy,r,flat=True):
     a=a.astype(float);TH,TW=300,600
