@@ -1,5 +1,6 @@
 #!/bin/bash
 # Zostrihá film na konci Domu 2 z 5 Grokových záberov (PRIORITA 33), Torovho hlasu a zvukov hry.
+# Obraz musí ostať yuv420p (profil Main): yuv444p telefóny neprehrajú.
 # Použitie: dom2-film.sh priecinok_so_zabermi(1..5.mp4) priecinok_hlas(v1..v5.mp3) hra/snd vystup.mp4
 set -e
 Z=$1 H=$2 S=$3 O=$4
@@ -25,4 +26,4 @@ ffmpeg -v error -y -i $Z/1.mp4 -i $Z/2.mp4 -i $Z/3.mp4 -i $Z/4.mp4 -i $Z/5.mp4 \
  -i $H/v1.mp3 -i $H/v2.mp3 -i $H/v3.mp3 -i $H/v4.mp3 -i $H/v5.mp3 \
  -i $S/hudba-menu.mp3 -i $S/amb-ohen.mp3 -i $S/ice.mp3 -i $S/pani-dych.mp3 -i $S/shard.mp3 -i $S/s-whine.mp3 -i $S/mirror.mp3 -i $S/bark.mp3 \
  -filter_complex "[12:a]asplit[l1][l2];$V$A${M}amix=inputs=$n:normalize=0:duration=longest,alimiter=limit=0.9,atrim=0:38[s]" \
- -map '[v]' -map '[s]' -c:v libx264 -crf 25 -maxrate 2400k -bufsize 4800k -preset slow -c:a aac -b:a 128k -movflags +faststart -t 38 $O
+ -map '[v]' -map '[s]' -c:v libx264 -profile:v main -pix_fmt yuv420p -crf 25 -maxrate 2400k -bufsize 4800k -preset slow -c:a aac -b:a 128k -movflags +faststart -t 38 $O
