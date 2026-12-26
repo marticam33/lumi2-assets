@@ -79,7 +79,7 @@ Hra začína zamrznutým domom a po každej lampe sa jej časť domu prelne do t
 | 8 | ⬜ | `nab2-kredenc.png` 🙈, `dom2-med.png` | prízemie 1525, 1490 | 125×270 | Úzky vysoký kuchynský kredenc s jednou prázdnou poličkou v strede. Pohár medu zvlášť. |
 | 9 | ⬜ | `nab2-zrkadlo.png` | prízemie 2085, 1490 | 130×290 | Vysoké zrkadlo v kovovom ráme s motívom bylín, sklo tmavomodré, bez odrazu. |
 | 10 | ⬜ | `nab2-pult.png` 🙈 | prízemie 2500, 1490 | 280×150 | Lekárnický pult s váhami a mažiarom. |
-| 11 | ⬜ | `nab2-diera.png` | pivnica 870, 2047 | 80×110 | Diera pri zemi v **ľavej bočnej stene** pivnice, vylámané kamene, vnútri tma. Kresli ju v skrátenej perspektíve tej steny (bližšia hrana vľavo je väčšia). Vedie do nory, prelezie ňou len šteňa. |
+| 11 | ✅ | `nab2-diera.png` | pivnica 870, 2047 | 80×110 | HOTOVÉ, NEKRESLIŤ (diera je už v maľbe, lezie ňou Tor). Diera pri zemi v **ľavej bočnej stene** pivnice, vylámané kamene, vnútri tma. Kresli ju v skrátenej perspektíve tej steny (bližšia hrana vľavo je väčšia). Vedie do nory, prelezie ňou len šteňa. |
 | 12 | ⬜ | `nab2-regal.png` 🙈, `dom2-zivica.png` | pivnica 1240, 1995 | 200×260 | Regál so súdkami dole a fľašami hore, jedno miesto prázdne. Fľaška jantárovej živice zvlášť. |
 | 13 | ⬜ | `nab2-rebrik.png` | pivnica 1935, 2050 | 80×420 | Zvislý drevený rebrík k poklopu, presne spredu, drevo ako rebrík na poschodí. |
 | 14 | ⬜ | `sheet-korene.png` | pivnica 2085, 1995 | 190×250, bunka 512×674 | 20 snímok: hradba živých koreňov sa od tepla rozostúpi a odkryje výklenok v stene s kúskom knôtu na háčiku. Okraje a spodok sa nehýbu. |
