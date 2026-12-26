@@ -16,6 +16,21 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
+## PRIORITA 36 ⬜ ⭐⭐⭐⭐ – DOM 1: DOPLNKOVÝ NÁBYTOK NA HOLÉ STENY (marti, 26. 12. 21:41)
+Dom 1 má na 2. poschodí (chodba a pracovňa) a vľavo na prízemí holé steny. Každý kus kresli **zvlášť, ROVNO SPREDU** (pohľad presne spredu, nie zboku, nie zhora, nič natočené), aby stál rovno pri zadnej stene ako nový nábytok v hre. Gotický štýl starej hodinárovej rodiny, tmavé drevo, mosadz, teplé svetlo sviečok zľava hore, maľovaný štýl ako `dom1/nabytok/`. Detská hra, milá, ale strašidelná (Little Nightmares). **Priehľadné pozadie, bez tieňa, bez podlahy**, spodok nôh presne na spodnom okraji obrázka (pri obrazoch na stenu len rám). Mierka ako `dom1/nabytok/`: Tor (9-ročný chlapec) má 420 px, výšky nižšie sú v rovnakej mierke. Nič, čo by vyzeralo ako miesto na schovanie (Tor sa za tieto kusy neskrýva). Do priečinka `dom1/nabytok-doplnky/`.
+
+| Stav | Súbor | Výška (Tor 420 px) | Kde v hre | Čo kresliť |
+|---|---|---|---|---|
+| ⬜ | `dop-konzola.png` | 260 px, šírka asi 240 px | 2. posch., chodba, vpravo od dverí | Úzky konzolový stolík na tenkých vyrezávaných nohách, na ňom svietnik s dohorenou sviečkou a malé stolové hodiny. |
+| ⬜ | `dop-vesiak.png` | 560 px, šírka asi 170 px | 2. posch., chodba, pri pravom stĺpe | Stojaci drevený vešiak, na ňom starý tmavý kabát, šál a klobúk (otcove), dole dáždnik. |
+| ⬜ | `dop-obraz-chodba.png` | 300 px, šírka asi 230 px | 2. posch., chodba, na stene vľavo od dverí | Obraz v zlatom vyrezávanom ráme: starý portrét hodinára s fúzikmi a vreckovými hodinkami. Mierne strašidelný, oči tmavé. |
+| ⬜ | `dop-stolicka.png` | 300 px, šírka asi 170 px | 2. posch., pracovňa, vľavo od písacieho stola | Drevená stolička s vysokým operadlom, spredu, na sedadle zložená deka. |
+| ⬜ | `dop-globus.png` | 320 px, šírka asi 200 px | 2. posch., pracovňa, medzi stolom a rebríkom | Starý glóbus na drevenom stojane s mosadzným poludníkom. |
+| ⬜ | `dop-komoda.png` | 280 px, šírka asi 280 px | prízemie, dielňa, úplne vľavo | Nízka komoda s tromi zásuvkami a mosadznými úchytkami, na vrchu dóza s kolieskami a lupa. |
+| ⬜ | `dop-obraz-dielna.png` | 260 px, šírka asi 200 px | prízemie, dielňa, nad komodou | Obraz v tmavom ráme: technický náčrt veľkých hodín s kolieskami na zažltnutom papieri. |
+
+---
+
 ## PRIORITA 34 ⬜ ⭐⭐⭐⭐ – DOM 1: PLNŠIA PIVNICA (marti, 26. 12. 03:36)
 Pivnica má byť plná vecí, aby bolo jasné, že je to stará hodinárova pivnica a že dolu vedie cesta do studne. Každý predmet zvlášť, spredu, s miernym pohľadom zhora ako nábytok z PRIORITY 28, spodok presne na spodnom okraji obrázka, priehľadné pozadie, bez tieňa. Mierka ako `dom1/nabytok/` (Tor 420 px v bunke 512). Do `dom1/pivnica/`.
 
