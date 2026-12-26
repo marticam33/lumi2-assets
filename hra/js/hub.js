@@ -13,7 +13,7 @@ for(const c of ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyE','Enter','E
 {
 const HOUSES=[
   {n:1,name:'Stará hodináreň',ready:true,mem:'img/dom1/mesiac-kliatba.webp',cap:'Tor skočil do zrkadla za Elou. Mesiac mu vzal svetlo.'},
-  {n:2,name:'Dom lekárnika',ready:true,mem:'img/dom2l/vitraz.webp',cap:'Ela a Búrka pod Mesiacom. Takto si ich pamätám.'},
+  {n:2,name:'Dom lekárnika',ready:true,mem:'img/dom2l/vitraz.webp',cap:'Ela a Fifo pod Mesiacom. Takto si ich pamätám.'},
   {n:3,name:'Škola po zvonení',ready:true,mem:'img/dom3/spomienka-ela-lavica.webp',cap:'Ela v lavici bez tváre. Mesiac mu ju vzal. Zatiaľ.'},
   {n:4,name:'Kolotoč',ready:true,mem:'img/dom4/spomienka-smiech.webp',cap:'Tor si Elin smiech pamätá. Je ako svetlo.'},
   {n:5,name:'Krajčírsky dom',ready:true,mem:'img/dom5/spomienka-mama.webp',cap:'Motýlik nebol od otca. Ušila mu ho mama.'},

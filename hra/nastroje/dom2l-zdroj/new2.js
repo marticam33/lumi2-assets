@@ -8,12 +8,13 @@ const LAMPS=[{f:2,x:1135,fy:1012,ly:832,s:1,n:'V spálni'},{f:2,x:2783,ly:830,n:
 // kam až siaha teplo: obdĺžniky [x0,y0,x1,y1]
 const REG=[[[700,528,1622,1040]],[[2242,528,3010,1040]],[[700,1060,1622,1612]],[[2242,1060,3010,1612],[2990,1240,3180,1612]],[[700,0,3010,528]],[[0,0,W,H]]];
 const MD=[9,9,9,9,10,12],FM=[.66,.74,.7,.74,.62,1.22]; // čas v sekundách a kam až ľad ustúpi (nad 1 = celé)
+const MEK=95; // teplo pri stĺpoch medzi izbami slabne postupne, nie rezom
 const DARO=1.3; // najprv sa rozhorí plameň, až potom sa pohne teplo
 let HC=null;const hc=()=>{if(!HC&&ok(IMG.mraz)){HC=document.createElement('canvas');HC.width=W;HC.height=H;HC.getContext('2d').drawImage(IMG.mraz,0,0,W,H)}return HC};
 // hranica tepla: malé pole (1 bod = 10 px) so vzdialenosťou od lampy a nerovnosťami, aby sa ľad roztápal nepravidelne
 const MQ=10;const hsh=(x,y)=>{const v=Math.sin(x*127.1+y*311.7)*43758.5;return v-Math.floor(v)},vno=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=ease(x-i),v=ease(y-j);return lerp(lerp(hsh(i,j),hsh(i+1,j),u),lerp(hsh(i,j+1),hsh(i+1,j+1),u),v)};
-function field(m){const R=REG[m.i],x=Math.max(0,Math.min(...R.map(q=>q[0]))-20),y=Math.max(0,Math.min(...R.map(q=>q[1]))-20),x1=Math.min(W,Math.max(...R.map(q=>q[2]))+20),y1=Math.min(H,Math.max(...R.map(q=>q[3]))+20),w=Math.ceil((x1-x)/MQ),h=Math.ceil((y1-y)/MQ);
-  const D=new Float32Array(w*h),E=new Float32Array(w*h);let mx=0;for(let j=0;j<h;j++)for(let i=0;i<w;i++){const X=x+(i+.5)*MQ,Y=y+(j+.5)*MQ,k=j*w+i;let e=0;for(const q of R){const v=Math.min(X-q[0],q[2]-X,Y-q[1],q[3]-Y);e=Math.max(e,clamp(.5+v/(2*MQ),0,1))}E[k]=e;if(!e)continue;const d=Math.hypot(X-m.x,(Y-m.y)*1.15);D[k]=d;if(d>mx)mx=d}
+function field(m){const R=REG[m.i],x=Math.max(0,Math.min(...R.map(q=>q[0]))-MEK-10),y=Math.max(0,Math.min(...R.map(q=>q[1]))-20),x1=Math.min(W,Math.max(...R.map(q=>q[2]))+MEK+10),y1=Math.min(H,Math.max(...R.map(q=>q[3]))+20),w=Math.ceil((x1-x)/MQ),h=Math.ceil((y1-y)/MQ);
+  const D=new Float32Array(w*h),E=new Float32Array(w*h);let mx=0;for(let j=0;j<h;j++)for(let i=0;i<w;i++){const X=x+(i+.5)*MQ,Y=y+(j+.5)*MQ,k=j*w+i;let e=0;for(const q of R){const vx=Math.min(X-q[0],q[2]-X)+MEK,vy=Math.min(Y-q[1],q[3]-Y);e=Math.max(e,ease(clamp(vx/(2*MEK),0,1))*clamp(.5+vy/(2*MQ),0,1))}E[k]=e;if(!e)continue;const d=Math.hypot(X-m.x,(Y-m.y)*1.15);D[k]=d;if(d>mx&&R.some(q=>X>q[0]&&X<q[2]))mx=d}
   for(let k=0;k<D.length;k++){const i=k%w,j=k/w|0;const z=m.i===PEC?.42:1;D[k]=D[k]/mx+((vno(i/9,j/9)-.5)*.2+(vno(i/3.2,j/3.2)-.5)*.1)*z}
   const mk=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},t=document.createElement('canvas');t.width=Math.ceil(w*MQ/2);t.height=Math.ceil(h*MQ/2);
   Object.assign(m,{bx:x,by:y,w,h,D,E,mc:mk(),gc:mk(),tc:t})}
