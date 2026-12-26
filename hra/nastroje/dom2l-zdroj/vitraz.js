@@ -5,7 +5,7 @@ const VIT={x:1645,y:477,h:300,hd:120}; // rám stojí na podlahe skleníka od za
 const VB=(()=>{const a=[[0,0],[.37,0],[.67,0],[1,0]],b=[[0,.47],[.31,.55],[.7,.45],[1,.54]],c=[[0,1],[.36,1],[.65,1],[1,1]],v1=[.29,.27],v2=[.74,.22],v3=[.42,.78],v4=[.61,.74],h1=[.16,.42],h2=[.5,.57],h3=[.86,.58];
   return [[a[0],a[1],v1,b[1],h1,b[0]],[a[1],a[2],v2,b[2],h2,b[1],v1],[a[2],a[3],b[3],h3,b[2],v2],[b[0],h1,b[1],v3,c[1],c[0]],[b[1],h2,b[2],v4,c[2],c[1],v3],[b[2],h3,b[3],c[3],c[2],v4]]})();
 const VC=VB.map(p=>{const X=p.map(q=>q[0]),Y=p.map(q=>q[1]);return [(Math.min(...X)+Math.max(...X))/2,(Math.min(...Y)+Math.max(...Y))/2]});
-const GLA=[{k:'kvetinac',s:1},{k:'postel',s:-1},{k:'kreslo',s:1},{k:'kredenc',s:-1},{k:'pult',s:-1},{k:'regal',s:1}].map((q,i)=>({...q,i,n:NB.find(n=>n.k===q.k)})),glaN=()=>GLA.filter(q=>q.got).length;
+const GLA=[{k:'kvetinac',s:1},{k:'postel',s:-1},{k:'kreslo',s:1},{k:'kredenc',s:-1},{k:'pult',s:1},{k:'regal',s:1}].map((q,i)=>({...q,i,n:NB.find(n=>n.k===q.k)})),glaN=()=>GLA.filter(q=>q.got).length;
 function sklo(i,x,y,m,r=0,tma=0){const I=IMG.vitraz;if(!ok(I))return;const c=VC[i];g.save();g.translate(x,y);g.rotate(r);g.scale(m,m);g.translate(-c[0],-c[1]);g.beginPath();VB[i].forEach((q,j)=>j?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.save();g.clip();g.drawImage(I,0,0,1,1);if(tma){g.fillStyle='rgba(8,12,34,'+tma+')';g.fillRect(0,0,1,1)}g.restore();g.lineJoin='round';g.strokeStyle='#17131c';g.lineWidth=.016;g.stroke();g.strokeStyle='rgba(205,220,255,.28)';g.lineWidth=.004;g.stroke();g.restore()}
 // sklíčko opreté o nábytok, polovica je schovaná za ním
 function drawGla(){const t=S.t;for(const q of GLA){const n=q.n;if(q.got)continue;const x=n.x+q.s*(n.w/2+7),y=n.y-21;sklo(q.i,x,y,104,q.s*.5,.25);const u=Math.max(0,Math.sin(t*1.4+q.i*1.9))**8;if(u>.02){g.save();g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(x+q.s*6,y-4,0,x+q.s*6,y-4,36);gr.addColorStop(0,'rgba(190,215,255,'+.6*u+')');gr.addColorStop(1,'rgba(150,190,255,0)');g.fillStyle=gr;g.fillRect(x-42,y-42,90,84);g.restore()}}}
@@ -20,7 +20,7 @@ function drawLuc(){if(!(S.luc>0))return;const a=Math.min(1,S.luc/2)*(.85+.1*Math
 // mesačný lúč cez sklenenú strechu: za Torom silný, pred ním len jemný závoj
 function lucM(a){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=a;g.translate(LUCX,VIT.y+12);pohyb(g,'luc','luc',S.t*9%12,PMR.luc);g.restore()}
 const LUCX=1810;
-function kOknu(){const n=glaN();actAt(VIT.x-70,false,[{ks:['tor-ventil-1'],d:.5}],()=>{if(n<6){say(n?'Ešte '+(n>1?'chýbajú nejaké':'jedno nestačí, chýbajú aj ďalšie')+' sklíčka. Niekde sa zakotúľali…':'Rám bez skla. Sklíčka sa museli rozkotúľať po celom dome…',4.5);return}if(!lit(PEC)){say('Rám je celý primrznutý. Kým bude v dome zima, nič do neho nevložím.',4.5);return}otvorPz()})}
+function kOknu(){const n=glaN();actAt(VIT.x-70,false,[{ks:['tor-ventil-1'],d:.5}],()=>{if(n<6){say(n?'Ešte '+(n>1?'chýbajú nejaké':'jedno nestačí, chýbajú aj ďalšie')+' sklíčka. Niekde sa zakotúľali…':'Rám bez skla. Sklíčka sa museli rozkotúľať po celom dome…',4.5);return}if(lit(PEC)&&B.st==='lad'){say('Počkaj… Najprv k tomu psíkovi v ľade. Teraz by to už šlo.',4.5);return}if(!lit(PEC)){say('Rám je celý primrznutý. Kým bude v dome zima, nič do neho nevložím.',4.5);return}otvorPz()})}
 
 // ===== obrazovka skladania: ťuk = otočiť, potiahnuť = vložiť; klávesy ◀ ▶ vybrať, ▲ otočiť, ▼ vložiť =====
 const PQ=400,TOU=v=>{for(const i of ['touch','touch2'])document.getElementById(i).style.display=v};

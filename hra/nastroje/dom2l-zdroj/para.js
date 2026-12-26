@@ -1,6 +1,6 @@
 // ===== studená para Mrazivej panej: krúti sa jej pred rukami, valí sa od nôh, podlaha aj nábytok pri nej zamŕzajú =====
 // atlas para.webp: 4 víry 256×256 hore, 2 prízemné hmly a 2 námrazy 512×192 dole
-im('para','img/dom2l/para.webp');const HM=[],MRZ=[],RUKY={plavi:[112,232],hlada:[142,236],utoci:[160,222],chyti:[130,240],ohen:[60,250],koniec:[60,190]};let hmT=0,rx=70,ry=222;
+im('para','img/dom2l/para.webp');const HM=[],MRZ=[],RUKY={plavi:[112,232],hlada:[142,236],utoci:[160,222],chyti:[130,240],ohen:[60,250]};let hmT=0,rx=70,ry=222;
 const vir=(i,x,y,w,r,a)=>{g.save();g.globalAlpha*=a;g.translate(x,y);g.rotate(r);g.drawImage(IMG.para,(i%4)*256,0,256,256,-w/2,-w/2,w,w);g.restore()};
 const pas=(i,x,y,w,a,fl)=>{const h=w*.375;g.save();g.globalAlpha*=a;g.translate(x,y);if(fl)g.scale(-1,1);g.drawImage(IMG.para,(i%2)*512,i<2?256:448,512,192,-w/2,-h,w,h);g.restore()};
 function updPara(dt){for(const q of HM){q.t+=dt;q.x+=q.vx*dt;q.vx*=1-.5*dt}while(HM.length&&HM[0].t>HM[0].l)HM.shift();for(const q of MRZ)q.t+=dt;while(MRZ.length&&MRZ[0].t>11)MRZ.shift();
