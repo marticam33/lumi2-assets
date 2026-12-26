@@ -8,7 +8,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2304r';
+const V='?v=2304s';
 const IMG={};for(const k of ['dom','kyvadlo','zivot','paka','tor-chrbat','lampas','zosit','vedro','poklop-diera','g-kukucka','g-zavazie','g-zrkadlo3','nab-truhla-povala','nab-postel','nab-stol-pracovna','nab-skrina','nab-kreslo','piv-vinica','piv-regal','piv-uhlie','piv-debny','piv-retaz','nab-policka-hracky','nab-stol-dielna','nab-kniznica','nab-regal-pivnica','nab-konik','nab-otcove-hodiny-bez-kyvadla','nab-otcove-kyvadlo','kolo-oci','zamok','dop-zavaraniny','mreza-ram','mreza-mriez','mreza-rura','p28-kufre','p28-hodiny2','nab-truhla-telo','nab-truhla-veko'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
@@ -645,17 +645,33 @@ function updVisit(dt){const p=S.p;
 // Raz za 30–45 s zarachotia v stenách, o 2,5 s sa na Torovom poschodí vykotúľa rad 1–3 koliesok
 // z ďalšieho konca a prejde celou podlahou. Kto stojí v ceste (nie v skrýši), toho zrazia. Preskočiť sa nedajú.
 const GR={st:'wait',t:32,f:1,dir:1,x:0,n:1,a:0,snd:0},GRR=80,GRGAP=128,GRV=250;
-function gearOn(f,x){return GR.st==='roll'&&GR.f===f&&Array.from({length:GR.n},(_,i)=>GR.x-GR.dir*i*GRGAP).some(gx=>Math.abs(gx-x)<GRR+24)}
+function gearOn(f,x){return GR.st==='roll'&&GR.f===f&&Array.from({length:GR.n},(_,i)=>GR.x-GR.dir*i*GRGAP).some(gx=>Math.abs(gx-x)<GRR*(GR.sc||1)+24)}
 function updGear(dt){const p=S.p;if(S.room||S.end)return;
-  if(GR.st==='wait'){if(S.act||S.death)return;GR.t-=dt;if(GR.t<=0){const f=pFloor(),F=FL[f];GR.f=f;GR.dir=Math.abs(p.x-F.x0)>Math.abs(p.x-F.x1)?1:-1;GR.n=1;GR.st='warn';GR.t=5;GR.wt=5;S.shake=Math.max(S.shake||0,.3);sfx('kolo-skripanie',.85);say(GR.dir>0?'V stene vľavo sa rozbehol hodinový strojček… schovaj sa!':'V stene vpravo sa rozbehol hodinový strojček… schovaj sa!',4)}return}
-  if(GR.st==='warn'){GR.t-=dt;{const k=1-GR.t/GR.wt;if(Math.random()<dt*(2+6*k))S.shake=Math.max(S.shake||0,.15+.5*k)}if(GR.t<=0){const F=FL[GR.f],wx=GR.dir>0?F.x0-8:F.x1+8;GR.st='roll';GR.x=GR.dir>0?F.x0-GRR*.6:F.x1+GRR*.6;GR.a=0;GR.dy=-95;GR.vy=0;GR.v=0;GR.hold=-1;GR.eye=0;GR.puff=0;S.shake=Math.max(S.shake||0,1);sfx('s-crash',.6,.7);sfx('gong',.35,.8);GRP.push({x:wx,y:FY(GR.f,wx)-GRR-95,t:0,dir:-GR.dir,f:GR.f})}return}
-  if(GR.st==='roll'){const F=FL[GR.f];if(GR.dy<0||GR.vy<0){GR.vy+=1800*dt;GR.dy+=GR.vy*dt;if(GR.dy>=0){GR.dy=0;if(GR.vy>200){GR.vy=-GR.vy*.35;S.shake=Math.max(S.shake||0,.6);sfx('s-land',.5,.6)}else GR.vy=0}}if(GR.hold<0){const tx=GR.dir>0?F.x0+GRR+4:F.x1-GRR-4;GR.x+=clamp(tx-GR.x,-140*dt,140*dt);GR.a+=GR.dir*140*dt/GRR;if(GR.dy===0&&GR.vy===0&&Math.abs(tx-GR.x)<2)GR.hold=1.1}if(GR.hold>0){GR.hold-=dt;GR.eye=GR.hold;if(GR.hold<=0){GR.hold=0;sfx('gong',.3,.6)}}else if(GR.hold===0)GR.v=Math.min(GRV,GR.v+GRV*1.4*dt);GR.x+=GR.dir*GR.v*dt;GR.a+=GR.dir*GR.v*dt/GRR;GR.snd-=dt;
-    if(GR.snd<=0){GR.snd=.32;const d=Math.abs(GR.x-p.x)+(pFloor()===GR.f?0:1400);sfx('rattle',clamp(.42-d/3200,.02,.42),.75+Math.random()*.2)}
+  if(GR.st==='wait'){if(S.act||S.death)return;GR.t-=dt;if(GR.t<=0){const f=pFloor(),F=FL[f];GR.f=f;GR.dir=Math.abs(p.x-F.x0)>Math.abs(p.x-F.x1)?1:-1;GR.n=1;GR.st='warn';GR.t=5;GR.wt=5;GR.sc=1;GR.ent=grPickEnt(f,p.x);S.shake=Math.max(S.shake||0,.3);sfx('kolo-skripanie',.85);
+    if(GR.ent==='wall')say(GR.dir>0?'V stene vľavo sa rozbehol hodinový strojček… schovaj sa!':'V stene vpravo sa rozbehol hodinový strojček… schovaj sa!',4);else if(GR.ent==='ceil')say('Nad hlavou niečo tiká… zo stropu sa sype prach. Schovaj sa!',4);else say('Pod podlahou čosi cvaká… dosky sa chvejú. Schovaj sa!',4)}return}
+  if(GR.st==='warn'){GR.t-=dt;{const k=1-GR.t/GR.wt;if(Math.random()<dt*(2+6*k))S.shake=Math.max(S.shake||0,.15+.5*k);
+    if(GR.ent==='ceil'&&Math.random()<dt*(4+16*k))GRD.push({x:GR.ex+(Math.random()-.5)*GRR*1.6,y:grCeil(GR.f,GR.ex),vy:40+Math.random()*80,r:2+Math.random()*4,f:GR.f});
+    if(GR.ent==='floor'&&Math.random()<dt*(3+10*k))GRD.push({x:GR.ex+(Math.random()-.5)*GRR*1.4,y:FY(GR.f,GR.ex)-2,vy:-120-Math.random()*160,r:2+Math.random()*3,f:GR.f,fl:1})}
+    if(GR.t<=0&&GR.ent!=='wall'){grEnter();return}if(GR.t<=0){const F=FL[GR.f],wx=GR.dir>0?F.x0-8:F.x1+8;GR.st='roll';GR.x=GR.dir>0?F.x0-GRR*.6:F.x1+GRR*.6;GR.a=0;GR.dy=-95;GR.vy=0;GR.v=0;GR.hold=-1;GR.eye=0;GR.puff=0;S.shake=Math.max(S.shake||0,1);sfx('s-crash',.6,.7);sfx('gong',.35,.8);GRP.push({x:wx,y:FY(GR.f,wx)-GRR-95,t:0,dir:-GR.dir,f:GR.f})}return}
+  if(GR.st==='roll'){const F=FL[GR.f];if(GR.dy<0||GR.vy<0){GR.vy+=1800*dt;GR.dy+=GR.vy*dt;if(GR.dy>=0){GR.dy=0;if(GR.vy>200){GR.vy=-GR.vy*.35;S.shake=Math.max(S.shake||0,.6);sfx('s-land',.5,.6)}else GR.vy=0}}if(GR.grow>0){GR.grow-=dt;const st=GR.grow>1.1?0:GR.grow>.45?1:2,want=[.32,.62,1][st];if(want>GR.sc+.01){GR.sc=want;GR.dy=-(st===2?70:45);GR.vy=-200;S.shake=Math.max(S.shake||0,.35+st*.15);sfx('s-land',.45,1.4-st*.3);GRP.push({x:GR.x,y:FY(GR.f,GR.x)-GRR*GR.sc,t:0,dir:0,f:GR.f})}if(GR.grow<=0){GR.grow=0;GR.sc=1}}
+    if(GR.hold<0&&GR.ent!=='wall'){if(!GR.grow&&GR.dy===0&&GR.vy===0)GR.hold=1.1}else if(GR.hold<0){const tx=GR.dir>0?F.x0+GRR+4:F.x1-GRR-4;GR.x+=clamp(tx-GR.x,-140*dt,140*dt);GR.a+=GR.dir*140*dt/GRR;if(GR.dy===0&&GR.vy===0&&Math.abs(tx-GR.x)<2)GR.hold=1.1}if(GR.hold>0){GR.hold-=dt;GR.eye=GR.hold;if(GR.hold<=0){GR.hold=0;sfx('gong',.3,.6)}}else if(GR.hold===0)GR.v=Math.min(GRV,GR.v+GRV*1.4*dt);GR.x+=GR.dir*GR.v*dt;GR.a+=GR.dir*GR.v*dt/GRR;GR.snd-=dt;
+    const gd=Math.abs(GR.x-p.x)+(pFloor()===GR.f?0:1400),gv=clamp(.42-gd/3200,.02,.42);if(GR.snd<=0){GR.snd=.32+Math.random()*.25;if(Math.random()<.6)sfx('rattle',gv*.8,.75+Math.random()*.2)}
+    // marti 26.12. 04:53: kolieska o seba škrípu a drú sa, zvuk sa strieda (4 nahrávky v kolo-skrip.mp3 po 3 s)
+    GR.grd=(GR.grd??.3)-dt;if(GR.grd<=0&&(GR.v>40||GR.hold>0)){const k=Math.floor(Math.random()*4),len=1.2+Math.random()*1.4,t0=k*3+Math.random()*(3-len);sfxSeg('kolo-skrip',t0,len,gv*1.6,.85+Math.random()*.3);GR.grd=len*(.7+Math.random()*.6)}
     if(p.f===GR.f&&p.mode==='walk'&&!p.hide&&!S.act&&gearOn(GR.f,p.x))die('Ozubené koleso ťa zrazilo! Keď zarachotí v stene, schovaj sa.','toy',GR.x);
     const tail=GR.x-GR.dir*(GR.n-1)*GRGAP,wx=GR.dir>0?F.x1+8:F.x0-8;if(!GR.puff&&(GR.dir>0?GR.x+GRR>wx:GR.x-GRR<wx)){GR.puff=1;GRP.push({x:wx,y:FY(GR.f,wx)-GRR,t:0,dir:GR.dir,f:GR.f});S.shake=Math.max(S.shake||0,.45);sfx('s-crash',.35,.8);sfx('gong',.25,1.4)}if((GR.dir>0&&tail>F.x1+80+GRR)||(GR.dir<0&&tail<F.x0-80-GRR)){GR.st='wait';GR.puff=0;GR.t=30+Math.random()*15}}}
-const GRP=[];
-function drawGears(){drawGearPuff();if(GR.st!=='roll')return;const im=IMG['kolo-oci'];if(!ok(im))return;const y=FY(GR.f,GR.x);
-  const F=FL[GR.f];g.save();g.beginPath();g.rect(F.x0-8,-1e4,F.x1-F.x0+16,2e4);g.clip();for(let i=0;i<GR.n;i++){const gx=GR.x-GR.dir*i*GRGAP,gy=F.yf?F.yf(gx):F.y;fshadow(gx,gy,GRR*1.8);g.save();g.translate(gx,gy-GRR+(GR.dy||0));g.rotate(GR.a*(i%2?-1:1)+i);g.drawImage(im,-GRR,-GRR,GRR*2,GRR*2);g.rotate(-(GR.a*(i%2?-1:1)+i));
+const GRP=[],GRD=[];
+// marti 26.12. 04:52: príchod strašidla nemá byť stále rovnaký: zo steny, zo stropu, alebo vyrastie z podlahy od najtenšieho kolieska
+function grCeil(f,x){return FY(f,x)-(f===3?360:470)}
+function grPickEnt(f,px){const F=FL[f],opts=[];const sides=[-1,1].map(sd=>{const d=420+Math.random()*230,x=px+sd*d;return x>F.x0+GRR+60&&x<F.x1-GRR-60?x:null}).filter(x=>x!=null);
+  const last=GR.ent;let pool=['wall','ceil','floor'];if(!sides.length)pool=['wall'];else if(last&&pool.length>1)pool=pool.filter(e=>e!==last||Math.random()<.25);
+  const e=pool[Math.floor(Math.random()*pool.length)];if(e!=='wall'){GR.ex=sides[Math.floor(Math.random()*sides.length)];GR.dir=Math.sign(px-GR.ex)||1}return e}
+function grEnter(){const F=FL[GR.f];GR.st='roll';GR.x=GR.ex;GR.a=0;GR.v=0;GR.hold=-1;GR.eye=0;GR.puff=0;GR.vy=0;
+  if(GR.ent==='ceil'){GR.sc=1;GR.dy=-(FY(GR.f,GR.x)-grCeil(GR.f,GR.x))+GRR*2;GR.grow=0;S.shake=Math.max(S.shake||0,.8);sfx('s-crash',.6,.9);GRP.push({x:GR.x,y:grCeil(GR.f,GR.x)+GRR*.6,t:0,dir:0,f:GR.f});for(let i=0;i<14;i++)GRD.push({x:GR.x+(Math.random()-.5)*GRR*2.4,y:grCeil(GR.f,GR.x),vy:Math.random()*120,r:2+Math.random()*5,f:GR.f})}
+  else{GR.sc=0;GR.dy=0;GR.grow=1.7;sfx('s-crash',.4,1.3)}}
+function drawGearDebris(dt){for(let i=GRD.length-1;i>=0;i--){const q=GRD[i];q.vy+=900*dt;q.y+=q.vy*dt;const fy=FY(q.f,q.x);if(q.y>fy){GRD.splice(i,1);continue}g.fillStyle=i%3?'rgba(120,100,80,.85)':'rgba(70,55,40,.9)';g.beginPath();g.arc(q.x,q.y,q.r,0,7);g.fill()}}
+function drawGears(){drawGearPuff();drawGearDebris(1/60);if(GR.st!=='roll'||!(GR.sc>0))return;const im=IMG['kolo-oci'];if(!ok(im))return;const y=FY(GR.f,GR.x);
+  const F=FL[GR.f];g.save();g.beginPath();g.rect(F.x0-8,-1e4,F.x1-F.x0+16,2e4);g.clip();for(let i=0;i<GR.n;i++){const gx=GR.x-GR.dir*i*GRGAP,gy=F.yf?F.yf(gx):F.y;fshadow(gx,gy,GRR*1.8*(GR.sc||1)*clamp(1+(GR.dy||0)/500,.3,1));g.save();g.translate(gx,gy-GRR*(GR.sc||1)+(GR.dy||0));g.scale(GR.sc||1,GR.sc||1);g.rotate(GR.a*(i%2?-1:1)+i);g.drawImage(im,-GRR,-GRR,GRR*2,GRR*2);g.rotate(-(GR.a*(i%2?-1:1)+i));
     // stred s očami sa netočí (ako tvár Mesiaca); pred rozbehom oči dvakrát červeno zablikajú, potom žiaria tlmene
     const hr=GRR*52/160;g.save();g.beginPath();g.arc(0,GRR*3/160,hr,0,7);g.clip();g.drawImage(im,(-160*GRR/160)*1,-GRR,GRR*2,GRR*2);g.restore();
     const e=GR.eye>0?(Math.sin((1.1-GR.eye)*Math.PI*2/.55)>0?1:.25):.35;g.globalCompositeOperation='lighter';for(const sx of [-1,1]){const ex=sx*GRR*17/160,ey=GRR*5/160,gr=g.createRadialGradient(ex,ey,0,ex,ey,GRR*.2);gr.addColorStop(0,'rgba(255,40,20,'+(.9*e)+')');gr.addColorStop(1,'rgba(255,0,0,0)');g.fillStyle=gr;g.fillRect(ex-GRR*.2,ey-GRR*.2,GRR*.4,GRR*.4)}g.restore()}g.restore()}
