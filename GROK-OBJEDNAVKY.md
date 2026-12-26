@@ -40,7 +40,7 @@ marti k filmom z PRIORITY 32 a 33: ako krátke prestrihy sú v poriadku, ale nem
 | Hodinový červ z koliesok | `dom1/cerv/` |
 | Mrazivá pani | `dom2/film/film-dom2-2.mp4` |
 | Dom 1 | `dom1/film/dom1-film-1.mp4` (hala), `dom1/film/dom1-film-4.mp4` (povala, zrkadlo) |
-| Dom 2 | `dom2/dom2-prierez-teplo.png`, `dom2/dom2-prierez-mraz.png`, `film/ref/ref-dom2-pec.jpg`, `film/ref/ref-dom2-koleso.jpg`, `film/ref/ref-dom2-vitraz.jpg` |
+| Dom 2 | `dom2/dom2-prierez-teplo.png`, `dom2/dom2-prierez-mraz.png`, `film/ref/ref-dom2-pec.jpg` (pec, ale s veľkými železnými dvierkami, bez kolesa), `film/ref/ref-dom2-vitraz.jpg` |
 
 Súbory `film/ref/` sú na vetve `claude/project-thread-5cvohh`, ostatné na `main`.
 
@@ -84,15 +84,17 @@ Súbory `film/ref/` sú na vetve `claude/project-thread-5cvohh`, ostatné na `ma
 
 ### B. Film Domu 2 (priečinok `dom2/film2/`) – 9 záberov
 
+**Zmena (marti, 26. 12. 11:36):** Mrazivá pani teplo nehľadá. V zime jej je dobre a Tora naháňa preto, že jej dom rozohrieva. Pec sa neopravuje kolesom, Tor vypáči zaseknuté dvierka a zakúri. Zábery `film2-3`, `film2-4` a `film2-5` sú preto nové, ak si ich už začal, urob ich podľa tejto verzie.
+
 Zábery 1 až 6 začínajú [TOR], zábery 7 až 9 začínajú [KOSTLIVEC]. **Samotnú premenu nekresli.** Záber 6 sa skončí v bielom svetle, záber 7 sa z bieleho svetla začne a Claude ich spojí. Tak sa košeľa nemôže na kosti „prelievať“.
 
 | Stav | Súbor | Čo sa deje | Prompt pred [FILM] |
 |---|---|---|---|
 | ⬜ | `film2-1.mp4` | V skleníku Tor zohreje ľad lampášom, Búrka vyskočí, zvalí ho na zem a oblizuje ho, Tor sa smeje. | *In a frozen greenhouse at night he holds a brass lantern close to a block of ice. The ice bursts and a small grey-and-white puppy with a red collar leaps out straight at him, knocks him onto his back into the leaves and licks his face. He laughs and hugs it. Handheld camera at floor level.* |
 | ⬜ | `film2-2.mp4` | Tor a Búrka utekajú chodbou, za nimi letí Mrazivá pani a zem zamŕza. Tor sa zvrtne a mávne lampášom, pani cúvne a oni ujdú. | *He and the small grey-and-white puppy run down a frozen corridor. A tall thin ice queen with a crown of icicles, long white hair and a swirl of snow instead of feet flies after them, frost spreading on the floor. He spins around and swings a brass lantern, she recoils from the light, they escape around the corner. Camera races ahead of them.* |
-| ⬜ | `film2-3.mp4` | Tor sa v pivnici celým telom zaprie do kolesa na peci. Pec zahučí a rozhorí sa, on odskočí, Búrka zašteká. | *In a frozen stone cellar with thick roots he throws his whole weight against a big valve wheel on a huge old furnace, the small grey-and-white puppy jumping beside him. It gives way, the furnace roars to life, orange light bursts out, he jumps back shielding his face, his hair blown by the heat. Camera swings around him.* |
-| ⬜ | `film2-4.mp4` | Beží s Búrkou hore schodmi, teplo letí domom s nimi, okolo padajú cencúle. | *He and the small grey-and-white puppy run up the wooden stairs of the frozen house while a wave of warm golden light rushes up with them. Icicles fall and shatter around them, frost melts off the walls, he jumps over a puddle. Camera chases them from behind.* |
-| ⬜ | `film2-5.mp4` | Teplo z pece dôjde až k Mrazivej panej. Prestane byť zlá, usmeje sa a pokojne sa rozsype na sneh, ktorý Tora obkrúži. | *A wave of warm golden light reaches the tall ice queen standing in front of him. Her anger melts into a sad gentle smile, she closes her eyes and calmly dissolves into thousands of soft snowflakes that whirl around him. He turns after them and a single flake lands on his nose. Camera slowly circles.* |
+| ⬜ | `film2-3.mp4` | Tor v pivnici vypáči páčidlom zaseknuté železné dvierka pece, hodí dnu horiacu triesku a pec sa rozhorí. On odskočí, Búrka zašteká. | *In a frozen stone cellar with thick roots he wedges a short iron crowbar into the stuck cast-iron door of a huge old furnace and pulls with his whole weight, the small grey-and-white puppy barking beside him. The ice around the door cracks, it flies open, he throws in a burning piece of wood, fire roars up inside and orange light floods the cellar. He jumps back, his hair blown by the heat. No wheel, no valve. Camera swings around him.* |
+| ⬜ | `film2-4.mp4` | Beží s Búrkou hore schodmi, teplo letí domom s nimi, okolo padajú cencúle. Hore im zastúpi cestu nahnevaná Mrazivá pani. | *He and the small grey-and-white puppy run up the wooden stairs of the frozen house while a wave of warm golden light rushes up behind them. Icicles fall and shatter around them, frost melts off the walls. At the top the tall furious ice queen with a crown of icicles sweeps in and blocks their way. Camera chases them from behind.* |
+| ⬜ | `film2-5.mp4` | Pani sa na Tora vrhne, ale vlna tepla ju zastaví. Hnevá sa, zmení sa na víchricu a vyletí otvorenými dverami von do zimy. Tor za ňou zabuchne dvere a oprie sa o ne. | *The tall ice queen lunges at him, furious, not sad. A wave of warm golden light hits her, she shields her face, spins into a whirling snowstorm and is blown out through the open front door into the winter night. He slams the door behind her, leans his back against it and breathes out with relief, the puppy at his feet. Camera whips from her to him.* |
 | ⬜ | `film2-6.mp4` | Cez vitráž padne mesačné svetlo. Zdvihne Tora kúsok nad zem, je čoraz silnejšie, až je obraz biely. | *Full figure. Moonlight pours through a tall stained glass window and hits him. Coloured light spins around him, he slowly rises a little above the floor, arms open, hair and suspenders floating. The light grows until the whole frame is pure white. He stays a normal boy the entire shot.* |
 | ⬜ | `film2-7.mp4` ⭐ prvý | Biele svetlo opadne a na zemi pristane kostlivec. Zatacká sa, pozrie si na rebrá, poťuká si po lebke a zasmeje sa. | *Starts in pure white light that fades. The little skeleton lands lightly on the floor in front of a tall stained glass window, wobbles, looks down at his bare ribs, knocks on his own skull, spins around once and laughs. Full figure, camera moves gently around him.* |
 | ⬜ | `film2-8.mp4` | Búrka naňho najprv vrčí, oňuchá ho, spozná ho a skočí mu do náručia. Kosti zahrkajú. | *In the snowy garden the small grey-and-white puppy with a red collar growls at the little skeleton, sniffs him, tilts its head, recognises him, wags its tail and jumps into his arms. He staggers back and hugs it happily. Full figures, camera at puppy height.* |
@@ -108,8 +110,8 @@ Zábery 1 až 6 začínajú [TOR], zábery 7 až 9 začínajú [KOSTLIVEC]. **Sa
 | 3,5 s | film2-3 | „Myslel som, že ten dom je mŕtvy.“ |
 | 1,5 s | prestrih: hala sa rozmrazuje (starý klip 1) | |
 | 3 s | film2-4 | „On iba mrzol.“ |
-| 1,5 s | prestrih: pani priloží dlaň na sklo (starý klip 2) | „Hľadala teplo.“ |
-| 4 s | film2-5 | „Tak ako ja.“ |
+| 4 s | film2-5 | |
+| 1,5 s | prestrih: pani je už vonku za oknom (starý klip 2) | „Nech si má svoju zimu. Vonku.“ |
 | 1,2 s | prestrih: farebné svetlo na dlaniach (prvých 1,5 s starého klipu 4, ešte bez kostí) | |
 | 3,5 s | film2-6 | |
 | 5 s | film2-7 | „Nebolí to. Len mi je zrazu akosi ľahko.“ |
