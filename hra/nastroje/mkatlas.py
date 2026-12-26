@@ -33,7 +33,7 @@ def canvas_group(files,scale,baseline_files,c2a_keys=()):
     return [(k,im,im.width/2,base) for k,im in ims.items()]
 SPR={}
 # chlapec Tor: plátno 512 vysoké, výška postavy vo svete ~150
-boy=sorted(f for f in glob.glob(SRC+'/tor-chlapec/*.png') if 'karta' not in f)
+boy=sorted(f for f in glob.glob(SRC+'/tor-chlapec/*.png') if 'karta' not in f and 'sheet' not in f)
 S_BOY=390/512
 fr=canvas_group(boy,S_BOY,['tor-stoji-1','tor-chodza-1','tor-chodza-5'])
 SPR['boy']=build('boy',fr,0.5)
@@ -41,24 +41,22 @@ SPR['boy']=build('boy',fr,0.5)
 pre=sorted(glob.glob(SRC+'/tor-kostlivec/tor-premena-*.png'))
 fr=canvas_group(pre,S_BOY,['tor-premena-1','tor-premena-8'],c2a_keys={'tor-premena-3','tor-premena-4','tor-premena-5','tor-premena-6'})
 SPR['premena']=build('premena',fr,0.5)
-# kostlivec: nové pózy (skok, nesie, zásah, píska)
+# kostlivec: Grokove sheety (512 plátno, päty y=481, stojaci 448 px) + staršie samostatné pózy
 kst=sorted(f for f in glob.glob(SRC+'/tor-kostlivec/kost-*.png'))
-ims={os.path.basename(f)[:-4]:cutout(f) for f in kst}
-hstand=np.median([bbox(ims[k])[3]-bbox(ims[k])[1] for k in ['kost-nesie-1','kost-nesie-2']])
-sc=280/hstand  # postava vysoká 280 px v atlase = 140 vo svete
-fr=[]
-for k,im in ims.items():
-    s=sc if not k in('kost-zasah','kost-piska') else sc*0.98*(hstand/ (bbox(im)[3]-bbox(im)[1]) if k=='kost-piska' else 1)
-    if k=='kost-zasah':s=280*0.92/(bbox(im)[3]-bbox(im)[1])
+SHEET=('kost-chodza','kost-stoji','kost-nesie','kost-rebrik','kost-skok','kost-rozpad')
+sc=280/448;fr=[]
+for f in kst:
+    k=os.path.basename(f)[:-4];im=cutout(f)
+    if k.rsplit('-',1)[0] in SHEET:
+        im2=im.resize((round(im.width*sc),round(im.height*sc)),Image.LANCZOS);fr.append((k,im2,256*sc,481*sc));continue
+    x0,y0,x1,y1=bbox(im);s=280*(.92 if k=='kost-zasah' else 1)/(y1-y0)
     im2=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS);x0,y0,x1,y1=bbox(im2)
-    ax=im2.width/2 if k.startswith('kost-skok') or k.startswith('kost-nesie') else feetx(im2)
-    ay=y1 if not k.startswith('kost-skok') else round(np.median([bbox(ims[q])[3] for q in ['kost-nesie-1']])*s)
-    fr.append((k,im2,ax,ay))
+    fr.append((k,im2,feetx(im2),y1))
 SPR['kost']=build('kost2',fr,0.5)
 # Tik: obrázky sú orezané, normalizuje sa výška podľa pózy
 tk={os.path.basename(f)[:-4]:cutout(f) for f in sorted(glob.glob(SRC+'/tik/tik-*.png')) if 'karta' not in f}
 T=400  # výška stojaceho Tika v atlase (210 vo svete)
-rel={'tik-nahana':.9,'tik-vstava-1':.62,'tik-vstava-2':.83,'tik-kluc':None,'tik-lezi':None,'tik-natahovanie':1.06,'tik-bez-kluca':1.06}
+rel={'tik-nahana':.9,'tik-kreslo':.82,'tik-vstava-1':.62,'tik-vstava-2':.83,'tik-kluc':None,'tik-lezi':None,'tik-natahovanie':1.06,'tik-bez-kluca':1.06}
 fr=[]
 for k,im in tk.items():
     x0,y0,x1,y1=bbox(im);h=y1-y0;w=x1-x0;base=k.rsplit('-',1)[0] if k[-1].isdigit() else k
@@ -80,6 +78,17 @@ if bk:
         im2=im.resize((round(im.width*sc),round(im.height*sc)),Image.LANCZOS);x0,y0,x1,y1=bbox(im2)
         fr.append((k,im2,(x0+x1)/2,y1))
     SPR['burka']=build('burka',fr,0.5)
+# Ela (hrateľná sestra): výšky normalizované podľa pózy, stojaca Ela 260 px v atlase = 130 vo svete
+el={os.path.basename(f)[:-4]:cutout(f) for f in sorted(glob.glob(SRC+'/ela/ela-*.png')) if 'karta' not in f}
+if el:
+    T=260;rel={'ela-plazenie':.5,'ela-zasah':.8,'ela-zasah-3':.62,'ela-skok-1':.8,'ela-skok-6':.85,'ela-strach':.92,'ela-radost':1.12,'ela-tahanie':.92}
+    fr=[]
+    for k,im in el.items():
+        x0,y0,x1,y1=bbox(im);base=k.rsplit('-',1)[0] if k[-1].isdigit() else k
+        sc=T*rel.get(k,rel.get(base,1))/(y1-y0)
+        im2=im.resize((max(1,round(im.width*sc)),max(1,round(im.height*sc))),Image.LANCZOS);x0,y0,x1,y1=bbox(im2)
+        fr.append((k,im2,(x0+x1)/2 if base in('ela-plazenie','ela-zasah','ela-skok') else feetx(im2),y1))
+    SPR['ela']=build('ela',fr,0.5)
 with open(OUT+'/js/sprites.js','w') as f:
     f.write('// Sprity od Groka (vygenerované nástrojom mkatlas.py): [x,y,šírka,výška,posun x,posun y] v px atlasu, s = svet na px\nconst SPR='+json.dumps(SPR,separators=(',',':'))+';\nfor(const s in SPR)if(typeof sprReady==="function")sprReady(s);\n')
 for k,v in SPR.items():

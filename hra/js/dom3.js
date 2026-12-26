@@ -7,7 +7,7 @@ const FY=[1200,960,720,480];
 const BOARD=1150,HOOK={f:1,x:300,h:210},DOOR={f:2,x:2000},HOOP={f:1,x:2620,h:200},VITRINA={f:3,x:1300},BELL={f:3,x:2050},MIRROR=140;
 const SWITCHES=[{f:1,x:900},{f:1,x:1500},{f:2,x:1050},{f:2,x:1700}];
 const H={
-  n:3,name:'Škola po zvonení',next:4,W:3000,FY,
+  floorStyle:'wood',fgHouse:[['globus',0,240],['lampa',1,170],['lavica',0,200]],house:{k:'rez',fy:[980,762,508,265],x:[0,3072],sky:'#0b1226'},n:3,name:'Škola po zvonení',next:4,W:3000,FY,
   SEGS:[[[1700,2900]],[[70,2930]],[[70,2930]],[[900,2300]]],
   ROOMS:[[0,1700,2900,'Kotolňa'],[1,70,650,'Šatňa'],[1,650,1650,'Hala s tabuľou'],[1,1650,2200,'Jedáleň'],[1,2200,2930,'Telocvičňa'],
     [2,70,800,'Trieda 1.A'],[2,800,2000,'Chodba'],[2,2000,2500,'Zborovňa'],[2,2500,2930,'Knižnica'],[3,900,1600,'Kabinet prírodopisu'],[3,1600,2300,'Zvonica']],
@@ -23,9 +23,9 @@ const H={
   toys:[{f:2,x:180,k:'pencil',msg:'Elina ceruzka! Schovám ju pre ňu.'},{f:3,x:2200,k:'bow',msg:'Elina mašľa! Ela tu bola.'},{f:0,x:2750,k:'book',msg:'Elin šlabikár! Schovám ho pre ňu.'}],
   names:{kluc:'kľúč od zborovne',vkluc:'kľúčik od vitríny'},
   pickMsg:{kluc:'Kľúč od zborovne! Zborovňa je hore na konci chodby.',vkluc:'Malý kľúčik so štítkom VITRÍNA.'},
-  images:{memory:'img/dom3/spomienka-ela-lavica.webp'},
+  images:{rez:'img/dom3/rez-domu.webp','bg_zvonica':'img/dom3/dom3-zvonica.webp','bg_trieda':'img/dom3/dom3-trieda.webp',ruka:'img/kost/ruka.webp','krieda-biela':'img/dom3/krieda-biela.webp','krieda-cervena':'img/dom3/krieda-cervena.webp','krieda-modra':'img/dom3/krieda-modra.webp','lampa':'img/dom3/lampa.webp','vitrina':'img/dom3/vitrina.webp','vypinac':'img/dom3/vypinac.webp','zvon':'img/dom3/zvon.webp','tien-svetlo':'img/dom3/tien-svetlo.webp','tien-chodi-1':'img/dom3/tien-chodi-1.webp','tien-chodi-2':'img/dom3/tien-chodi-2.webp','tien-chodi-3':'img/dom3/tien-chodi-3.webp','tien-chodi-4':'img/dom3/tien-chodi-4.webp','tien-chodi-5':'img/dom3/tien-chodi-5.webp','tien-chodi-6':'img/dom3/tien-chodi-6.webp','tien-nahana-1':'img/dom3/tien-nahana-1.webp','tien-nahana-2':'img/dom3/tien-nahana-2.webp','tien-nahana-3':'img/dom3/tien-nahana-3.webp','tien-nahana-4':'img/dom3/tien-nahana-4.webp',bg_chodba:'img/dom3/dom3-chodba.webp',bg_hala:'img/dom3/dom3-hala.webp',bg_kabinet:'img/dom3/dom3-kabinet.webp',bg_kotolna:'img/dom3/dom3-kotolna.webp',bg_telocvicna:'img/dom3/dom3-telocvicna.webp',memory:'img/dom3/spomienka-ela-lavica.webp'},
   intro:[[0,'Za zrkadlom bola škola.'],[1.4,'Prázdne chodby, tikajúce hodiny a vôňa kriedy.'],[2.8,'Všetko, čo sa tu nakreslí kriedou, ožije.'],[4.2,'Aj tieň starého učiteľa, ktorý ešte stále stráži chodby.']],
-  memory:{wait:7,lines:[[1.2,80,'Ela sedela v tretej lavici pri okne.','700 30px "Cinzel Decorative",serif'],[3.4,560,'Tor si pamätá jej mašľu aj jej smiech… ale jej tvár nie.','500 24px Fredoka'],[5.4,600,'Mesiac mu ju vzal. Zatiaľ.','600 26px Fredoka']],
+  memory:{wait:7,lines:[[1.2,80,'Ela sedela v tretej lavici pri okne.','700 30px "Cinzel Decorative",serif'],[3.4,560,'Tor si pamätá jej mašľu aj jej smiech… ale jej tvár nie.','600 28px "EB Garamond"'],[5.4,600,'Mesiac mu ju vzal. Zatiaľ.','600 31px "EB Garamond"']],
     draw(E,m){memScene(E,m)}},
   dark:(E,f)=>f===0?'rgba(4,3,8,.9)':'rgba(6,6,16,.78)'
 };
@@ -33,8 +33,8 @@ H.init=E=>({door:false,hand:null,learned:false,lights:SWITCHES.map(()=>0),bell:0
   chalks:[{c:'w',f:2,x:2350,on:true},{c:'r',f:1,x:HOOP.x,y:HOOP.h,on:true,up:true},{c:'b',f:3,x:VITRINA.x,on:true,locked:true}],
   shadow:{f:1,x:1300,face:1,state:'walk',st:0,lo:700,hi:2150,fl:0,swapT:0},
   balls:[{x:2350,y:FY[1]-200,vx:160,vy:0},{x:2700,y:FY[1]-120,vx:-200,vy:0}],steam:[2100,2300,2600].map((x,i)=>({x,ph:i*1.3})),books:[],bookT:2});
-H.onStart=E=>{setTimeout(()=>E.say('Škola? V noci? Ela sem chodila do prvej triedy…',3.2),400);
-  setTimeout(()=>E.hint('goal','Nájdi tri kriedy a nakresli na tabuľu v hale dvere do Eliny triedy.',8),3800)};
+H.onStart=E=>{setTimeout(()=>E.say('Kosti… aspoň ruku môžem poslať tam, kam nedočiahnem.',3.2),400);setTimeout(()=>E.say('Škola? V noci? Ela sem chodila do prvej triedy…',3.2),3900);
+  setTimeout(()=>E.hint('goal','Nájdi tri kriedy a nakresli na tabuľu v hale dvere do Eliny triedy.',8),7400)};
 H.goals=E=>{const c=E.S.h.chalk;return{title:'Tri kriedy na tabuľu',list:[[c.w,'biela krieda'],[c.r,'červená krieda'],[c.b,'modrá krieda'],[E.S.h.drawn,'nakresliť dvere']]}};
 
 // ---------- hodená ruka ----------
@@ -61,7 +61,7 @@ H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry;
   if(p.f===1&&Math.abs(p.x-BOARD)<130){
     if(h.drawn)return{label:'↓ vojsť nakreslenými dverami',act:()=>{S.cut=1;E.sfx.secret();S.fade=1.2;setTimeout(()=>E.finish(),900)}};
     const n=['w','r','b'].filter(k=>h.chalk[k]).length;
-    if(n===3)return{label:'↓ nakresliť dvere',act:()=>drawDoor(E)};
+    if(n===3)return{label:'↓ nakresliť dvere',act:()=>E.mini(()=>drawDoor(E))};
     return{label:'↓ tabuľa',act:()=>E.say(n?'Mám '+n+' z troch kried. S jednou farbou by dvere neožili.':'Veľká tabuľa. Je na nej napísané: „Dvere sa kreslia tromi farbami.“',3.4)}}
   if(p.f===1&&Math.abs(p.x-MIRROR)<60)return{label:'↓ zrkadlo',act:()=>E.say('Zrkadlo, ktorým som prišiel. Ela musí byť ďalej.',2.6)};
   // vypínače svetla
@@ -70,7 +70,7 @@ H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry;
     if(canThrow(E,sw)&&Math.abs(p.x-sw.x)<260)return{label:'↓ hodiť ruku na vypínač',act:()=>throwHand(E,sw.x,FY[sw.f]-110,sw.f,()=>light(E,i))}}
   return null};
 function light(E,i){const h=E.S.h;h.lights[i]=14;E.sfx.lever();E.tone(1200,.08,'square',.04);if(!E.S.seen.light1){E.S.seen.light1=1;E.say('Svetlo! Tieň sa svetla bojí.',2.6)}}
-function ringBell(E){const h=E.S.h,sh=h.shadow;h.bell=25;for(let i=0;i<4;i++){E.tone(392,1.4,'sine',.16,0,i*.5);E.tone(784,1,'sine',.05,0,i*.5)}
+function ringBell(E){const h=E.S.h,sh=h.shadow;h.bell=25;E.sfx.bell&&E.sfx.bell(0.6);for(let i=0;i<4;i++){E.tone(392,1.4,'sine',.16,0,i*.5);E.tone(784,1,'sine',.05,0,i*.5)}
   sh.state='gone';sh.st=0;E.npcSay('Zvoní! Všetci do tried!',sh.x,sh.f,2.4,'#e8eef4');E.say('Bim-bam! Tieň učiteľa odišiel na hodinu. Mám chvíľu pokoj.',3.2)}
 function drawDoor(E){const S=E.S,h=S.h;S.cut=1;h.drawT=0.01;E.sfx.memory();E.say('Biela na rám, červená na dvere, modrá na kľučku…',3.2);
   setTimeout(()=>{h.drawn=true;S.cut=0;E.sfx.secret();E.say('Dvere ožili! Za nimi je Elina trieda.',3);S.hint='Stlač ↓ pri tabuli a vojdi dverami.';S.hintT=8},3600)}
@@ -114,6 +114,7 @@ function updBooks(E,dt){const S=E.S,h=S.h,p=S.p;if(p.f===2&&p.x>2520){h.bookT-=d
   h.books=h.books.filter(b=>!b.done)}
 
 // ---------- kreslenie ----------
+const BGM={'Kotolňa':'bg_kotolna','Šatňa':'bg_chodba','Hala s tabuľou':'bg_hala','Jedáleň':'bg_chodba','Telocvičňa':'bg_telocvicna','Trieda 1.A':'bg_trieda','Zvonica':'bg_zvonica','Chodba':'bg_chodba','Zborovňa':'bg_kabinet','Knižnica':'bg_kabinet','Kabinet prírodopisu':'bg_kabinet'};
 H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;
   b.fillStyle='#0c0a14';b.fillRect(0,0,W,1230);
   const sky=b.createLinearGradient(0,0,0,FY[3]-216);sky.addColorStop(0,'#090b24');sky.addColorStop(1,'#1c2048');b.fillStyle=sky;b.fillRect(0,0,W,FY[2]-216);
@@ -125,7 +126,7 @@ H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;
   // vežička so zvonom
   b.fillStyle='#2a1a22';b.beginPath();b.moveTo(1950,FY[3]-260);b.lineTo(2050,FY[3]-380);b.lineTo(2150,FY[3]-260);b.fill();
   const WALL={'Kotolňa':'#26201e','Šatňa':'#2a3038','Hala s tabuľou':'#2f2a3a','Jedáleň':'#2e2a26','Telocvičňa':'#30281e','Trieda 1.A':'#2a3530','Chodba':'#2c2840','Zborovňa':'#33282a','Knižnica':'#2a2220','Kabinet prírodopisu':'#24302a','Zvonica':'#2a2630'};
-  for(const r of H.ROOMS){const [f,a,c,name]=r,top=FY[f]-216,bot=FY[f];b.fillStyle=WALL[name];b.fillRect(a,top,c-a,bot-top);
+  for(const r of H.ROOMS){const [f,a,c,name]=r,top=FY[f]-216,bot=FY[f];b.fillStyle=WALL[name];b.fillRect(a,top,c-a,bot-top);if(E.roomImg(b,r,BGM))continue;
     if(f===1||f===2){b.fillStyle='rgba(0,0,0,.18)';b.fillRect(a,bot-80,c-a,80);b.fillStyle='rgba(255,255,255,.05)';b.fillRect(a,bot-82,c-a,4)}
     if(name==='Kotolňa'){b.fillStyle='rgba(0,0,0,.25)';for(let y=top;y<bot;y+=28)for(let x=a+((y/28)%2?0:30);x<c;x+=60)b.fillRect(x,y,56,24)}
     if(name==='Telocvičňa'){b.strokeStyle='rgba(255,230,180,.12)';b.lineWidth=3;for(let x=a+20;x<c;x+=40){b.beginPath();b.moveTo(x,top+30);b.lineTo(x,bot-90);b.stroke()}for(let y=top+40;y<bot-90;y+=30){b.beginPath();b.moveTo(a+20,y);b.lineTo(a+340,y);b.stroke()}}
@@ -156,7 +157,7 @@ H.buildBG=(E,b)=>{const W=3000,TAU=E.TAU,rnd=E.rnd;
 };
 H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
   // zrkadlo
-  {const x=MIRROR,bot=FY[1];g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,44,84,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,80);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,34,74,0,0,TAU);g.fill()}
+  {const x=MIRROR,bot=FY[1];if(!E.pic('_zrkadlo',x,bot+2,200)){g.fillStyle='#b88a3a';g.beginPath();g.ellipse(x,bot-100,44,84,0,0,TAU);g.fill();const gr=g.createRadialGradient(x,bot-100,4,x,bot-100,80);gr.addColorStop(0,'#cfe0ff');gr.addColorStop(1,'#3a3f9a');g.fillStyle=gr;g.beginPath();g.ellipse(x,bot-100,34,74,0,0,TAU);g.fill()}}
   // háčik s kľúčom
   {g.fillStyle='#888';g.fillRect(HOOK.x-2,FY[1]-HOOK.h-14,4,12);if(!S.seen.keyGot){g.save();g.shadowColor='#ffe3a3';g.shadowBlur=14;H.drawItem(E,'kluc',HOOK.x,FY[1]-HOOK.h+6,1);g.restore()}}
   // veľká tabuľa
@@ -173,13 +174,15 @@ H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
   // basketbalový kôš
   {const x=HOOP.x,y=FY[1]-HOOP.h;g.fillStyle='#e8e8e8';g.fillRect(x+30,y-70,10,90);g.fillStyle='#d8d0c0';g.fillRect(x+24,y-60,8,70);g.strokeStyle='#e0602a';g.lineWidth=4;g.beginPath();g.ellipse(x,y,30,7,0,0,TAU);g.stroke();g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=1.5;for(let i=-3;i<=3;i++){g.beginPath();g.moveTo(x+i*9,y+4);g.lineTo(x+i*6,y+40);g.stroke()}}
   // vitrína
-  {const x=VITRINA.x,bot=FY[3];g.fillStyle='#4a3a2a';g.fillRect(x-60,bot-150,120,150);g.fillStyle=h.vitrina?'rgba(170,210,230,.08)':'rgba(170,210,230,.25)';g.fillRect(x-52,bot-142,104,90);g.fillStyle='#3a2a1a';g.fillRect(x-52,bot-50,104,6);if(!h.vitrina){g.fillStyle='#d9ad45';g.fillRect(x+40,bot-100,6,10)}}
+  {const x=VITRINA.x,bot=FY[3];if(E.pic('vitrina',x,bot+2,160)){if(h.vitrina){g.fillStyle='rgba(10,8,6,.45)';g.fillRect(x-30,bot-130,60,90)}}else{g.fillStyle='#4a3a2a';g.fillRect(x-60,bot-150,120,150);g.fillStyle=h.vitrina?'rgba(170,210,230,.08)':'rgba(170,210,230,.25)';g.fillRect(x-52,bot-142,104,90);g.fillStyle='#3a2a1a';g.fillRect(x-52,bot-50,104,6);if(!h.vitrina){g.fillStyle='#d9ad45';g.fillRect(x+40,bot-100,6,10)}}}
   // kostra-model v kabinete (vtip)
   E.sp('b:idle-L-0',1080,FY[3],.7);{g.fillStyle='#3a3a3a';g.fillRect(1074,FY[3]-4,12,4)}
   // zvon
-  {const x=BELL.x,y=FY[3]-180,sw=h.bell>20?Math.sin(S.time*10)*.4:0;g.save();g.translate(x,y);g.rotate(sw);g.fillStyle='#b88a3a';g.beginPath();g.moveTo(-34,60);g.quadraticCurveTo(-30,0,0,0);g.quadraticCurveTo(30,0,34,60);g.fill();g.fillStyle='#8a6420';g.beginPath();g.arc(0,62,6,0,TAU);g.fill();g.restore();g.strokeStyle='#a88a5a';g.lineWidth=3;g.beginPath();g.moveTo(x,y+60);g.lineTo(x+10,FY[3]-60);g.stroke()}
+  {const x=BELL.x,y=FY[3]-180,sw=h.bell>20?Math.sin(S.time*10)*.4:0;if(E.IMG.zvon){g.save();g.translate(x,y-20);g.rotate(sw);E.pic('zvon',0,110,110);g.restore()}else{g.save();g.translate(x,y);g.rotate(sw);g.fillStyle='#b88a3a';g.beginPath();g.moveTo(-34,60);g.quadraticCurveTo(-30,0,0,0);g.quadraticCurveTo(30,0,34,60);g.fill();g.fillStyle='#8a6420';g.beginPath();g.arc(0,62,6,0,TAU);g.fill();g.restore();g.strokeStyle='#a88a5a';g.lineWidth=3;g.beginPath();g.moveTo(x,y+60);g.lineTo(x+10,FY[3]-60);g.stroke()}}
   // vypínače a svetlá
-  SWITCHES.forEach((s,i)=>{const on=h.lights[i]>0;g.fillStyle='#d8d0c0';g.fillRect(s.x-8,FY[s.f]-124,16,24);g.fillStyle=on?'#4a8a4a':'#8a3a3a';g.fillRect(s.x-3,FY[s.f]-120+(on?0:10),6,8);
+  SWITCHES.forEach((s,i)=>{const on=h.lights[i]>0;if(E.IMG.vypinac&&E.IMG.lampa){E.pic('vypinac',s.x,FY[s.f]-98,26);g.save();if(on){g.shadowColor='#fff2c0';g.shadowBlur=36}E.pic('lampa',s.x,FY[s.f]-158,62);g.restore();
+      if(!on||(h.lights[i]<3&&Math.sin(S.time*20)>0)){g.fillStyle='rgba(0,0,0,.55)';g.beginPath();g.arc(s.x,FY[s.f]-168,9,0,TAU);g.fill()}return}
+    g.fillStyle='#d8d0c0';g.fillRect(s.x-8,FY[s.f]-124,16,24);g.fillStyle=on?'#4a8a4a':'#8a3a3a';g.fillRect(s.x-3,FY[s.f]-120+(on?0:10),6,8);
     g.fillStyle='#333';g.fillRect(s.x-1,FY[s.f]-216,2,20);g.fillStyle=on?'#fff2c0':'#4a4a4a';if(on){g.shadowColor='#fff2c0';g.shadowBlur=30}g.beginPath();g.arc(s.x,FY[s.f]-190,12,0,TAU);g.fill();g.shadowBlur=0;
     if(on&&h.lights[i]<3&&Math.sin(S.time*20)>0){g.fillStyle='rgba(0,0,0,.5)';g.beginPath();g.arc(s.x,FY[s.f]-190,12,0,TAU);g.fill()}});
   // kriedy
@@ -188,11 +191,15 @@ H.drawBack=E=>{const g=E.g,S=E.S,h=S.h,TAU=E.TAU;
   if(S.p.f===0||Math.abs(S.camY-FY[0])<400)for(const s of h.steam){const on=steamOn(s,S.time);g.fillStyle='rgba(230,230,240,'+(on?.55:.08)+')';for(let i=0;i<5;i++){const yy=FY[0]-40-i*22-(S.time*60%22);g.beginPath();g.arc(s.x+Math.sin(S.time*3+i)*6,yy,on?14+i*3:5,0,TAU);g.fill()}}
   // lopty a knihy
   for(const b of h.balls){g.fillStyle='#d8602a';g.beginPath();g.arc(b.x,b.y,20,0,TAU);g.fill();g.strokeStyle='#5a2a10';g.lineWidth=2;g.beginPath();g.moveTo(b.x-20,b.y);g.lineTo(b.x+20,b.y);g.moveTo(b.x,b.y-20);g.lineTo(b.x,b.y+20);g.stroke()}
-  for(const b of h.books){if(b.warn>0){g.fillStyle='rgba(255,220,120,.7)';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('!',b.x,FY[2]-210);continue}g.fillStyle='#7a2a2a';g.fillRect(b.x-14,b.y-20,28,20);g.fillStyle='#e8dcc0';g.fillRect(b.x-12,b.y-18,24,3)}
+  for(const b of h.books){if(b.warn>0){g.fillStyle='rgba(255,220,120,.7)';g.font='600 26px "EB Garamond"';g.textAlign='center';g.fillText('!',b.x,FY[2]-210);continue}g.fillStyle='#7a2a2a';g.fillRect(b.x-14,b.y-20,28,20);g.fillStyle='#e8dcc0';g.fillRect(b.x-12,b.y-18,24,3)}
 };
 H.drawActors=(E,layer)=>{const g=E.g,S=E.S,h=S.h;
   if(layer==='back'){const sh=h.shadow;if(sh.state==='gone')return;let a=sh.state==='fadeout'?1-sh.st:sh.state==='fadein'?sh.st:1;a=E.clamp(a,0,1);
-    const x=sh.x,y=FY[sh.f];g.save();g.globalAlpha=a*(.75+.15*Math.sin(sh.fl*3));g.translate(x,y);if(sh.face<0)g.scale(-1,1);
+    const x=sh.x,y=FY[sh.f];
+    if(E.IMG['tien-chodi-1']){const k=sh.state==='fadeout'||lit(E,sh.f,sh.x)?'tien-svetlo':sh.state==='chase'?'tien-nahana-'+(1+Math.floor(sh.fl*10)%4):'tien-chodi-'+(1+Math.floor(sh.fl*7)%6);
+      g.save();g.globalAlpha=a*(.85+.1*Math.sin(sh.fl*3));g.shadowColor='#c8d0ff';g.shadowBlur=14;E.pic(k,x,y+2,sh.state==='fadeout'?205:195,sh.face<0);g.restore();
+      if(sh.state==='chase'){g.fillStyle='#ffe08a';g.font='600 26px "EB Garamond"';g.textAlign='center';g.fillText('!',x,y-220)}return}
+    g.save();g.globalAlpha=a*(.75+.15*Math.sin(sh.fl*3));g.translate(x,y);if(sh.face<0)g.scale(-1,1);
     g.strokeStyle='#f0f0ea';g.lineWidth=4;g.lineCap='round';g.lineJoin='round';g.fillStyle='rgba(20,24,40,.55)';
     const sw=sh.state==='chase'?Math.sin(sh.fl*12)*.5:Math.sin(sh.fl*5)*.3;
     g.beginPath();g.moveTo(-26,-60);g.lineTo(-20,-150);g.lineTo(22,-150);g.lineTo(28,-60);g.closePath();g.fill();g.stroke();
@@ -202,19 +209,20 @@ H.drawActors=(E,layer)=>{const g=E.g,S=E.S,h=S.h;
     g.beginPath();g.moveTo(-14,-160);g.quadraticCurveTo(0,-152,14,-160);g.stroke();
     g.save();g.translate(20,-140);g.rotate(sh.state==='chase'?-1.4+Math.sin(sh.fl*10)*.4:.3);g.beginPath();g.moveTo(0,0);g.lineTo(0,50);g.stroke();g.strokeStyle='#e8c25a';g.beginPath();g.moveTo(0,46);g.lineTo(0,110);g.stroke();g.restore();
     g.restore();
-    if(sh.state==='chase'){g.fillStyle='#ffe08a';g.font='600 22px Fredoka';g.textAlign='center';g.fillText('!',x,y-220)}return}
+    if(sh.state==='chase'){g.fillStyle='#ffe08a';g.font='600 26px "EB Garamond"';g.textAlign='center';g.fillText('!',x,y-220)}return}
   // letiaca ruka
   if(h.hand){const a=h.hand,p=S.p,k=a.phase==='out'?a.t/.45:1-a.t/.45,sx=p.x,sy=p.y-90,x=sx+(a.tx-sx)*k,y=sy+(a.ty-sy)*k-Math.sin(k*Math.PI)*60;
-    g.save();g.translate(x,y);g.rotate(S.time*16);g.fillStyle='#efe4c8';g.fillRect(-10,-4,20,8);for(let i=0;i<4;i++)g.fillRect(6,-8+i*4,12,2.5);g.restore()}};
+    g.save();g.translate(x,y);g.rotate(S.time*16);if(E.IMG.ruka){const i=E.IMG.ruka,hh=30,ww=i.naturalWidth/i.naturalHeight*hh;g.drawImage(i,-ww/2,-hh/2,ww,hh);g.restore();return}g.fillStyle='#efe4c8';g.fillRect(-10,-4,20,8);for(let i=0;i<4;i++)g.fillRect(6,-8+i*4,12,2.5);g.restore()}};
 H.drawItem=(E,id,x,y,s=1)=>{const g=E.g,TAU=E.TAU;g.save();g.translate(x,y);g.scale(s,s);
   if(id==='kluc'){g.strokeStyle='#d9ad45';g.fillStyle='#d9ad45';g.lineWidth=4;g.beginPath();g.arc(-10,0,7,0,TAU);g.stroke();g.fillRect(-3,-2,22,4);g.fillRect(13,0,4,8);g.fillRect(7,0,4,6)}
   else if(id==='vkluc'){g.strokeStyle='#c0c0c8';g.fillStyle='#c0c0c8';g.lineWidth=3;g.beginPath();g.arc(-8,0,5,0,TAU);g.stroke();g.fillRect(-3,-1.5,16,3);g.fillRect(9,0,3,6);g.fillStyle='#e8dcc0';g.fillRect(-20,4,10,8)}
+  else if(id[0]==='k'&&E.IMG['krieda-biela']){g.rotate(.35);E.pic({w:'krieda-biela',r:'krieda-cervena',b:'krieda-modra'}[id[1]],0,14,30)}
   else if(id[0]==='k'){const col={w:'#f4f2ea',r:'#e0504a',b:'#4a8ae0'}[id[1]];g.rotate(-.4);g.fillStyle=col;g.beginPath();g.roundRect(-14,-5,28,10,3);g.fill()}
   g.restore()};
 H.drawToy=(E,t,x,y)=>{const g=E.g,TAU=E.TAU;g.save();g.translate(x,y);g.shadowColor='#ffd6f0';g.shadowBlur=16;
   if(t.k==='pencil'){g.rotate(-.6);g.fillStyle='#e8c23a';g.fillRect(-16,-4,28,8);g.fillStyle='#e8b8a0';g.beginPath();g.moveTo(12,-4);g.lineTo(20,0);g.lineTo(12,4);g.fill();g.fillStyle='#e05a8a';g.fillRect(-20,-4,4,8)}
   else if(t.k==='bow'){g.fillStyle='#e05a8a';g.beginPath();g.moveTo(0,0);g.lineTo(-16,-10);g.lineTo(-16,10);g.fill();g.beginPath();g.moveTo(0,0);g.lineTo(16,-10);g.lineTo(16,10);g.fill()}
-  else{g.fillStyle='#3a6ab0';g.fillRect(-14,-10,28,22);g.fillStyle='#f4ecd6';g.fillRect(-12,-8,4,18);g.fillStyle='#f4e04a';g.font='bold 12px Fredoka';g.fillText('A',0,6)}
+  else{g.fillStyle='#3a6ab0';g.fillRect(-14,-10,28,22);g.fillStyle='#f4ecd6';g.fillRect(-12,-8,4,18);g.fillStyle='#f4e04a';g.font='bold 600 14px "EB Garamond"';g.fillText('A',0,6)}
   g.restore()};
 H.lights=(E,hole)=>{const h=E.S.h;hole(MIRROR,FY[1]-100,150,.7);hole(BOARD,FY[1]-170,260,.5);hole(HOOK.x,FY[1]-HOOK.h,90,.5);hole(HOOP.x,FY[1]-HOOP.h,110,.5);hole(VITRINA.x,FY[3]-90,140,.5);hole(BELL.x,FY[3]-150,120,.45);hole(1960,FY[0]-60,200,.5);
   SWITCHES.forEach((s,i)=>{hole(s.x,FY[s.f]-120,50,.4);if(h.lights[i]>0)hole(s.x,FY[s.f]-120,300,.9)});
