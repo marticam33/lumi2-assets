@@ -1,10 +1,10 @@
 // LUMI 2 – úvodné menu: Tor, Ela a Búrka sa hrajú na lúke pri mesačnom svite.
-// Hra sa skladá z krátkych scénok (BEATS): dráždenie s úhybom, schovka za zrkadlom, spoločný beh, Búrkino kolečko, chytenie.
+// Hra je krátky príbeh s pevným poradím scénok (PLAN), ktorý sa dookola opakuje. Medzi scénkami stojí každý na svojom mieste (HOME).
 // Každá postava má v scénke svoj zoznam krokov (go/pose/wait/…), pohyb medzi nimi je plynulý.
 // Mesiac je obyčajný; keď sa otočí tvárou, usmeje sa a zasvieti, premení Tora na kostlivca. Tor sa zľakne, potom sa hrajú ďalej.
 // Ťuknutie: Mesiac = otočí sa, Tor zamáva, Ela vyskočí od radosti, Búrka sa hrá.
 {
-const VW=1280,VH=720,TAU=Math.PI*2,V='?v=2612j',R=Math.random;
+const VW=1280,VH=720,TAU=Math.PI*2,V='?v=2612k',R=Math.random;
 const img=n=>{const i=new Image();i.src='img/menu/'+n+'.webp'+V;return i};
 const ok=i=>i.complete&&i.naturalWidth>0,clamp=(v,a,b)=>v<a?a:v>b?b:v,ease=u=>u*u*(3-2*u);
 const BG=img('luka'),MIR=img('zrkadlo'),MIRX=910,MIRY=120,FG=img('trava');
@@ -18,67 +18,59 @@ function glow(g,x,y,r,c,a){if(a<=0)return;const q=g.createRadialGradient(x,y,0,x
 /* ---------- lúka ako plocha s hĺbkou: x doprava, z k divákovi (0 = kopec, DZ = popredie) ---------- */
 const DZ=330,XA=425,XB=1215,KY=z=>508+180*z/DZ,KK=z=>.62+.38*z/DZ,MX=1035,MZ=82,MR=118;
 const act=(x,z,v,h)=>({x,z,vx:0,vz:0,v,h,s:0,f:1,turn:-1e9,pose:null,mv:0,stT:-1e9,pv:null,fr:null,ft:0,lift:0,idle:0,q:[],w:0,sv:0});
-const A={tor:act(560,250,150,190),ela:act(700,190,140,134),burka:act(470,170,172,104)};
-const ids=Object.keys(A);let it='tor',kost=0,morph=-1e9,last=0,parts=[];
+const A={tor:act(645,175,150,190),ela:act(462,185,140,134),burka:act(828,190,172,104)};
+const ids=Object.keys(A);let kost=0,morph=-1e9,last=0,parts=[];
 // pohyby: zoznam [hárok, [od,do], trvanie]; postava pri nich stojí na mieste. F() počíta trvanie podľa 24 snímok za sekundu
 const F=(sh,a,b,r=1)=>[sh,[a,b],Math.max(60,Math.abs(b-a)/24*1000/r)];
 const seq={};function pose(id,list,t){seq[id]={list,i:-1,next:t};stepPose(id,t)}
 function stepPose(id,t){const q=seq[id];while(q&&t>=q.next){q.i++;const p=q.list[q.i];if(!p){delete seq[id];A[id].pose=null;A[id].stT=t-9e3;return}A[id].pose=p;A[id].pt=q.next;q.next+=p[2]}}
 // Tor zamáva a smeje sa; Ela sa chichoce do dlane a len raz za čas vyskočí od radosti; Búrka sa prikrčí k hre, vrtí chvostom a sadne si
-let jumpT=-1e9;
 const wave=()=>[F('tor-smiech',71,63,1.2),F('tor-smiech',24,60,1.1),F('tor-smiech',62,71,1.2)];
 const bones=()=>[F('kost-lak',117,100,1.4),F('kost-lak',82,97,1),F('kost-lak',98,117,1.3)];
 const giggles=()=>[F('ela-smiech',13,25,1.3),F('ela-smiech',33,51,1.1),F('ela-smiech',51,36,1.1),F('ela-smiech',25,13,1.3)];
-const hopEla=()=>{jumpT=last;return[F('ela-smiech',13,25,1.3),F('ela-smiech',57,98,1.05)]};
+const hopEla=()=>{return[F('ela-smiech',13,25,1.3),F('ela-smiech',57,98,1.05)]};
 const bow=()=>[F('burka-hra',14,64,1.15),F('burka-hra',28,12,1.2)],sit=()=>[F('burka-hra',92,120),F('burka-hra',120,106)];
-const torJoy=()=>kost?bones():wave(),elaJoy=()=>last-jumpT>38000&&R()<.6?hopEla():giggles();
-const JOY={tor:torJoy,ela:elaJoy,burka:()=>R()<.5?sit():bow()},TEASE={tor:torJoy,ela:giggles,burka:bow},CAUGHT={tor:torJoy,ela:giggles,burka:sit};
+const torJoy=()=>kost?bones():wave();
 const TAP={tor:torJoy,ela:hopEla,burka:bow};
-let laugh=0;const giggle=(id,k)=>{if(id==='burka')bark(k);else play(id==='tor'&&kost?'rattle':'h-chichot',vol*(k||.2))};
+const giggle=(id,k)=>{if(id==='burka')bark(k);else play(id==='tor'&&kost?'rattle':'h-chichot',vol*(k||.2))};
 // Búrka zabreše dvakrát za sebou, ale nie príliš často; Ela šepká
 let barkT=-1e9,sayT=-1e9;const bark=k=>{if(last-barkT<3500)return;barkT=last;play('bark',vol*(k||.2))};
 // hlasy sa neprekrývajú a tá istá veta sa neopakuje často
 const said={};const say=(n,gap=16000)=>{if(gap&&(last-sayT<3200||last-(said[n]||-1e9)<gap))return;sayT=said[n]=last;play(n,vol*(n[0]==='t'?.6:.55))};
-// Tor volá za tým, kto mu utiekol
-const call=(c,r)=>{if(c==='tor')say(r==='ela'?'tor-ela':'tor-burka',14000)};
 function face(id,dx,t){const a=A[id],d=dx<0?-1:1;if(d!==a.f&&t-a.turn>560){a.f=d;a.turn=t}}
 /* ---------- scénky ---------- */
 // kroky: ['go',x,z,rýchlosť] (x,z môžu byť funkcie), ['do',pózy], ['wait',ms], ['face',kam], ['sync'], ['run',fn]
-const rnd=(a,b)=>a+R()*(b-a),others=id=>ids.filter(i=>i!==id),val=v=>typeof v==='function'?v():v;
-let beat=null,hid=0,synced={};
+const others=id=>ids.filter(i=>i!==id),val=v=>typeof v==='function'?v():v;
+let beat=null,synced={};
 const star=(x,z)=>{for(let i=0;i<9;i++)parts.push({x:x+(R()-.5)*50,y:KY(z)-(60+R()*80)*KK(z),vx:(R()-.5)*.08,vy:-.03-R()*.05,t:last,l:600+R()*500,r:1.4+R()*1.6,c:'255,226,140'})};
+// svoje miesta: Ela vľavo, Tor v strede, Búrka vpravo; okolo nich vedie jedna trasa, zadnou stranou doprava a prednou doľava
+const HOME={ela:[462,185],tor:[645,175],burka:[828,190]},BACK=38,FRONT=316,XL=440,XR=905;
+const home=(i,v=.8)=>['go',HOME[i][0],HOME[i][1],v];
+// každá scénka začína tým, že sú všetci na svojom mieste
+const all=f=>Object.fromEntries(ids.map(i=>[i,[home(i),['face',i==='burka'?0:VW],['sync'],...f[i],['sync2']]]));
 const BEATS={
-  // bežia spolu vedľa seba a na konci sa spolu zasmejú
-  spolu(){const L=A.tor.x<(XA+XB)/2-40,x=L?rnd(820,860):rnd(630,670),x2=L?rnd(650,690):rnd(780,820),z=rnd(190,235),q={};
-    [['tor',0,0],['ela',L?200:-200,-85],['burka',L?-200:200,85]].forEach(([i,dx,dz])=>{q[i]=[['go',x+dx,clamp(z+dz,20,DZ-20),1],['go',x2-dx*1.05,clamp(z+dz*.8+30,20,DZ-20),.9],['face',()=>i==='tor'?A.ela.x:A.tor.x],['sync'],['do',()=>JOY[i]()],['wait',300]]});q.ela.splice(4,0,['run',()=>giggle('ela')]);return q},
-  // ten, koho naháňajú, zastane a dráždi; keď je chytač blízko, uhne okolo neho a obaja sa smejú
-  drazdi(){const c=it,[r,o]=R()<.5?others(c):others(c).reverse(),L=A[c].x<(XA+XB)/2,sx=L?rnd(850,910):rnd(530,590),sz=rnd(170,240),q={};
-    const side=R()<.5?-1:1,ex=()=>clamp(A[c].x+(L?-300:300),XA+20,XB-40);
-    q[r]=[['go',sx,sz,1.05],['face',()=>A[c].x],['run',()=>r==='ela'?say('ela-chyt-ma'):giggle(r)],['do',()=>TEASE[r]()],['near',c,235],['mark','uhyb'],['go',()=>(A[c].x+A[r].x)/2,()=>clamp(A[c].z+side*150,20,DZ-15),1.35],['go',ex,()=>clamp(sz-side*30,30,DZ-20),1.2],['face',()=>A[c].x],['sync'],['run',()=>giggle(r)],['do',()=>JOY[r]()]];
-    q[c]=[['wait',350],['run',()=>call(c,r)],['go',()=>A[r].x+(L?-330:330),sz,.85],['face',()=>A[r].x],['wait',650],['go',()=>A[r].x+(L?-150:150),()=>A[r].z,.8],['wait',260],['face',()=>A[r].x],['wait',240],['face',()=>A[r].x],['sync'],['do',()=>CAUGHT[c]()]];
-    q[o]=[['go',L?XA+40:XB-60,sz>200?60:290,.85],['face',()=>A[r].x],['until','uhyb'],['go',sx,sz>200?60:290,1],['face',()=>A[r].x],['sync'],['do',()=>JOY[o]()]];return q},
-  // schovka: najprv sa schová za zrkadlo, Tor ho hľadá a volá, až potom sa zo skrýše ozve šepot a nájde sa
-  schovka(){const r=hid++%3===2?'burka':'ela',c='tor',o=r==='ela'?'burka':'ela',q={},fx=rnd(640,720);it='tor';
-    q[r]=[['go',MX-150,64,1.2],['go',MX-6,12,1],['face',0],['mark','skryty'],['until','kde'],['wait',900],['run',()=>r==='ela'?say('ela-tu-som',0):bark(.16)],['wait',r==='ela'?2600:900],['mark','ozval'],['until','hlada'],['wait',500],['go',MX-128,20,.7],['face',()=>A[c].x],['mark','nasiel'],['run',()=>giggle(r)],['wait',700],['go',fx,170,1.15],['face',()=>A[c].x],['sync'],['do',()=>JOY[r]()],['wait',250]];
-    q[c]=[['go',rnd(560,620),rnd(200,250),.7],['face',0],['until','skryty'],['wait',500],['face',MX],['go',790,rnd(170,220),.75],['run',()=>say(r==='ela'?'tor-ela':'tor-burka',0)],['wait',2000],['mark','kde'],['face',0],['wait',1100],['until','ozval'],['face',MX],['wait',350],['go',MX-205,150,.95],['mark','hlada'],['face',MX],['until','nasiel'],['wait',900],['go',()=>A[r].x+185,()=>A[r].z+30,1],['face',()=>A[r].x],['sync'],['do',()=>CAUGHT[c]()]];
-    q[o]=[['go',rnd(520,580),rnd(270,300),.7],['face',MX],['until','kde'],['go',rnd(530,580),rnd(275,310),.7],['face',MX],['until','nasiel'],['go',rnd(450,490),rnd(235,290),.8],['face',()=>A[r].x],['sync'],['do',()=>JOY[o]()]];return q},
-  // Búrka od radosti obehne Tora a Elu, tí sa za ňou otáčajú a smejú sa
-  kolecko(){const cx=rnd(720,790),cz=170,q={tor:[['go',cx-125,cz-20,.8],['until','bezi']],ela:[['go',cx+125,cz+25,.8],['until','bezi']],burka:[['go',cx-290,cz+70,1],['mark','bezi']]};
-    [[120,150],[290,60],[240,-120],[0,-150],[-260,-90],[-300,60],[-20,160],[280,110]].forEach(([x,z])=>q.burka.push(['go',cx+x,clamp(cz+z,15,DZ-15),1.12]));q.burka.push(['face',cx],['run',()=>giggle('burka')],['sync'],['do',()=>JOY.burka()]);
-    for(const i of['tor','ela'])q[i].push(['look','burka',i==='tor'?1500:1100],['do',()=>JOY[i]()],['look','burka',1700],['run',()=>i==='ela'&&giggle('ela')],['sync'],['do',()=>JOY[i]()]);return q},
-  // chytenie: krátka naháňačka v oblúku, potom sa zasmejú a chytá ten druhý
-  chyt(){const c=it,o0=others(c).sort((p,q)=>Math.abs(A[q].x-A[c].x)-Math.abs(A[p].x-A[c].x)),r=o0[0],o=o0[1],L=A[c].x<(XA+XB)/2,q={},a=L?rnd(880,930):rnd(470,520),up=A[c].z>165;
-    // uteká na vzdialenejší koniec lúky a chytača obíde oblúkom, nevracia sa mu do cesty
-    q[r]=[['go',()=>(A[r].x+a)/2,up?rnd(40,80):rnd(270,310),1.05],['go',a,rnd(130,200),.95],['go',a+(L?-70:70),up?rnd(270,300):rnd(60,100),.8],['face',()=>A[c].x],['run',()=>giggle(r)],['sync']];
-    q[c]=[['wait',900],['run',()=>call(c,r)],['catch',r]];
-    q[o]=[['go',L?XA+50:XB-60,up?rnd(270,310):rnd(60,100),.8],['face',()=>A[r].x],['do',()=>JOY[o]()],['look',r,900],['sync'],['do',()=>JOY[o]()]];return q}};
-const PLAN=['chyt','schovka','drazdi','spolu','chyt','schovka','kolecko','drazdi','chyt','schovka'];let plan=0;
+  // 1. a 5. naháňačka: beží Ela, za ňou Tor (alebo kostlivec), posledná Búrka; jedno kolo a na konci Tor Elu chytí
+  chyt(){return all({
+    ela:[['run',()=>say('ela-chyt-ma',0)],['do',giggles],['go',560,BACK,1.1],['go',745,BACK,1.1],['mark','tor'],['go',XR-20,BACK+25,1.1],['go',XR,170,1.1],['go',XR-60,FRONT-10,1.1],['go',640,FRONT,1.1],['go',520,FRONT-40,1],home('ela',.9),['face',VW],['mark','stoji'],['until','chyteny'],['do',giggles]],
+    tor:[['wait',900],['face',0],['until','tor'],['face',VW],['run',()=>kost?play('rattle',vol*.3):say('tor-ela',0)],['go',730,BACK+20,1.02],['go',XR-20,BACK+30,1.02],['go',XR,170,1.02],['go',XR-60,FRONT-10,1.02],['go',745,FRONT,1.02],['mark','burka'],['go',680,FRONT,1.02],['until','stoji'],['go',595,215,.9],['face',0],['run',()=>{star(A.ela.x+40,A.ela.z);giggle('ela')}],['mark','chyteny'],['do',torJoy],home('tor',.6),['face',VW]],
+    burka:[['until','burka'],['run',()=>bark(.2)],['face',VW],['go',XR-20,235,.9],['go',XR-70,FRONT-10,.9],['go',735,FRONT-5,.85],['face',0],['until','chyteny'],['do',bow],home('burka',.7),['face',0]]})},
+  // 2. schovávačka: Ela sa schová, Tor čaká otočený, potom ju volá; Ela zašepká a Tor ju nájde
+  schovka(){return all({
+    ela:[['go',560,BACK,1.1],['go',MX-150,BACK,1.1],['go',MX-6,12,1],['face',0],['mark','skryta'],['until','vola'],['wait',2300],['run',()=>say('ela-tu-som',0)],['wait',2700],['mark','ozvala'],['until','hlada'],['go',MX-128,20,.75],['face',0],['run',()=>giggle('ela')],['mark','nasiel'],['wait',900],['go',700,BACK,1],['mark','domov'],home('ela',1),['face',VW]],
+    tor:[['face',0],['until','skryta'],['wait',500],['face',VW],['wait',400],['run',()=>say('tor-ela',0)],['mark','vola'],['wait',1300],['face',0],['wait',900],['face',VW],['until','ozvala'],['go',790,95,.95],['mark','hlada'],['until','nasiel'],['do',torJoy],['until','domov'],home('tor'),['face',VW]],
+    burka:[['do',sit],['until','ozvala'],['run',()=>bark(.2)],['until','domov'],['face',0]]})},
+  // 3. Búrka je na rade: obehne Tora a uteká doprava, za ňou Tor a posledná Ela; Tor ju dobehne pred zrkadlom
+  burka(){return all({
+    burka:[['run',()=>bark(.2)],['do',bow],['go',740,FRONT-5,.95],['go',600,FRONT-10,.95],['go',553,175,.95],['go',600,BACK+5,.95],['go',720,BACK,.95],['mark','tor'],['go',XR-20,BACK+40,.95],['go',XR,200,.95],['go',XR-50,FRONT-30,.9],['face',0],['mark','stoji'],['until','chyteny'],['do',sit],home('burka',.6),['face',0]],
+    tor:[['wait',2600],['face',0],['wait',1500],['face',VW],['until','tor'],['run',()=>say('tor-burka',0)],['wait',250],['go',735,70,1],['mark','ela'],['go',790,150,1],['until','stoji'],['go',735,240,.9],['face',VW],['run',()=>{star(A.burka.x-40,A.burka.z);bark(.2)}],['mark','chyteny'],['do',torJoy],home('tor',.8),['face',VW]],
+    ela:[['until','ela'],['run',()=>giggle('ela')],['go',540,BACK+50,1],['go',600,150,.9],['face',VW],['until','chyteny'],['do',giggles],home('ela',.8),['face',VW]]})},
+  // 4. všetci pozerajú na Mesiac, ten sa otočí, usmeje a premení Tora
+  mesiac(){const w=()=>[['face',VW],['run',()=>{if(!kost)moon.want=true}],['wait',kost?300:6500]];return all({ela:w(),tor:w(),burka:[['wait',kost?300:6500]]})},
+  // 6. Mesiac sa odvráti, kostlivec je zase Tor a všetci sa tešia
+  spat(){const k=kost;return all({ela:[['run',()=>{if(kost)moon.want=true}],['wait',k?3300:300],['do',hopEla]],tor:[['wait',k?6200:300]],burka:[['wait',k?3500:300],['do',bow]]})}};
+const PLAN=['chyt','schovka','burka','mesiac','chyt','spat'];let plan=0;
 function start(name,t){beat=name;synced={};const q=BEATS[name]();for(const i of ids){A[i].q=q[i]||[];A[i].w=0;A[i].st=t}}
 function stop(){beat=null;for(const i of ids){A[i].q=[];A[i].w=0;delete seq[i];A[i].pose=null}}
-function caught(a,b,t){face(a,A[b].x-A[a].x,t);face(b,A[a].x-A[b].x,t);it=b;synced.n=9;const o=others(a).find(i=>i!==b),d=Math.sign(A[a].x-A[b].x)||1;
-  A[a].q=[['do',()=>JOY[a]()],['wait',150]];A[b].q=[['go',clamp(A[b].x-d*150,XA,XB),A[b].z+(A[b].z>165?-50:50),.75],['face',()=>A[a].x],['do',()=>CAUGHT[b]()],['wait',150]];A[o].q=[['go',()=>{const m=(A[a].x+A[b].x)/2;return m>820?m-300:m+300},()=>A[a].z>165?70:270,.7],['face',()=>A[b].x],['wait',500]];if(!A[o].pose)A[o].w=0;star(A[b].x,A[b].z);giggle(laugh++%2?a:b,.22)}
-const near=(a,b)=>Math.hypot(A[a].x-A[b].x,(A[a].z-A[b].z)*1.3);
-const nearest=id=>others(id).sort((p,q)=>Math.abs(A[p].x-A[id].x)-Math.abs(A[q].x-A[id].x))[0];
 const crowd=(id,d)=>others(id).find(o=>Math.abs(A[id].x-A[o].x)<d&&Math.abs(A[id].z-A[o].z)<130);
 // poodíde od druhého na tú stranu, kde je viac miesta
 const leave=(id,o)=>{const a=A[id],b=A[o];if(!a.away)a.away=(a.x<b.x?a.x>XA+90:a.x>XB-90)?-1:1;return[clamp(a.x+a.away*120,XA,XB),clamp(a.z+(a.z<b.z?-40:40),0,DZ),a.v*.8]};
@@ -86,33 +78,24 @@ const leave=(id,o)=>{const a=A[id],b=A[o];if(!a.away)a.away=(a.x<b.x?a.x>XA+90:a
 function step(id,t){const a=A[id];for(let guard=0;guard<12;guard++){const c=a.q[0];if(!c||a.pose)return null;const next=()=>{a.q.shift();a.w=0;a.st=t},k=c[0];if(!a.w){a.w=1;a.st=t}
     if(k==='go'){const x=clamp(val(c[1]),XA,XB),z=clamp(val(c[2]),0,DZ),d=Math.hypot(x-a.x,z-a.z),more=a.q[1]&&a.q[1][0]==='go';if(d<(more?46:13)||t-a.st>9000){next();continue}
       return[x,z,a.v*c[3]*(more?1:clamp(d/80,.45,1))]}
-    if(k==='catch'){const r=c[1],d=near(id,r),e=t-a.st;if(d<112&&(e>3600)){caught(id,r,t);return null}const o=clamp((d-90)/140,0,1)*85*(A[r].z>165?-1:1);return[A[r].x+A[r].vx*(.2+.5*o/85*Math.sign(o)),A[r].z+A[r].vz*.2+o,a.v*(e<3600&&d<260?clamp((d-120)/150,.15,.9):Math.min(1.4,.95+e/15000))]}
-    // pred smiechom či mávaním si najprv urobí miesto, aby sa postavičky nezakrývali
-    if(k==='do'&&t-a.st<2200){const o=crowd(id,a.away?175:140);if(o)return leave(id,o)}
     if(k==='do'&&t-a.turn<420)return null;
-    if(k==='do'){if(a.away){a.away=0;const n=nearest(id);face(id,A[n].x-a.x,t);if(t-a.turn<420)return null}next();pose(id,c[1](),t);return null}
+    if(k==='do'){next();pose(id,c[1](),t);return null}
     if(k==='face'){face(id,(val(c[1])-a.x)||a.f,t);next();continue}
-    if(k==='look'){face(id,A[c[1]].x-a.x,t);if(t-a.st<c[2])return null;next();continue}
     if(k==='wait'){if(t-a.st<c[1])return null;next();continue}
-    if(k==='near'){face(id,A[c[1]].x-a.x,t);if(near(id,c[1])>c[2]&&t-a.st<6000)return null;next();continue}
     if(k==='mark'){synced[c[1]]=1;next();continue}
-    if(k==='until'){if(!synced[c[1]]&&t-a.st<9000){return null}next();continue}
+    if(k==='until'){if(!synced[c[1]]&&t-a.st<16000){return null}next();continue}
     if(k==='run'){c[1]();next();continue}
-    if(k==='sync'){if(a.w===1){a.w=2;synced.n=(synced.n||0)+1}if(synced.n<3&&t-a.st<7000)return null;next();continue}
+    if(k==='sync'||k==='sync2'){if(a.w===1){a.w=2;synced[k]=(synced[k]||0)+1}if(synced[k]<3&&t-a.st<16000)return null;next();continue}
     next()}return null}
 function sim(t,dt){const ds=dt/1000;
   if(!shock&&ids.every(i=>!A[i].q.length&&!A[i].pose))start(PLAN[plan++%PLAN.length],t);
   for(const id of ids){if(seq[id])stepPose(id,t);const a=A[id];let wx=0,wz=0,sp=0;let g=shock?null:step(id,t);
     // keď sa Mesiac usmeje, Ela a Búrka od Tora cúvnu, aby bola premena dobre viditeľná
-    if(id!=='tor'&&!kost&&!a.pose&&!(a.z<50&&Math.abs(a.x-MX)<150)&&(moon.ph==='calm'||moon.ph==='smile'||moon.ph==='shine')&&Math.abs(a.x-A.tor.x)<200)g=leave(id,'tor');
-    // kto stojí primalý kúsok od druhého, poodíde o pár krokov a zase sa k nemu otočí
-    if(!shock&&!a.pose&&!g&&!(a.z<50&&Math.abs(a.x-MX)<150)){const o=crowd(id,a.away?180:130);if(o&&(a.away||a.sv<40))g=leave(id,o);else if(a.away){a.away=0;face(id,A[nearest(id)].x-a.x,t)}}else if(g&&!(a.q[0]&&a.q[0][0]==='do'))a.away=0;
-
-    // kto práve čaká, občas sa zachichoce alebo zavrtí chvostom; skoky sú vzácne
-    if(g||a.pose)a.idle=t+2600+R()*2200;else if(!shock&&t>a.idle){a.idle=t+6000+R()*4000;if(!(a.z<40&&Math.abs(a.x-MX)<130)){if(id==='burka'){if(R()<.5)bark(.13);if(R()<.5)pose(id,bow(),t)}else if(id==='ela'&&R()<.4)pose(id,giggles(),t)}}
+    if(id!=='tor'&&!kost&&!a.pose&&!(a.z<50&&Math.abs(a.x-MX)<150)&&(moon.ph==='calm'||moon.ph==='smile'||moon.ph==='shine')&&Math.abs(a.x-A.tor.x)<130)g=leave(id,'tor');
+    if(!g)a.away=0;
     if(g){const dx=g[0]-a.x,dz=g[1]-a.z,d=Math.hypot(dx,dz)||1;wx=dx/d;wz=dz/d;sp=g[2];
       // jemné rozostupy, aby sa nezrážali
-      for(const o of ids)if(o!==id&&!(a.q[0]&&a.q[0][0]==='catch')){const ex=a.x-A[o].x,ez=(a.z-A[o].z)*1.2,e=Math.hypot(ex,ez)||1;if(e<230&&d>60){wx+=ex/e*(1-e/230)*1.7;wz+=ez/e*(1-e/230)*1.7}}
+      for(const o of ids)if(o!==id){const ex=a.x-A[o].x,ez=(a.z-A[o].z)*1.2,e=Math.hypot(ex,ez)||1;if(e<95&&d>60){wx+=ex/e*(1-e/95)*.6;wz+=ez/e*(1-e/95)*.6}}
       // cez zrkadlo sa neprechádza, obieha sa vpredu alebo vzadu
       if(a.z<MZ+34!==g[1]<MZ+34||Math.abs(a.z-MZ)<34)if(Math.abs(a.x-MX)<MR+26&&Math.abs(g[0]-MX)<MR+90){const back=a.z<MZ;wz=back?-.6:.6;wx=Math.sign(a.x-MX||1)*.9}
       const w=Math.hypot(wx,wz)||1;wx/=w;wz/=w}
@@ -144,9 +127,10 @@ function moonStep(t,dt){if(!moon.t){moon.t=t;moon.len=16000}
   if(p==='shine'&&u>.52&&shock&&!shock.done){shock.done=true;change(1,t);
     // zľakne sa sám seba: pozrie si na ruky, nadskočí a nakoniec sa rozosmeje; Ela si zakryje ústa a potom sa smeje s ním
     pose('tor',[F('kost-lak',18,42),F('kost-lak',45,119)],t);pose('ela',[F('ela-smiech',13,25,1.3),F('ela-smiech',33,48),F('ela-smiech',48,54,.25),F('ela-smiech',54,36),F('ela-smiech',25,13)],t);pose('burka',[F('burka-hra',92,120),F('burka-hra',120,106,.6)],t);bark(.2);play('rattle',vol*.4)}
-  if(shock&&shock.done&&t-shock.t>5300){shock=null;it='tor'}
-  if(p==='out'&&u>.62&&kost&&!(crowd('tor',120)&&u<.98)){change(0,t);pose('tor',JOY.tor(),t);giggle('ela',.25)}
-  if((el>=L&&!(p==='plain'&&beat==='schovka'&&el<L+26000))||(moon.want&&(p==='plain'||p==='hold')&&!shock)){moon.want=false;moon.ph=NX[p];moon.t=t;moon.len=0;if(moon.ph==='in'||moon.ph==='out')play('mirror',vol*.3)}}
+  if(shock&&shock.done&&t-shock.t>5300){shock=null}
+  if(p==='out'&&u>.62&&kost&&!(crowd('tor',120)&&u<.98)){change(0,t);pose('tor',wave(),t);giggle('ela',.25)}
+  // v pokoji ho otáča príbeh alebo ťuknutie, nie časovač
+  if((el>=L&&p!=='plain'&&p!=='hold')||(moon.want&&(p==='plain'||p==='hold')&&!shock)){moon.want=false;moon.ph=NX[p];moon.t=t;moon.len=0;if(moon.ph==='in'||moon.ph==='out')play('mirror',vol*.3)}}
 function change(k,t){kost=k;morph=t;const p=A.tor,y=KY(p.z)-100*KK(p.z);for(let i=0;i<30;i++){const a=R()*TAU,v=.02+R()*.1;parts.push({x:p.x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.03,t,l:700+R()*700,r:1.5+R()*2.4,c:'205,225,255'})}}
 function drawMoon(g,t){const f=.2+.03*Math.sin(t/900)+moon.sh*.35;g.save();g.globalCompositeOperation='lighter';glow(g,moon.x,moon.y,250+moon.sh*90,'150,180,255',f);g.restore();
   if(moonTex()){moonPaint();g.save();g.imageSmoothingQuality='high';g.drawImage(mc,moon.x-moon.r,moon.y-moon.r,moon.r*2,moon.r*2);g.restore();if(moon.sh){g.save();g.globalCompositeOperation='lighter';glow(g,moon.x,moon.y,moon.r*1.25,'190,212,255',moon.sh*.42);g.restore()}}}
@@ -180,7 +164,7 @@ function frame(id,t,kst){const a=A[id],w=ANI[id==='tor'&&kst?'kost':id];
 function body(g,id,t,x,y,k,kst,al){const a=A[id],c=frame(id,t,kst),p=a.pv;
   if(al>=1){if(p&&(p[0]!==c[0]||(Math.abs(p[1]-c[1])>6&&!c[0].endsWith('beh')))&&!(a.fr&&t-a.ft<60)){a.fr=p;a.ft=t}a.pv=c}else a.fr=a.pv=null;
   spr(g,c[0],c[1],x,y,k,c[2],al);
-  if(a.fr){const u=(t-a.ft)/130;if(u<1)spr(g,a.fr[0],a.fr[1],x,y,k,a.fr[2],1-ease(u));else a.fr=null}}
+  if(a.fr){const u=(t-a.ft)/(a.fr[0].startsWith('kost')?60:130);if(u<1)spr(g,a.fr[0],a.fr[1],x,y,k,a.fr[2],1-ease(u));else a.fr=null}}
 function actor(g,id,t){const a=A[id],k=KK(a.z),x=a.x,y=KY(a.z);
   a.lift=0;const w=(id==='tor'?46:id==='ela'?34:48)*k;
   g.fillStyle='rgba(2,4,14,.42)';g.beginPath();g.ellipse(x,y+1,w,8*k,0,0,TAU);g.fill();
@@ -206,6 +190,6 @@ window.LUKA={
     for(const id of ids.slice().sort((a,b)=>A[b].z-A[a].z)){const a=A[id],k=KK(a.z),py=KY(a.z);
       if(Math.abs(x-a.x)<Math.max(32,55*k)&&y>py-a.h*k-14&&y<py+16){if(!a.pose&&!shock){pose(id,TAP[id](),t);play(id==='burka'?'bark':id==='ela'?'h-chichot':kost?'rattle':'h-chichot',vol*.5)}return true}}
     return false},
-  state:()=>({kost,it,beat,plan,ph:moon.ph,shock:!!shock,a:moon.a,p:Object.fromEntries(ids.map(i=>[i,{x:A[i].x,y:KY(A[i].z),z:A[i].z,k:KK(A[i].z),v:A[i].sv,pose:A[i].pose&&A[i].pose.join()}]))})
+  state:()=>({kost,beat,plan,ph:moon.ph,shock:!!shock,a:moon.a,p:Object.fromEntries(ids.map(i=>[i,{x:A[i].x,y:KY(A[i].z),z:A[i].z,k:KK(A[i].z),v:A[i].sv,pose:A[i].pose&&A[i].pose.join()}]))})
 };
 }
