@@ -1,6 +1,6 @@
 // ===== studená para Mrazivej panej: krúti sa jej pred rukami, valí sa od nôh, podlaha aj nábytok pri nej zamŕzajú =====
 // atlas para.webp: 4 víry 256×256 hore, 2 prízemné hmly a 2 námrazy 512×192 dole
-im('para','img/dom2l/para.webp');const HM=[],MRZ=[],RUKY={plavi:[70,222],hlada:[122,146],utoci:[116,208],stoji:[40,190]};let hmT=0,rx=70,ry=222;
+im('para','img/dom2l/para.webp');const HM=[],MRZ=[],RUKY={plavi:[112,232],hlada:[142,236],utoci:[160,222],chyti:[130,240],ohen:[60,250],koniec:[60,190]};let hmT=0,rx=70,ry=222;
 const vir=(i,x,y,w,r,a)=>{g.save();g.globalAlpha*=a;g.translate(x,y);g.rotate(r);g.drawImage(IMG.para,(i%4)*256,0,256,256,-w/2,-w/2,w,w);g.restore()};
 const pas=(i,x,y,w,a,fl)=>{const h=w*.375;g.save();g.globalAlpha*=a;g.translate(x,y);if(fl)g.scale(-1,1);g.drawImage(IMG.para,(i%2)*512,i<2?256:448,512,192,-w/2,-h,w,h);g.restore()};
 function updPara(dt){for(const q of HM){q.t+=dt;q.x+=q.vx*dt;q.vx*=1-.5*dt}while(HM.length&&HM[0].t>HM[0].l)HM.shift();for(const q of MRZ)q.t+=dt;while(MRZ.length&&MRZ[0].t>11)MRZ.shift();
@@ -11,4 +11,4 @@ function updPara(dt){for(const q of HM){q.t+=dt;q.x+=q.vx*dt;q.vx*=1-.5*dt}while
 function drawNamraza(){if(!ok(IMG.para))return;for(const q of MRZ){const k=ease(clamp(q.t/.7,0,1));pas(q.i,q.x,FY(q.f)+16,190*(.55+.45*k),k*clamp((11-q.t)/3.5,0,1)*.8,q.s<0)}}
 function drawHmla(vpredu){if(!ok(IMG.para))return;HM.forEach((q,j)=>{if((j%3===0)===vpredu)return;const u=q.t/q.l;pas(q.i,q.x,FY(q.f)+12,q.w*(1+u*1.15),Math.sin(Math.PI*Math.min(1,u*.93+.07))*.5,q.s<0)})}
 // víry pred rukami: špirála, ktorá sa roztáča smerom k Torovi
-function drawViry(zad){if(!ok(IMG.para)||P.a<=0)return;const t=S.t,ch=P.st==='chase'||P.st==='chyta',X=P.st==='chyta'?S.p.x-P.dir*70:P.x+P.dir*rx,Y=FY(P.f)-ry+Math.sin(t*2.1)*6,N=7;for(let i=0;i<N;i++){const h=(t*(ch?.85:.5)+i/N)%1,c=Math.floor(t*(ch?.85:.5)+i/N),A=h*8.5+i*2.4,r=10+52*h,z=Math.sin(A);if((z<0)!==zad)continue;vir(i+c,X+P.dir*(14+h*(ch?150:78))+Math.cos(A)*r,Y+z*r*.72+h*16,46+h*(ch?130:104),P.dir*(t*2.6+i*1.7),P.a*Math.sin(Math.PI*Math.min(1,h*.95+.05))*.8)}}
+function drawViry(zad){if(!ok(IMG.para)||P.a<=0)return;const t=S.t,ch=P.st==='chase'||P.st==='chyta',X=P.x+P.dir*rx,Y=FY(P.f)-ry+Math.sin(t*2.1)*6,N=7;for(let i=0;i<N;i++){const h=(t*(ch?.85:.5)+i/N)%1,c=Math.floor(t*(ch?.85:.5)+i/N),A=h*8.5+i*2.4,r=10+52*h,z=Math.sin(A);if((z<0)!==zad)continue;vir(i+c,X+P.dir*(14+h*(ch?150:78))+Math.cos(A)*r,Y+z*r*.72+h*16,46+h*(ch?130:104),P.dir*(t*2.6+i*1.7),P.a*Math.sin(Math.PI*Math.min(1,h*.95+.05))*.8)}}

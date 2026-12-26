@@ -19,7 +19,7 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
-## PRIORITA 30 🟡 ⭐⭐⭐⭐⭐ – DOM 2: DOM LEKÁRNIKA A SKLENÍK (marti, 26. 12. 03:06)
+## PRIORITA 30 ✅ ⭐⭐⭐⭐⭐ – DOM 2: DOM LEKÁRNIKA A SKLENÍK (marti, 26. 12. 03:06)
 
 Nahrádza PRIORITY 17 a 23 a všetky staršie objednávky pre Dom 2 (Búdny dvor, hmlový pes). **Časť A je hotová a v hre, ďakujem. Teraz urob časť B.** Časti C až F potom.
 
@@ -93,43 +93,43 @@ Vysoká chudá ľadová žena, koruna z cencúľov, dlhé biele vlasy, otrhané 
 
 | Stav | Súbor | Snímok | Čo kresliť |
 |---|---|---|---|
-| ⬜ | `sheet-pani-plavi.png` | 24 | Pláva dopredu, vlasy a šaty vejú. Slučka. |
-| ⬜ | `sheet-pani-hlada.png` | 24 | Skloní sa a rukami hľadá teplo. Slučka. |
-| ⬜ | `sheet-pani-nahana.png` | 24 | Letí naklonená dopredu, ruky natiahnuté. Slučka. |
-| ⬜ | `sheet-pani-chyti.png` | 20 | Schmatne pred sebou (Tora nekresli), z prstov vyrazí ľad. |
-| ⬜ | `sheet-pani-ohen.png` | 16 | Zakryje si tvár pred svetlom lampy a cúvne. |
-| ⬜ | `sheet-pani-otocka.png` | 16 | Otočí sa sprava doľava. |
-| ⬜ | `sheet-pani-vanica.png` | 24 | Rozplynie sa na víchricu, posledné zhasnú oči. Hra to prehrá aj opačne. |
-| ⬜ | `sheet-pani-koniec.png` | 24 | Siahne po teple, nič nenájde, pozrie na dlane a pokojne sa rozsype na sneh. |
+| ✅ | `sheet-pani-plavi.png` | 24 | Pláva dopredu, vlasy a šaty vejú. Slučka. |
+| ✅ | `sheet-pani-hlada.png` | 24 | Skloní sa a rukami hľadá teplo. Slučka. |
+| ✅ | `sheet-pani-nahana.png` | 24 | Letí naklonená dopredu, ruky natiahnuté. Slučka. |
+| ✅ | `sheet-pani-chyti.png` | 20 | Schmatne pred sebou (Tora nekresli), z prstov vyrazí ľad. |
+| ✅ | `sheet-pani-ohen.png` | 16 | Zakryje si tvár pred svetlom lampy a cúvne. |
+| ✅ | `sheet-pani-otocka.png` | 16 | Otočí sa sprava doľava. |
+| ✅ | `sheet-pani-vanica.png` | 24 | Rozplynie sa na víchricu, posledné zhasnú oči. Hra to prehrá aj opačne. |
+| ✅ | `sheet-pani-koniec.png` | 24 | Siahne po teple, nič nenájde, pozrie na dlane a pokojne sa rozsype na sneh. |
 
 ### D. Tor (priečinok `tor-chlapec/`, bunka 512×512, päty y 481, pohľad doprava, priehľadné pozadie)
 Mosadzný lampáš kresli v ruke, vzor `dom2/dom2n-pece-veci-elevenlabs.png` vľavo dole.
 
 | Stav | Súbor | Snímok | Čo kresliť |
 |---|---|---|---|
-| ⬜ | `sheet-tor-lampas-chodza.png` | 24 | Chôdza s lampášom. Slučka. |
-| ⬜ | `sheet-tor-lampas-beh.png` | 16 | Beh s lampášom. Slučka. |
-| ⬜ | `sheet-tor-lampas-stoji.png` | 16 | Stojí, z úst ide para. Slučka. |
-| ⬜ | `sheet-tor-hreje.png` | 20 | Kľakne si a lampášom zohrieva niečo pred sebou, potom vstane. |
-| ⬜ | `sheet-tor-miesa.png` | 20 | Hodí bylinu do kotlíka v úrovni pása a mieša (kotlík nekresli). |
-| ⬜ | `sheet-tor-zapali-lampu.png` | 20 | Naleje olej hore do lampy a priloží plameň (lampu nekresli). |
-| ⬜ | `sheet-tor-zamrzne.png` | 24 | Od nôh hore ho pokryje ľad. |
-| ⬜ | `sheet-tor-premena-luc.png` | **32** | Stojí v mesačnom lúči, najprv mu cez kožu presvitajú kosti, potom je z neho kostlivec podľa `tor-kostlivec/`. **Modré oči a tmavomodrý motýlik ostanú.** Prvých 10 snímok hra použije aj ako krátke prebliknutie. |
+| ✅ | `sheet-tor-lampas-chodza.png` | 24 | Chôdza s lampášom. Slučka. |
+| ✅ | `sheet-tor-lampas-beh.png` | 16 | Beh s lampášom. Slučka. |
+| ✅ | `sheet-tor-lampas-stoji.png` | 16 | Stojí, z úst ide para. Slučka. |
+| ✅ | `sheet-tor-hreje.png` | 20 | Kľakne si a lampášom zohrieva niečo pred sebou, potom vstane. |
+| ✅ | `sheet-tor-miesa.png` | 20 | Hodí bylinu do kotlíka v úrovni pása a mieša (kotlík nekresli). |
+| ✅ | `sheet-tor-zapali-lampu.png` | 20 | Naleje olej hore do lampy a priloží plameň (lampu nekresli). |
+| ✅ | `sheet-tor-zamrzne.png` | 24 | Od nôh hore ho pokryje ľad. |
+| ✅ | `sheet-tor-premena-luc.png` | **32** | Stojí v mesačnom lúči, najprv mu cez kožu presvitajú kosti, potom je z neho kostlivec podľa `tor-kostlivec/`. **Modré oči a tmavomodrý motýlik ostanú.** Prvých 10 snímok hra použije aj ako krátke prebliknutie. |
 
 ### E. Búrka (priečinok `burka/`, veľkosť a vzhľad ako doteraz, malé šteňa)
 | Stav | Súbor | Snímok | Čo kresliť |
 |---|---|---|---|
-| ⬜ | `burka-v-lade.png` | 1 | Stočená v priezračnom ľadovom kvádri. |
-| ⬜ | `sheet-burka-ozije.png` | 20 | Ľad sa roztopí, strasie sa a radostne poskočí. |
-| ⬜ | `sheet-burka-vrci.png` | 16 | Odvážne vrčí, na konci zašteká. |
-| ⬜ | `sheet-burka-lezie.png` | 16 | Plazí sa nízkou norou. Slučka. |
-| ⬜ | `sheet-burka-hrabe.png` | 16 | Hrabe labkami. Slučka. |
-| ⬜ | `sheet-burka-nesie.png` | 16 | Beží so svietiacim koreňom v zuboch. Slučka. |
+| ✅ | `burka-v-lade.png` | 1 | Stočená v priezračnom ľadovom kvádri. |
+| ✅ | `sheet-burka-ozije.png` | 20 | Ľad sa roztopí, strasie sa a radostne poskočí. |
+| ✅ | `sheet-burka-vrci.png` | 16 | Odvážne vrčí, na konci zašteká. |
+| ✅ | `sheet-burka-lezie.png` | 16 | Plazí sa nízkou norou. Slučka. |
+| ✅ | `sheet-burka-hrabe.png` | 16 | Hrabe labkami. Slučka. |
+| ✅ | `sheet-burka-nesie.png` | 16 | Beží so svietiacim koreňom v zuboch. Slučka. |
 
 ### F. Mesačný lúč (priečinok `efekty/`)
 | Stav | Súbor | Snímok | Čo kresliť |
 |---|---|---|---|
-| ⬜ | `sheet-mesacny-luc.png` | 12 | Šikmý modrý lúč s poletujúcim prachom, priehľadné pozadie, bunka 512×1024. Slučka. |
+| ✅ | `sheet-mesacny-luc.png` | 12 | Šikmý modrý lúč s poletujúcim prachom, priehľadné pozadie, bunka 512×1024. Slučka. |
 
 ### G. Videá rozmrazovania (priečinok `dom2/video/`) ⭐ PO ČASTI B
 marti 26. 12.: rozmrazenie má byť pomalá animácia, nie rýchle prepnutie. Hra ho už kreslí sama, tvoje video ju nahradí, ak bude krajšie.

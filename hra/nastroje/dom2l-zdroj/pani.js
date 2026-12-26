@@ -35,7 +35,7 @@ function drawShards(){const t=S.t;if(!ok(IMG.ulomok))return;SHARDS.forEach((q,i)
 
 // ===== MRAZIVÁ PANI: príde na návštevu, hľadá teplo pri lampách, Tora naháňa, keď ho zbadá. Zachráni ho len skrýša =====
 const P={st:'away',f:1,x:2000,dir:-1,a:0,nv:26,t:0,pose:'plavi',old:'plavi',pk:1,tx:0,wait:0,hunt:0,lost:0,fol:0,v:0};
-const pose=n=>{if(P.pose!==n){P.old=P.pose;P.pose=n;P.pk=0}},vol=(m=1)=>pFloor()===P.f?clamp(1-Math.abs(S.p.x-P.x)/1500,.12,1)*m:.12*m;
+const pose=n=>{if(P.pose!==n){P.old=P.pose;P.ot0=P.t0;P.t0=S.t;P.pose=n;P.pk=0}},vol=(m=1)=>pFloor()===P.f?clamp(1-Math.abs(S.p.x-P.x)/1500,.12,1)*m:.12*m;
 const pFloor=()=>{const p=S.p;return p.mode==='lad'&&p.lk?(FY(p.lk.a.f)-p.y<200?p.lk.a.f:p.lk.b.f):p.f};
 function arrive(t0=0){const p=S.p,f=pFloor(),a=FL[f].x0+90,b=FL[f].x1-90;P.f=f;P.x=p.x>(a+b)/2?a:b;P.st='warn';P.t=t0;P.a=0;P.dir=Math.sign(p.x-P.x)||1;pose('plavi');P.pk=1;if(!t0){sfx('pani-dych',.55);say(S.seen.dych?'Zase ten chlad…':'Zrazu mi vidno dych. Niečo sem ide!',3.2);S.seen.dych=1}}
 const leave=()=>{P.st='odchod';P.t=0};
@@ -43,7 +43,9 @@ function sees(){const p=S.p;return P.a>.8&&!p.hide&&!(p.uk>0)&&!S.death&&!(S.saf
 // ani pri čakaní nestojí na mieste: pomaly pláva doľava a doprava
 const plavaj=(dt,a,b)=>{P.x=clamp(P.x+Math.cos(S.t*.8)*30*dt,a,b)};
 function updPani(dt){if(ROOM())return;const p=S.p,pf=pFloor();P.v=0;P.pk=Math.min(1,P.pk+dt*3.4);
-  if(lit(PEC)){if(P.st!=='away'){P.a=Math.max(0,P.a-dt*.8);snow(P.x,FY(P.f),dt,50);if(P.a<=0)P.st='away'}return}
+  if(lit(PEC)){// posledné teplo: príde k peci, pozrie sa na svoje dlane a pokojne sa rozpadne
+    if(!P.kon){P.kon=1;P.t=0;if(P.a<.5||P.f!==0){P.f=0;P.x=2170;P.a=0}P.st='koniec';P.dir=1;P.v=0;pose('plavi')}if(P.st!=='koniec')return;P.t+=dt;if(P.t<2){P.a=Math.min(1,P.a+dt*1.1);snow(P.x,FY(0),dt,20)}else{pose('koniec');if(P.t>5.1){P.st='away';P.a=0}}return}
+  if(P.st==='zasah'){P.t+=dt;P.x=clamp(P.x-P.dir*70*dt,FL[P.f].x0+70,FL[P.f].x1-70);if(P.t>1.35)leave();return}
   if(P.st==='away'){P.a=0;if(!litN()||S.safeT>0)return;P.nv-=dt;if(P.nv<=0&&!S.act)arrive();return}
   if(P.st==='odchod'){P.a=Math.max(0,P.a-dt*.9);snow(P.x,FY(P.f),dt,40);if(P.a<=0){P.st='away';P.nv=30+Math.random()*15}return}
   if(P.st==='presun'){P.a=Math.max(0,P.a-dt*1.4);snow(P.x,FY(P.f),dt,50);if(P.a<=0)arrive(2.2);return}
