@@ -11,7 +11,7 @@
 
 Stav: ⬜ čaká · 🟡 nahraté, Claude vkladá · ✅ v hre
 
-Objednávky pre **Dom 2** (PRIORITA 30 a 32) sú na vetve `claude/project-thread-v0zbeu`:
+Objednávky pre **Dom 2** (PRIORITA 30 a 33) sú na vetve `claude/project-thread-v0zbeu`:
 https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-v0zbeu/GROK-OBJEDNAVKY.md
 
 Objednávky pre **Dom 1** sú na vetve `claude/project-thread-2wmple`:
@@ -141,7 +141,7 @@ marti 26. 12.: rozmrazenie má byť pomalá animácia, nie rýchle prepnutie. Hr
 | ⬜ | `anim-lekaren-topenie.mp4` | 8–10 s | Z `lekaren-zaciatok.jpg` do `lekaren-koniec.jpg`. Lampa sa rozhorí, teplo sa od nej pomaly šíri, námraza sa sťahuje do kútov, cencúle odkvapkávajú a padajú, fľaštičky sa jedna po druhej rozžiaria farbami, stúpa para. |
 | ⬜ | `anim-dom-topenie.mp4` | 10–15 s | Z `dom-zaciatok.jpg` do `dom-koniec.jpg`. Veľká pec v pivnici sa rozhorí a teplo stúpa cez korene a schody hore celým domom, zdola nahor, až po skleník. Z trámov padajú cencúle, steká voda, stúpa para. |
 
-## PRIORITA 32 ⬜ ⭐⭐⭐⭐⭐ – DOM 2: FILM PO PREJDENÍ DOMU (marti, 26. 12. 03:58)
+## PRIORITA 33 ⬜ ⭐⭐⭐⭐⭐ – DOM 2: FILM PO PREJDENÍ DOMU (marti, 26. 12. 03:58)
 
 marti: „V každom leveli bude film, ktorý posúva dej. Tor bude rozprávať sám za seba, zo svojho pohľadu, čo zažil v dome, čo ho asi čaká a kam smeruje.“
 
