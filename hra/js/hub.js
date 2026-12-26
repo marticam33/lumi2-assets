@@ -102,13 +102,13 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
   function menuPtr(x,y,down){if(!M.modal){const ti=TOP().findIndex(b=>inR(x,y,b.r));topHover=ti;if(ti>=0){if(down)topAct(TOP()[ti].k);return}}
     if(M.modal==='confirm'){const r0=[VW/2-200,VH/2+10,180,54],r1=[VW/2+20,VH/2+10,180,54];if(inR(x,y,r0)){M.cs=0;if(down)menuKey('Enter')}else if(inR(x,y,r1)){M.cs=1;if(down)menuKey('Enter')}return}
     if(M.modal==='set'){for(let i=0;i<SROWS.length;i++){const r=srow(i);if(inR(x,y,r)){M.ss=i;if(down){if(i<2){setChange(i,x<r[0]+r[2]-145?-1:1)}else setChange(i,0)}}}if(down&&!inR(x,y,[SX,SY,600,440]))M.modal=null;return}
-    let h=-1;items().forEach((it,i)=>{if(inR(x,y,btnRect(i)))h=i});M.hover=h;if(h>=0){M.sel=h;if(down)act(items()[h][1])}else if(down&&window.LUKA)LUKA.tap(x,y,muted?0:SET.sfx)}
+    let h=-1;items().forEach((it,i)=>{if(inR(x,y,btnRect(i)))h=i});M.hover=h;if(h>=0){M.sel=h;if(down)act(items()[h][1])}else if(down&&window.LUKA)LUKA.tap(x,y)}
   cv.addEventListener('pointermove',e=>{{const r=cv.getBoundingClientRect();PX=(e.clientX-r.left)/r.width*VW;PY=(e.clientY-r.top)/r.height*VH;if(!title)topHover=TOP().findIndex(b=>inR(PX,PY,b.r))}if(!title||fade)return;const r=cv.getBoundingClientRect();menuPtr((e.clientX-r.left)/r.width*VW,(e.clientY-r.top)/r.height*VH,false)});
   function panel(x,y,w,h,on){g.save();g.fillStyle=on?'rgba(40,26,18,.82)':'rgba(14,10,24,.72)';if(on){g.shadowColor='#ffcf7a';g.shadowBlur=22}g.beginPath();g.roundRect(x,y,w,h,14);g.fill();g.shadowBlur=0;
     g.strokeStyle=on?'#f0c878':'rgba(201,162,74,.65)';g.lineWidth=on?2.5:1.5;g.stroke();g.strokeStyle='rgba(255,230,170,.12)';g.lineWidth=1;g.beginPath();g.roundRect(x+4,y+4,w-8,h-8,11);g.stroke();g.restore()}
   function menuDraw(t){const it=items();if(M.sel>=it.length)M.sel=0;
-    if(title)it.forEach(([lab],i)=>{const [x,y,w,h]=btnRect(i),on=i===M.sel;panel(x,y,w,h,on);g.textAlign='center';g.font=(on?'700 ':'600 ')+'30px "EB Garamond"';g.fillStyle=on?'#ffe3a3':'#e9dcc0';g.fillText(lab,x+w/2,y+36);
-      if(on){g.fillStyle='#ffd27a';g.font='700 22px "EB Garamond"';g.fillText('❧',x+26,y+35);g.save();g.translate(x+w-26,y+35);g.scale(-1,1);g.fillText('❧',0,0);g.restore()}});
+    if(title)it.forEach(([lab],i)=>{const [x,y,w,h]=btnRect(i),on=i===M.sel;g.save();g.fillStyle=on?'#e6b65c':'rgba(16,18,29,.78)';if(on){g.shadowColor='rgba(230,182,92,.55)';g.shadowBlur=18}g.beginPath();g.roundRect(x,y,w,h,12);g.fill();g.shadowBlur=0;g.strokeStyle='rgba(230,182,92,.85)';g.lineWidth=2;g.stroke();g.restore();
+      g.textAlign='center';g.font=(on?'700 ':'500 ')+'27px "Alegreya Sans","EB Garamond"';g.fillStyle=on?'#1a1206':'#ece6d2';g.fillText(lab,x+w/2,y+h/2+9);});
     if(M.modal==='set'){g.fillStyle='rgba(4,3,10,.6)';g.fillRect(0,0,VW,VH);panel(SX,SY,600,440,false);g.textAlign='center';g.fillStyle='#f0e2bf';g.font='700 34px "Cinzel Decorative",serif';g.fillText('Nastavenia',VW/2,SY+58);
       SROWS.forEach(([lab,k],i)=>{const [x,y,w,h]=srow(i),on=i===M.ss;panel(x,y,w,h,on);g.textAlign='left';g.font='600 27px "EB Garamond"';g.fillStyle=on?'#ffe3a3':'#e9dcc0';
         if(k==='close'){g.textAlign='center';g.fillText('Zavrieť',x+w/2,y+40);return}g.fillText(lab,x+24,y+40);g.textAlign='right';
@@ -154,7 +154,7 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
 
   // Menu „naháňačka na lúke“ (marti 26. 12.) je v js/menu-luka.js
   function titleDraw(t){titleT=t;
-    if(window.LUKA)LUKA.draw(g,t,!!SET.lite);else{g.fillStyle='#0b0d24';g.fillRect(0,0,VW,VH)}
+    if(window.LUKA)LUKA.draw(g,t,!!SET.lite,muted?0:SET.sfx);else{g.fillStyle='#0b0d24';g.fillRect(0,0,VW,VH)}
     // tlačidlá a názov sú vľavo, preto je ľavý okraj jemne stmavený
     const vg=g.createLinearGradient(0,0,470,0);vg.addColorStop(0,'rgba(5,6,20,.62)');vg.addColorStop(1,'rgba(5,6,20,0)');g.fillStyle=vg;g.fillRect(0,0,470,VH);
     const cx=BX+BW/2;g.textAlign='center';g.shadowColor='#bcd4ff';g.shadowBlur=30;g.fillStyle='#f6ecd6';g.font='700 76px "Cinzel Decorative",serif';g.fillText('LUMI 2',cx,118);g.shadowBlur=0;

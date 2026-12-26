@@ -1,46 +1,44 @@
-# Dočasná grafika menu „naháňačka na lúke“ z Grokových obrázkov, ktoré už v repozitári sú.
+# Grafika menu „naháňačka na lúke“ z Grokovej PRIORITY 27 (hub/menu-*.png) a z póz postáv, ktoré už v repozitári sú.
 # Spúšťať z koreňa repozitára: python3 hra/nastroje/menu-luka.py
 import sys,os
 sys.path.insert(0,os.path.dirname(__file__))
 import numpy as np
-from PIL import Image,ImageDraw,ImageFilter
-from scipy import ndimage as nd, sparse as sp
-from scipy.sparse.linalg import spsolve
-from cutout import cutout
-OUT='hra/img/menu/'
-def poisson(dst,src,mask):
-    """vloží src do dst v maske so zachovaním prechodov (bezšvové klonovanie)"""
-    H,W=mask.shape;mask=mask.copy();mask[[0,-1]]=0;mask[:,[0,-1]]=0
-    ys,xs=np.nonzero(mask);n=len(ys);idx=-np.ones((H,W),int);idx[ys,xs]=np.arange(n)
-    r=[np.arange(n)];c=[np.arange(n)];v=[np.full(n,4.)];b=np.zeros((n,3))
-    for dy,dx in((1,0),(-1,0),(0,1),(0,-1)):
-        q=idx[ys+dy,xs+dx];m=q>=0
-        r.append(np.nonzero(m)[0]);c.append(q[m]);v.append(np.full(m.sum(),-1.))
-        b+=src[ys,xs]-src[ys+dy,xs+dx];b[~m]+=dst[ys+dy,xs+dx][~m]
-    A=sp.csc_matrix((np.concatenate(v),(np.concatenate(r),np.concatenate(c))),(n,n))
-    out=dst.copy();out[ys,xs]=np.clip(spsolve(A,b),0,255);return out
-def poly(pts):
-    m=Image.new('L',(1280,720));ImageDraw.Draw(m).polygon([(x/1.25,(y-200)/1.25) for x,y in pts],fill=1);return np.asarray(m)>0
-bg=np.asarray(Image.open('hub/menu-pozadie-bez-mesiaca.png').convert('RGB')).astype(float)
-X=np.arange(1280)
-# 1) postavy preč: Tora nahradí zrkadlovo prevrátený pravý svah aj s oblohou, Elu a psa tráva z pravej strany kopca
-A=bg[:,np.clip(1492-X,0,1279)];B=np.roll(bg,-22,0)[:,np.clip(X+370,0,1279)]
-bg=poisson(bg,A+(B-A)*np.clip((X-590)/44,0,1)[None,:,None],poly([(612,690),(690,690),(748,700),(772,755),(880,765),(905,830),(960,825),(1100,980),(1100,1062),(775,1075),(620,1075),(612,850)]))
-# 2) šmuha na oblohe po vymazanom Mesiaci
-s=bg[:,np.clip(X-448,0,1279)]
-bg=poisson(bg,s,poly([(1050,440),(1312,440),(1312,750),(1090,740),(1090,690),(1052,640)]))
-im=Image.fromarray(bg.astype(np.uint8))
-# prevrátiť: zrkadlo vpravo, vľavo miesto na tlačidlá; ciferník ostáva čitateľný
-fl=im.transpose(Image.FLIP_LEFT_RIGHT);cx,cy,R=887/1.25,(692-200)/1.25,47
-face=im.crop((int(cx-R),int(cy-R),int(cx+R),int(cy+R)));m=Image.new('L',face.size);ImageDraw.Draw(m).ellipse((2,2,2*R-2,2*R-2),fill=255)
-fl.paste(face,(int(1280-cx-R),int(cy-R)),m.filter(ImageFilter.GaussianBlur(1.5)))
-fl.save(OUT+'luka.webp',quality=90)
-# zrkadlo ako samostatná vrstva (zadná dráha beží za ním)
-mk=Image.new('L',(1280,720));d=ImageDraw.Draw(mk);S=lambda x,y:(1280-x/1.25,(y-200)/1.25)
-def P(p):d.polygon([S(*q) for q in p],fill=255)
-P([(385,592),(415,570),(445,592),(478,640),(486,760),(486,860),(470,960),(350,960),(340,860),(338,760),(346,640)])
-P([(330,750),(346,750),(350,985),(328,985)]);P([(480,752),(500,752),(502,965),(480,965)]);P([(312,985),(335,930),(500,925),(530,965),(520,982),(420,970)])
-z=fl.convert('RGBA');z.putalpha(mk.filter(ImageFilter.GaussianBlur(1.2)));z.crop((850,290,1036,640)).save(OUT+'zrkadlo.webp',quality=90)
+from PIL import Image,ImageDraw
+from scipy import ndimage as nd
+OUT='hra/img/menu/';SRC=sys.argv[1]+'/' if len(sys.argv)>1 else 'hub/'
+def cutout(path):
+    """biele pozadie preč, ale biela košeľa a lebka ostanú celé (prísny prah + zacelenie dier pri okraji)"""
+    a=np.asarray(Image.open(path).convert('RGB')).astype(float);mn=a.min(2);lab,n=nd.label(mn>243)
+    b=set(np.unique(np.concatenate([lab[0],lab[-1],lab[:,0],lab[:,-1]])))-{0};bg=np.isin(lab,list(b))
+    idx=np.arange(1,n+1);holes=idx[(nd.mean(mn,lab,idx)>251.5)&(nd.sum(mn>243,lab,idx)>(60 if 'kostlivec' in path else 260))];bg|=np.isin(lab,holes)
+    fg=~bg;kost='kostlivec' in path  # medzi kosťami má byť vidno, tam sa nič nezaceľuje
+    pad=np.pad(fg,12);y,x=np.ogrid[-6:7,-6:7];cl=nd.binary_closing(pad,x*x+y*y<=36)[12:-12,12:-12]
+    # zacelenie platí len pre úzke zárezy vo vnútri postavy
+    if not kost:fg=fg|(cl&(nd.uniform_filter(fg.astype(float),17)>.62))
+    lb,m=nd.label(fg);sz=nd.sum(fg,lb,np.arange(1,m+1));fg&=np.isin(lb,np.arange(1,m+1)[sz>900])
+    al=nd.gaussian_filter(nd.binary_erosion(fg).astype(float),.8)
+    return Image.fromarray(np.dstack([a,al*255]).astype(np.uint8),'RGBA')
+# Grokova lúka (hub/menu-luka.png, 2560×1440): domček sa posunie o 175 px doprava, aby vľavo ostalo miesto na tlačidlá.
+# Ľavý okraj oblohy a lúky sa roztiahne, pravý okraj za zrkadlom ostáva pôvodný; zrkadlo je zvlášť vrstva.
+a=np.asarray(Image.open(SRC+'menu-luka.png').convert('RGB')).astype(np.float32)
+S,K0=175,408;X=np.arange(2560)/2
+sx=np.interp(X,[0,K0,1104,1280],[0,K0-S,929,929]);sr=np.where(X<1147,2*1147-X,X) # za zrkadlom sa pravý okraj doplní zrkadlovo
+yy,xx=np.mgrid[0:1440,0:2560].astype(np.float32)
+warp=lambda x:np.dstack([nd.map_coordinates(a[...,c],[yy,np.broadcast_to((x*2).astype(np.float32),(1440,2560))],order=1,mode='nearest') for c in range(3)])
+w=np.clip((X-1058)/44,0,1)[None,:,None];sx=np.maximum(sx,0)
+v=np.clip((np.arange(1440)-1128)/20,0,1)[:,None,None] # pod zrkadlom je pôvodná tráva
+right=warp(np.clip(sr,0,1279.4))*(1-v)+a*v
+Image.fromarray((warp(sx)*(1-w)+right*w).astype(np.uint8)).resize((1920,1080),Image.LANCZOS).save(OUT+'luka.webp',quality=86)
+# zrkadlo: obrys v súradniciach výrezu (1820,240)–(2320,1150), okraj spresní jas striebra
+cr=a[240:1150,1820:2320];
+out=[(262,26),(298,55),(335,75),(382,112),(385,145),(420,150),(426,262),(415,282),(415,378),(438,388),(445,480),(434,500),(434,640),(446,680),(446,745),(466,790),(466,860),(440,884),(400,872),(370,848),(120,820),(60,838),(38,815),(45,780),(76,735),(82,650),(96,620),(92,480),(84,430),(98,385),(122,385),(122,285),(118,235),(130,172),(160,165),(165,125),(200,98),(225,60)]
+mk=Image.new('L',(500,910));ImageDraw.Draw(mk).polygon(out,fill=255);m=np.asarray(mk)>0
+al=nd.gaussian_filter(m.astype(float),1.1)*255
+z=Image.fromarray(np.dstack([cr,al]).astype(np.uint8),'RGBA');z.resize((375,682),Image.LANCZOS).save(OUT+'zrkadlo.webp',quality=90)
+# tráva v popredí: biele pozadie → priehľadnosť
+q=np.asarray(Image.open(SRC+'menu-trava-popredie.png').convert('RGB')).astype(float);q=q[:288]
+al=np.clip((250-q.min(2))/120,0,1);col=np.clip((q-255*(1-al[...,None]))/np.maximum(al[...,None],.05),0,255)
+Image.fromarray(np.dstack([col*.62,al*255]).astype(np.uint8),'RGBA').resize((1920,216),Image.LANCZOS).save(OUT+'trava.webp',quality=84)
 def moonlit(im,dark,rim):
     """nočné svetlo: modrý nádych, tmavšie nohy, mesačný obrys zhora"""
     a=np.asarray(im).astype(float);c,al=a[...,:3],a[...,3:]/255
@@ -48,20 +46,71 @@ def moonlit(im,dark,rim):
     f=al[...,0];up=np.clip(f-nd.shift(f,(4,0),order=1),0,1);up=nd.gaussian_filter(up,1.1)[...,None]
     c=c+up*np.array([150,185,255])*rim
     return Image.fromarray(np.dstack([np.clip(c,0,255),a[...,3]]).astype(np.uint8),'RGBA')
-def sheet(name,frames,h,dark,rim):
-    """snímky na spoločné plátno: rovnaká mierka, päty na spodku, ťažisko v strede"""
+def sheet(name,frames,h,dark,rim,ref=None):
+    """snímky vedľa seba v rovnakej mierke, päty na spodku; ref = výška postavy v zdroji, ktorá má mať h px"""
     bb=[f.getchannel('A').point(lambda v:255*(v>40)).getbbox() for f in frames]
-    k=h/max(b[3]-b[1] for b in bb);w=int(max(b[2]-b[0] for b in bb)*k)+16;H=h+12;out=Image.new('RGBA',(w*len(frames),H))
-    base=max(b[3] for b in bb)
+    k=h/(ref or max(b[3]-b[1] for b in bb));w=int(max(b[2]-b[0] for b in bb)*k)+16;H=int(max(b[3]-b[1] for b in bb)*k)+14;out=Image.new('RGBA',(w*len(frames),H))
     for i,(f,b) in enumerate(zip(frames,bb)):
         f=f.crop(b);q=f.resize((max(1,round(f.width*k)),max(1,round(f.height*k))),Image.LANCZOS)
-        out.paste(q,(i*w+(w-q.width)//2,H-4-round((base-b[3])*k)-q.height))
+        out.paste(q,(i*w+(w-q.width)//2,H-4-q.height))
     moonlit(out,dark,rim).save(OUT+name+'.webp',quality=88);print(name,'n',len(frames),'w',w,'h',H)
+def ghost(im):
+    """živá Ela → svetielkujúca Ela ako na Grokovom behu: hnedé vlasy a ružové mašle ostanú, pleť, šaty a nohy sú bledomodré"""
+    a=np.asarray(im).astype(float);c=a[...,:3];g=c.mean(2)/255;r,gg,b=c[...,0],c[...,1],c[...,2]
+    ys=np.nonzero(a[...,3].max(1)>40)[0];top,H=ys[0],ys[-1]-ys[0]+1;yy=(np.arange(a.shape[0])[:,None]-top)/H
+    up=np.clip((.36-yy)/.04,0,1);hair=np.clip((.52-g)/.10,0,1)*np.clip((r-b-14)/16,0,1)*up;dark=np.clip((.30-g)/.08,0,1)*up
+    pink=np.clip((r-gg-42)/20,0,1)*np.clip((b-gg+30)/20,0,1)*np.clip((g-.45)/.1,0,1)*np.clip((.30-yy)/.03,0,1)
+    face=np.zeros_like(g);X=np.arange(a.shape[1])[None,:];xs=np.nonzero(a[...,3].max(0)>40)[0];mid=(xs[0]+xs[-1])/2;pink*=np.clip((abs(X-mid)-.085*H)/6,0,1)
+    keep=nd.gaussian_filter(np.clip(hair+dark+pink,0,1),.8)[...,None];L=.44+.60*g**.9;o=np.dstack([L*158,L*196,L*250+6])
+    return Image.fromarray(np.dstack([np.clip(o*(1-keep)+c*.92*keep,0,255),a[...,3]]).astype(np.uint8),'RGBA')
 def cells(p,cols,rows,n):
     im=cutout(p);w,h=im.width//cols,im.height//rows
     return [im.crop((i%cols*w,i//cols*h,i%cols*w+w,i//cols*h+h)) for i in range(n)]
-sheet('tor',cells('tor-chlapec/sheet-tor-beh-16.png',8,2,16),215,(.60,.68,.92),.75)
-sheet('kost',cells('tor-kostlivec/sheet-chodza.png',8,1,8),228,(.70,.80,1.02),.7)
-sheet('burka',cells('burka/sheet-beh.png',8,1,8),128,(.62,.72,.98),.8)
-sheet('ela',[cutout(f'dom10/ela-duch-leti-{i}.png') for i in (1,2,3,4)],182,(.80,.92,1.1),.5)
-for a,b in(('mesiac-1','pekny'),('mesiac-2','skodoradostny')):Image.open(f'hub/menu-mesiac-{b}.png').save(OUT+a+'.webp',quality=90)
+def dark(p):
+    """postava na čiernom pozadí: žiara na okraji ostane polopriehľadná, tmavé vlasy ostanú plné"""
+    a=np.asarray(Image.open(p).convert('RGB')).astype(float);m=a.max(2);lab,n=nd.label(m<16);b=set(np.unique(np.concatenate([lab[0],lab[-1],lab[:,0],lab[:,-1]])))-{0}
+    bg=np.isin(lab,list(b));dist=nd.distance_transform_edt(~bg);soft=np.clip(m/150,0,1);al=np.where(dist>7,1,np.maximum(soft,np.clip((dist-1.5)/5.5,0,1)))*(~bg)
+    col=np.clip(a/np.maximum(np.where(dist>7,1,np.maximum(soft,.35)),.35)[...,None],0,255);im=Image.fromarray(np.dstack([col,al*255]).astype(np.uint8),'RGBA')
+    return [im.crop((i*512,0,i*512+512,512)) for i in range(8)]
+one=lambda p:cutout(p+'.png')
+TD,KD,BD=(.74,.80,.98),(.76,.84,1.02),(.78,.86,1.06)
+T,K='tor-chlapec/tor-','tor-kostlivec/'
+hgt=lambda f:(lambda b:b[3]-b[1])(f.getchannel('A').point(lambda v:255*(v>40)).getbbox())
+sheet('tor-beh',cells(SRC+'menu-beh-tor.png',8,1,8),190,TD,.5)
+tp=[one(T+'otocka-1'),one(T+'otocka-2'),one(T+'otocka-3'),one(T+'kluc-4'),one(T+'strach-1'),one(T+'skok-3')]
+sheet('tor-poz',tp,192,TD,.75,hgt(tp[1]))
+sheet('kost-beh',cells(SRC+'menu-beh-kostlivec.png',8,1,8),194,KD,.5)
+kp=[one(K+'tor-premena-8'),one(K+'tor-premena-7'),one(K+'kost-skok-3')]
+sheet('kost-poz',kp,196,KD,.7,hgt(kp[0]))
+E0=(.80,.93,1.13)
+sheet('ela-beh',dark(SRC+'menu-beh-ela.png'),134,E0,.2)
+ep=[one('ela/ela-'+n) for n in ('otocka-1','otocka-2','otocka-3','radost-1','radost-2','radost-3','strach-1','strach-2')]+[one('ela/ela-mava')]
+sheet('ela-poz',[ghost(f) for f in ep],136,E0,.35,hgt(ep[1]))
+sheet('burka-beh',cells(SRC+'menu-beh-burka.png',8,1,8),104,BD,.5)
+sheet('burka-poz',[one('burka/burka-skok'),one('burka/burka-sedi')],122,BD,.8)
+# Mesiac ako guľa: predná pologuľa = tvár (pokojná / úškrn), zadná = obyčajný Mesiac; textúra v súradniciach dĺžka × šírka
+def disc(a,cx,cy,r):
+    a=a.astype(float);TH,TW=300,600
+    lat=(np.arange(TH)+.5)/TH*np.pi-np.pi/2;lon=((np.arange(TW)+.5)/TW-.5)*np.pi*1.0
+    lo,la=np.meshgrid(lon,lat);X_=np.sin(lo)*np.cos(la)*.965;Y_=np.sin(la)*.965
+    q=np.dstack([nd.map_coordinates(a[...,c],[cy+Y_*r,cx+X_*r],order=1,mode='nearest') for c in range(3)])
+    # vyrovnať tmavnutie k okraju, spoločné tieňovanie pridá hra
+    L=q.mean(2);k=nd.gaussian_filter(L,(26,38),mode='nearest');q=q*np.clip(150/k,.45,2.2)[...,None];q=150+(q-150)*.92
+    return np.clip(q,0,255)
+def globe(front,back):
+    # pri okraji kotúča je maľba stlačená do šmúh, preto sa tam doplní zrkadlovo z ostrej časti
+    def edge(q,lim):
+        d=(np.arange(600)+.5)/600*180-90;e=np.where(abs(d)>lim,np.sign(d)*(2*lim-abs(d)),d);return q[:,np.clip(((e+90)/180*600).astype(int),0,599)]
+    front,back=edge(front,74),edge(back,56)
+    # front lon -90..90, back 90..270; v páse ±14° okolo švu sa prelínajú zrkadlovo doplnené okraje
+    F=np.concatenate([front[:,300:],back,front[:,:300]],1);n=90;out=F.copy()
+    for sx in (300,900):
+        for d in range(n):
+            w=.5-.5*d/n;out[:,sx+d]=F[:,sx+d]*(1-w)+F[:,sx-1-d]*w;out[:,sx-1-d]=F[:,sx-1-d]*(1-w)+F[:,sx+d]*w
+    return Image.fromarray(out.astype(np.uint8))
+def find(a):
+    l,n=nd.label(nd.binary_opening(a.mean(2)>14,iterations=3));k=np.argmax(np.bincount(l.ravel())[1:])+1;y,x=np.nonzero(l==k)
+    return (x.min()+x.max())/2,(y.min()+y.max())/2,(x.max()-x.min()+y.max()-y.min())/4
+mo=np.asarray(Image.open(SRC+'menu-mesiac-otocka.png').convert('RGB'));fr=lambda i:mo[:,i*512:i*512+512]
+back=disc(fr(3),*find(fr(3)));print([find(fr(i)) for i in (0,3,7)])
+for n,i in(('mesiac-tvar',0),('mesiac-usmev',7)):globe(disc(fr(i),*find(fr(i))),back).save(OUT+n+'.webp',quality=90)
