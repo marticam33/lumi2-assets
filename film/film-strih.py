@@ -22,7 +22,7 @@ m=''
 for i,(s,c,vol,a,b,fi,fo) in enumerate(p['zvuky']):
     inp+=['-i',os.path.join(Z,s)]
     f.append(f"[{k}:a]atrim={a}:{b},asetpts=PTS-STARTPTS,aresample=44100,aformat=channel_layouts=stereo,volume={vol*p.get('sila_zvukov',1)},afade=in:d={fi},afade=out:st={max(0,b-a-fo)}:d={fo},adelay={int(c*1000)}:all=1[z{i}]");m+=f'[z{i}]';k+=1
-f.append(f"{m}amix=inputs={len(p['zvuky'])}:normalize=0[zz];[sc]apad[sp];[zz][sp]sidechaincompress=threshold=0.04:ratio=3:attack=30:release=350[zd];[zd][hl]amix=inputs=2:normalize=0:duration=longest,alimiter=limit=0.8,apad,atrim=0:{t}[a]")
+f.append(f"{m}amix=inputs={len(p['zvuky'])}:normalize=0[zz];[sc]apad[sp];[zz][sp]sidechaincompress=threshold=0.04:ratio=3:attack=30:release=350[zd];[zd][hl]amix=inputs=2:normalize=0:duration=longest,alimiter=limit=0.85:level=disabled,apad,atrim=0:{t}[a]")
 if os.environ.get('OBRAZ'): # len nový zvuk k už zostrihanému obrazu
     au=[x for x in f if not x.endswith('[v]') and not x.split('setsar')[0].endswith('yuv420p,')]
     subprocess.run(['ffmpeg','-v','error','-y',*inp,'-i',os.environ['OBRAZ'],'-filter_complex',';'.join(au),'-map',f'{k}:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','128k','-movflags','+faststart','-t',str(t),O],check=True);sys.exit()
