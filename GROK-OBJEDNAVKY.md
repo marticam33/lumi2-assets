@@ -141,7 +141,7 @@ marti 26. 12.: rozmrazenie má byť pomalá animácia, nie rýchle prepnutie. Hr
 | ✅ | `anim-lekaren-topenie.mp4` | 8–10 s | Z `lekaren-zaciatok.jpg` do `lekaren-koniec.jpg`. Lampa sa rozhorí, teplo sa od nej pomaly šíri, námraza sa sťahuje do kútov, cencúle odkvapkávajú a padajú, fľaštičky sa jedna po druhej rozžiaria farbami, stúpa para. |
 | ✅ | `anim-dom-topenie.mp4` | 10–15 s | Z `dom-zaciatok.jpg` do `dom-koniec.jpg`. Veľká pec v pivnici sa rozhorí a teplo stúpa cez korene a schody hore celým domom, zdola nahor, až po skleník. Z trámov padajú cencúle, steká voda, stúpa para. |
 
-## PRIORITA 33 ⬜ ⭐⭐⭐⭐⭐ – DOM 2: FILM PO PREJDENÍ DOMU (marti, 26. 12. 03:58)
+## PRIORITA 33 ✅ ⭐⭐⭐⭐⭐ – DOM 2: FILM PO PREJDENÍ DOMU (marti, 26. 12. 03:58)
 
 marti: „V každom leveli bude film, ktorý posúva dej. Tor bude rozprávať sám za seba, zo svojho pohľadu, čo zažil v dome, čo ho asi čaká a kam smeruje.“
 
@@ -155,11 +155,11 @@ Scenár je návrh Clauda, marti ho ešte môže zmeniť. **Najprv urob záber 1 
 
 | Stav | Súbor (priečinok `dom2/film/`) | Čo vidno | Čo Tor hovorí (hlas pridá Claude) |
 |---|---|---|---|
-| ⬜ | `film-dom2-1.mp4` | Torove detské ruky držia lampáš v hale. Z trámov kvapká voda, cencúle padajú, okná sa rozsvecujú teplým svetlom. | „Myslel som, že ten dom je mŕtvy. On iba mrzol.“ |
-| ⬜ | `film-dom2-2.mp4` | Pohľad do okennej tabule. Za Torom sa v skle mihne Mrazivá pani, priloží dlaň na sklo, usmeje sa a rozplynie na sneh. | „Hľadala teplo. Tak ako ja.“ |
-| ⬜ | `film-dom2-3.mp4` | Skleník. V ľadovom kvádri spí stočené šteňa Búrka. Ľad praskne, Búrka sa strasie a skočí Torovi do náručia. | „Búrka! Ty si tu čakala celý ten čas?“ |
-| ⬜ | `film-dom2-4.mp4` | Cez farebnú vitráž padne mesačné svetlo na Torove ruky. Pomaly presvitajú kosti, až z nich ostanú čisté kostené ruky. Žiadna krv, iba svetlo a drobný prach. | „Nebolí to. Len mi je zrazu akosi ľahko.“ |
-| ⬜ | `film-dom2-5.mp4` | Búrka oňuchá kostené prsty, zavrtí chvostom a rozbehne sa po snehu k záhradnej bráne. V diaľke svieti ďalší dom. Kamera sa vydá za ňou. | „Ty ma spoznáš aj takto. Tak poď. Ela je niekde tam.“ |
+| ✅ | `film-dom2-1.mp4` | Torove detské ruky držia lampáš v hale. Z trámov kvapká voda, cencúle padajú, okná sa rozsvecujú teplým svetlom. | „Myslel som, že ten dom je mŕtvy. On iba mrzol.“ |
+| ✅ | `film-dom2-2.mp4` | Pohľad do okennej tabule. Za Torom sa v skle mihne Mrazivá pani, priloží dlaň na sklo, usmeje sa a rozplynie na sneh. | „Hľadala teplo. Tak ako ja.“ |
+| ✅ | `film-dom2-3.mp4` | Skleník. V ľadovom kvádri spí stočené šteňa Búrka. Ľad praskne, Búrka sa strasie a skočí Torovi do náručia. | „Búrka! Ty si tu čakala celý ten čas?“ |
+| ✅ | `film-dom2-4.mp4` | Cez farebnú vitráž padne mesačné svetlo na Torove ruky. Pomaly presvitajú kosti, až z nich ostanú čisté kostené ruky. Žiadna krv, iba svetlo a drobný prach. | „Nebolí to. Len mi je zrazu akosi ľahko.“ |
+| ✅ | `film-dom2-5.mp4` | Búrka oňuchá kostené prsty, zavrtí chvostom a rozbehne sa po snehu k záhradnej bráne. V diaľke svieti ďalší dom. Kamera sa vydá za ňou. | „Ty ma spoznáš aj takto. Tak poď. Ela je niekde tam.“ |
 
 ## PRIORITA 22 ⭐⭐⭐⭐⭐ – DOM 1: PRÍŠERA, MALÝ TIK, PREDMETY K POHYBOM (marti, 24. 12. 00:40)
 
