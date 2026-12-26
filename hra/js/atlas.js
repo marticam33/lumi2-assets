@@ -8,9 +8,9 @@ function sprReady(set){if(typeof SPR==='undefined'||!SPR[set])return false;let i
 // postavy v hernom svete sú o niečo menšie, aby dom pôsobil väčší (ako v LUMI 1); k≠1 = scény na obrazovke
 const CHAR_K=.52;
 function sprDraw(g,set,key,x,y,flip=false,k=1){if(!sprReady(set))return false;const S_=SPR[set],f=S_.fr[key];if(!f)return false;const s=S_.s*(k===1?CHAR_K:k);
-  g.save();g.translate(x,y);if(flip)g.scale(-1,1);g.drawImage(SPRI[set],f[0],f[1],f[2],f[3],f[4]*s,f[5]*s,f[2]*s,f[3]*s);
+  g.save();g.translate(x,y);if(flip)g.scale(-1,1);g.drawImage(SPRI[set],f[0]+1,f[1]+1,f[2]-2,f[3]-2,(f[4]+1)*s,(f[5]+1)*s,(f[2]-2)*s,(f[3]-2)*s);
   // prelínanie do ďalšej snímky (SPRB={f:0..1,n:počet}) – chôdza nepôsobí sekane
-  if(SPRB.f>0.02){const m=/^(.*-)(\d+)$/.exec(key),f2=m&&S_.fr[m[1]+(+m[2]%SPRB.n+1)];if(f2){g.globalAlpha*=SPRB.f;g.drawImage(SPRI[set],f2[0],f2[1],f2[2],f2[3],f2[4]*s,f2[5]*s,f2[2]*s,f2[3]*s)}}
+  if(SPRB.f>0.02){const m=/^(.*-)(\d+)$/.exec(key),f2=m&&S_.fr[m[1]+(+m[2]%SPRB.n+1)];if(f2){g.globalAlpha*=SPRB.f;g.drawImage(SPRI[set],f2[0]+1,f2[1]+1,f2[2]-2,f2[3]-2,(f2[4]+1)*s,(f2[5]+1)*s,(f2[2]-2)*s,(f2[3]-2)*s)}}
   SPRB.f=0;g.restore();return true}
 const SPRB={f:0,n:8};const NFR={};
 // počet snímok animácie podľa atlasu (napr. nfr('boy','tor-chodza-') → 8 alebo 16), aby nové dlhšie sheety fungovali samy
