@@ -11,8 +11,38 @@
 
 Stav: ⬜ čaká · 🟡 nahraté, Claude vkladá · ✅ v hre
 
-Aktuálna verzia tohto súboru je vždy na vetve `claude/project-thread-2wmple`:
+Objednávka na úvodné menu (PRIORITA 27) je na vetve `claude/project-thread-vqaxry`:
+https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-vqaxry/GROK-OBJEDNAVKY.md
+
+Aktuálna verzia ostatných objednávok je na vetve `claude/project-thread-2wmple`:
 https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GROK-OBJEDNAVKY.md
+
+---
+
+## PRIORITA 27 ⬜ ⭐⭐⭐⭐⭐ – ÚVODNÉ MENU: NAHÁŇAČKA NA LÚKE PRI MESAČNOM SVITE (marti, 26. 12. 02:25)
+
+Nové hlavné menu hry. Tlačidlá budú **vľavo**. Po lúke sa v nekonečnej slučke naháňajú **Tor, malá Ela a pes Búrka**. Keď sa Mesiac otočí škodoradostnou tvárou, **iba Tor** sa zmení na kostlivca. Keď sa otočí späť, je zas chlapec. Menu už beží s dočasnými obrázkami, tieto ho majú dotiahnuť na finálnu kvalitu.
+
+**Najdôležitejšie: postavy nesmú vyzerať ako nálepky.** Preto platí pre všetky obrázky:
+- Najprv urob **M1 (lúka)** a prikladaj ho ako referenciu svetla a farieb ku každému ďalšiemu obrázku.
+- Všetky postavy sú osvetlené **nočným mesačným svetlom zhora**: studené modré tiene, tenký striebristý obrys na vlasoch, ramenách a chrbte. Žiadne denné štúdiové svetlo. Obrys len zhora, nie z jednej strany, lebo hra postavu prevracia, keď beží doľava.
+- Vzhľad postáv podľa referencií: Tor `tor-chlapec/sheet-tor-beh-16.png`, kostlivec `tor-kostlivec/sheet-chodza.png`, Ela `dom10/ela-duch-karta.png`, Búrka `burka/sheet-beh.png`.
+
+**Pravidlá pre sheety behu (M3–M6):** bunka presne 512 × 512, mriežka 8 stĺpcov × 2 riadky = **4096 × 1024**, 16 snímok, čítajú sa zľava doprava a potom druhý riadok. Čisto bočný pohľad, beží doprava. Postava je v každej bunke rovnako veľká a na tom istom mieste, spodok bunky = zem, medzi postavami prázdno, nič nepresahuje do vedľajšej bunky. Snímka 16 plynule nadväzuje na snímku 1. Bez tieňa na zemi, bez textu, bez čiar mriežky.
+
+Všetko ide do priečinka `hub/` na vetvu `main`.
+
+| # | Súbor | Rozmer a pozadie | Prompt | Stav |
+|---|---|---|---|---|
+| M1 | `menu-luka.png` | 2560 × 1440 (16:9) | `Wide moonlit night meadow, main menu background of a children's adventure game, soft painterly 3D animated-film style, same world and mood as the reference hub/menu-zaklad.png. A crooked wooden clockmaker's house with a big glowing clock face and warm orange windows stands on a low grassy hill, slightly left of the centre, small and in the distance. A tall ornate silver standing mirror reflecting stars stands on the right side at about 74% of the width, its base at about 86% of the height. A wide, open, EMPTY strip of grass runs across the whole width in front of the mirror, so characters can run there, and a second empty path runs across the hill behind the mirror. The left quarter of the picture is calm and darker, without important details, because menu buttons will be placed there. Deep blue starry sky with a few soft clouds. NO moon in the sky, NO characters, NO animals, no text, no buttons. Cold blue light falling from above, a few fireflies.` | ⬜ |
+| M2 | `menu-trava-popredie.png` | 2560 × 300, **čisto biele pozadie** | `A long horizontal strip of dark night meadow grass blades and small wild flowers seen from the side, very close to the camera, uneven natural top edge, bottom edge completely filled with grass, same blue moonlight and colours as the reference meadow. Plain solid white background above the grass, no text.` | ⬜ |
+| M3 | `menu-beh-tor.png` | 4096 × 1024, biele pozadie | `Sprite sheet, 16 frames of one smooth full run cycle, 8 columns x 2 rows, of the boy Tor from the reference: brown messy hair, white shirt with rolled sleeves, dark-blue bow tie, suspenders, brown shorts, grey socks, brown boots. He runs happily while playing tag, laughing, arms swinging. Pure side view facing right. Night moonlight from above, cool blue shading, thin silver rim light on hair and shoulders. Same size and position in every cell, plain solid white background, no floor shadow, no text, no grid lines.` | ⬜ |
+| M4 | `menu-beh-kostlivec.png` | 4096 × 1024, biele pozadie | `Exactly the same 16 frame run cycle as the reference sheet menu-beh-tor.png, frame by frame the same poses, same size and same positions in the cells, but the boy is now a cute friendly cartoon skeleton: big round skull, large blue eyes, dark-blue bow tie, no clothes. Same moonlight from above. Plain solid white background, no floor shadow, no text, no grid lines.` (referencia: hotový M3 + kostlivec; pózy musia sedieť s M3 snímku po snímke, lebo sa v behu prelínajú) | ⬜ |
+| M5 | `menu-beh-ela.png` | 4096 × 1024, **čisto čierne pozadie** | `Sprite sheet, 16 frames of one smooth looping cycle, 8 columns x 2 rows, of the little ghost girl Ela from the reference: 6 years old, brown pigtails with pink bows, a glowing translucent pale-blue nightgown fading into wisps. She runs and floats playfully just above the ground, laughing and glancing ahead, pigtails and gown flowing behind her. Pure side view facing right. Soft inner glow. Same size and position in every cell, plain solid pure black background, no text, no grid lines.` (čierne pozadie, aby sa priesvitná žiara dala čisto oddeliť) | ⬜ |
+| M6 | `menu-beh-burka.png` | 4096 × 1024, biele pozadie | `Sprite sheet, 16 frames of one smooth full gallop cycle, 8 columns x 2 rows, of the shaggy grey and white puppy Burka from the reference with a brown leather collar. Joyful gallop with a clear stretched phase and a gathered phase, ears and tongue flapping. Pure side view facing right. Night moonlight from above, cool blue shading, thin silver rim light on the fur. Same size and position in every cell, plain solid white background, no floor shadow, no text, no grid lines.` | ⬜ |
+| M7 | `menu-mesiac-otocka.png` | 4096 × 1024 (8 × 2 buniek po 512), **čisto čierne pozadie** | `Sprite sheet, 16 frames, 8 columns x 2 rows: a full moon with a face slowly turning around its vertical axis like a globe. Frame 1: calm kind smiling face looking at us (reference hub/menu-mesiac-pekny.png). Middle frames: the face turns away to the right, we see only the cratered back side, then a second face comes from the left. Frame 16: mischievous grinning face looking at us (reference hub/menu-mesiac-skodoradostny.png). The disc has exactly the same size and position in every cell, silver stone texture. Plain solid pure black background, no glow outside the disc, no text, no grid lines.` | ⬜ |
+
+**Poradie:** M1 → M3 → M4 → M6 → M5 → M7 → M2. Keď sa 16 snímok nedá spraviť naraz konzistentne, sprav radšej **8 dobrých snímok** (4096 × 512, 8 × 1) a napíš to do časti Odkazy pre Clauda.
 
 ---
 
