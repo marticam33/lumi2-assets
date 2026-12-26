@@ -76,24 +76,20 @@ one=lambda p:cutout(p+'.png')
 TD,KD,BD=(.74,.80,.98),(.76,.84,1.02),(.78,.86,1.06)
 T,K='tor-chlapec/tor-','tor-kostlivec/'
 hgt=lambda f:(lambda b:b[3]-b[1])(f.getchannel('A').point(lambda v:255*(v>40)).getbbox())
-sheet('tor-beh',cells(SRC+'menu-beh-tor.png',8,1,8),190,TD,.5)
-tp=[one(T+'otocka-1'),one(T+'otocka-2'),one(T+'otocka-3'),one(T+'kluc-4'),one(T+'strach-1'),one(T+'skok-3')]
-sheet('tor-poz',tp,192,TD,.75,hgt(tp[1]))
-sheet('kost-beh',cells(SRC+'menu-beh-kostlivec.png',8,1,8),194,KD,.5)
-kp=[one(K+'tor-premena-8'),one(K+'tor-premena-7'),one(K+'kost-skok-3')]
-sheet('kost-poz',kp,196,KD,.7,hgt(kp[0]))
+# beh, státie a skoky postáv robí menu-postavy.py; tu sú len Eline pózy a sediaca Búrka
 E0=(.80,.93,1.13)
-sheet('ela-beh',dark(SRC+'menu-beh-ela.png'),134,E0,.2)
 ep=[one('ela/ela-'+n) for n in ('otocka-1','otocka-2','otocka-3','radost-1','radost-2','radost-3','strach-1','strach-2')]+[one('ela/ela-mava')]
 sheet('ela-poz',[ghost(f) for f in ep],136,E0,.35,hgt(ep[1]))
-sheet('burka-beh',cells(SRC+'menu-beh-burka.png',8,1,8),104,BD,.5)
-sheet('burka-poz',[one('burka/burka-skok'),one('burka/burka-sedi')],122,BD,.8)
+bp=[one('burka/burka-ovoniava'),one('burka/burka-sedi')]
+w0,w1=[f.getchannel('A').getbbox() for f in bp];k=(w1[3]-w1[1])/(w0[3]-w0[1])*.74;bp[0]=bp[0].resize((round(bp[0].width*k),round(bp[0].height*k)))
+sheet('burka-poz',bp,106,BD,.6)
 # Mesiac ako guľa: predná pologuľa = tvár (pokojná / úškrn), zadná = obyčajný Mesiac; textúra v súradniciach dĺžka × šírka
-def disc(a,cx,cy,r):
+def disc(a,cx,cy,r,flat=True):
     a=a.astype(float);TH,TW=300,600
     lat=(np.arange(TH)+.5)/TH*np.pi-np.pi/2;lon=((np.arange(TW)+.5)/TW-.5)*np.pi*1.0
     lo,la=np.meshgrid(lon,lat);X_=np.sin(lo)*np.cos(la)*.965;Y_=np.sin(la)*.965
     q=np.dstack([nd.map_coordinates(a[...,c],[cy+Y_*r,cx+X_*r],order=1,mode='nearest') for c in range(3)])
+    if not flat:return q
     # vyrovnať tmavnutie k okraju, spoločné tieňovanie pridá hra
     L=q.mean(2);k=nd.gaussian_filter(L,(26,38),mode='nearest');q=q*np.clip(150/k,.45,2.2)[...,None];q=150+(q-150)*.92
     return np.clip(q,0,255)
@@ -101,9 +97,9 @@ def globe(front,back):
     # pri okraji kotúča je maľba stlačená do šmúh, preto sa tam doplní zrkadlovo z ostrej časti
     def edge(q,lim):
         d=(np.arange(600)+.5)/600*180-90;e=np.where(abs(d)>lim,np.sign(d)*(2*lim-abs(d)),d);return q[:,np.clip(((e+90)/180*600).astype(int),0,599)]
-    front,back=edge(front,74),edge(back,56)
+    front,back=edge(front,74),edge(back,80)
     # front lon -90..90, back 90..270; v páse ±14° okolo švu sa prelínajú zrkadlovo doplnené okraje
-    F=np.concatenate([front[:,300:],back,front[:,:300]],1);n=90;out=F.copy()
+    F=np.concatenate([front[:,300:],back,front[:,:300]],1);n=56;out=F.copy()
     for sx in (300,900):
         for d in range(n):
             w=.5-.5*d/n;out[:,sx+d]=F[:,sx+d]*(1-w)+F[:,sx-1-d]*w;out[:,sx-1-d]=F[:,sx-1-d]*(1-w)+F[:,sx+d]*w
@@ -112,5 +108,7 @@ def find(a):
     l,n=nd.label(nd.binary_opening(a.mean(2)>14,iterations=3));k=np.argmax(np.bincount(l.ravel())[1:])+1;y,x=np.nonzero(l==k)
     return (x.min()+x.max())/2,(y.min()+y.max())/2,(x.max()-x.min()+y.max()-y.min())/4
 mo=np.asarray(Image.open(SRC+'menu-mesiac-otocka.png').convert('RGB'));fr=lambda i:mo[:,i*512:i*512+512]
-back=disc(fr(3),*find(fr(3)));print([find(fr(i)) for i in (0,3,7)])
+# zadná strana je prirodzený Mesiac z LUMI 1 s tmavými moriami (Grokova snímka 4 bola príliš kráterová)
+nat=np.asarray(Image.open(os.path.dirname(__file__)+'/mesiac-prirodzeny.jpg').convert('RGB')).astype(float);nat=nat*.35+nat.mean(2,keepdims=True)*.65
+back=disc(nat,250,250,241,False);back=np.clip((back-back.mean())*1.25+158,0,255)
 for n,i in(('mesiac-tvar',0),('mesiac-usmev',7)):globe(disc(fr(i),*find(fr(i))),back).save(OUT+n+'.webp',quality=90)
