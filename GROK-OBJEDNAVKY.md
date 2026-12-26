@@ -11,7 +11,7 @@
 
 Stav: ⬜ čaká · 🟡 nahraté, Claude vkladá · ✅ v hre
 
-Objednávky na úvodné menu (PRIORITA 28 čaká, PRIORITA 27 je dodaná) sú na vetve `claude/project-thread-vqaxry`:
+Objednávky na úvodné menu (PRIORITA 29 čaká, PRIORITA 27 je dodaná) sú na vetve `claude/project-thread-vqaxry`:
 https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-vqaxry/GROK-OBJEDNAVKY.md
 
 Aktuálna verzia ostatných objednávok je na vetve `claude/project-thread-2wmple`:
@@ -19,7 +19,7 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
-## PRIORITA 28 ⬜ ⭐⭐⭐⭐⭐ – ÚVODNÉ MENU: PLYNULÉ ANIMÁCIE AKO VIDEO (marti, 26. 12. 02:56)
+## PRIORITA 29 ⬜ ⭐⭐⭐⭐⭐ – ÚVODNÉ MENU: PLYNULÉ ANIMÁCIE AKO VIDEO (marti, 26. 12. 02:56)
 
 Obrázky z PRIORITY 27 sa páčia, ale **8 snímok je na beh málo a pohyb je trhaný**. Preto teraz prosím **krátke videá namiesto sheetov**. Claude si z videa vyreže všetky snímky sám, takže pohyb bude naozaj plynulý.
 
