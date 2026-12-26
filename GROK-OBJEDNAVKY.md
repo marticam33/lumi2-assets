@@ -11,11 +11,41 @@
 
 Stav: ⬜ čaká · 🟡 nahraté, Claude vkladá · ✅ v hre
 
-Objednávka na úvodné menu (PRIORITA 27) je na vetve `claude/project-thread-vqaxry`:
+Objednávky na úvodné menu (PRIORITA 28 čaká, PRIORITA 27 je dodaná) sú na vetve `claude/project-thread-vqaxry`:
 https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-vqaxry/GROK-OBJEDNAVKY.md
 
 Aktuálna verzia ostatných objednávok je na vetve `claude/project-thread-2wmple`:
 https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GROK-OBJEDNAVKY.md
+
+---
+
+## PRIORITA 28 ⬜ ⭐⭐⭐⭐⭐ – ÚVODNÉ MENU: PLYNULÉ ANIMÁCIE AKO VIDEO (marti, 26. 12. 02:56)
+
+Obrázky z PRIORITY 27 sa páčia, ale **8 snímok je na beh málo a pohyb je trhaný**. Preto teraz prosím **krátke videá namiesto sheetov**. Claude si z videa vyreže všetky snímky sám, takže pohyb bude naozaj plynulý.
+
+**Pravidlá pre všetky videá:**
+- MP4 (H.264), **24 alebo 30 snímok za sekundu**, štvorec 1:1, aspoň 720 × 720, bez zvuku, dĺžka podľa tabuľky.
+- **Kamera sa vôbec nehýbe**, žiadny zoom. Postava je **celá v zábere od hlavy po päty** (aj chvost, vlasy a šaty), okolo nej je voľné miesto a jej veľkosť sa nemení.
+- Beh je **na mieste ako na bežiacom páse**: postava ostáva v strede a hýbu sa len nohy, ruky a telo. Presný bočný pohľad, beží **doprava**.
+- Pozadie je jedna rovnomerná farba: **čisto zelená #00FF00**, pri Ele **čisto čierna #000000**, lebo svieti. Bez zeme, bez tieňa, bez trávy, bez textu, bez rozmazania pohybom.
+- Ako prvú snímku (image to video) použi snímku z príslušného sheetu, aby postava vyzerala **rovnako ako v PRIORITE 27**: `hub/menu-beh-tor.png`, `hub/menu-beh-kostlivec.png`, `hub/menu-beh-ela.png`, `hub/menu-beh-burka.png`. Nočné svetlo zhora ostáva.
+- Nálada: **deti a pes sa hrajú, smejú sa a tešia**. Nesmie to vyzerať, že pred niečím utekajú. Tempo je pokojné, ľahký poklus, nie šprint.
+
+Všetko ide do priečinka `hub/` na vetvu `main`.
+
+| # | Súbor | Dĺžka | Prompt | Stav |
+|---|---|---|---|---|
+| A1 | `menu-anim-tor-beh.mp4` | 4–5 s | `The boy from the reference image jogs happily in place like on a treadmill, pure side view facing right, light playful jog with a clear alternating left and right leg, arms swinging naturally, laughing face, hair bouncing softly. Steady repeating cycle, constant speed. Static locked camera, full body in frame, character stays in the centre and keeps the same size. Plain flat solid green #00FF00 background, no ground, no shadow, no motion blur, no text.` | ⬜ |
+| A2 | `menu-anim-kostlivec-beh.mp4` | 4–5 s | `The cute friendly cartoon skeleton boy with the dark-blue bow tie from the reference image jogs in place like on a treadmill, pure side view facing right, loose playful bony jog with clearly alternating legs, arms swinging, happy open smile, skull wobbling a little. Same rhythm and same size as the boy in menu-anim-tor-beh.mp4. Static locked camera, full body in frame. Plain flat solid green #00FF00 background, no ground, no shadow, no motion blur, no text.` | ⬜ |
+| A3 | `menu-anim-ela-beh.mp4` | 4–5 s | `The little glowing pale-blue ghost girl with brown pigtails and pink bows from the reference image runs in place with tiny light skipping steps, pure side view facing right, long glowing dress and pigtails flowing softly behind her, giggling happily, clearly alternating bare feet. Steady repeating cycle. Static locked camera, full body in frame, same size all the time. Plain flat solid black #000000 background, no ground, no shadow, no particles, no text.` | ⬜ |
+| A4 | `menu-anim-burka-beh.mp4` | 4–5 s | `The small scruffy grey and white puppy with the brown collar from the reference image runs in place like on a treadmill, pure side view facing right, natural real dog canter on all four legs, ears and tail bouncing, tongue slightly out, happy. Steady repeating cycle. The dog never stands on two legs. Static locked camera, full body in frame. Plain flat solid green #00FF00 background, no ground, no shadow, no motion blur, no text.` | ⬜ |
+| A5 | `menu-anim-tor-smiech.mp4` | 5 s | `The boy from the reference image slows down from a jog on the spot, stops, turns his body towards the viewer, laughs out loud and waves with one hand as if saying "catch me", then turns back to side view facing right and is ready to run again. Natural smooth body weight, feet stay on the same spot. Starts and ends in side view facing right. Static locked camera, full body in frame. Plain flat solid green #00FF00 background, no shadow, no text.` | ⬜ |
+| A6 | `menu-anim-ela-smiech.mp4` | 5 s | `The little glowing pale-blue ghost girl in the same long flowing dress as in the reference image stops running, turns towards the viewer, giggles with a hand in front of her mouth, makes one small happy hop with both arms up, then turns back to side view facing right. Starts and ends in side view facing right. Static locked camera, full body in frame. Plain flat solid black #000000 background, no text.` | ⬜ |
+| A7 | `menu-anim-burka-hra.mp4` | 5 s | `The small scruffy puppy from the reference image, side view facing right: play bow with front paws and chest down on the ground and the bottom up, tail wagging fast, then stands up on all four legs, shakes his fur and sits down with the tail still wagging, happily looking to the right. Real natural dog movement, never standing on two legs, never hopping on the spot. Static locked camera, full body in frame. Plain flat solid green #00FF00 background, no shadow, no text.` | ⬜ |
+| A8 | `menu-anim-tor-zlaknutie.mp4` | 3 s | `The boy from the reference image stands in side view facing right, suddenly notices moonlight falling on him from above, looks up in surprise, steps back half a step with raised hands and wide eyes, startled but still suitable for small children. Static locked camera, full body in frame. Plain flat solid green #00FF00 background, no light beam, no shadow, no text.` | ⬜ |
+| A9 | `menu-anim-kostlivec-zlaknutie.mp4` | 5 s | `The cute friendly cartoon skeleton boy with the dark-blue bow tie looks at his own bony hands, turns them around, gets startled and jumps back a little with open jaw, looks down at his ribs, then relaxes, shrugs and starts laughing happily. Funny, not scary. Ends in side view facing right. Static locked camera, full body in frame. Plain flat solid green #00FF00 background, no shadow, no text.` | ⬜ |
+
+**Najdôležitejšie sú A1 až A4** (beh), tie prosím urob prvé. Ak sa zelená odráža na postave, radšej použi čisto bielu, len nech je pozadie úplne rovnomerné.
 
 ---
 
