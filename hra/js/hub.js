@@ -89,7 +89,8 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
   const cv=document.getElementById('c'),g=cv.getContext('2d'),VW=1280,VH=720,TAU=Math.PI*2;
   // hudba mapy (spustí sa po prvom dotyku / klávese, prehliadač inak nedovolí)
   const SET=Object.assign({mus:1,sfx:1,sub:true},store.get('lumi2.set')||{});const MUS=new Audio('snd/hudba-mapa.mp3?v=2012f');MUS.loop=true;MUS.volume=.32*SET.mus;const MUSM=new Audio('snd/hudba-menu.mp3?v=2012k');MUSM.loop=true;MUSM.volume=.4*SET.mus;let muted=!!SET.mute;MUS.muted=MUSM.muted=muted;
-  const startMus=()=>{if(muted)return;(title&&!fade?MUSM:MUS).play().catch(()=>{})};
+  let INTRO=false;/* hrá úvodný film: menu pod ním stojí a mlčí (marti 28. 12. 00:26) */
+  const startMus=()=>{if(muted||INTRO)return;(title&&!fade?MUSM:MUS).play().catch(()=>{})};
   const setMute=m=>{muted=m;SET.mute=m;store.set('lumi2.set',SET);MUS.muted=MUSM.muted=m;if(!m)startMus()};
   addEventListener('keydown',startMus,{once:true});cv.addEventListener('pointerdown',startMus,{once:true});
   // galéria spomienok
@@ -117,7 +118,7 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
   const btnRect=i=>[BX,BY()+i*(BH+12),BW,BH];
   const nextHouse=()=>{const l=store.get('lumi2.last');if(l&&!LUMI2HUB.isDone(l))return l;const h=HOUSES.find(h=>h.ready&&!LUMI2HUB.isDone(h.n));return h?h.n:1};
     // Úvodné video: ak existuje video/intro.mp4, Nová hra ho prehrá a potom ide rovno do Domu 1
-    function playIntro(){const done=()=>LUMI2HUB.go(1);
+    function playIntro(){if(INTRO)return;INTRO=true;MUSM.pause();MUS.pause();if(window.LUKA)LUKA.ticho();const done=()=>LUMI2HUB.go(1);
       fetch('video/intro.mp4?v=2101e',{method:'HEAD'}).then(r=>{if(!r.ok)return done();
         try{MUSM&&MUSM.pause&&MUSM.pause();MUS&&MUS.pause&&MUS.pause()}catch(e){}
         const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;background:#000;z-index:99;display:flex;align-items:center;justify-content:center';
@@ -172,7 +173,7 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
     if(M.modal==='confirm'){g.fillStyle='rgba(4,3,10,.6)';g.fillRect(0,0,VW,VH);panel(VW/2-260,VH/2-110,520,210,false);g.textAlign='center';g.fillStyle='#f0e2bf';g.font='600 30px "EB Garamond"';g.fillText('Začať novú hru?',VW/2,VH/2-55);
       g.font='600 21px "EB Garamond"';g.fillStyle='#cdb9e6';g.fillText('Doterajší postup a úlomky sa vymažú.',VW/2,VH/2-20);
       [['Áno',VW/2-200],['Nie',VW/2+20]].forEach(([l,x],i)=>{panel(x,VH/2+10,180,54,M.cs===i);g.font='700 27px "EB Garamond"';g.fillStyle=M.cs===i?'#ffe3a3':'#e9dcc0';g.fillText(l,x+90,VH/2+46)})}}
-  addEventListener('keydown',e=>{if(e.code==='KeyL'&&!e.repeat){JAZYK.dalsi();e.preventDefault();return}if(e.code==='KeyM'&&title){setMute(!muted);return}if(title){if(!fade)menuKey(e.code==='KeyW'?'ArrowUp':e.code==='KeyS'?'ArrowDown':e.code==='NumpadEnter'?'Enter':e.code);e.preventDefault();return}if(e.code==='KeyM'){setMute(!muted)}
+  addEventListener('keydown',e=>{if(INTRO){e.preventDefault();return}if(e.code==='KeyL'&&!e.repeat){JAZYK.dalsi();e.preventDefault();return}if(e.code==='KeyM'&&title){setMute(!muted);return}if(title){if(!fade)menuKey(e.code==='KeyW'?'ArrowUp':e.code==='KeyS'?'ArrowDown':e.code==='NumpadEnter'?'Enter':e.code);e.preventDefault();return}if(e.code==='KeyM'){setMute(!muted)}
     if(M.modal){menuKey(e.code);e.preventDefault();return}if(e.code==='KeyG'||(gal&&e.code==='Escape')){gal=!gal;big=false;e.preventDefault();return}if(e.code==='Escape'||e.code==='Backspace'){toTitle();e.preventDefault();return}
     if(gal){if(e.code==='ArrowRight')gsel=Math.min(9,gsel+1);if(e.code==='ArrowLeft')gsel=Math.max(0,gsel-1);if(e.code==='ArrowDown')gsel=Math.min(9,gsel+5);if(e.code==='ArrowUp'){if(big)big=false;else if(gsel<5)gal=false;else gsel-=5}
       if(e.code==='Enter'||e.code==='Space'){if(done(HOUSES[gsel].n))big=!big}e.preventDefault();return}
@@ -227,7 +228,7 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
     verDraw();menuDraw(t);topDraw()}
   // v úvodnom menu sa ťuká priamo na tlačidlá, dotykové šípky by ich vľavo zakrývali
   const TB=document.getElementById('touch');
-  function draw(t){if(TB)TB.style.visibility=title?'hidden':'';
+  function draw(t){if(INTRO)return;if(TB)TB.style.visibility=title?'hidden':'';
     if(title){titleDraw(t);if(fade){const a=Math.min(1,(t-fade)/600);g.fillStyle='rgba(4,3,10,'+a+')';g.fillRect(0,0,VW,VH);if(a>=1){title=false;fade=t;MUSM.pause();if(!muted)MUS.play().catch(()=>{})}}requestAnimationFrame(draw);return}
     if(MAPI.complete&&MAPI.naturalWidth)g.drawImage(MAPI,0,0,VW,VH);else{g.fillStyle='#0b0d24';g.fillRect(0,0,VW,VH)}
     for(const f of flies){const u=(f.p+t*f.s/1000)%9,i=Math.floor(u),fr=u-i,a=P[i],b=P[Math.min(9,i+1)],x=a.x+(b.x-a.x)*fr+Math.sin(t/700+f.o)*14,y=a.y+(b.y-a.y)*fr+18+Math.cos(t/900+f.o)*10;g.globalAlpha=.35+.35*Math.sin(t/400+f.o);g.fillStyle='#ffe9b0';g.beginPath();g.arc(x,y,2,0,TAU);g.fill()}g.globalAlpha=1;
