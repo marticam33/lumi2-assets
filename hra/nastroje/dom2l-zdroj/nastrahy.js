@@ -4,7 +4,7 @@ const CEN=[{f:2,x:1580},{f:2,x:1960},{f:1,x:1180},{f:0,x:1120},{f:0,x:1660},{f:0
 const KAL=[{f:1,x:1260,w:210},{f:2,x:1950,w:230},{f:0,x:1420,w:200},{f:3,x:1500,w:200}],naLade=(f,x)=>KAL.some(q=>q.f===f&&Math.abs(q.x-x)<q.w*.42&&warmAt(q.f,q.x)<.5);
 const BAN=[{f:1,a:1780,b:1930,x:1860,d:1},{f:0,a:2190,b:2500,x:2260,d:1}].map((q,i)=>({...q,t:i*.23}));
 const SKU={f:1,x0:3030,x1:2290,t:7,s:0,x:0},RAS={x:1922,y:478,s:0,t:0,fl:true};
-const zasah=(x,r,h,d=0)=>{const p=S.p;return p.mode==='walk'&&!p.hide&&!(p.uk>0)&&!S.act&&!S.death&&!(S.safeT>0)&&!(S.poAkte>S.t)&&Math.abs(p.x-x)<r&&(p.jh||0)<h&&(p.jh||0)+205>d};
+const zasah=(x,r,h,d=0)=>{const p=S.p;return p.mode==='walk'&&!p.hide&&!(p.uk>0)&&!S.act&&!S.death&&!(S.safeT>0)&&!(S.poAkte>S.t)&&!(S.vyT>S.t)&&Math.abs(p.x-x)<r&&(p.jh||0)<h&&(p.jh||0)+205>d};
 const crepy=(x,y,c=0)=>{for(let i=0;i<7;i++)S.fog.push({x,y:y-8,vx:(Math.random()-.5)*230,vy:-50-Math.random()*90,r:5+Math.random()*8,t:0,l:.7,c})};
 function updNastrahy(dt){if(ROOM())return;if(S.act)S.poAkte=S.t+.9;if(S.rx!=null&&(S.p.f!==1||Math.abs(S.p.x-S.rx)>90))S.rx=null; // kým Tor po smrti stojí pri lampe, skúmavka sa nekotúľa
   const p=S.p,cis=!(S.show>0),bl=f=>pFloor()===f;
