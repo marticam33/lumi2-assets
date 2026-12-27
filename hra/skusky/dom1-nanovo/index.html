@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LUMI 2</title>
-<meta name="claude:search" content="Hrateľný prototyp detskej adventúrnej plošinovky LUMI 2 o kostlivcovi Torovi, ktorý hľadá svoju sestru Elu v zrkadlovom svete. Na nočnej mape si hráč vyberie dom: Stará hodináreň, Búdny dvor a ďalšie. V každom dome rieši úlohy, hľadá tajné chodby a uniká strážcom. Tmavá rozprávková atmosféra, bočný pohľad, ovládanie šípkami alebo dotykom.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath fill=%27%23f3dfa4%27 d=%27M21 3a13 13 0 1 0 8 19A11 11 0 0 1 21 3z%27/%3E%3C/svg%3E">
+<meta name="claude:search" content="Hrateľný prototyp detskej adventúrnej plošinovky LUMI 2 o kostlivcovi Torovi, ktorý hľadá svoju sestru Elu v zrkadlovom svete. Na nočnej mape si hráč vyberie dom: Stará hodináreň, Dom lekárnika a ďalšie. V každom dome rieši úlohy, hľadá tajné chodby a uniká strážcom. Tmavá rozprávková atmosféra, bočný pohľad, ovládanie šípkami alebo dotykom.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Fredoka:wght@500;600&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Fredoka:wght@500;600&family=Cinzel+Decorative:wght@700&family=Alegreya+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -21,9 +22,35 @@ canvas{display:block;background:#07050c;touch-action:none}
 #touch2 button{width:56px;height:56px;border-radius:50%;border:2px solid #f3e9d266;background:#1b1426aa;color:#f3e9d2;font:600 24px Fredoka,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
 #touch2 button.on{background:#d9a441aa}
 @media (pointer:coarse){#touch{display:flex}#touch2{display:block}}
+#touch2.vdome{display:block}
+.znova{position:fixed;left:10px;top:74px;width:56px;height:56px;border-radius:50%;border:2px solid #f3e9d266;background:#1b1426aa;color:#f3e9d2;font:600 28px Fredoka,sans-serif;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#touch2 button{cursor:pointer}
+#touch2[style*="display: none"]~.znova{display:none}
+@media (pointer:fine){#touch2 button,.znova{width:44px;height:44px;font-size:19px}.znova{top:62px;font-size:23px}}
+.koniec{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(14px,2vh);background:radial-gradient(circle at 50% 30%,#141a33 0,#07070f 62%);animation:zjav .9s both;text-align:center}
+.koniec .luna{background:none;height:auto;width:min(34vh,300px);filter:drop-shadow(0 0 34px #8fb0ff66);animation:zjav 1.6s 1.7s both}
+.koniec .sviecky{display:flex;gap:18px}
+.koniec i{width:min(13vh,96px);aspect-ratio:1;background:url(img/dom1n/zivot.webp) 0 0/200% 100%}
+.koniec i.tma{background-position:100% 0}
+.koniec i.posl{animation:dohor 1.7s steps(1) both}
+.koniec h1{margin:0;font:700 min(11vh,68px)/1 'EB Garamond',Georgia,serif;color:#e6b65c;animation:zjav .8s 2s both}
+.koniec p{margin:0;font-size:min(6vh,26px);animation:zjav .8s 2.2s both}
+.koniec .volby{animation:zjav .6s 2.6s both}
+.koniec button{min-height:48px;margin:0 8px;padding:8px 24px;border-radius:12px;border:2px solid #c9a24a;background:#241a30;color:#f3e9d2;font:600 21px 'EB Garamond',Georgia,serif;cursor:pointer}
+.koniec .ano{background:#e6b65c;color:#1a1206}
+@keyframes zjav{from{opacity:0}}
+@keyframes dohor{0%,46%,58%,70%{background-position:0 0;filter:brightness(1)}40%,52%,64%{background-position:0 0;filter:brightness(.55)}78%,100%{background-position:100% 0;filter:none}}
+.otazka{position:fixed;inset:0;display:grid;place-items:center;background:#04030acc;z-index:9}
+.ram{padding:22px 26px;border-radius:18px;border:2px solid #c9a24a;background:#17111f;text-align:center;font-size:24px}
+.ram p{margin:0 0 16px}
+.ram button{min-height:52px;margin:4px 8px;padding:8px 22px;border-radius:12px;border:2px solid #c9a24a;background:#241a30;color:#f3e9d2;font:600 21px 'EB Garamond',Georgia,serif;cursor:pointer}
+.ram .ano{background:#e6b65c;color:#1a1206}
 #rot{display:none;position:fixed;left:50%;top:14px;transform:translateX(-50%);padding:8px 16px;border-radius:14px;background:#1b1426e6;color:#f3e9d2;font:600 18px 'EB Garamond',Georgia,serif;pointer-events:none;z-index:5;white-space:nowrap}
 @media (pointer:coarse) and (orientation:portrait){#rot{display:block}}
 #load{position:fixed;inset:0;display:grid;place-items:center;font:600 24px 'EB Garamond',Georgia,serif;color:#cdb9e6;pointer-events:none}
+.cela{top:138px;font-size:24px}
+@media (pointer:fine){.cela{top:114px;font-size:19px}}
+.celatip{position:fixed;left:50%;top:18px;transform:translateX(-50%);max-width:80vw;padding:10px 18px;border-radius:14px;background:#1b1426ee;color:#f3e9d2;font:600 18px 'EB Garamond',Georgia,serif;z-index:9;text-align:center;pointer-events:none}
 </style>
 </head>
 <body>
@@ -35,6 +62,7 @@ canvas{display:block;background:#07050c;touch-action:none}
   <div><button data-k="ArrowDown" aria-label="použiť / rozpad / dole">▼</button><button data-k="ArrowUp" aria-label="skok / hore">▲</button></div>
 </div>
 <div id="touch2"><button data-k="Escape" aria-label="pauza / späť">❚❚</button></div>
-<script src="js/hub.js?v=2304p"></script>
+<!-- pri novej verzii zmeň v= aj data-cas (rovnaké číslo, potom dátum a čas nahratia), menu ich ukazuje -->
+<script src="js/hub.js?v=2614f" data-cas="2614f 27. 12. 2026 22:35"></script>
 </body>
 </html>
