@@ -1,6 +1,6 @@
 // ===== Grokove pohyby (PRIORITA 30, časti C–F): Mrazivá pani, Tor s lampášom, Búrka a mesačný lúč =====
-for(const k of ['pani1','pani2','torl','luc'])im('po-'+k,'img/dom2l/'+k+'.webp');im('po-burka','img/dom2l/burka2.webp');
-const PMR={torl:.95,burka:.88,pani1:1.2,pani2:1.2,luc:.92}; // mierka: 1 bod atlasu na svet
+for(const k of ['pani1','pani2','torl','luc'])im('po-'+k,'img/dom2l/'+k+'.webp');im('po-burka','img/dom2l/burka2.webp');im('po-torp','img/dom2l/torp.webp');
+const PMR={torl:.95,torp:.95,burka:.88,pani1:1.2,pani2:1.2,luc:.92}; // mierka: 1 bod atlasu na svet
 const kolko=(s,a)=>POH[s][a].length;
 function pohyb(c,s,a,i,k){const I=IMG['po-'+s];if(!ok(I))return false;const A=POH[s][a],q=A[clamp(Math.floor(i),0,A.length-1)];if(q[2]>2)c.drawImage(I,q[0],q[1],q[2],q[3],q[4]*k,q[5]*k,q[2]*k,q[3]*k);return true}
 // snímka na podlahe v svetle danej izby
@@ -16,7 +16,10 @@ function drawTor(x,y,face){const p=S.p,fl=face<0;
   if(p.mode==='lad'){litSprite('boy',key,x,y,false,TORK);drawLamp(x+30,y-92,.12,.85);return}
   litSprite('boy',key,x,y,fl,TORK);drawLamp(x+face*26,y-84,-face*sw)}
 // v činnostiach: '~pohyb:snímka' je nový pohyb, chôdza a státie sa vymenia samy
-function novy(c){const m=/^~(\w+):(\d+)/.exec(c.k);if(m)return torL(m[1],+m[2]-1,c.x,c.y+4,c.fl);if(/^tor-chodza/.test(c.k))return torL('chodza',krokF((c.fl?-1:1)*c.x,190,24),c.x,c.y+4,c.fl);return /^tor-stoji/.test(c.k)&&torL('stoji',S.t*8%16,c.x,c.y+4,c.fl)}
+// Grokove pohyby P38 sú bez lampáša: Tor sa pred prácou otočí, položí ho za seba na dlážku (o:1) a po práci ho zase zdvihne (o:2)
+const RUK={1:[6,80],2:[41,55]}; // kde má v pohybe tah ruku, v ktorej lampáš visí
+function torP(a,i,x,y,fl){if(!pohLit('torp',a,i,x,y,fl))return false;const A=S.act,s=A&&A.steps[A.i],o=s&&s.o,f=(fl?-1:1)*(o?1:-1),u=o?A.t/s.d:0,h=(o===1&&u<.5||o===2&&u>=.5)&&RUK[i+1];if(h)drawLamp(x+f*h[0],y-h[1],0);else{shadow(x+f*43,y,20,.4);drawLamp(x+f*43,y-46,0)}return true}
+function novy(c){const m=/^~(\w+):(\d+)/.exec(c.k);if(m&&POH.torp[m[1]])return torP(m[1],+m[2]-1,c.x,c.y+4,c.fl);if(m)return torL(m[1],+m[2]-1,c.x,c.y+4,c.fl);if(/^tor-chodza/.test(c.k))return torL('chodza',krokF((c.fl?-1:1)*c.x,190,24),c.x,c.y+4,c.fl);return /^tor-stoji/.test(c.k)&&torL('stoji',S.t*8%16,c.x,c.y+4,c.fl)}
 const sn=(a,...n)=>n.map(i=>'~'+a+':'+i),rad=(a,b)=>Array.from({length:Math.abs(b-a)+1},(_,i)=>a+Math.sign(b-a)*i);
 
 // ===== Mrazivá pani =====

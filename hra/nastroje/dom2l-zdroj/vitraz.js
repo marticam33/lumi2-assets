@@ -41,7 +41,7 @@ function stuha(x,y,sv,pred){if(sv<=.02)return;const t=S.t,N=60,Z=3.1;g.save();g.
 // mesačný lúč cez sklenenú strechu: za Torom silný, pred ním len jemný závoj
 function lucM(a){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=a;g.translate(LUCX,FY(3)+12);pohyb(g,'luc','luc',S.t*9%12,PMR.luc);g.restore()}
 const LUCX=1776;
-function kOknu(){const n=glaN();actAt(VIT.x-40,false,[{ks:['tor-retiazka-1','tor-retiazka-2'],d:.7}],()=>{if(n<6){say(n?'Ešte '+(n>1?'chýbajú nejaké':'jedno nestačí, chýbajú aj ďalšie')+' sklíčka. Niekde sa zakotúľali…':'Rám bez skla. Sklíčka sa museli rozkotúľať po celom dome…',4.5);return}if(lit(PEC)&&B.st==='lad'){say('Počkaj… Najprv k Fifovi, je ešte v ľade. Teraz by to už šlo.',4.5);return}if(!lit(PEC)){say('Rám je celý primrznutý. Kým bude v dome zima, nič do neho nevložím.',4.5);return}otvorPz()})}
+function kOknu(){const n=glaN();const K=sn.bind(0,'spic'),ide=n>=6&&lit(PEC)&&B.st!=='lad';actAt(VIT.x+4,false,PP(ide?[{ks:K(1,2,3,4),d:.6},{ks:K(5,6,7),d:.35},{ks:K(8,9,10,10),d:.8,on:()=>sfx('mirror',.25,1.4)},{ks:K(11,12),d:.35}]:[{ks:K(1,11,11,11,12),d:1}]),()=>{if(n<6){say(n?'Ešte '+(n>1?'chýbajú nejaké':'jedno nestačí, chýbajú aj ďalšie')+' sklíčka. Niekde sa zakotúľali…':'Rám bez skla. Sklíčka sa museli rozkotúľať po celom dome…',4.5);return}if(lit(PEC)&&B.st==='lad'){say('Počkaj… Najprv k Fifovi, je ešte v ľade. Teraz by to už šlo.',4.5);return}if(!lit(PEC)){say('Rám je celý primrznutý. Kým bude v dome zima, nič do neho nevložím.',4.5);return}otvorPz()})}
 
 // ===== obrazovka skladania: ťuk = otočiť, potiahnuť = vložiť; klávesy ◀ ▶ vybrať, ▲ otočiť, ▼ vložiť =====
 const PQ=350,TOU=v=>{for(const i of ['touch','touch2'])document.getElementById(i).style.display=v};

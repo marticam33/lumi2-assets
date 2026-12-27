@@ -28,13 +28,14 @@ out+=rng('function lightAt','function drawTor(').rstrip('\n')+'\n'
 out+='\n'+'\n'.join([o[find('function linkAt')]])+'\n'
 smrt=rng('// ===== smrť: Tor','// ===== záver');smrt=re.sub(r"function drawDeath\(\)[\s\S]*?stars\(x,y,t-T0\)\}\n",'',smrt).replace("pose('utoci')","pose('chyti');P.cx=P.x")
 out+='let PUF=null;\n'+rng('function updFog','// ===== smrť').split('\n')[0]+'}\n'
-out+='\n'.join(o[find('const VS='):find('// ===== smrť')])+'\n// Mesiac z úvodného filmu ako otáčajúca sa guľa (rovnaký kód ako v Dome 1)\n'+moon+'\n'+n('tunel.js')+n('pohyby-data.js')+n('pohyby.js')+n('pani.js')+n('veci-data.js')+n('ulohy.js')+n('vitraz.js')+n('para.js')+n('burka.js')+n('nastrahy.js')+n('video.js')+n('film.js')+n('rychlo.js')+o[find('function snow(')]+'\n'+smrt+n('new4.js')
+out+='\n'.join(o[find('const VS='):find('// ===== smrť')])+'\n// Mesiac z úvodného filmu ako otáčajúca sa guľa (rovnaký kód ako v Dome 1)\n'+moon+'\n'+n('tunel.js')+n('pohyby-data.js')+n('pohyby2-data.js')+n('pohyby.js')+n('pani.js')+n('veci-data.js')+n('ulohy.js')+n('vitraz.js')+n('para.js')+n('burka.js')+n('nastrahy.js')+n('video.js')+n('film.js')+n('rychlo.js')+o[find('function snow(')]+'\n'+smrt+n('new4.js')
 out=re.sub(r"function caught\(\).*\nfunction respawn.*\n",lambda m:n('smrt.js'),out)
 def V(a,b):
     global out
     assert out.count(a)==1,(a,out.count(a));out=out.replace(a,b)
 V("  const L=lightAt(x,y-80);tg.globalCompositeOperation='source-atop';","  tonuj(x,y)}\n// farba svetla v izbe, námraza a zlatenie na postave\nfunction tonuj(x,y){const ox=300,oy=580,L=lightAt(x,y-80);tg.globalCompositeOperation='source-atop';")
 V("function drawLamp(x,y,rot,k=1){","function drawLamp(x,y,rot,k=1,bez=0){");V("vec('lampa',0,0,46*k,{ay:0});g.filter","if(!bez)vec('lampa',0,0,46*k,{ay:0});g.filter")
+V('st.push({d:q.d,on:q.on,end:q.end,f:','st.push({d:q.d,o:q.o,on:q.on,end:q.end,f:');V('return {k:q.ks[i],x:X,y,sc:1,fl}','return {k:q.ks[i],x:X,y,sc:1,fl:q.o?!fl:fl}')
 open(R+'js/dom2l.js','w').write(out)
 h=open(R+'dom2n.html').read().replace('dom2n.js','dom2l.js').replace('2501b','2613h').replace('{done(){}}','{done(){},go(){location.reload()}}')
 h=h.replace('<script src="js/atlas.js','<script src="js/balik.js?v=2613q"></script>\n<script src="js/atlas.js')
