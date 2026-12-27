@@ -16,6 +16,14 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
+## PRIORITA 39 ⬜ ⭐⭐⭐⭐⭐ – OTVÁRANIE A VYBERANIE ZVNÚTRA (Domy 1 a 2, marti 27. 12. 22:04)
+Marti: keď Tor niečo berie zo skrine alebo z tašky, musí ju naozaj otvoriť a vec vybrať zvnútra. Len 2 veci, v tomto poradí.
+
+1. **tor-chlapec/sheet-prehlada-vyssie.png** – 16 snímok, rovnaký formát ako P38 (bunky 512×512, chodidlá na y 482, pohľad zboku doprava, bez lampáša). Tor stojí pri veci vo výške hrude (polica v skrini, váza, kniha), natiahne k nej obe ruky, siahne dovnútra, chvíľu šmátra, vytiahne ruku s prázdnou dlaňou a pozrie do nej (vec doplní hra). Nezohýba sa k zemi.
+2. **dom2/kufrik-otvaranie.png** – lekárnická kožená taška, 6 snímok od zavretej po úplne otvorenú, posledná s viditeľným vnútrom (podšívka, pár fľaštičiek). Predloha je sprite kufrík v hra/img/dom2l/nabytok2.webp, výrez [286,564,218,180]: tá istá taška, uhol aj svetlo. Bunky 512×512, taška stojí vo všetkých snímkach na rovnakom mieste, spodok na y 482, priehľadné pozadie.
+
+Hotové nahraj do priečinkov tor-chlapec/ a dom2/ v repozitári.
+
 ## PRIORITA 38 🟡 ⭐⭐⭐⭐⭐ – NOVÉ POHYBY TORA (CHLAPEC) A TIKA PRE CELÚ HRU (marti, 27. 12. 15:15)
 Marti chce jeden spoločný balík pohybov, ktoré sa použijú v Dome 1, v Dome 2 a aj v ďalších domoch. Najdôležitejšie je odomykanie kľúčom: hráč musí jasne vidieť, že Tor kľúčik vloží do zámku a otočí ho. Poradie v tabuľke je poradie dôležitosti.
 
