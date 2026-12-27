@@ -21,7 +21,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2306c';
+const V='?v=2306d';
 const IMG={};for(const k of ['dom','kyvadlo','zivot','paka','paka-stena','tor-chrbat','lampas','zosit','vedro','poklop-diera','g-kukucka','g-zavazie','zavazie-strop','g-zrkadlo3','g-komoda','nab-truhla-povala','nab-postel','nab-stol-pracovna','nab-skrina','nab-kreslo','piv-vinica','piv-regal','piv-uhlie','piv-debny','piv-retaz','nab-policka-hracky','nab-stol-dielna','nab-konik','nab-otcove-hodiny-bez-kyvadla','nab-otcove-kyvadlo','cerv','zamok','dop-zavaraniny','mreza-mriez','mreza-rura','p28-kufre','p28-hodiny2','nab-truhla-telo','nab-truhla-veko','mreza-studna'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
@@ -60,7 +60,7 @@ const MAP={ArrowLeft:'L',KeyA:'L',ArrowRight:'R',KeyD:'R',ArrowUp:'U',KeyW:'U',A
 let AC=null,started=false;const AU={};
 function snd(n,loop,vol){const a=new Audio('snd/'+n+'.mp3');a.loop=!!loop;a.volume=vol||0;return a}
 for(const ev of ['pointerdown','keydown','touchstart'])addEventListener(ev,()=>{try{audio()}catch(e){}},{capture:true,passive:true});
-function audio(){if(started)return;started=true;setTimeout(()=>{if(!S.elaSaid&&!FILMMODE){S.elaSaid=1;vo('tor-ela');say('Ela! Elaaa! Kde si?',3.5)}},900);if(acx())for(const n of SFXN)loadBuf(n);
+function audio(){if(started)return;started=true;setTimeout(()=>{if(!S.elaSaid&&!FILMMODE){S.elaSaid=1;vo('tor-ela');say('Ela! Elaaa! Kde si?',3.5)}else if(S.resumed===1){S.resumed=2;say('Pokračujem tam, kde som skončil.',3)}},900);if(acx())for(const n of SFXN)loadBuf(n);
   musStart();AU.ohen=snd('amb-ohen',true,0);AU.tik=snd('tik-strojcek',true,0);
   for(const k of ['ohen','tik'])AU[k].play().catch(()=>{})}
 // Hudba Domu 1 (26. 12., odvodená od hudby v menu): pokojná slučka 168 s a dramatická 72 s na tej istej mriežke 80 BPM.
@@ -136,7 +136,14 @@ const S={t:0,svk:{},emerge:1.6,safeT:3,p:{x:1175,y:474,f:3,face:1,wd:0,mv:false,
   lamp:true,horse:{a:0,v:0},cuck:{t:12,out:0},flash:0,tik:{x:2300,f:3,mode:'walk',alpha:1,face:-1,ph:0,wait:0,st:'patrol',tx:0,tt:0},dust:[],
   inv:{},used:{},lives:3,shards:[],msg:null,hide:null,hs:{t:4,flip:false},trap:false,keyDrop:false,steam:true,placed:{},mid:0,mirror:false,end:0,chase:0};
 // marti 27. 12. 03:32: koniec Domu 1 je spomienka → výber domov → (po výbere Domu 2) film → Dom 2. Film hrá dom1n.js pri #dom1n-film (hub.js), len raz.
-const FILMMODE=location.hash==='#dom1n-film';if(FILMMODE){S.end=3;S.pz={fin:1,b:[],e:0,t:0,done:1,moves:0};S.emerge=0}
+/* marti 27. 12. 21:10: postup v dome sa ukladá (lumi2.dom1n.save), aby nová verzia hry ani zatvorenie neposlali Tora od začiatku */
+const SAVEK='lumi2.postup',SAVEF=['inv','used','placed','shards','lives','trap','keyDrop','steam','mid','mirror','wellUp','krb','wellTry','stoneP','grU','roomSeen','readL','rShard','rChest','elaSaid','svk','keyF'];
+function saveGame(){if(S.end||S.death||S.flash>0||S.act||S.room||S.p.mode!=='walk'||S.p.hide||S.emerge>0)return;const o={v:1,p:[S.p.f,Math.round(S.p.x)],lock:!!S.lockT,grT:!!S.grT};for(const k of SAVEF)if(S[k]!==undefined)o[k]=S[k];try{const a=JSON.parse(localStorage.getItem(SAVEK)||'{}')||{};a.dom1=o;localStorage.setItem(SAVEK,JSON.stringify(a))}catch(e){}}
+function loadGame(){let o=null;try{o=(JSON.parse(localStorage.getItem(SAVEK))||{}).dom1}catch(e){}if(!o||o.v!==1)return false;for(const k of SAVEF)if(o[k]!==undefined)S[k]=o[k];if(o.lock)S.lockT=-9;if(o.grT)S.grT=-99;if(S.trap)S.trapT=1;if(S.used&&S.used.kluc)S.levF=S.trap?10:1;
+  S.p.f=o.p[0];S.p.x=o.p[1];S.p.y=FY(S.p.f,S.p.x);S.p.mode='walk';S.emerge=0;S.safeT=5;S.elaSaid=1;S.camSnap=1;S.resumed=1;return true}
+let saveT=4;function saveTick(dt){saveT-=dt;if(saveT<=0){saveT=2;saveGame()}}
+addEventListener('pagehide',()=>saveGame());document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame()});
+const FILMMODE=location.hash==='#dom1n-film';if(FILMMODE){S.end=3;S.pz={fin:1,b:[],e:0,t:0,done:1,moves:0};S.emerge=0}else loadGame();
 // hračky ako nástrahy: treba ich preskočiť (▲), dotyk = pokus preč
 const TOYS=[
   {k:'mys',f:2,x:2000,x0:1760,x1:2240,sp:200,dir:1,w:70,h:52,run:6,lab:'Naťahovacia myš ťa zelektrizovala!'},
@@ -1034,12 +1041,12 @@ function update(dt){if(S.note){S.note.a+=dt;if(S.note.a>.4&&Object.keys(pressed)
   if(S.safeT>0&&!(S.flash>0))S.safeT-=dt;if(S.flash>0){const o=S.flash;S.flash=Math.max(0,S.flash-dt);if(o>.5&&S.flash<=.5){const p=S.p;p.mode='walk';{const C=safeSpawn();p.f=C.f;p.x=C.x;p.vx=0;S.camSnap=1}p.y=FY(p.f,p.x);p.face=1;p.hide=null;p.jh=0}}
   if(S.end>0&&pzUpdate(dt)){for(const k in pressed)pressed[k]=false;return}
   if(S.end>0&&filmUpdate(dt)){for(const k in pressed)pressed[k]=false;return}
-  if(S.end>0){S.end+=dt;if(S.end>3.5&&!S.endDone){S.endDone=1;try{LUMI2HUB.done&&LUMI2HUB.done(1)}catch(e){}try{if(localStorage.getItem('lumi2.film1')==null)localStorage.setItem('lumi2.film1','1')}catch(e){}}if(S.end>3.5&&(pressed.D||pressed.U||pressed.X)){S.end=-1;try{LUMI2HUB.go(0)}catch(e){location.hash='mapa';location.reload()}}for(const k in pressed)pressed[k]=false;return}
+  if(S.end>0){S.end+=dt;if(S.end>3.5&&!S.endDone){S.endDone=1;try{const a=JSON.parse(localStorage.getItem(SAVEK)||'{}')||{};delete a.dom1;localStorage.setItem(SAVEK,JSON.stringify(a))}catch(e){}try{LUMI2HUB.done&&LUMI2HUB.done(1)}catch(e){}try{if(localStorage.getItem('lumi2.film1')==null)localStorage.setItem('lumi2.film1','1')}catch(e){}}if(S.end>3.5&&(pressed.D||pressed.U||pressed.X)){S.end=-1;try{LUMI2HUB.go(0)}catch(e){location.hash='mapa';location.reload()}}for(const k in pressed)pressed[k]=false;return}
   if(S.valve>0)S.valve-=dt;
   if(S.cut){S.cut.t+=dt;if(S.cut.t>1&&(pressed.D||pressed.U||pressed.X)||S.cut.t>4.5){S.cut=null}for(const k in pressed)pressed[k]=false;return}
   if(S.dial){updDial(dt);if(S.msg){S.msg.a+=dt;if(S.msg.a>S.msg.d)S.msg=null}for(const k in pressed)pressed[k]=false;return}
   if(S.room){updRoom(dt);if(started)musUpd(dt);if(S.msg){S.msg.a+=dt;if(S.msg.a>S.msg.d)S.msg=null}for(const k in pressed)pressed[k]=false;return}
-  if(S.death){const d=S.death;d.t+=dt;const u=Math.min(1,d.t/.55);if(d.kind==='grab'){S.p.x+=((M.x+M.dir*70)-S.p.x)*Math.min(1,dt*5)}else if(d.kind==='pull'){if(d.t<.45)S.p.x+=((M.x-M.dir*PULLX)-S.p.x)*Math.min(1,dt*9);else{if(d.t<dT0('pull')){const [a,b]=mEnds(M.f),tail=M.x-M.dir*MHO*2-M.dir*130*dt;if(tail>a+10&&tail<b-10)M.x-=M.dir*130*dt*Math.min(1,(d.t-.45)*3)}S.p.x+=((M.x-M.dir*PULLX)-S.p.x)*Math.min(1,dt*11)}S.p.x=clamp(S.p.x,FL[S.p.f].x0-60,FL[S.p.f].x1+60)}else if(d.kind!=='zap'&&d.kind!=='toy')S.p.x=clamp(d.x0+d.dir*55*(1-(1-u)*(1-u)),FL[S.p.f].x0,FL[S.p.f].x1);if(S.p.mode==='walk')S.p.y=FY(S.p.f,S.p.x);if(!d.st&&d.t>=dT0(d.kind)){d.st=1;sfx('shard',.45,1.25)}if(d.t>dT0(d.kind)+.9){S.death=null;caught(d.why)}}else{updTor(dt);updTik(dt);updTik2(dt);updBell(dt);updMonster(dt);updGear(dt)}updHoles(dt);
+  if(S.death){const d=S.death;d.t+=dt;const u=Math.min(1,d.t/.55);if(d.kind==='grab'){S.p.x+=((M.x+M.dir*70)-S.p.x)*Math.min(1,dt*5)}else if(d.kind==='pull'){if(d.t<.45)S.p.x+=((M.x-M.dir*PULLX)-S.p.x)*Math.min(1,dt*9);else{if(d.t<dT0('pull')){const [a,b]=mEnds(M.f),tail=M.x-M.dir*MHO*2-M.dir*130*dt;if(tail>a+10&&tail<b-10)M.x-=M.dir*130*dt*Math.min(1,(d.t-.45)*3)}S.p.x+=((M.x-M.dir*PULLX)-S.p.x)*Math.min(1,dt*11)}S.p.x=clamp(S.p.x,FL[S.p.f].x0-60,FL[S.p.f].x1+60)}else if(d.kind!=='zap'&&d.kind!=='toy')S.p.x=clamp(d.x0+d.dir*55*(1-(1-u)*(1-u)),FL[S.p.f].x0,FL[S.p.f].x1);if(S.p.mode==='walk')S.p.y=FY(S.p.f,S.p.x);if(!d.st&&d.t>=dT0(d.kind)){d.st=1;sfx('shard',.45,1.25)}if(d.t>dT0(d.kind)+.9){S.death=null;caught(d.why)}}else{updTor(dt);updTik(dt);updTik2(dt);saveTick(dt);updBell(dt);updMonster(dt);updGear(dt)}updHoles(dt);
   for(const q of TOYS){updToy(q,dt);const P=S.p,d=Math.abs(P.x-q.x);
     if(q.st==='stairs'){if(P.mode==='st'&&Math.abs(P.lt-q.lt)<.045&&q.safe<=0)die(q.lab,'zap',q.x)}
     else if(P.f===q.f&&P.mode==='walk'&&!P.hide&&d<q.w*.38+14&&(P.jh||0)<q.h*.8){if(toyDanger(q)){die(q.lab,'zap',q.x);if(q.k==='lopta'){q.v=(Math.sign(q.x-P.x)||1)*280;q.safe=3;sfx('s-land',.35,1.5)}else if(q.k==='mys')q.dir=Math.sign(q.x-P.x)||1}else if(q.st==='rest'&&Math.abs(P.vx||0)>20)toyKick(q,Math.sign(q.x-P.x)||P.face,170,'tor')}
