@@ -16,7 +16,7 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
-## PRIORITA 40 ⬜ ⭐⭐⭐⭐⭐ – TRUHLICA V TAJNEJ DIELNI (Dom 1, marti 27. 12. 23:39)
+## PRIORITA 40 ✅ ⭐⭐⭐⭐⭐ – TRUHLICA V TAJNEJ DIELNI (Dom 1, marti 27. 12. 23:39)
 Marti: truhlica v otcovej dielni pod studňou je len namaľovaná na pozadí a nedá sa otvoriť. Musí sa naozaj otvoriť ako truhlica na povale a Tor z nej vyberie kúsok Mesiaca. Predloha: `dom1/ref/ref-truhla-dielna.png` (truhlica so starými knihami, kolieskom a zvitkami na veku), celá izba `dom1/ref/ref-komora-pod-studnou.jpg`.
 
 1. **dom1/nab-truhla-dielna.png** – JEDEN obrázok 2048×1024 na priehľadnom pozadí, dve truhlice vedľa seba, každá presne v polovici: vľavo ZATVORENÁ, vpravo OTVORENÁ (veko odklopené dozadu, vidno tmavé vnútro s otcovým náradím, pružinami a kúskom handry). Je to tá istá truhlica, rovnaká veľkosť, farba, kovanie aj spodná hrana na rovnakej výške. Pohľad ROVNO SPREDU, mierne zhora ako na predlohe, žiadne natočenie do strany. Tvar ako na predlohe: nízka a široká (asi 2,2 : 1), tmavé drevo s železným kovaním, zámka spredu. Na veku nič neleží (knihy a koliesko dá hra inam). Bez tieňa pod truhlicou.
@@ -24,7 +24,7 @@ Marti: truhlica v otcovej dielni pod studňou je len namaľovaná na pozadí a n
 
 [KONIEC-PREDMET]
 
-## PRIORITA 39 ⬜ ⭐⭐⭐⭐⭐ – OTVÁRANIE A VYBERANIE ZVNÚTRA (Domy 1 a 2, marti 27. 12. 22:04)
+## PRIORITA 39 ✅ ⭐⭐⭐⭐⭐ – OTVÁRANIE A VYBERANIE ZVNÚTRA (Domy 1 a 2, marti 27. 12. 22:04)
 Marti: keď Tor niečo berie zo skrine alebo z tašky, musí ju naozaj otvoriť a vec vybrať zvnútra. Len 2 veci, v tomto poradí.
 
 1. **tor-chlapec/sheet-prehlada-vyssie.png** – 16 snímok, rovnaký formát ako P38 (bunky 512×512, chodidlá na y 482, pohľad zboku doprava, bez lampáša). Tor stojí pri veci vo výške hrude (polica v skrini, váza, kniha), natiahne k nej obe ruky, siahne dovnútra, chvíľu šmátra, vytiahne ruku s prázdnou dlaňou a pozrie do nej (vec doplní hra). Nezohýba sa k zemi.
