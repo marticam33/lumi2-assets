@@ -14,3 +14,7 @@ python3 -m http.server 8000
 Po prepnutí `#dom…` v adrese stránku načítaj znova. Priečinok `nastroje/` a súbory `dom2l.html`, `dom2n.html` a `index.orig.html` hra nepoužíva.
 
 Dom 2 sa skladá zo zdrojov v `nastroje/dom2l-zdroj/`, súbor `js/dom2l.js` sa ručne neupravuje.
+
+## Malé súbory v balíkoch
+
+Malé obrázky Domov 3 až 10 a krátke zvuky sú zlúčené v `img/balik/` a `snd/balik-*.mp3`, aby hra neprekročila 512 súborov. Pôvodné súbory sú v `odlozene/`. Zoznam je v `nastroje/balik.json`, balíky vyrobí `python3 nastroje/balik.py`.
