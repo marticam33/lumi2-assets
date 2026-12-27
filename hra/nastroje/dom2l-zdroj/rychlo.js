@@ -1,6 +1,6 @@
 // ===== rýchle kreslenie: všetko, čo v dome stojí a nemení sa, je v jednej vrstve presne vo veľkosti obrazovky =====
 // Filtre a zmenšovanie veľkých malieb sa rátajú raz, nie v každej snímke.
-const ZS=.48,novePl=(w,h)=>{const c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(h);return c};
+const ZS=ZK,novePl=(w,h)=>{const c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(h);return c};
 // zmenšený dom; po každom roztopení alebo zamrznutí sa prekreslí len zmenená časť
 let HM2=null,domV=0;function zmensiDom(x=0,y=0,w=W,h=H){const c=hc();if(!c)return null;if(!HM2){HM2=novePl(W*ZS,H*ZS);x=y=0;w=W;h=H}const o=HM2.getContext('2d'),X=Math.max(0,Math.floor(x*ZS)-1),Y=Math.max(0,Math.floor(y*ZS)-1),R=Math.min(HM2.width,Math.ceil((x+w)*ZS)+1),B=Math.min(HM2.height,Math.ceil((y+h)*ZS)+1);o.imageSmoothingQuality='high';o.drawImage(c,X/ZS,Y/ZS,(R-X)/ZS,(B-Y)/ZS,X,Y,R-X,B-Y);domV++;return HM2}
 // výrez vrstvy na obrazovku; b = [x,y,š,v] vo svete, keď stačí len časť

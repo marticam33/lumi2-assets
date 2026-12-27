@@ -1,4 +1,6 @@
-const S={t:0,p:{x:2560,y:1556,f:1,face:-1,wd:0,mv:false,mode:'walk',lk:null,lt:0},cam:900,camY:0,Z:.48,dust:[],thaw:[],msg:null,heat:78,cold:0,fire:[0,0,0,0,0,0],melts:[],lid:0,fog:[],seen:{},lives:3,flash:0,safeT:0,cp:null,hurt:0};
+// telefón: kamera je bližšie a písmo väčšie, na počítači a tablete ostáva pohľad z diaľky
+const TEL=MOB&&Math.min(innerWidth,innerHeight)<600,ZK=TEL?.64:.48,UI=TEL?1.3:1;
+const S={t:0,p:{x:2560,y:1556,f:1,face:-1,wd:0,mv:false,mode:'walk',lk:null,lt:0},cam:900,camY:0,Z:ZK,dust:[],thaw:[],msg:null,heat:78,cold:0,fire:[0,0,0,0,0,0],melts:[],lid:0,fog:[],seen:{},lives:3,flash:0,safeT:0,cp:null,hurt:0};
 function say(t,d=3.6){S.msg={t,d,a:0}}
 const lit=i=>S.fire[i]>0,litN=()=>S.fire.filter(q=>q>0).length;
 

@@ -42,7 +42,9 @@ const SFX={};function sfxSeg(n,t0,dur,vol=.4,rate=1){if(!started||LSET.mute)retu
 function sfx(n,vol=.4,rate=1){if(!started||LSET.mute)return;let a=SFX[n];if(!a)a=SFX[n]=new Audio('snd/'+n+'.mp3');const c=a.cloneNode();c.volume=Math.min(1,vol*(LSET.sfx??1));c.playbackRate=rate;c.play().catch(()=>{})}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,u)=>a+(b-a)*u,ease=u=>u*u*(3-2*u);
 
-const S={t:0,p:{x:2560,y:1556,f:1,face:-1,wd:0,mv:false,mode:'walk',lk:null,lt:0},cam:900,camY:0,Z:.48,dust:[],thaw:[],msg:null,heat:78,cold:0,fire:[0,0,0,0,0,0],melts:[],lid:0,fog:[],seen:{},lives:3,flash:0,safeT:0,cp:null,hurt:0};
+// telefón: kamera je bližšie a písmo väčšie, na počítači a tablete ostáva pohľad z diaľky
+const TEL=MOB&&Math.min(innerWidth,innerHeight)<600,ZK=TEL?.64:.48,UI=TEL?1.3:1;
+const S={t:0,p:{x:2560,y:1556,f:1,face:-1,wd:0,mv:false,mode:'walk',lk:null,lt:0},cam:900,camY:0,Z:ZK,dust:[],thaw:[],msg:null,heat:78,cold:0,fire:[0,0,0,0,0,0],melts:[],lid:0,fog:[],seen:{},lives:3,flash:0,safeT:0,cp:null,hurt:0};
 function say(t,d=3.6){S.msg={t,d,a:0}}
 const lit=i=>S.fire[i]>0,litN=()=>S.fire.filter(q=>q>0).length;
 
@@ -215,7 +217,7 @@ const zohni=(x,y,fl,back)=>({d:.42,f:u=>({k:'tor-krci-'+(1+Math.floor((back?1-u:
 const dojdi=(X)=>{const p=S.p,x0=p.x,y=FY(p.f),D=Math.abs(x0-X);return D>3?[{d:D/300,f:u=>({k:'tor-chodza-'+(1+Math.floor(u*D/22)%16),x:lerp(x0,X,u),y,sc:1,fl:X<x0})}]:[]};
 function doKomory(){const y=FY(0);playAct([...dojdi(985),zohni(985,y,true),plaz([985,y],[880,2008],150,true,'tunel'),plaz([880,2008],[668,2014],150,true,'tunel'),plaz([668,2014],[262,2030],165,true,'tunel',0,1,0,()=>{S.p.f=KOM;S.fog=[];S.camSnap=1;if(P.st!=='away')P.st='odchod'}),
   plaz([168,722],[330,806],120,false,0,1,0),zohni(330,806,false,true)],()=>{const p=S.p;p.x=330;p.y=FY(KOM);p.face=1;if(!S.seen.kom){S.seen.kom=1;say('Tajná dielňa! O tejto v dome asi nikto nevie…',4)}})}
-function zKomory(){playAct([...dojdi(330),zohni(330,806,true),plaz([330,806],[168,722],130,true,0,0,1,0,()=>{S.p.f=0;S.fog=[];S.Z=.48;S.camSnap=1}),plaz([262,2030],[668,2014],175,false,'tunel',1,0),plaz([668,2014],[880,2008],165,false,'tunel'),plaz([880,2008],[985,FY(0)],150,false,'tunel'),zohni(985,FY(0),false,true)],()=>{const p=S.p;p.x=985;p.y=FY(0);p.face=1;if(P.st==='away')P.nv=Math.max(P.nv,9)})}
+function zKomory(){playAct([...dojdi(330),zohni(330,806,true),plaz([330,806],[168,722],130,true,0,0,1,0,()=>{S.p.f=0;S.fog=[];S.Z=ZK;S.camSnap=1}),plaz([262,2030],[668,2014],175,false,'tunel',1,0),plaz([668,2014],[880,2008],165,false,'tunel'),plaz([880,2008],[985,FY(0)],150,false,'tunel'),zohni(985,FY(0),false,true)],()=>{const p=S.p;p.x=985;p.y=FY(0);p.face=1;if(P.st==='away')P.nv=Math.max(P.nv,9)})}
 function drawKomora(){const I=IMG.komora;if(!ok(I))return;g.drawImage(I,0,0,RW,RH);const t=S.t;
   g.save();g.globalCompositeOperation='lighter';for(const [x,y,r,q] of [[364,668,100,0],[740,655,60,1.7],[1496,705,120,3.1],[976,480,46,5]]){const a=.1+.07*Math.sin(t*1.5+q),gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(90,190,255,'+a+')');gr.addColorStop(1,'rgba(60,150,255,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}g.restore();
   drawPac()}
@@ -535,7 +537,7 @@ function drawFilm(){const f=FILM;g.fillStyle='#000';g.fillRect(0,0,VW,VH);if(!f)
   if(f.t>1.2){g.textAlign='right';g.font='600 19px "EB Garamond",serif';g.fillStyle='rgba(243,233,210,.6)';g.fillText(MOB?'Preskočiť ›':'▼ preskočiť',VW-26,40)}}
 // ===== rýchle kreslenie: všetko, čo v dome stojí a nemení sa, je v jednej vrstve presne vo veľkosti obrazovky =====
 // Filtre a zmenšovanie veľkých malieb sa rátajú raz, nie v každej snímke.
-const ZS=.48,novePl=(w,h)=>{const c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(h);return c};
+const ZS=ZK,novePl=(w,h)=>{const c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(h);return c};
 // zmenšený dom; po každom roztopení alebo zamrznutí sa prekreslí len zmenená časť
 let HM2=null,domV=0;function zmensiDom(x=0,y=0,w=W,h=H){const c=hc();if(!c)return null;if(!HM2){HM2=novePl(W*ZS,H*ZS);x=y=0;w=W;h=H}const o=HM2.getContext('2d'),X=Math.max(0,Math.floor(x*ZS)-1),Y=Math.max(0,Math.floor(y*ZS)-1),R=Math.min(HM2.width,Math.ceil((x+w)*ZS)+1),B=Math.min(HM2.height,Math.ceil((y+h)*ZS)+1);o.imageSmoothingQuality='high';o.drawImage(c,X/ZS,Y/ZS,(R-X)/ZS,(B-Y)/ZS,X,Y,R-X,B-Y);domV++;return HM2}
 // výrez vrstvy na obrazovku; b = [x,y,š,v] vo svete, keď stačí len časť
@@ -582,7 +584,7 @@ function update(dt){const clr=()=>{for(const k in pressed)pressed[k]=false};if(S
   const z=P.st==='warn'?clamp(P.t/4,0,1)*.6:P.a>.2&&P.f===pFloor()?clamp(1-Math.abs(P.x-p.x)/950,0,1)*(P.st==='chase'?1:.6):0;S.frost=(S.frost||0)+(z-(S.frost||0))*Math.min(1,dt*2.2)}
   if(started)AU.fire.volume=(lit(2)&&p.f===1?clamp(1-Math.abs(1270-p.x)/900,0,1):0)*.4*(LSET.mute?0:(LSET.sfx??1));
   if(S.p.f===0&&S.p.x<1200&&!S.act&&!S.seen.diera&&!S.msg){S.seen.diera=1;say('Tú dieru nevyhrabala myš. Vošiel by som sa tam po štyroch…',4.5)}camera(dt);for(const q of S.dust){q.x+=q.vx*dt+Math.sin(S.t*.7+q.ph)*4*dt;q.y+=q.vy*dt;if(q.y>2100){q.y=60;q.x=60+Math.random()*3700}}clr()}
-function camera(dt){if(ROOM()){const Z=S.Z=Math.max(VH/RH,VW/RW),c=S.act&&S.act.cur,x=c?c.x:S.p.x;S.cam=clamp(x-VW/2/Z,0,Math.max(0,RW-VW/Z));S.camY=Math.max(0,RH-VH/Z);S.cvx=S.cvy=0;S.camSnap=0;return}const zc=S.show>0?Math.max(VH/H,VW/W,.3):.48,oz=S.Z;S.Z+=((S.vitr&&S.act?.92:Math.min(.48,zc))-S.Z)*Math.min(1,dt*1.1);if(Math.abs(oz-S.Z)>1e-5){S.cam+=VW/2/oz-VW/2/S.Z;S.camY+=VH/2/oz-VH/2/S.Z;const vw=VW/S.Z,vh=VH/S.Z;S.cam=vw>=W?(W-vw)/2:clamp(S.cam,0,W-vw);S.camY=vh>=H?(H-vh)/2:clamp(S.camY,0,H-vh)}const p=S.p,c=S.act&&S.act.cur,px=c?c.x:p.x,py=c?c.y:p.y,vw=VW/S.Z,vh=VH/S.Z;S.la=(S.la??0)+((p.mv?p.face:p.face*.4)*vw*.05-(S.la??0))*Math.min(1,dt*1.4);const tx=vw>=W?(W-vw)/2:clamp(px-vw/2+S.la,0,W-vw),ty=clamp(py-vh*.62,0,H-vh);
+function camera(dt){if(ROOM()){const Z=S.Z=Math.max(VH/RH,VW/RW),c=S.act&&S.act.cur,x=c?c.x:S.p.x;S.cam=clamp(x-VW/2/Z,0,Math.max(0,RW-VW/Z));S.camY=Math.max(0,RH-VH/Z);S.cvx=S.cvy=0;S.camSnap=0;return}const zc=S.show>0?Math.max(VH/H,VW/W,.3):ZK,oz=S.Z;S.Z+=((S.vitr&&S.act?.92:Math.min(ZK,zc))-S.Z)*Math.min(1,dt*1.1);if(Math.abs(oz-S.Z)>1e-5){S.cam+=VW/2/oz-VW/2/S.Z;S.camY+=VH/2/oz-VH/2/S.Z;const vw=VW/S.Z,vh=VH/S.Z;S.cam=vw>=W?(W-vw)/2:clamp(S.cam,0,W-vw);S.camY=vh>=H?(H-vh)/2:clamp(S.camY,0,H-vh)}const p=S.p,c=S.act&&S.act.cur,px=c?c.x:p.x,py=c?c.y:p.y,vw=VW/S.Z,vh=VH/S.Z;S.la=(S.la??0)+((p.mv?p.face:p.face*.4)*vw*.05-(S.la??0))*Math.min(1,dt*1.4);const tx=vw>=W?(W-vw)/2:clamp(px-vw/2+S.la,0,W-vw),ty=clamp(py-vh*.62,0,H-vh);
   if(S.camSnap||S.t<.1){S.camSnap=0;S.cam=tx;S.camY=ty;S.cvx=S.cvy=0}
   const w=3.4,k=Math.min(dt,.05);for(const [a,v,tg] of [['cam','cvx',tx],['camY','cvy',ty]]){const x=S[a]-tg,vv=S[v]||0,tmp=(vv+w*x)*k;S[v]=(vv-w*tmp)*Math.exp(-w*k);S[a]=tg+(x+tmp)*Math.exp(-w*k)}}
 for(let i=0;i<150;i++)S.dust.push({x:60+Math.random()*3700,y:Math.random()*2100,r:1.4+Math.random()*2.2,vx:(Math.random()-.5)*7,vy:6+Math.random()*12,ph:Math.random()*6}); // jemné vločky a prach
@@ -605,17 +607,20 @@ function render(){FMOON.x=430+90*Math.cos(S.t*.07);FMOON.y=214+10*Math.sin(S.t*.
   g.globalCompositeOperation='source-over';g.setTransform(1,0,0,1,0,0);
   drawOkraj();
   if(S.frost>.02){const th=S.frost,vg=g.createRadialGradient(VW/2,VH/2,VH*(.62-.3*th),VW/2,VH/2,VH*1.05);vg.addColorStop(0,'rgba(150,195,240,0)');vg.addColorStop(1,'rgba(185,218,250,'+(.6*th*(.88+.12*Math.sin(t*5)))+')');g.fillStyle=vg;g.fillRect(0,0,VW,VH)}
-  const n=near(p),hint=p.hide&&(p.hk??1)>=1?'▼ vyliezť':n&&!S.death&&!(S.show>0)&&!p.hide&&!(p.uk>0)?n.lab:'';if(hint){const bl=p.hide&&P.a>.2&&P.f===p.f?clamp((Math.abs(P.x-p.x)-170)/190,0,1):1;g.save();g.globalAlpha=bl;const sx=clamp((p.x-cx)*Z,170,VW-170),sy=Math.max(96,((p.hide?topOf(p.hide)-66:p.y-215)-cy)*Z);g.font='600 20px "EB Garamond",serif';g.textAlign='center';const w=g.measureText(hint).width+28;g.fillStyle='rgba(10,8,20,.7)';g.beginPath();g.roundRect(sx-w/2,sy-23,w,32,16);g.fill();g.fillStyle='#f3e9d2';g.fillText(hint,sx,sy);g.restore()}
+  const n=near(p),hint=p.hide&&(p.hk??1)>=1?'▼ vyliezť':n&&!S.death&&!(S.show>0)&&!p.hide&&!(p.uk>0)?n.lab:'';if(hint){const bl=p.hide&&P.a>.2&&P.f===p.f?clamp((Math.abs(P.x-p.x)-170)/190,0,1):1;g.save();g.globalAlpha=bl;g.translate(clamp((p.x-cx)*Z,170*UI,VW-170*UI),Math.max(96*UI,((p.hide?topOf(p.hide)-66:p.y-215)-cy)*Z));g.scale(UI,UI);const sx=0,sy=0;g.font='600 20px "EB Garamond",serif';g.textAlign='center';const w=g.measureText(hint).width+28;g.fillStyle='rgba(10,8,20,.7)';g.beginPath();g.roundRect(sx-w/2,sy-23,w,32,16);g.fill();g.fillStyle='#f3e9d2';g.fillText(hint,sx,sy);g.restore()}
   // rad lámp sa ukáže, len keď sa niektorá zapáli alebo zhasne, inak nezakrýva strechu
   {const zn=LAMPS.map((q,i)=>i<PEC&&lit(i)?1:0).join('');if(S.lmZ!==zn){S.lmZ=zn;S.lmT=S.t}const u=S.t-S.lmT;S.lmA=clamp(Math.min(u*3+.2,(6-u)*1.5),0,1)}
+  g.save();g.translate(VW,0);g.scale(UI,UI);g.translate(-VW,0); // ukazovatele v rohu
   if(S.lmA>0){g.save();g.globalAlpha=S.lmA;const x0=VW-268;g.fillStyle='rgba(10,8,20,.62)';g.beginPath();g.roundRect(x0,10,256,54,27);g.fill();for(let i=0;i<PEC;i++){const x=x0+30+i*49,on=lit(i);g.save();if(on){const gr=g.createRadialGradient(x,38,0,x,38,30);gr.addColorStop(0,'rgba(255,190,90,.6)');gr.addColorStop(1,'rgba(255,170,60,0)');g.fillStyle=gr;g.fillRect(x-30,8,60,60)}else{g.globalAlpha=.45*S.lmA;g.filter='saturate(.1)'}vec('lampa',x,59,44);g.restore()}g.restore()}
   g.save();g.translate(0,-60*(1-ease(S.lmA||0)));
   {const x0=VW-268,k=SHARDS.filter(q=>q.got).length;g.fillStyle='rgba(10,8,20,.62)';g.beginPath();g.roundRect(x0,70,256,46,23);g.fill();for(let i=0;i<3;i++){if(ok(IMG.zivot))g.drawImage(IMG.zivot,i<S.lives?0:128,0,128,128,x0+12+i*36,74,38,38)}if(ok(IMG.ulik)){g.drawImage(IMG.ulik,x0+146,75,36,36);g.font='700 22px "EB Garamond",serif';g.textAlign='left';g.fillStyle='#dfe8ff';g.fillText(k+' / 6',x0+188,101)}}
   drawBatoh();
   {const b=S.act&&S.act.cur&&S.act.cur.blk||0;if(b>0){g.fillStyle='rgba(3,4,12,'+b+')';g.fillRect(0,0,VW,VH+70)}}
   {const x0=VW-268,n=glaN();if(ok(IMG.vitraz)){g.fillStyle='rgba(10,8,20,.62)';g.beginPath();g.roundRect(x0+128,122,128,46,23);g.fill();ikonaMoz(x0+151,126.5);g.font='700 22px "EB Garamond",serif';g.textAlign='left';g.fillStyle='#dfe8ff';g.fillText(n+' / 6',x0+192,153)}}
-  g.restore();
-  if(S.msg){const a=clamp(Math.min(S.msg.a*4,(S.msg.d-S.msg.a)*3),0,1);g.save();g.globalAlpha=a;g.font='600 22px "EB Garamond",serif';g.textAlign='center';const L=84,mw=VW-268-16-L,w=Math.min(mw,g.measureText(S.msg.t).width+40),mx=clamp(VW/2,L+w/2,L+mw-w/2);g.fillStyle='rgba(10,8,22,.78)';g.beginPath();g.roundRect(mx-w/2,14,w,44,22);g.fill();g.fillStyle='#f3e9d2';g.fillText(S.msg.t,mx,43,w-28);g.restore()}
+  g.restore();g.restore();
+  if(S.msg){const a=clamp(Math.min(S.msg.a*4,(S.msg.d-S.msg.a)*3),0,1),L=TEL?140:84,mw=(VW-268*UI-16-L)/UI,T=S.msg.t;g.save();g.globalAlpha=a;g.font='600 22px "EB Garamond",serif';g.textAlign='center';let R=[T],tw=g.measureText(T).width;
+    if(TEL&&tw+40>mw){const m=T.split(' ');let k=1;while(k<m.length-1&&m.slice(0,k).join(' ').length<T.length/2)k++;R=[m.slice(0,k).join(' '),m.slice(k).join(' ')];tw=Math.max(...R.map(r=>g.measureText(r).width))} // na telefóne radšej dva riadky než stlačené písmo
+    const w=Math.min(mw,tw+40),mx=clamp(VW/2,L+w*UI/2,L+(mw-w/2)*UI);g.translate(mx,14);g.scale(UI,UI);g.fillStyle='rgba(10,8,22,.78)';g.beginPath();g.roundRect(-w/2,0,w,18+26*R.length,22);g.fill();g.fillStyle='#f3e9d2';R.forEach((r,q)=>g.fillText(r,0,29+26*q,w-28));g.restore()}
   if(S.pz)drawPz();if(S.kon>0){if(FILM&&FILM.koniec)drawKon();else drawFilm()}
   if(S.flash>0){const a=S.flash>.7?(1.4-S.flash)/.7:S.flash/.7;g.fillStyle='rgba(6,12,26,'+ease(clamp(a,0,1))+')';g.fillRect(0,0,VW,VH)}
 }
