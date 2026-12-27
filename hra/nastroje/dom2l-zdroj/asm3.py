@@ -4,7 +4,7 @@ def find(p,s=0):return next(i for i in range(s,len(o)) if o[i].startswith(p))
 def rng(a,b):return '\n'.join(o[find(a):find(b)])+'\n'
 head='\n'.join(o[4:find('const W=3840')])
 i=head.index('for(const k of [\'dom\'');j=head.index('const ok=i=>')
-head=head[:i]+"for(const k of ['teplo','mraz'])im(k,'img/dom2l/'+k+'.webp');im('veci','img/dom2n/veci.webp');im('zivot','img/dom1n/zivot.webp');im('ulomok','img/efekty/ulomok.webp');im('ulik','img/efekty/ulomok-ikona.webp');im('lampa6','img/dom2l/lampa.webp');im('pec','img/dom2l/pec.webp');\n"+head[j:]
+head=head[:i]+"for(const k of ['teplo','mraz'])im(k,'img/dom2l/'+k+'.webp'+(k==='mraz'?'?n=2614r':''));im('veci','img/dom2n/veci.webp');im('zivot','img/dom1n/zivot.webp');im('ulomok','img/efekty/ulomok.webp');im('ulik','img/efekty/ulomok-ikona.webp');im('lampa6','img/dom2l/lampa.webp');im('pec','img/dom2l/pec.webp');\n"+head[j:]
 # Tik v Dome 2 nie je
 head=re.sub(r"SPR\.tik2[12]=\{.*?\}\};?","",head);head=re.sub(r"SPR\.drob=\{.*?\}\}(?=\})","",head)
 head=head.replace("img/tor21.webp?v=2302p","img/dom2l/tor21.webp?v=2613h").replace("img/tor22.webp?v=2302y","img/dom2l/tor22.webp?v=2613h") # Dom 1 si vlastné atlasy skladá inak, Dom 2 má svoje kópie
@@ -37,6 +37,8 @@ V("  const L=lightAt(x,y-80);tg.globalCompositeOperation='source-atop';","  tonu
 V("function drawLamp(x,y,rot,k=1){","function drawLamp(x,y,rot,k=1,bez=0){");V("vec('lampa',0,0,46*k,{ay:0});g.filter","if(!bez)vec('lampa',0,0,46*k,{ay:0});g.filter")
 V('st.push({d:q.d,on:q.on,end:q.end,f:','st.push({d:q.d,o:q.o,on:q.on,end:q.end,f:');V('return {k:q.ks[i],x:X,y,sc:1,fl}','return {k:q.ks[i],x:X,y,sc:1,fl:q.o?!fl:fl}')
 V('const s=a.steps[a.i];a.t+=dt;','const s=a.steps[a.i];a.t+=a.pribeh?dt:dt*TCIN;')
+# po smrti: Tor sa poskladá z hviezdičiek a až potom jemne bliká, kým má ochranu
+V("g.save();if(S.safeT>0)g.globalAlpha=.55+.45*Math.abs(Math.sin(S.t*10));actor(p,c);g.restore()}","g.save();if(S.flash>0)g.globalAlpha=ease(clamp(1.25-S.flash/.56,0,1));else if(S.safeT>0)g.globalAlpha=.8+.2*Math.cos((5-S.safeT)*7);actor(p,c);g.restore();if(S.safeT>0&&S.safeT>4)stars(p.x,p.y+4,1.15*S.flash/.7+.35*(S.safeT-4))}")
 open(R+'js/dom2l.js','w').write(out)
 h=open(R+'dom2n.html').read().replace('dom2n.js','dom2l.js').replace('2501b','2613h').replace('{done(){}}','{done(){},go(){location.reload()}}')
 h=h.replace('<script src="js/atlas.js','<script src="js/balik.js?v=2613q"></script>\n<script src="js/atlas.js')

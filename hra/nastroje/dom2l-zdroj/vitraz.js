@@ -16,9 +16,6 @@ function drawSkla(){for(const q of GLA)if(!q.got&&!q.ruka)sklo(q.i,q.x,q.n.y-21,
 function drawLesk(){const t=S.t;for(const q of GLA){const n=q.n;if(q.got)continue;const x=n.x+q.s*(n.w/2+7),y=n.y-21;const u=Math.max(0,Math.sin(t*1.4+q.i*1.9))**8;if(u>.02){g.save();g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(x+q.s*6,y-4,0,x+q.s*6,y-4,36);gr.addColorStop(0,'rgba(190,215,255,'+.6*u+')');gr.addColorStop(1,'rgba(150,190,255,0)');g.fillStyle=gr;g.fillRect(x-42,y-42,90,84);g.restore()}}}
 function updGla(dt){const p=S.p;for(const q of GLA)if(q.got)q.gt+=dt;if(!p.hide||(p.hk??1)<.6)return;const q=GLA.find(v=>v.n===p.hide&&!v.got);if(!q)return;q.got=1;q.gt=0;sfx('mirror',.3,1.5);sklSprava()}
 function sklSprava(){const n=glaN();say(n===1?'Farebné sklíčko! Odkiaľ sa asi vylomilo?':n===6?'Posledné sklíčko. Už viem, kam patria.':'Ďalšie sklíčko. ('+n+'/6)',3.2)}
-// sklíčko vidno vedľa nábytku, preto ho Tor môže aj priamo zdvihnúť zo zeme
-function sklNear(p){return GLA.find(q=>!q.got&&q.f===p.f&&Math.abs(q.x-p.x)<Math.min(62,Math.abs(q.n.x-p.x)))}
-function sklZdvih(q){vezmi(q,()=>{q.gt=9;sfx('mirror',.3,1.5);sklSprava()})}
 function drawGlaLet(){for(const q of GLA)if(q.got&&q.gt<.9){const k=q.gt/.9;g.save();g.globalAlpha=1-k*k;sklo(q.i,q.n.x+q.s*(1-k)*q.n.w/2,topOf(q.n)-20-k*110,92+40*k,q.s*.5*(1-k));g.restore()}}
 // rám so sklom v scéne; O = otvor rámu v obrázku (zlomky šírky a výšky)
 const RO=[.1066,.0556,.8967,.9376];
