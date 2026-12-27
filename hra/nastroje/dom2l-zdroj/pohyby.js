@@ -1,5 +1,5 @@
 // ===== Grokove pohyby (PRIORITA 30, časti C–F): Mrazivá pani, Tor s lampášom, Búrka a mesačný lúč =====
-for(const k of ['pani1','pani2','torl','luc'])im('po-'+k,'img/dom2l/'+k+'.webp');im('po-burka','img/dom2l/burka2.webp');im('po-torp','img/dom2l/torp.webp');
+for(const k of ['pani1','pani2','torl','luc'])im('po-'+k,'img/dom2l/'+k+'.webp');im('po-burka','img/dom2l/burka2.webp');im('po-torp','img/dom2l/torp.webp?n=2614n');
 const PMR={torl:.95,torp:.95,burka:.88,pani1:1.2,pani2:1.2,luc:.92}; // mierka: 1 bod atlasu na svet
 const kolko=(s,a)=>POH[s][a].length;
 function pohyb(c,s,a,i,k){const I=IMG['po-'+s];if(!ok(I))return false;const A=POH[s][a],q=A[clamp(Math.floor(i),0,A.length-1)];if(q[2]>2)c.drawImage(I,q[0],q[1],q[2],q[3],q[4]*k,q[5]*k,q[2]*k,q[3]*k);return true}
