@@ -57,7 +57,7 @@ function render(){FMOON.x=430+90*Math.cos(S.t*.07);FMOON.y=214+10*Math.sin(S.t*.
 }
 // čistý obraz domu bez Tora a ukazovateľov ani nábytku (predlohy pre videá od Groka)
 function obraz(w){const c=document.createElement('canvas'),k=[g,VW,S.Z,S.cam,S.camY];c.width=w;c.height=w*9/16;g=c.getContext('2d');g.imageSmoothingQuality='high';VW=w;S.Z=w/W;S.cam=S.camY=0;g.scale(S.Z,S.Z);g.drawImage(hc(),0,0);drawLamps();[g,VW,S.Z,S.cam,S.camY]=k;return c}
-window.LUMI2={S,B,HL,PAC,DRV,CEN,BAN,SKU,RAS,zamrz,obraz,P,SHARDS,NB,GLA,VID,film:()=>FILM,pzCiel,arrive,LAMPS,MES:FMOON,near:()=>near(S.p),update,render,light,tp(f,x){S.p.f=f;S.p.x=x;S.p.y=FY(f);S.p.mode='walk';S.camSnap=1}};
+window.LUMI2={podoba,cold,IMG,S,B,HL,PAC,DRV,CEN,BAN,SKU,RAS,zamrz,obraz,P,SHARDS,NB,GLA,VID,film:()=>FILM,pzCiel,arrive,LAMPS,MES:FMOON,near:()=>near(S.p),update,render,light,tp(f,x){S.p.f=f;S.p.x=x;S.p.y=FY(f);S.p.mode='walk';S.camSnap=1}};
 if(POS.obnov())say('Pokračujem tam, kde som skončil.',4);else say('Všetko je tu z ľadu… Aspoň tie staré lampy by mohli hriať.',5.5);
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!window.LUMI2.stop){update(dt);render()}requestAnimationFrame(loop)}
