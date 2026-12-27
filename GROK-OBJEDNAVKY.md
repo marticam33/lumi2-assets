@@ -16,6 +16,26 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 ---
 
+## PRIORITA 38 ⬜ ⭐⭐⭐⭐⭐ – NOVÉ POHYBY TORA (CHLAPEC) A TIKA PRE CELÚ HRU (marti, 27. 12. 15:15)
+Marti chce jeden spoločný balík pohybov, ktoré sa použijú v Dome 1, v Dome 2 a aj v ďalších domoch. Najdôležitejšie je odomykanie kľúčom: hráč musí jasne vidieť, že Tor kľúčik vloží do zámku a otočí ho. Poradie v tabuľke je poradie dôležitosti.
+
+**Pre všetky sheety:** chlapec Tor podľa `tor-chlapec/` (karta a doterajšie sheety), pohľad presne zboku a otočený doprava, rovnaká mierka a výška Tora vo všetkých snímkach (rovnaká ako v `tor-chlapec/sheet-chodza.png`), chodidlá na jednej vodorovnej čiare, priehľadné alebo biele pozadie, snímky v mriežke 4 stĺpce. Predmety v ruke (kľúčik, páčidlo, polienka, sklíčko) nakresli priamo v ruke. Zámok, páku, poklop, pec, vázu ani okno NEKRESLI, tie sú v hre. Prvá a posledná snímka každého sheetu je pokojný postoj, aby sa pohyby dali spájať.
+
+| Stav | Súbor | Čo kresliť |
+|---|---|---|
+| ⬜ | `tor-chlapec/sheet-klucom-postojacky.png` | 16 snímok. Tor stojí, vytiahne z vrecka malý mosadzný kľúčik, natiahne ruku do výšky hrude (tam visí zámok na páke), vloží kľúčik, dvakrát ho otočí zápästím, krátko trhne rukou (zámok cvakol a odskočil), schová kľúčik a ruka klesne. |
+| ⬜ | `tor-chlapec/sheet-klucom-v-pokluku.png` | 18 snímok. To isté v pokľaku: kľakne si na jedno koleno, kľúčik vloží dolu do zámku v podlahe (poklop), dvakrát otočí, cvak, vstane. |
+| ⬜ | `tor-chlapec/sheet-zamknute-tahanie.png` | 12 snímok. V podrepe chytí oboma rukami železný kruh v podlahe a dvakrát zaň silno potiahne, nič sa nepohne, Tor sklamane pustí a narovná sa. |
+| ⬜ | `tor-chlapec/sheet-pacidlo.png` | 18 snímok. Páčidlo drží oboma rukami, zapichne ho do škáry pred sebou vo výške pása, trikrát sa doň oprie celým telom, náhle povolí a Tor o krok zavrávorá dozadu. |
+| ⬜ | `tor-chlapec/sheet-polienka.png` | 18 snímok. V pokľaku vloží pred seba po jednom tri polienka, potom škrtne zápalkou, ruku natiahne dopredu a cúvne pred žiarou, zakryje si tvár predlaktím. |
+| ⬜ | `tor-chlapec/sheet-hlada-dnu.png` | 16 snímok. Nakloní sa dopredu, siahne rukou dovnútra niečoho vo výške pása (váza, kufrík), chvíľu šmátra, vytiahne ruku a pozrie si dlaň. |
+| ⬜ | `tor-chlapec/sheet-na-spicky.png` | 12 snímok. Postaví sa na špičky, natiahne ruku vysoko nad hlavu a dlaňou niečo pritlačí (sklíčko do okna, ktoré drží v ruke), potom dopadne na päty. |
+| ⬜ | `tik/sheet-tik-otocka.png` | 8 snímok. Malý plechový vojačik Tik podľa `tik/` (rovnaká mierka ako `tik/sheet-tik-chodza.png`) sa na mieste otočí z pravej strany na ľavú. |
+| ⬜ | `tik/sheet-tik-nakuka.png` | 12 snímok. Tik zastane, nakloní sa dopredu a nakukne dolu cez okraj (ako do studne), strojček na chrbte sa pomaly točí, potom sa narovná. |
+| ⬜ | `tik/sheet-tik-poplach.png` | 12 snímok. Tik zbadá Tora: strnulo zastane, zdvihne ruky a divoko zarapotá (kľúčik na chrbte sa roztočí), hlava sa trasie. |
+
+---
+
 ## PRIORITA 37 ✅ ⭐⭐⭐⭐⭐ – DOM 1: PARNÁ BRÁNA K STUDNI V PIVNICI, ŠIKMO V 3D (marti, 26. 12. 22:20)
 V pivnici vedie cesta k studni (cez studňu sa Tor spustí do otcovej dielne). Dnes je pred studňou rovná mreža nakreslená naplocho a k maľbe vôbec nesedí. Marti chce **bránu nakreslenú šikmo, v perspektíve ako 3D**, aby bolo jasné, že oddeľuje priestor so studňou od zvyšku pivnice. Bránu otvára **parný stroj**: z kotla vedie medené potrubie (prichádza zľava pod stropom), para tlačí piest a ten bránu zdvihne alebo odsunie. Referencia, ako pivnica a studňa vyzerajú v hre: `dom1/ref/ref-pivnica-studna.jpg` na vetve `claude/project-thread-2wmple` (studňa je vpravo, brána má stáť medzi kamennou stenou vľavo a studňou, šikmo od zadnej steny dopredu). Štýl ako pivnica v hre: kameň, staré železo, mosadz, teplé svetlo sviečok, detská hra, milá, ale strašidelná (Little Nightmares). Priehľadné pozadie, bez podlahy, spodok brány presne na spodnom okraji obrázka. Mierka ako `dom1/nabytok/` (Tor 420 px), brána je vysoká asi 1,6× Tor. Do priečinka `dom1/pivnica/`.
 
