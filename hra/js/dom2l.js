@@ -238,7 +238,7 @@ function torL(a,i,x,y,fl){if(!pohLit('torl',a,i,x,y,fl))return false;const q=PLA
 const krokF=(x,c,n)=>{const v=x/c*n%n;return v<0?v+n:v};
 const nahana=()=>P.st==='chase'&&P.f===pFloor();
 function drawTor(x,y,face){const p=S.p,fl=face<0;
-  if(p.mode!=='lad'&&!p.jh){const b=p.mv&&nahana();if(p.mv?torL(b?'beh':'chodza',krokF(p.wd,b?250:190,b?16:24),x,y,fl):torL('stoji',S.t*8%16,x,y,fl))return}
+  if(p.mode!=='lad'&&!p.jh){if(drawKyv(x,y,fl))return;const b=p.mv&&nahana();if(p.mv?torL(b?'beh':'chodza',krokF(p.wd,b?250:190,b?16:24),x,y,fl):torL('stoji',S.t*8%16,x,y,fl))return}
   const key=boyKey(p),sw=p.mv?Math.sin(p.wd/88*Math.PI)*.22:Math.sin(S.t*1.6)*.05;
   if(p.mode==='lad'){litSprite('boy',key,x,y,false,TORK);drawLamp(x+30,y-92,.12,.85);return}
   litSprite('boy',key,x,y,fl,TORK);drawLamp(x+face*26,y-84,-face*sw)}
@@ -267,6 +267,20 @@ function drawPani(){drawHmla(false);if(P.a<=0){drawHmla(true);return}drawViry(tr
 function drawDeath(){const p=S.p,d=S.death,t=d.t,x=p.x,y=p.y+4,fl=d.kind==='pani'?P.dir>0:p.face<0,zle=d.kind==='rast'||d.kind==='banka',T0=zle?1.15:1.75,fa=clamp(1-(t-T0-.15)/.5,0,1);
   if(fa>0){shadow(x,y,56,.5*fa);g.save();g.globalAlpha=fa;GOLD=clamp((t-T0+.1)/.3,0,1);if(zle)litSprite('boy','tor-chyteny-'+(1+Math.min(3,Math.floor(t/.22))),x,y,fl,TORK);else pohLit('torl','zamrzne',clamp((t-.12)/1.4,0,1)*23.99,x,y,fl);GOLD=0;g.restore()}
   if(t>T0&&!d.cr){d.cr=1;sfx('ice',.6,1.2);sfx('shard',.5,.8)}stars(x,y,t-T0)}
+// ===== nečinnosť: keď hráč chvíľu nič nerobí, Tor sa otočí k nemu a zakýva ako v menu (snímky img/menu/tor-smiech.webp) =====
+im('kyv','img/menu/tor-smiech.webp');
+const KYV={po:8,dalej:15,v:24,sn:[...rad(70,63),...rad(24,60),...rad(62,70)]}; // sekundy do prvého a ďalšieho kývania, snímok za sekundu, poradie snímok
+const KRU=[[24,97,138],[26,105,143],[28,114,144],[34,115,146],[54,114,147],[56,109,146],[60,100,143],[66,101,140],[70,90,142]]; // voľná ruka na snímke, v nej visí lampáš
+const kruka=n=>{let i=0;while(i<KRU.length-2&&KRU[i+1][0]<n)i++;const a=KRU[i],b=KRU[i+1],u=clamp((n-a[0])/(b[0]-a[0]),0,1);return [lerp(a[1],b[1],u),lerp(a[2],b[2],u)]};
+function updKyv(dt){const p=S.p;let akt=S.act||S.death||S.show>0||S.flash>0||S.safeT>0||S.pz||S.vitr||S.skel||p.mode!=='walk'||p.hide||p.uk>0||p.jh>0||p.mv||P.st!=='away'||!ok(IMG.kyv);
+  for(const k in keys)if(keys[k])akt=1;for(const k in pressed)if(pressed[k])akt=1;
+  if(akt){S.necin=0;S.kyv=null;S.kyvN=0;return}
+  if(S.kyv!=null){S.kyv+=dt;if(S.kyv*KYV.v>=KYV.sn.length){S.kyv=null;S.necin=0;S.kyvN=1}return}
+  S.necin=(S.necin||0)+dt;if(S.necin>=(S.kyvN?KYV.dalej:KYV.po))S.kyv=0}
+function drawKyv(x,y,fl){if(S.kyv==null)return false;const I=IMG.kyv,n=KYV.sn[Math.min(KYV.sn.length-1,Math.floor(S.kyv*KYV.v))],k=.98,f=fl?-1:1;
+  tg.setTransform(1,0,0,1,0,0);tg.globalCompositeOperation='source-over';tg.clearRect(0,0,600,600);tg.save();tg.translate(300,580);tg.scale(f*k,k);tg.drawImage(I,n%12*144,Math.floor(n/12)*242,144,242,-72,-230,144,242);tg.restore();tonuj(x,y);
+  const [rx,ry]=kruka(n),T=KYV.sn.length/KYV.v,u=ease(clamp(Math.min(S.kyv,T-S.kyv)/.12,0,1)); // lampáš plynulo prejde z ruky pred telom do voľnej ruky a späť
+  drawLamp(x+f*lerp(53,(rx-72)*k,u),y-lerp(118,(230-ry)*k,u),Math.sin(S.t*2.2)*.06*u);return true}
 // ===== nábytok a skrýše. Grokove kusy (PRIORITA 30 B) =====
 // top = nad touto čiarou trčia Torovi vlasy, bot = dokiaľ je vec vpredu plná
 // y = spodná hrana na podlahe: každá izba má inú hĺbku podlahy, preto je pri každom kuse zvlášť
@@ -646,7 +660,7 @@ function updTor(dt){const p=S.p;if(S.act){updAct(dt);return}if(S.show>0){p.mv=fa
   }else{const L=p.lk,ya=FY(L.a.f),yb=FY(L.b.f),dir=(keys.U?1:0)-(keys.D?1:0);p.lt=clamp(p.lt+dir*dt/((ya-yb)/330),0,1);p.mv=!!dir;p.cl=(p.cl||0)+(dir?dt:0);p.x=lerp(L.a.x,L.b.x,p.lt);p.y=lerp(ya,yb,p.lt);
     if(p.lt>=1&&dir>0){p.mode='walk';p.f=L.b.f;p.y=yb}else if(p.lt<=0&&dir<0){p.mode='walk';p.f=L.a.f;p.y=ya}}}
 function update(dt){const clr=()=>{for(const k in pressed)pressed[k]=false};if(S.kon>0){if(!S.ulo){S.ulo=1;LUMI2HUB.done(2);POS.hotovo()}if(updFilm(dt)){clr();return}S.kon+=dt;if(S.kon>2.5){if(pressed.D||pressed.U)LUMI2HUB.go(3);else if(pressed.X)LUMI2HUB.go(0)}clr();return}if(S.koh){clr();return}if(S.pz){S.t+=dt;updPz(dt);clr();return}if(S.luc>0)S.luc+=dt;if(pressed.X){LUMI2HUB.go(0);return}S.t+=dt;for(let i=0;i<6;i++)if(S.fire[i]>0)S.fire[i]+=dt;
-  POS.tik(dt);updMelt(dt);if(S.show>0){S.show-=dt;if(S.show<=0){for(let i=0;i<PEC;i++)if(!lit(i))S.fire[i]=.01;say('Celý dom sa prebudil! Teplo ide až hore do skleníka.',5)}}if(S.safeT>0&&!(S.flash>0))S.safeT-=dt;if(S.flash>0){const o=S.flash;S.flash=Math.max(0,S.flash-dt);if(o>.7&&S.flash<=.7)respawn()}else if(S.death){S.death.t+=dt;if(S.death.kind==='pani')P.x=lerp(P.cx,S.p.x-P.dir*128,ease(clamp(S.death.t/.5,0,1)));if(S.death.t>3)caught()}else updTor(dt);if(!S.death&&!(S.flash>.7)){updPani(dt);updPara(dt);updBurka(dt);updNastrahy(dt);updMesiac(dt);updShards(dt);updGla(dt)}if(S.p.f===0&&!S.act&&!S.seen.piv){S.seen.piv=1;if(!litN())say('Brr, tu dole je najväčšia zima. Čo je to za obrovskú vec v rohu?',4.5)}updFog(dt);if(S.msg){S.msg.a+=dt;if(S.msg.a>S.msg.d)S.msg=null}
+  POS.tik(dt);updMelt(dt);if(S.show>0){S.show-=dt;if(S.show<=0){for(let i=0;i<PEC;i++)if(!lit(i))S.fire[i]=.01;say('Celý dom sa prebudil! Teplo ide až hore do skleníka.',5)}}if(S.safeT>0&&!(S.flash>0))S.safeT-=dt;if(S.flash>0){const o=S.flash;S.flash=Math.max(0,S.flash-dt);if(o>.7&&S.flash<=.7)respawn()}else if(S.death){S.death.t+=dt;if(S.death.kind==='pani')P.x=lerp(P.cx,S.p.x-P.dir*128,ease(clamp(S.death.t/.5,0,1)));if(S.death.t>3)caught()}else updTor(dt);updKyv(dt);if(!S.death&&!(S.flash>.7)){updPani(dt);updPara(dt);updBurka(dt);updNastrahy(dt);updMesiac(dt);updShards(dt);updGla(dt)}if(S.p.f===0&&!S.act&&!S.seen.piv){S.seen.piv=1;if(!litN())say('Brr, tu dole je najväčšia zima. Čo je to za obrovskú vec v rohu?',4.5)}updFog(dt);if(S.msg){S.msg.a+=dt;if(S.msg.a>S.msg.d)S.msg=null}
   S.pulse=Math.max(0,(S.pulse||0)-dt*1.4);const p=S.p;S.br=(S.br??2)-dt;const room=p.f===0?PEC:p.f===1?(p.x<1622?2:p.x>2242?3:PEC):p.f===2?(p.x<1622?0:p.x>2242?1:PEC):4;if(S.br<0){S.br=2.2;if(!lit(room)&&!lit(PEC)&&!S.act)for(let i=0;i<3;i++)S.fog.push({x:p.x+p.face*(22+i*5),y:p.y-146-(p.jh||0),vx:p.face*(24+i*8),vy:-8,r:7+i*3,t:0,l:1})}
   {const w=P.st==='chase'||S.death?1:P.st==='hunt'?.4:0;S.chase=(S.chase||0)+(w-(S.chase||0))*Math.min(1,dt*(w?3:.6));if(started){const mv=LSET.mute?0:(LSET.mus??1);AU.mus.volume=clamp(.4*(1-S.chase),0,1)*mv;AU.chase.volume=clamp(.45*S.chase,0,1)*mv}
   const z=P.st==='warn'?clamp(P.t/4,0,1)*.6:P.a>.2&&P.f===pFloor()?clamp(1-Math.abs(P.x-p.x)/950,0,1)*(P.st==='chase'?1:.6):0;S.frost=(S.frost||0)+(z-(S.frost||0))*Math.min(1,dt*2.2)}

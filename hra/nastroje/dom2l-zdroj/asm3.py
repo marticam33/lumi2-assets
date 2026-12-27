@@ -28,7 +28,7 @@ out+=rng('function lightAt','function drawTor(').rstrip('\n')+'\n'
 out+='\n'+'\n'.join([o[find('function linkAt')]])+'\n'
 smrt=rng('// ===== smrť: Tor','// ===== záver');smrt=re.sub(r"function drawDeath\(\)[\s\S]*?stars\(x,y,t-T0\)\}\n",'',smrt).replace("pose('utoci')","pose('chyti');P.cx=P.x")
 out+='let PUF=null;\n'+rng('function updFog','// ===== smrť').split('\n')[0]+'}\n'
-out+='\n'.join(o[find('const VS='):find('// ===== smrť')])+'\n// Mesiac z úvodného filmu ako otáčajúca sa guľa (rovnaký kód ako v Dome 1)\n'+moon+'\n'+n('tunel.js')+n('pohyby-data.js')+n('pohyby2-data.js')+n('pohyby.js')+n('pani.js')+n('veci-data.js')+n('ulohy.js')+n('vitraz.js')+n('para.js')+n('burka.js')+n('nastrahy.js')+n('video.js')+n('film.js')+n('rychlo.js')+o[find('function snow(')]+'\n'+smrt+n('postup.js')+n('new4.js')
+out+='\n'.join(o[find('const VS='):find('// ===== smrť')])+'\n// Mesiac z úvodného filmu ako otáčajúca sa guľa (rovnaký kód ako v Dome 1)\n'+moon+'\n'+n('tunel.js')+n('pohyby-data.js')+n('pohyby2-data.js')+n('pohyby.js')+n('kyv.js')+n('pani.js')+n('veci-data.js')+n('ulohy.js')+n('vitraz.js')+n('para.js')+n('burka.js')+n('nastrahy.js')+n('video.js')+n('film.js')+n('rychlo.js')+o[find('function snow(')]+'\n'+smrt+n('postup.js')+n('new4.js')
 out=re.sub(r"function caught\(\).*\nfunction respawn.*\n",lambda m:n('smrt.js'),out)
 def V(a,b):
     global out

@@ -11,7 +11,7 @@ function torL(a,i,x,y,fl){if(!pohLit('torl',a,i,x,y,fl))return false;const q=PLA
 const krokF=(x,c,n)=>{const v=x/c*n%n;return v<0?v+n:v};
 const nahana=()=>P.st==='chase'&&P.f===pFloor();
 function drawTor(x,y,face){const p=S.p,fl=face<0;
-  if(p.mode!=='lad'&&!p.jh){const b=p.mv&&nahana();if(p.mv?torL(b?'beh':'chodza',krokF(p.wd,b?250:190,b?16:24),x,y,fl):torL('stoji',S.t*8%16,x,y,fl))return}
+  if(p.mode!=='lad'&&!p.jh){if(drawKyv(x,y,fl))return;const b=p.mv&&nahana();if(p.mv?torL(b?'beh':'chodza',krokF(p.wd,b?250:190,b?16:24),x,y,fl):torL('stoji',S.t*8%16,x,y,fl))return}
   const key=boyKey(p),sw=p.mv?Math.sin(p.wd/88*Math.PI)*.22:Math.sin(S.t*1.6)*.05;
   if(p.mode==='lad'){litSprite('boy',key,x,y,false,TORK);drawLamp(x+30,y-92,.12,.85);return}
   litSprite('boy',key,x,y,fl,TORK);drawLamp(x+face*26,y-84,-face*sw)}
