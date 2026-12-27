@@ -1,0 +1,8 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const O={pc:{viewport:{width:1280,height:720}},tel:{viewport:{width:800,height:360},deviceScaleFactor:2,isMobile:true,hasTouch:true}};
+await Promise.all(Object.keys(O).flatMap(nm=>['dom1n','dom2','dom4'].map(async d=>{if(nm=='tel'&&d=='dom4')return;const c=await b.newContext(O[nm]),p=await c.newPage();p.on('pageerror',e=>console.log('ERR',nm,d,e.message));
+await p.goto('http://localhost:8798/index.html#'+d);await p.waitForTimeout(9000);if(d!='dom4')await p.evaluate(d=>{const S=LUMI2.S;S.safeT=1e9;if(d=='dom2'){S.kluc=1;LUMI2.tp(2,2000)}else{S.inv.kluc=1}},d);await p.waitForTimeout(3500);
+const Q=()=>p.evaluate(()=>[localStorage.getItem('lumi2.postup')||'',window.LUMI2&&LUMI2.S&&(LUMI2.S.kluc||LUMI2.S.inv&&LUMI2.S.inv.kluc)||0].map(x=>String(x).slice(0,60)).join(' | '));const pred=await Q();
+const tap=s=>nm=='tel'?p.tap(s):p.click(s);await p.screenshot({path:'/tmp/zn-'+nm+'-'+d+'.png'});await tap('.znova');await p.waitForTimeout(200);if(d=='dom1n')await p.screenshot({path:'/tmp/zn-'+nm+'-q.png'});await tap('.ram button:last-child');const z=await p.locator('.otazka').count();await tap('.znova');await Promise.all([p.waitForNavigation().catch(()=>{}),tap('.ano')]);await p.waitForTimeout(2500);
+console.log(nm,d,'pred:',pred,'| nie zavrelo',z===0,'| po:',await Q(),await p.evaluate(()=>localStorage.getItem('lumi2.odznova')),p.url().split('#')[1]);
+if(nm=='pc'){await p.click('#touch2 button');await p.waitForTimeout(1500);console.log(nm,d,'pauza ->',p.url().split('#')[1])}
+await c.close()})));await b.close()})()

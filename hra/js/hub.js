@@ -36,6 +36,13 @@ const CAS=((document.currentScript&&document.currentScript.dataset.cas)||'').spl
 const load=src=>new Promise((ok,err)=>{const s=document.createElement('script');s.src=src+'?v='+VER;s.onload=ok;s.onerror=err;document.body.appendChild(s)});
 const m=/^#dom(\d+)$/.exec(location.hash),h=m&&HOUSES.find(x=>x.n===+m[1]&&x.ready);
 const hideLoad=()=>{const l=document.getElementById('load');if(l)l.remove()};
+// ↻ začať dom odznova (marti 27. 12. 21:56). Tlačidlo je mimo plátna, preto funguje, aj keď sa hra v dome zasekne.
+// Postup sa maže až po načítaní, lebo dom si ho pri odchode zo stránky ešte raz uloží.
+{const Z='lumi2.odznova',z=store.get(Z);if(z){try{localStorage.removeItem(Z)}catch(e){}const p=store.get('lumi2.postup');if(p&&p[z]){delete p[z];store.set('lumi2.postup',p)}}
+  const n=location.hash==='#dom1n'?1:h?h.n:0;if(n){const el=(t,c,x)=>{const e=document.createElement(t);e.className=c;if(x)e.textContent=x;return e},b=el('button','znova','↻');b.title='Začať dom odznova';b.setAttribute('aria-label',b.title);document.body.append(b);
+    const t2=document.getElementById('touch2');if(t2)t2.classList.add('vdome');
+    b.addEventListener('click',()=>{b.blur();if(document.querySelector('.otazka'))return;const o=el('div','otazka'),k=el('div','ram'),a=el('button','ano','Áno, odznova'),r=el('button','','Nie, hrať ďalej');k.append(el('p','','Začať tento dom odznova?'),a,r);o.append(k);document.body.append(o);
+      const zavri=()=>{o.remove();removeEventListener('keydown',kl,true)},ano=()=>{store.set(Z,'dom'+n);location.reload()},kl=e=>{e.stopImmediatePropagation();if(e.code==='Escape')zavri()};addEventListener('keydown',kl,true);a.onclick=ano;r.onclick=zavri})}}
 if(location.hash==='#izba'||location.hash==='#dom1n'||location.hash==='#dom1n-film'){(async()=>{try{await load('js/balik.js');await load('js/atlas.js');await load('js/sprites.js');await load(location.hash==='#izba'?'js/izba.js':'js/dom1n.js')}catch(e){document.getElementById('load').textContent='Izba sa nepodarilo načítať.';return}hideLoad()})()}
 else if(h){
   (async()=>{try{await load('js/balik.js');await load('js/atlas.js');await load('js/sprites.js');await load('js/mini.js');if(h.n===1)await load('js/dom1n.js');else if(h.n===2)await load('js/dom2l.js');else{await load('js/engine.js');await load('js/dom'+h.n+'.js')}}catch(e){document.getElementById('load').textContent='Dom sa nepodarilo načítať.';return}hideLoad()})();

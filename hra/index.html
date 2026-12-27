@@ -22,6 +22,16 @@ canvas{display:block;background:#07050c;touch-action:none}
 #touch2 button{width:56px;height:56px;border-radius:50%;border:2px solid #f3e9d266;background:#1b1426aa;color:#f3e9d2;font:600 24px Fredoka,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
 #touch2 button.on{background:#d9a441aa}
 @media (pointer:coarse){#touch{display:flex}#touch2{display:block}}
+#touch2.vdome{display:block}
+.znova{position:fixed;left:10px;top:74px;width:56px;height:56px;border-radius:50%;border:2px solid #f3e9d266;background:#1b1426aa;color:#f3e9d2;font:600 28px Fredoka,sans-serif;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#touch2 button{cursor:pointer}
+#touch2[style*="display: none"]~.znova{display:none}
+@media (pointer:fine){#touch2 button,.znova{width:44px;height:44px;font-size:19px}.znova{top:62px;font-size:23px}}
+.otazka{position:fixed;inset:0;display:grid;place-items:center;background:#04030acc;z-index:9}
+.ram{padding:22px 26px;border-radius:18px;border:2px solid #c9a24a;background:#17111f;text-align:center;font-size:24px}
+.ram p{margin:0 0 16px}
+.ram button{min-height:52px;margin:4px 8px;padding:8px 22px;border-radius:12px;border:2px solid #c9a24a;background:#241a30;color:#f3e9d2;font:600 21px 'EB Garamond',Georgia,serif;cursor:pointer}
+.ram .ano{background:#e6b65c;color:#1a1206}
 #rot{display:none;position:fixed;left:50%;top:14px;transform:translateX(-50%);padding:8px 16px;border-radius:14px;background:#1b1426e6;color:#f3e9d2;font:600 18px 'EB Garamond',Georgia,serif;pointer-events:none;z-index:5;white-space:nowrap}
 @media (pointer:coarse) and (orientation:portrait){#rot{display:block}}
 #load{position:fixed;inset:0;display:grid;place-items:center;font:600 24px 'EB Garamond',Georgia,serif;color:#cdb9e6;pointer-events:none}
@@ -37,6 +47,6 @@ canvas{display:block;background:#07050c;touch-action:none}
 </div>
 <div id="touch2"><button data-k="Escape" aria-label="pauza / späť">❚❚</button></div>
 <!-- pri novej verzii zmeň v= aj data-cas (rovnaké číslo, potom dátum a čas nahratia), menu ich ukazuje -->
-<script src="js/hub.js?v=2613z" data-cas="2613z 27. 12. 2026 16:44"></script>
+<script src="js/hub.js?v=2614b" data-cas="2614b 27. 12. 2026 21:58"></script>
 </body>
 </html>
