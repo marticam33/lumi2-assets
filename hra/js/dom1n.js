@@ -21,7 +21,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2306s';
+const V='?v=2306t';
 const IMG={};for(const k of ['dom','kyvadlo','zivot','paka','paka-stena','tor-chrbat','lampas','zosit','zosit2','zosit3','vedro','poklop-diera','g-kukucka','g-zavazie','zavazie-strop','g-zrkadlo3','g-komoda','nab-truhla-povala','nab-postel','nab-stol-pracovna','nab-skrina','nab-skrina-otv','nab-kreslo','piv-vinica','piv-regal','piv-uhlie','piv-debny','piv-retaz','nab-policka-hracky','nab-stol-dielna','nab-konik','nab-otcove-hodiny-bez-kyvadla','nab-otcove-kyvadlo','cerv','zamok','dop-zavaraniny','mreza-mriez','mreza-rura','p28-kufre','p28-hodiny2','nab-truhla-telo','nab-truhla-veko','nab-truhla-dielna','list-otca','mreza-studna'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
@@ -174,7 +174,7 @@ function drawHid(h,k,x0){let pu=-1;const p=S.p,hs=S.hs,inn=!!p.hide,cr=!!h.crawl
     if(k>=1&&inn){key=h.idle?h.idle+'-'+(1+Math.floor(S.t*2.2)%8):'tor-vlieza-12';flip=h.idle?false:h.hx<x0;e=1}}
   else{const pk=S.t%8;pu=pk<2.6?pk/2.6:-1;const VK=pu>=0&&sprReady('tor23');const idle=VK?'tor-vykukne-'+(1+Math.floor(pu*11.99)):'tor-skryty-'+(pu>=0?1+Math.floor(pu*7.99):1);key=h.pose&&k>.5?h.pose:k>=1&&inn?(h.idle?h.idle+'-'+(1+Math.floor((pu>=0?pu*7.99:0))%8):idle):h.zp&&inn?'tor-zapostel-'+(1+Math.floor(k*9.99)):'tor-krci-'+(1+Math.floor(k*7.99));flip=k>=1?hs.flip:(h.hx<x0)}
   let xs=null;if(!cr&&!h.pose&&!h.zp&&!(k>=1&&inn)){const im=IMG[h.img],hw=ok(im)?im.naturalWidth*h.h/im.naturalHeight/2:60,sd=Math.sign(x0-h.x)||(p.face>0?1:-1);xs=h.x+sd*(hw+24);
-    if(k<.38){const v=k/.38,ve=v*v*(3-2*v);x=x0+(xs-x0)*ve;key='tor-chodza24-'+(1+Math.floor(Math.abs(x-x0)/190*24)%24);flip=inn?xs<x0:x0<xs;e=0}
+    if(k<.38){const v=k/.38,ve=v*v*(3-2*v);x=x0+(xs-x0)*ve;key='tor-chodza24-'+(1+Math.floor(Math.abs(x-x0)/340*24)%24);flip=inn?xs<x0:x0<xs;e=0}
     else{const v=(k-.38)/.62;e=v*v*(3-2*v);key='tor-krci-'+(1+Math.floor(v*7.99));flip=inn?h.hx<xs:xs<h.hx}}
   x=xs!=null?(k<.38?x:xs+(h.hx-xs)*e):x0+(h.hx-x0)*e;if(h.hc&&inn)x+=(flip?1:-1)*h.hc*e;if(h.side&&inn){const im=IMG[h.img],hw=ok(im)?im.naturalWidth*h.h/im.naturalHeight/2:60;x+=h.side*(h.sw??Math.max(0,hw-12-(h.hx-h.x)*h.side))*e}if(h.side&&inn&&k>=1&&pu>=0)x+=h.side*(h.pk??40)*Math.sin(Math.PI*Math.min(1,pu*1.6))*(pu<.62?1:Math.max(0,1-(pu-.62)/.38));const y0=FY(h.f,x0),y=y0+(h.hy-y0)*e;
   g.save();if(h.clipY&&inn&&e>.3){g.beginPath();g.rect(-1e4,-1e4,3e4,h.clipY+1e4);g.clip()}if(h.side&&h.occ==='skrina'&&inn&&e>.3){/* marti 27. 12. 22:39: zo skrýše trčí najviac hlava — za hranou nábytku sa Tor kreslí len nad krkom */const im=IMG[h.img],hw=ok(im)?im.naturalWidth*h.h/im.naturalHeight/2:60,ex=h.x+h.side*(hw-(h.em||8)),fb=h.ib?h.fy-h.ib:3e4,ny=y-128*sc/1.22;g.beginPath();if(h.side>0){g.rect(-1e4,-1e4,ex+1e4,fb+1e4);g.rect(ex,-1e4,1e4,ny+1e4)}else{g.rect(ex,-1e4,1e4,fb+1e4);g.rect(-1e4,-1e4,ex+1e4,ny+1e4)}g.clip()}if(h.clipW&&inn&&k>=1){g.beginPath();g.rect(h.x+(h.cx||0)-h.clipW/2,-1e4,h.clipW,2e4);g.clip()}const eq=Math.round(e*8)/8,br=1-(1-(h.dark?.4:.97))*eq;g.__F=eq>0?'brightness('+br.toFixed(3)+') saturate('+(1-.4*eq).toFixed(2)+')':'';const kset=setOf('boy',key);
@@ -275,13 +275,13 @@ function drawZamok(){}
 const KMX=3122,KMY=1900,KMW=38,KMH=50,KTX=3068;// kameň v bočnej stene pivnice vpravo od studne (stena je natočená k hráčovi)
 // Tor podíde k zadnej stene, otočí sa chrbtom a robí niečo rukami pred sebou (dvere)
 function actRear(X,f,dy,d,tick,done,on){const x0=S.p.x,y0=FY(f,X),n=Math.abs(x0-X);
-  const st=[{d:.2+n/300,f:u=>({k:'tor-chodza24-'+(1+Math.floor(u*n/190*24)%24),x:lerp(x0,X,u),y:y0,sc:1,fl:X<x0})},
+  const st=[{d:.2+n/400,f:u=>({k:'tor-chodza24-'+(1+Math.floor(u*n/340*24)%24),x:lerp(x0,X,u),y:y0,sc:1,fl:X<x0})},
     {d:.3,f:u=>({k:'tor-chodza24-'+(1+Math.floor(u*8)%24),x:X,y:y0-dy*u,sc:1,fl:false})},
     {d,on,f:u=>{const lean=tick?tick(u):0;return {rear:1,lean,x:X,y:y0-dy,sc:1}}},
     {d:.3,f:u=>({k:'tor-chodza24-'+(9+Math.floor(u*8)%24),x:X,y:y0-dy*(1-u),sc:1,fl:true})}];
   playAct(st,()=>{S.p.y=FY(f,S.p.x);S.p.face=-1;done()})}
 function actStone(){const x0=S.p.x,y0=FY(0,KTX),y=y0-14,n=Math.abs(x0-KTX);
-  const st=[{d:.2+n/300,f:u=>({k:'tor-chodza24-'+(1+Math.floor(u*n/190*24)%24),x:lerp(x0,KTX,u),y:y0,sc:1,fl:KTX<x0})},
+  const st=[{d:.2+n/400,f:u=>({k:'tor-chodza24-'+(1+Math.floor(u*n/340*24)%24),x:lerp(x0,KTX,u),y:y0,sc:1,fl:KTX<x0})},
     {d:.25,f:u=>({k:'tor-chodza24-'+(1+Math.floor(u*6)%24),x:KTX,y:y0-14*u,sc:1,fl:false})},
     {d:.35,f:u=>({k:'tor-tlacenie-1',x:KTX,y,sc:1,fl:false})},
     {d:1.5,on:()=>sfx('rattle',.4,.5),f:u=>{S.stoneP=ease(clamp((u-.2)/.7,0,1));return {k:'tor-tlacenie-'+(1+Math.floor(u*12)%6),x:KTX+S.stoneP*8,y,sc:1,fl:false}}},
@@ -298,7 +298,7 @@ function actDoor2(){actRear(1846,1,40,1.3,u=>Math.sin(u*Math.PI*5)*2.5,()=>say('
 function actLever2(key){const x0=S.p.x,y0=FY(1,LEVT),y=y0-LWD,X=LEVT;
   /* marti 27. 12. 15:15 + Grokova P38: Tor vytiahne kľúčik, vloží ho do zámku na páke a dvakrát otočí (tor-kluc16) */
   if(key&&!S.used.kluc&&sprReady('tor24')){const XK=LWX-34,KS=i=>'tor-kluc16-'+i;
-    playAct([{d:.2+Math.abs(x0-XK)/300,f:u=>({k:'tor-chodza24-'+(1+Math.floor(u*Math.abs(x0-XK)/190*24)%24),x:lerp(x0,XK,u),y:y0,sc:1,fl:XK<x0})},
+    playAct([{d:.2+Math.abs(x0-XK)/400,f:u=>({k:'tor-chodza24-'+(1+Math.floor(u*Math.abs(x0-XK)/340*24)%24),x:lerp(x0,XK,u),y:y0,sc:1,fl:XK<x0})},
       {d:.35,f:u=>({k:'tor-chodza24-'+(1+Math.floor(u*8)%24),x:XK,y:y0-LWD*u,sc:1,fl:false})},
       {d:.9,f:u=>({k:KS(1+Math.min(7,Math.floor(u*8))),x:XK,y,sc:1,fl:false})},
       {d:.5,on:()=>sfx('s-place',.4,1.3),f:u=>({k:KS(9+Math.min(1,Math.floor(u*2))),x:XK,y,sc:1,fl:false})},
@@ -306,7 +306,7 @@ function actLever2(key){const x0=S.p.x,y0=FY(1,LEVT),y=y0-LWD,X=LEVT;
       {d:.7,on:()=>{delete S.inv.kluc;S.used.kluc=1;S.lockT=S.t;sfx('s-place',.45,1.6);setTimeout(()=>sfx('s-land',.35,1.8),650)},f:u=>({k:KS(13+Math.min(3,Math.floor(u*4))),x:XK,y,sc:1,fl:false})},
       {d:.35,f:u=>({k:'tor-chodza24-'+(9+Math.floor(u*8)%24),x:XK,y:y+LWD*u,sc:1,fl:false})}],
       ()=>{S.p.y=FY(1,S.p.x);S.p.face=1;say('Kľúčik zapadol, dvakrát cvaklo a zámok spadol na zem. Teraz sa dá páka potiahnuť.',4)});return}
-  const st=[{d:.2+Math.abs(x0-X)/300,f:u=>({k:'tor-chodza24-'+(1+Math.floor(u*Math.abs(x0-X)/190*24)%24),x:lerp(x0,X,u),y:y0,sc:1,fl:X<x0})},
+  const st=[{d:.2+Math.abs(x0-X)/400,f:u=>({k:'tor-chodza24-'+(1+Math.floor(u*Math.abs(x0-X)/340*24)%24),x:lerp(x0,X,u),y:y0,sc:1,fl:X<x0})},
     {d:.35,f:u=>({k:'tor-chodza24-'+(1+Math.floor(u*8)%24),x:X,y:y0-LWD*u,sc:1,fl:false})},
     {d:.5,f:u=>{const i=1+Math.min(3,Math.floor(u*4));S.levF=i;return {k:'tor-paka-'+i,x:X,y,sc:1,fl:false}}}];
   // marti 27. 12. 00:27: najprv kľúčikom odomknúť zámok (samostatný krok), až potom potiahnuť páku
@@ -454,7 +454,7 @@ function boyKey(p){
   const N=sprReady('tor23');
   if(N&&p.mode==='lad')return 'tor-rebrik16-'+(1+Math.floor(p.cl*12)%16);
   if(N&&p.mode==='st'&&p.mv)return 'tor-schody16-'+(1+Math.floor(p.wd/210*16)%16);
-  if(N&&p.mv)return M.st==='chase'?'tor-beh16-'+(1+Math.floor(p.wd/270*16)%16):'tor-chodza24-'+(1+Math.floor(p.wd/190*24)%24);
+  if(N&&p.mv)return M.st==='chase'?'tor-beh16-'+(1+Math.floor(p.wd/320*16)%16):'tor-chodza24-'+(1+Math.floor(p.wd/340*24)%24);
   if(N&&p.mode==='walk')return 'tor-stoji16-'+(1+Math.floor(S.t*8)%16);
   if(p.mode==='lad'){const n=nfr('boy','tor-rebrik-');return 'tor-rebrik-'+(1+Math.floor(p.cl*9)%n)}
   if(p.mv){const n=nfr('boy','tor-chodza-');return 'tor-chodza-'+(1+Math.floor(p.wd/22*n/8)%n)}
@@ -647,7 +647,7 @@ const ROBJ=[
 const FATHER=['Zápisky z dielne','Ten tvor býval v dome dávno predo mnou. Starý hodinár ho volal kolieskový červ. Žije v stenách a živí sa tikotom hodín.','Kým hodiny idú, spí. Keď zastanú, prebudí sa a hľadá všetko, čo tiká… alebo dýcha.','Dnes v noci zastali všetky hodiny v dome, minútu pred polnocou. Červ vyliezol zo stien a rozbil moje veľké hodiny v hale, ktoré ho kedysi uspávali.','Ručička aj kyvadielko sa stratili v dome. Toto závažie sa mi ešte podarilo zachrániť a schovať sem, kým ho stihol zničiť. Už ho však počujem v stenách… cvaká a škrabe čoraz bližšie.','Kto tie hodiny opraví a spustí, nech ich nastaví na čas, keď zastali. Vraj o polnoci sa otvorí, čo je zatvorené.'];
 function rNear(){const p=S.p;let b=null,bd=1e9;for(const o of ROBJ){if(o.vis&&!o.vis())continue;const d=Math.abs(p.x-o.x);if(d<o.r&&d<bd){bd=d;b=o}}return b}
 function roomAct(X,parts,done,fr){const p=S.p,x0=p.x,y=RM.Y,fl=fr?false:X<x0?true:p.face<0;const st=[],D=Math.abs(x0-X);
-  if(D>3)st.push({d:D/580,f:u=>({k:'tor-chodza24-'+(1+Math.floor(u*D/(190*RM.K)*24)%24),x:lerp(x0,X,u),y,sc:RM.K,fl:X<x0})});
+  if(D>3)st.push({d:D/580,f:u=>({k:'tor-chodza24-'+(1+Math.floor(u*D/(340*RM.K)*24)%24),x:lerp(x0,X,u),y,sc:RM.K,fl:X<x0})});
   for(const q of parts)st.push({d:q.d,on:q.on,end:q.end,f:u=>{if(q.tick)q.tick(u);const n=q.ks.length,i=q.fps?Math.floor(u*q.d*q.fps)%n:Math.min(n-1,Math.floor(u*n));return {k:q.ks[i],x:X,y,sc:RM.K,fl:fr?false:D>3?X<x0:fl}}});
   if(!st.length){if(done)done();return}playAct(st,done)}
 /* marti 27. 12. 23:00 (video): hore sa Tor „teleportoval“ na holé lano a dole mal inú veľkosť. Teraz: vylezie na obrubu studne (tor-leze),
