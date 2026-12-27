@@ -1,4 +1,4 @@
-# Grokova PRIORITA 38 -> img/tor24.webp pre Dom 1: tor-kluc16-1..16 (odomykanie postojačky), tik-nakuka-1..12
+# Grokova PRIORITA 38 -> img/tor24.webp pre Dom 1: tor-kluc16-1..16 (odomykanie postojačky), tik-nakuka-1..12, tor-hlada16-1..16 (šmátranie v skrini)
 import json,sys
 from PIL import Image
 SRC=sys.argv[1];OUT=sys.argv[2]
@@ -14,7 +14,7 @@ def prep(cs,name,H,foot):
         cr=c.crop(b);w=max(1,round(cr.width*k));h=max(1,round(cr.height*k));cr=cr.resize((w,h),Image.LANCZOS)
         out.append((f'{name}-{i+1}',cr,round((b[0]-ax)*k),round((b[1]-foot)*k)))
     return out
-fr=prep(cells(SRC+'/tor-chlapec/sheet-klucom-postojacky.png',16),'tor-kluc16',170,482)+prep(cells(SRC+'/tik/sheet-tik-nakuka.png',12),'tik-nakuka',102,482)
+fr=prep(cells(SRC+'/tor-chlapec/sheet-klucom-postojacky.png',16),'tor-kluc16',170,482)+prep(cells(SRC+'/tik/sheet-tik-nakuka.png',12),'tik-nakuka',102,482)+prep(cells(SRC+'/tor-chlapec/sheet-hlada-dnu.png',16),'tor-hlada16',170,482)
 W=1400;x=y=rowh=0;pos={}
 for n,c,ox,oy in fr:
     if x+c.width>W:x=0;y+=rowh+2;rowh=0
