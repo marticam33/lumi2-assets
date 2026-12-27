@@ -36,6 +36,7 @@ def V(a,b):
 V("  const L=lightAt(x,y-80);tg.globalCompositeOperation='source-atop';","  tonuj(x,y)}\n// farba svetla v izbe, námraza a zlatenie na postave\nfunction tonuj(x,y){const ox=300,oy=580,L=lightAt(x,y-80);tg.globalCompositeOperation='source-atop';")
 V("function drawLamp(x,y,rot,k=1){","function drawLamp(x,y,rot,k=1,bez=0){");V("vec('lampa',0,0,46*k,{ay:0});g.filter","if(!bez)vec('lampa',0,0,46*k,{ay:0});g.filter")
 V('st.push({d:q.d,on:q.on,end:q.end,f:','st.push({d:q.d,o:q.o,on:q.on,end:q.end,f:');V('return {k:q.ks[i],x:X,y,sc:1,fl}','return {k:q.ks[i],x:X,y,sc:1,fl:q.o?!fl:fl}')
+V('const s=a.steps[a.i];a.t+=dt;','const s=a.steps[a.i];a.t+=a.pribeh?dt:dt*TCIN;')
 open(R+'js/dom2l.js','w').write(out)
 h=open(R+'dom2n.html').read().replace('dom2n.js','dom2l.js').replace('2501b','2613h').replace('{done(){}}','{done(){},go(){location.reload()}}')
 h=h.replace('<script src="js/atlas.js','<script src="js/balik.js?v=2613q"></script>\n<script src="js/atlas.js')

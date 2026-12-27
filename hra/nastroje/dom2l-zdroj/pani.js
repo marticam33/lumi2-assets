@@ -51,6 +51,7 @@ const leave=()=>{P.st='odchod';P.t=0};
 function sees(){const p=S.p;return P.a>.8&&!p.hide&&!(p.uk>0)&&!S.death&&!(S.safeT>0)&&pFloor()===P.f&&Math.abs(p.x-P.x)<520}
 // ani pri čakaní nestojí na mieste: pomaly pláva doľava a doprava
 const plavaj=(dt,a,b)=>{P.x=clamp(P.x+Math.cos(S.t*.8)*30*dt,a,b)};
+const PNAH=320; // rýchlosť naháňania; Tor beží 400, náskok má ostať rovnaký ako predtým (252 : 300)
 function updPani(dt){if(ROOM())return;const p=S.p,pf=pFloor();P.v=0;P.pk=Math.min(1,P.pk+dt*3.4);
   if(lit(PEC)){// nahnevaná sa vrhne na Tora, teplo z pece ju zmení na víchricu a tá vyletí von do zimy, kde je jej dobre
     if(!P.kon){P.kon=1;P.t=0;if(P.a<.5||P.f!==0||Math.abs(P.x-2000)>330){P.f=0;P.x=1960;P.a=0}P.st='koniec';P.dir=1;pose('utoci');P.pk=1;sfx('pani-krik',.6,.9)}
@@ -66,9 +67,9 @@ function updPani(dt){if(ROOM())return;const p=S.p,pf=pFloor();P.v=0;P.pk=Math.mi
   if(sees()&&P.st!=='chase'){P.st='chase';P.wait=.7;P.lost=0;pose('utoci');P.dir=Math.sign(p.x-P.x)||1;sfx('pani-krik',.6);if(!S.seen.zb){S.seen.zb=1;say('Vidí ma! Preč, skôr než ma chytí!',3)}}
   if(P.st==='chase'){pose('utoci');if(P.wait>0)return;
     if(p.hide){if(p.saw){if(go(p.hide.x-P.dir*70,240)||Math.abs(P.x-p.hide.x)<92){P.grab=(P.grab||0)+dt;if(P.grab>.6){P.grab=0;p.hide=null;p.uk=0;p.y=FY(p.f);die('pani')}}}else{P.st='hunt';P.tx=p.hide.x+(Math.random()<.5?-1:1)*190;P.wait=1;P.hunt=Math.min(P.hunt,10);pose('hlada')}return}
-    if(pf!==P.f){P.fol+=dt;go(P.lx??P.x,250);if(P.fol>1.6){P.fol=0;if(P.hunt>0)P.st='presun';else leave()}return}P.lx=p.x;P.fol=0;const c=S.act&&S.act.cur;
+    if(pf!==P.f){P.fol+=dt;go(P.lx??P.x,PNAH);if(P.fol>1.6){P.fol=0;if(P.hunt>0)P.st='presun';else leave()}return}P.lx=p.x;P.fol=0;const c=S.act&&S.act.cur;
     if(Math.abs(p.x-P.x)<82&&!(p.uk>0)&&!(S.vyT>S.t)&&(p.mode==='walk'&&(p.jh||0)<80||p.mode==='lad'&&FY(P.f)-p.y<150)&&!(c&&c.clip)){die('pani');return}
-    if(Math.abs(p.x-P.x)>820){P.lost+=dt;if(P.lost>.8){P.st='hunt';P.wait=.8}}else P.lost=0;go(p.x,252);return}
+    if(Math.abs(p.x-P.x)>820){P.lost+=dt;if(P.lost>.8){P.st='hunt';P.wait=.8}}else P.lost=0;go(p.x,PNAH);return}
   if(pf!==P.f){P.fol+=dt;if(P.fol>4){P.fol=0;if(P.hunt>7)P.st='presun';else leave();return}}else P.fol=0;
   // nechce v dome teplo: keď Tora nevidí, ide k lampe a zmrazí ju
   if(P.zh==null&&litN()>1&&pf===P.f){const c=LAMPS.map((q,i)=>i).filter(i=>i<PEC&&lit(i)&&LAMPS[i].f===P.f&&S.fire[i]>14);P.zh=c.length&&(!S.seen.zh||Math.random()<.55)?c[Math.random()*c.length|0]:-1;P.zt=0}

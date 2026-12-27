@@ -99,7 +99,7 @@ function front(P,b){g.save();g.clip(P);drawHouse(b);g.restore()}
 const VE={lampa:[668,962,66,112],cencul:[623,962,41,120],lad:[404,962,215,190],hv0:[1136,962,80,80],hv1:[1220,962,80,80],hv2:[1304,962,80,80],hv3:[1388,962,80,80]};
 function vec(n,x,y,h,o={}){const q=VE[n],i=IMG.veci;if(!ok(i))return;const w=(o.w??q[2]/q[3]*h);g.save();g.globalAlpha*=o.a??1;g.translate(x,y);if(o.r)g.rotate(o.r);if(o.fl)g.scale(-1,1);g.drawImage(i,q[0],q[1],q[2],q[3],-w*(o.ax??.5),-h*(o.ay??1),w,h);g.restore()}
 function playAct(steps,done){S.act={steps,i:0,t:0,done,cur:null};S.p.mv=false;S.p.vx=0;const s=steps[0];if(s.on)s.on();S.act.cur=s.f(0)}
-function updAct(dt){const a=S.act;if(!a)return false;const s=a.steps[a.i];a.t+=dt;const u=Math.min(1,a.t/s.d);a.cur=s.f(u);const p=S.p;p.x=a.cur.x;
+function updAct(dt){const a=S.act;if(!a)return false;const s=a.steps[a.i];a.t+=a.pribeh?dt:dt*TCIN;const u=Math.min(1,a.t/s.d);a.cur=s.f(u);const p=S.p;p.x=a.cur.x;
   if(a.t>=s.d){if(s.end)s.end();a.i++;a.t=0;if(a.i>=a.steps.length){S.act=null;if(a.done)a.done();return true}const n=a.steps[a.i];if(n.on)n.on();a.cur=n.f(0)}return true}
 function actAt(X,fl,parts,done){const p=S.p,x0=p.x,y=FY(p.f,X),f=p.f;const st=[];
   if(Math.abs(x0-X)>3)st.push({d:Math.abs(x0-X)/300,f:u=>({k:'tor-chodza-'+(1+Math.floor(u*Math.abs(x0-X)/22)%16),x:lerp(x0,X,u),y,sc:1,fl:X<x0})});
@@ -334,6 +334,7 @@ const leave=()=>{P.st='odchod';P.t=0};
 function sees(){const p=S.p;return P.a>.8&&!p.hide&&!(p.uk>0)&&!S.death&&!(S.safeT>0)&&pFloor()===P.f&&Math.abs(p.x-P.x)<520}
 // ani pri čakaní nestojí na mieste: pomaly pláva doľava a doprava
 const plavaj=(dt,a,b)=>{P.x=clamp(P.x+Math.cos(S.t*.8)*30*dt,a,b)};
+const PNAH=320; // rýchlosť naháňania; Tor beží 400, náskok má ostať rovnaký ako predtým (252 : 300)
 function updPani(dt){if(ROOM())return;const p=S.p,pf=pFloor();P.v=0;P.pk=Math.min(1,P.pk+dt*3.4);
   if(lit(PEC)){// nahnevaná sa vrhne na Tora, teplo z pece ju zmení na víchricu a tá vyletí von do zimy, kde je jej dobre
     if(!P.kon){P.kon=1;P.t=0;if(P.a<.5||P.f!==0||Math.abs(P.x-2000)>330){P.f=0;P.x=1960;P.a=0}P.st='koniec';P.dir=1;pose('utoci');P.pk=1;sfx('pani-krik',.6,.9)}
@@ -349,9 +350,9 @@ function updPani(dt){if(ROOM())return;const p=S.p,pf=pFloor();P.v=0;P.pk=Math.mi
   if(sees()&&P.st!=='chase'){P.st='chase';P.wait=.7;P.lost=0;pose('utoci');P.dir=Math.sign(p.x-P.x)||1;sfx('pani-krik',.6);if(!S.seen.zb){S.seen.zb=1;say('Vidí ma! Preč, skôr než ma chytí!',3)}}
   if(P.st==='chase'){pose('utoci');if(P.wait>0)return;
     if(p.hide){if(p.saw){if(go(p.hide.x-P.dir*70,240)||Math.abs(P.x-p.hide.x)<92){P.grab=(P.grab||0)+dt;if(P.grab>.6){P.grab=0;p.hide=null;p.uk=0;p.y=FY(p.f);die('pani')}}}else{P.st='hunt';P.tx=p.hide.x+(Math.random()<.5?-1:1)*190;P.wait=1;P.hunt=Math.min(P.hunt,10);pose('hlada')}return}
-    if(pf!==P.f){P.fol+=dt;go(P.lx??P.x,250);if(P.fol>1.6){P.fol=0;if(P.hunt>0)P.st='presun';else leave()}return}P.lx=p.x;P.fol=0;const c=S.act&&S.act.cur;
+    if(pf!==P.f){P.fol+=dt;go(P.lx??P.x,PNAH);if(P.fol>1.6){P.fol=0;if(P.hunt>0)P.st='presun';else leave()}return}P.lx=p.x;P.fol=0;const c=S.act&&S.act.cur;
     if(Math.abs(p.x-P.x)<82&&!(p.uk>0)&&!(S.vyT>S.t)&&(p.mode==='walk'&&(p.jh||0)<80||p.mode==='lad'&&FY(P.f)-p.y<150)&&!(c&&c.clip)){die('pani');return}
-    if(Math.abs(p.x-P.x)>820){P.lost+=dt;if(P.lost>.8){P.st='hunt';P.wait=.8}}else P.lost=0;go(p.x,252);return}
+    if(Math.abs(p.x-P.x)>820){P.lost+=dt;if(P.lost>.8){P.st='hunt';P.wait=.8}}else P.lost=0;go(p.x,PNAH);return}
   if(pf!==P.f){P.fol+=dt;if(P.fol>4){P.fol=0;if(P.hunt>7)P.st='presun';else leave();return}}else P.fol=0;
   // nechce v dome teplo: keď Tora nevidí, ide k lampe a zmrazí ju
   if(P.zh==null&&litN()>1&&pf===P.f){const c=LAMPS.map((q,i)=>i).filter(i=>i<PEC&&lit(i)&&LAMPS[i].f===P.f&&S.fire[i]>14);P.zh=c.length&&(!S.seen.zh||Math.random()<.55)?c[Math.random()*c.length|0]:-1;P.zt=0}
@@ -499,7 +500,7 @@ function updPz(dt){const z=S.pz;z.t+=dt;if(pressed.X){zavriPz();return}const zv=
   for(const q of z.k){let d=((q.r-q.a)%4+6)%4-2;q.a+=d*Math.min(1,dt*13);q.w=Math.max(0,q.w-dt);const T=q.in?pzCiel(q):z.g&&z.g.q===q?[z.g.x,z.g.y]:pzHome(q),k=Math.min(1,dt*(z.g&&z.g.q===q?30:10));q.x+=(T[0]-q.x)*k;q.y+=(T[1]-q.y)*k;q.s+=((q.in||z.g&&z.g.q===q&&z.g.m?1:.66)-q.s)*k}
   if(z.done){z.done+=dt;if(z.done>3.2){zavriPz();hotovoVitraz()}}}
 function hotovoVitraz(){S.vitr=1;S.luc=.01;S.p.face=1;sfx('memory',.5);const p=S.p,x0=p.x,y=FY(3),D=Math.abs(LUCX-x0),st=(d,k,o={})=>({d,f:()=>({k,x:LUCX,y,sc:1,fl:true}),...o});
-  playAct([{d:3,on:()=>say('Posledné sklíčko… Ela, vidím ťa!',3.4),f:()=>({k:'tor-stoji-1',x:x0,y,sc:1,fl:false})},{d:D/260,f:u=>({k:'tor-chodza-'+(1+Math.floor(u*D/22)%16),x:lerp(x0,LUCX,u),y,sc:1,fl:false})},st(2.6,'tor-stoji-1',{on:()=>say('To svetlo… je také krásne.',4.5)}),{d:4.6,on:()=>sfx('ice',.4,.7),f:u=>({k:'premena',n:1+Math.floor(u*31.99),x:LUCX,y,sc:1,fl:false,sv:Math.sin(u*Math.PI)})},{d:4,on:()=>say('Moje ruky… Mesiac ma začaroval!',3.8),f:()=>({k:'premena',n:32,x:LUCX,y,sc:1,fl:false,sv:0})},{d:5,on:()=>say('Vzal mi moje telo. Ale Elu mu nenechám.',4.6),f:u=>({k:'premena',n:32,x:LUCX,y,sc:1,fl:false,sv:0,blk:clamp((u-.72)/.28,0,1)})}],()=>{S.kon=.01})}
+  playAct([{d:3,on:()=>say('Posledné sklíčko… Ela, vidím ťa!',3.4),f:()=>({k:'tor-stoji-1',x:x0,y,sc:1,fl:false})},{d:D/260,f:u=>({k:'tor-chodza-'+(1+Math.floor(u*D/22)%16),x:lerp(x0,LUCX,u),y,sc:1,fl:false})},st(2.6,'tor-stoji-1',{on:()=>say('To svetlo… je také krásne.',4.5)}),{d:4.6,on:()=>sfx('ice',.4,.7),f:u=>({k:'premena',n:1+Math.floor(u*31.99),x:LUCX,y,sc:1,fl:false,sv:Math.sin(u*Math.PI)})},{d:4,on:()=>say('Moje ruky… Mesiac ma začaroval!',3.8),f:()=>({k:'premena',n:32,x:LUCX,y,sc:1,fl:false,sv:0})},{d:5,on:()=>say('Vzal mi moje telo. Ale Elu mu nenechám.',4.6),f:u=>({k:'premena',n:32,x:LUCX,y,sc:1,fl:false,sv:0,blk:clamp((u-.72)/.28,0,1)})}],()=>{S.kon=.01});S.act.pribeh=1}
 {const xy=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*VW,(e.clientY-r.top)/r.height*VH]},hit=(x,y)=>{const z=S.pz;let b=null,bd=1e9;for(const q of z.k){if(q.in)continue;const d=Math.hypot(q.x-x,q.y-y);if(d<PQ*.27&&d<bd){b=q;bd=d}}return b};
   cv.addEventListener('pointerdown',e=>{if(S.kon>0){if(FILM&&!FILM.koniec){if(FILM.t>1.2&&filmPreskoc(...xy(e)))koniecFilmu()}else if(S.kon>2.5)LUMI2HUB.go(3);return}const z=S.pz;if(!z||z.done)return;const [x,y]=xy(e);if(Math.hypot(x-46,y-46)<38){zavriPz();return}const q=hit(x,y);if(!q)return;z.sel=z.k.indexOf(q);z.g={q,x:q.x,y:q.y,dx:q.x-x,dy:q.y-y,sx:x,sy:y,m:0};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
   cv.addEventListener('pointermove',e=>{const z=S.pz;if(!z||!z.g)return;const [x,y]=xy(e),G=z.g;if(!G.m&&Math.hypot(x-G.sx,y-G.sy)>12)G.m=1;if(G.m){G.x=x+G.dx;G.y=y+G.dy}});
@@ -533,7 +534,7 @@ function drawViry(zad){if(!ok(IMG.para)||P.a<=0)return;const t=S.t,ch=P.st==='ch
 const BX=2700,BY=477,B={st:'lad',f:3,x:BX,y:BY,fl:true,an:'ozije',t0:0,oz:0,dr:0};
 const bAn=a=>{if(B.an!==a){B.an=a;B.t0=S.t}},hav=(v=.5)=>sfx('burka',v,.95+Math.random()*.12);
 function zohrej(){if(!lit(PEC)){actAt(BX-98,false,[{ks:sn('hreje',1,2,3,4),d:.6},{ks:sn('hreje',5),d:.8},{ks:sn('hreje',18,19,20),d:.4}],()=>say('Fifo! Je celý v ľade… Na ten treba teplo z celého domu.',4.5));return}
-  sfx('memory',.3);actAt(BX-98,false,[{ks:sn('hreje',...rad(1,6)),d:.9},{ks:sn('hreje',...rad(7,14)),fps:7,d:3.2,tick:u=>{B.oz=u*.4},on:()=>sfx('ice',.3,.8)},{ks:sn('hreje',...rad(15,20)),d:.9,tick:u=>{B.oz=.4+u*.28}},{ks:sn('stoji',1),d:1.2,on:()=>hav(),tick:u=>{B.oz=.68+u*.32}}],()=>{B.st='volna';B.y=FY(3);bAn('sedi');say('Si v poriadku, Fifo! Poď, ideme spolu.',4)})}
+  sfx('memory',.3);actAt(BX-98,false,[{ks:sn('hreje',...rad(1,6)),d:.9},{ks:sn('hreje',...rad(7,14)),fps:7,d:3.2,tick:u=>{B.oz=u*.4},on:()=>sfx('ice',.3,.8)},{ks:sn('hreje',...rad(15,20)),d:.9,tick:u=>{B.oz=.4+u*.28}},{ks:sn('stoji',1),d:1.2,on:()=>hav(),tick:u=>{B.oz=.68+u*.32}}],()=>{B.st='volna';B.y=FY(3);bAn('sedi');say('Si v poriadku, Fifo! Poď, ideme spolu.',4)});S.act.pribeh=1}
 function updBurka(dt){const p=S.p;if(B.st==='lad'){if(!S.act)B.oz=0;return}if(p.f!==3){if(B.an!=='sedi')bAn('sedi');return}
   const d=p.x-B.x,ad=Math.abs(d);if(ad>170||B.go&&ad>94){B.go=1;const v=clamp(ad*2.3,190,430),s=Math.min(Math.max(0,ad-80),v*dt);B.fl=d<0;B.x+=Math.sign(d)*s;B.dr+=s;bAn('beh');return}B.go=0;
   if(B.an!=='sadne'&&B.an!=='sedi'){B.fl=d<0;bAn('sadne')}else if(B.an==='sadne'&&S.t-B.t0>.5)bAn('sedi');if(ad>20)B.fl=d<0}
@@ -650,15 +651,17 @@ const POS=(()=>{const K='lumi2.postup',V=1;let n=0,konec=0,peciem=null;
   function tik(dt){if(peciem&&hc()&&ok(IMG.teplo)){for(const i of peciem){const q=LAMPS[i],m={i,x:q.x,y:q.ly};if(i!==PEC)field(m);bake(m)}peciem=null}n+=dt;if(n>2){n=0;uloz()}}
   const hned=()=>{try{uloz()}catch(e){}};addEventListener('pagehide',hned);document.addEventListener('visibilitychange',()=>{if(document.hidden)hned()});
   return {obnov,tik,hotovo(){konec=1;pis(null)}}})();
+// marti 27. 12. 23:53: Tor má byť svižnejší. TCH chôdza (bolo 300), TSCH schody a rebríky (bolo 330), TCIN zrýchlenie činností; príbehové scény (S.act.pribeh) idú pôvodným tempom
+const TCH=400,TSCH=440,TCIN=1.4;
 const ax0=()=>(pressed.R?1:0)-(pressed.L?1:0);
-function updTor(dt){const p=S.p;if(S.act){updAct(dt);return}if(S.show>0){p.mv=false;return}if(p.hide&&(p.hk??1)<1)p.hk=Math.min(1,p.hk+dt/.42);if(p.uk>0){p.uk-=dt/.36;p.mv=false;return}if(p.hide){p.mv=false;if(pressed.U||pressed.D||p.hk>=1&&ax0())unhide();return}const ax=(keys.R?1:0)-(keys.L?1:0);
+function updTor(dt){const p=S.p;if(S.act){updAct(dt);return}if(S.show>0){p.mv=false;return}if(p.hide&&(p.hk??1)<1)p.hk=Math.min(1,p.hk+dt/.3);if(p.uk>0){p.uk-=dt/.26;p.mv=false;return}if(p.hide){p.mv=false;if(pressed.U||pressed.D||p.hk>=1&&ax0())unhide();return}const ax=(keys.R?1:0)-(keys.L?1:0);
   if(p.mode==='walk'){const n=near(p);if(pressed.D&&n&&n.D){n.D();return}if(pressed.U&&n&&n.U){n.U();return}
     const L=linkAt(p,pressed.U?1:-1);if((pressed.U||pressed.D)&&!p.jh&&L){p.mode='lad';p.lk=L;p.lt=pressed.U?0:1;p.x=pressed.U?L.a.x:L.b.x;p.vx=0;return}
     if(pressed.U&&!p.jh){p.jv=560;p.jh=.01;sfx('s-jump',.3)}
-    if(ax)p.face=ax;p.vx=p.vx||0;const tv=ax*300,ac=300/(!p.jh&&naLade(p.f,p.x)?1.1:ax?.1:.09);p.vx+=clamp(tv-p.vx,-ac*dt,ac*dt);p.mv=Math.abs(p.vx)>25;const F=FL[p.f],ox=p.x;p.x=clamp(p.x+p.vx*dt,F.x0,F.x1);if(p.x===F.x0||p.x===F.x1)p.vx=0;const o=p.wd;p.wd+=Math.abs(p.x-ox);p.y=FY(p.f);
+    if(ax)p.face=ax;p.vx=p.vx||0;const tv=ax*TCH,ac=TCH/(!p.jh&&naLade(p.f,p.x)?1.1:ax?.1:.09);p.vx+=clamp(tv-p.vx,-ac*dt,ac*dt);p.mv=Math.abs(p.vx)>25;const F=FL[p.f],ox=p.x;p.x=clamp(p.x+p.vx*dt,F.x0,F.x1);if(p.x===F.x0||p.x===F.x1)p.vx=0;const o=p.wd;p.wd+=Math.abs(p.x-ox);p.y=FY(p.f);
     if(p.mv&&Math.floor(o/176)!==Math.floor(p.wd/176))sfx('s-step',.2,.9+Math.random()*.2);if(!p.mv&&!ax)p.wd=0;
     if(p.jh){p.jv-=1700*dt;p.jh=Math.max(0,p.jh+p.jv*dt);if(!p.jh){sfx('s-land',.3);p.jv=0}}
-  }else{const L=p.lk,ya=FY(L.a.f),yb=FY(L.b.f),dir=(keys.U?1:0)-(keys.D?1:0);p.lt=clamp(p.lt+dir*dt/((ya-yb)/330),0,1);p.mv=!!dir;p.cl=(p.cl||0)+(dir?dt:0);p.x=lerp(L.a.x,L.b.x,p.lt);p.y=lerp(ya,yb,p.lt);
+  }else{const L=p.lk,ya=FY(L.a.f),yb=FY(L.b.f),dir=(keys.U?1:0)-(keys.D?1:0);p.lt=clamp(p.lt+dir*dt/((ya-yb)/TSCH),0,1);p.mv=!!dir;p.cl=(p.cl||0)+(dir?dt*TSCH/330:0);p.x=lerp(L.a.x,L.b.x,p.lt);p.y=lerp(ya,yb,p.lt);
     if(p.lt>=1&&dir>0){p.mode='walk';p.f=L.b.f;p.y=yb}else if(p.lt<=0&&dir<0){p.mode='walk';p.f=L.a.f;p.y=ya}}}
 function update(dt){const clr=()=>{for(const k in pressed)pressed[k]=false};if(S.kon>0){if(!S.ulo){S.ulo=1;LUMI2HUB.done(2);POS.hotovo()}if(updFilm(dt)){clr();return}S.kon+=dt;if(S.kon>2.5){if(pressed.D||pressed.U)LUMI2HUB.go(3);else if(pressed.X)LUMI2HUB.go(0)}clr();return}if(S.koh){clr();return}if(S.pz){S.t+=dt;updPz(dt);clr();return}if(S.luc>0)S.luc+=dt;if(pressed.X){LUMI2HUB.go(0);return}S.t+=dt;for(let i=0;i<6;i++)if(S.fire[i]>0)S.fire[i]+=dt;
   POS.tik(dt);updMelt(dt);if(S.show>0){S.show-=dt;if(S.show<=0){for(let i=0;i<PEC;i++)if(!lit(i))S.fire[i]=.01;say('Celý dom sa prebudil! Teplo ide až hore do skleníka.',5)}}if(S.safeT>0&&!(S.flash>0))S.safeT-=dt;if(S.flash>0){const o=S.flash;S.flash=Math.max(0,S.flash-dt);if(o>.7&&S.flash<=.7)respawn()}else if(S.death){S.death.t+=dt;if(S.death.kind==='pani')P.x=lerp(P.cx,S.p.x-P.dir*128,ease(clamp(S.death.t/.5,0,1)));if(S.death.t>3)caught()}else updTor(dt);updKyv(dt);if(!S.death&&!(S.flash>.7)){updPani(dt);updPara(dt);updBurka(dt);updNastrahy(dt);updMesiac(dt);updShards(dt);updGla(dt)}if(S.p.f===0&&!S.act&&!S.seen.piv){S.seen.piv=1;if(!litN())say('Brr, tu dole je najväčšia zima. Čo je to za obrovskú vec v rohu?',4.5)}updFog(dt);if(S.msg){S.msg.a+=dt;if(S.msg.a>S.msg.d)S.msg=null}
