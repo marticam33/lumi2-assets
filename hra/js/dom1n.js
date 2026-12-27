@@ -21,7 +21,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2305x';
+const V='?v=2305y';
 const IMG={};for(const k of ['dom','kyvadlo','zivot','paka','paka-stena','tor-chrbat','lampas','zosit','vedro','poklop-diera','g-kukucka','g-zavazie','g-zrkadlo3','g-komoda','nab-truhla-povala','nab-postel','nab-stol-pracovna','nab-skrina','nab-kreslo','piv-vinica','piv-regal','piv-uhlie','piv-debny','piv-retaz','nab-policka-hracky','nab-stol-dielna','nab-konik','nab-otcove-hodiny-bez-kyvadla','nab-otcove-kyvadlo','cerv','zamok','dop-zavaraniny','mreza-mriez','mreza-rura','p28-kufre','p28-hodiny2','nab-truhla-telo','nab-truhla-veko','mreza-studna'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
@@ -160,7 +160,7 @@ function drawHid(h,k,x0){let pu=-1;const p=S.p,hs=S.hs,inn=!!p.hide,cr=!!h.crawl
   let xs=null;if(!cr&&!h.pose&&!h.zp&&!(k>=1&&inn)){const im=IMG[h.img],hw=ok(im)?im.naturalWidth*h.h/im.naturalHeight/2:60,sd=Math.sign(x0-h.x)||(p.face>0?1:-1);xs=h.x+sd*(hw+24);
     if(k<.38){const v=k/.38,ve=v*v*(3-2*v);x=x0+(xs-x0)*ve;key='tor-chodza24-'+(1+Math.floor(Math.abs(x-x0)/190*24)%24);flip=inn?xs<x0:x0<xs;e=0}
     else{const v=(k-.38)/.62;e=v*v*(3-2*v);key='tor-krci-'+(1+Math.floor(v*7.99));flip=inn?h.hx<xs:xs<h.hx}}
-  x=xs!=null?(k<.38?x:xs+(h.hx-xs)*e):x0+(h.hx-x0)*e;if(h.hc&&inn)x+=(flip?1:-1)*h.hc*e;if(h.side&&inn){const im=IMG[h.img],hw=ok(im)?im.naturalWidth*h.h/im.naturalHeight/2:60;x+=h.side*(h.sw??Math.max(0,hw-12-(h.hx-h.x)*h.side))*e}if(h.side&&inn&&k>=1&&pu>=0)x+=h.side*40*Math.sin(Math.PI*Math.min(1,pu*1.6))*(pu<.62?1:Math.max(0,1-(pu-.62)/.38));const y0=FY(h.f,x0),y=y0+(h.hy-y0)*e;
+  x=xs!=null?(k<.38?x:xs+(h.hx-xs)*e):x0+(h.hx-x0)*e;if(h.hc&&inn)x+=(flip?1:-1)*h.hc*e;if(h.side&&inn){const im=IMG[h.img],hw=ok(im)?im.naturalWidth*h.h/im.naturalHeight/2:60;x+=h.side*(h.sw??Math.max(0,hw-12-(h.hx-h.x)*h.side))*e}if(h.side&&inn&&k>=1&&pu>=0)x+=h.side*(h.pk??40)*Math.sin(Math.PI*Math.min(1,pu*1.6))*(pu<.62?1:Math.max(0,1-(pu-.62)/.38));const y0=FY(h.f,x0),y=y0+(h.hy-y0)*e;
   g.save();if(h.clipY&&inn&&e>.3){g.beginPath();g.rect(-1e4,-1e4,3e4,h.clipY+1e4);g.clip()}if(h.clipW&&inn&&k>=1){g.beginPath();g.rect(h.x+(h.cx||0)-h.clipW/2,-1e4,h.clipW,2e4);g.clip()}const eq=Math.round(e*8)/8,br=1-(1-(h.dark?.4:.97))*eq;g.__F=eq>0?'brightness('+br.toFixed(3)+') saturate('+(1-.4*eq).toFixed(2)+')':'';const kset=setOf('boy',key);
   let yy=y;if(h.occ!=='skrina'){const vk=key.startsWith('tor-vykukne-'),bs=vk?setOf('boy','tor-skryty-1'):kset,fr=SPR[bs]&&SPR[bs].fr[vk?'tor-skryty-1':key];if(fr){const hh=-fr[5]*SPR[bs].s*sc;yy=y+(cr?Math.max(0,(h.top-9+hh)-y):(h.top-34+hh)-y)*e;if(!cr&&inn&&k>=1&&pu>=0&&!vk&&!h.side)yy-=24*Math.sin(Math.PI*Math.min(1,pu*1.6))*(pu<.62?1:Math.max(0,1-(pu-.62)/.38))}}if(h.lean&&inn&&e>0){g.translate(x,yy);g.rotate(h.side*h.lean*e);g.translate(-x,-yy)}sprDraw(g,kset,key,x,yy,flip,sc);g.restore()}
 function hidD(h,k,x0){const e=k*k*(3-2*k),a=dFeet(x0,FY(h.f,x0)),b=h.d??(dMax(h.dx??h.hx,h.top+12,h.top+60)-.1);return a+(b-a)*e}
@@ -473,7 +473,7 @@ const HIDES=[
   {svk:1,f:1,x:2460,r:60,img:'nab-kreslo',fy:1490,h:195,hx:2460,hc:28,clipW:96,cx:-22,hy:1486,top:1295,idle:'skr-cupi',lab:'za kreslo'},
   {svk:1,f:0,x:1770,r:110,img:'piv-vinica',fy:1985,h:300,hx:1770,hy:1980,top:1685,occ:'skrina',idle:'skr-skrina',side:1,sw:40,lean:.25,lab:'za vínicu so sudmi'}/* marti 27. 12. 10:32: Tora nebolo vôbec vidno; teraz sa nakloní spoza hrany a trčí mu hlava */,
   {f:3,x:2651,r:90,img:'p28-kufre',fy:472,h:200,hx:2651,hy:468,top:286,clipY:472,idle:'skr-cupi',lab:'za kufre'},
-  {f:3,x:2265,r:70,img:'p28-hodiny2',fy:472,h:328,hx:2265,hy:468,top:172,occ:'skrina',idle:'skr-skrina',side:1,lab:'za hodiny'},
+  {f:3,x:2265,r:70,img:'p28-hodiny2',fy:472,h:328,hx:2265,hy:468,top:172,occ:'skrina',idle:'skr-skrina',side:1,sw:-6,pk:16,lean:.12,lab:'za hodiny'}/* marti 27. 12. 15:09: vykukoval skoro celý, teraz stojí za hodinami a nakloní sa len hlavou */,
   {f:2,x:1530,r:65,img:'nab-policka-hracky',fy:996,h:170,hx:1530,hy:992,top:826,idle:'skr-cupi',lab:'za poličku'},
   {f:1,x:1395,r:110,img:'nab-stol-dielna',fy:1476,h:180,hx:1395,hy:1472,top:1342,clipY:1452,idle:'skr-cupi',lab:'za pracovný stôl'},
   {f:3,x:1166,r:60,img:'g-zrkadlo3',fy:466,h:215,hx:1166,hy:462,top:262,occ:'skrina',idle:'skr-skrina',side:1,sw:28,lab:'za zrkadlo'},
