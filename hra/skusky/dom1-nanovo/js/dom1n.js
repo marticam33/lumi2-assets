@@ -21,7 +21,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2305u';
+const V='?v=2305w';
 const IMG={};for(const k of ['dom','kyvadlo','zivot','paka','paka-stena','tor-chrbat','lampas','zosit','vedro','poklop-diera','g-kukucka','g-zavazie','g-zrkadlo3','g-komoda','nab-truhla-povala','nab-postel','nab-stol-pracovna','nab-skrina','nab-kreslo','piv-vinica','piv-regal','piv-uhlie','piv-debny','piv-retaz','nab-policka-hracky','nab-stol-dielna','nab-konik','nab-otcove-hodiny-bez-kyvadla','nab-otcove-kyvadlo','cerv','zamok','dop-zavaraniny','mreza-mriez','mreza-rura','p28-kufre','p28-hodiny2','nab-truhla-telo','nab-truhla-veko','mreza-studna'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
@@ -565,7 +565,7 @@ function drawMidCard(){const F=S.midFx;if(!F||F.mo==null)return;const u=S.t-F.mo
   g.shadowBlur=0;g.fillStyle='#e9dcc0';g.font='600 '+Math.round(22*UIK)+'px "EB Garamond",serif';g.fillText('Otcove hodiny opäť idú. Zrkadlo sa otvorilo.',0,40*UIK);g.restore()}
 
 // ===== priestor pod studňou: otcova tajná dielňa (img/dom1n/komora.webp, 2400×1000) =====
-const RB=987,RBO=118,RM={W:2400,H:1000,Y:905,x0:150,x1:2260,K:1.45},RZ=()=>VH/RM.H;
+const RB=987,RM={W:2400,H:1000,Y:905,x0:150,x1:2260,K:.9}/* marti 27. 12. 14:57: Tor v dielni rovnako veľký ako v dome (predtým 1.45) */,RBO=Math.round(118*RM.K/1.45),RZ=()=>VH/RM.H;
 const ROBJ=[
   {x:500,r:95,vis:()=>!S.inv.zav&&!S.used.zav,lab:()=>'vziať závažie zo stola',act(){roomAct(500,frOk('tor-zdvst-16')?[{ks:SEQ('tor-zdvst',7),d:.75,end:()=>{S.inv.zav=1;sfx('pick',.45)}},{ks:SEQ('tor-zdvst',16,8),d:.95}]:[{ks:REACH,d:.5,end:()=>{S.inv.zav=1;sfx('pick',.45)}},{ks:['tor-stoji16-1'],d:.2}],()=>say('Mosadzné závažie z otcových hodín. Prečo ho otec skryl sem dole?',4))}},
   {x:745,r:60,lab:()=>'otcove zápisky',act(){roomAct(745,frOk('tor-zdvst-16')?[{ks:SEQ('tor-zdvst',7),d:.75,end:()=>sfx('pick',.35,1.2)},{ks:['tor-zdvst-7'],d:.35},{ks:SEQ('tor-zdvst',16,8),d:.9}]:[{ks:PICK,d:.6}],()=>{S.letter={a:0};S.readL=1;vo('list-otca');for(const k in pressed)pressed[k]=false})}},
@@ -611,7 +611,7 @@ function updRoom(dt){const p=S.p;if(S.act){updAct(dt);camRoom(dt);return}
 function camRoom(dt){const vw=VW/RZ(),tx=clamp(S.p.x-vw/2,0,Math.max(0,RM.W-vw));S.rcam=S.rcam==null?tx:S.rcam+(tx-S.rcam)*Math.min(1,dt*3)}
 function renderRoom(){const z=RZ(),cx=S.rcam||0,p=S.p,t=S.t;g.setTransform(1,0,0,1,0,0);g.fillStyle='#05040a';g.fillRect(0,0,VW,VH);
   g.setTransform(z,0,0,z,-cx*z,0);if(ok(IMG.komora))g.drawImage(IMG.komora,0,0);
-  {const c=S.act&&S.act.cur,inB=c&&c.bk,BW=85,BH=BW*102/72,ye=(inB?c.y:RM.Y)+4-188*TORK*RM.K*((SPR.tor22&&SPR.tor22.s)||1);if(ok(IMG.komora))for(let y=318;y<ye;y+=200)g.drawImage(IMG.komora,984,90,8,Math.min(200,ye-y),RB-4,y,8,Math.min(200,ye-y));
+  {const c=S.act&&S.act.cur,inB=c&&c.bk,BW=85*RM.K/1.45,BH=BW*102/72,ye=(inB?c.y:RM.Y)+4-188*TORK*RM.K*((SPR.tor22&&SPR.tor22.s)||1);if(ok(IMG.komora))for(let y=318;y<ye;y+=200)g.drawImage(IMG.komora,984,90,8,Math.min(200,ye-y),RB-4,y,8,Math.min(200,ye-y));
    const F=SPR.tor22&&SPR.tor22.fr['tor-dovedra-1'];if(!inB&&F&&sprReady('tor22')){const k=TORK*RM.K*SPR.tor22.s,c0=60;g.drawImage(SPRI.tor22,F[0]+c0,F[1],F[2]-c0,F[3],RB+(F[4]+c0)*k,RM.Y+4+F[5]*k,(F[2]-c0)*k,F[3]*k)}}
   if(!S.inv.zav&&!S.used.zav&&ok(IMG['ik-zavazie'])){const im=IMG['ik-zavazie'],h=64,w=im.naturalWidth/im.naturalHeight*h;g.drawImage(im,520-w/2,672-h,w,h)}
   if(S.rShard&&!S.shards.includes(1)&&ok(IMG.ulomok)){const q=SHARDS[1],y=RM.Y-110+Math.sin(t*2)*10,fr=Math.floor(t*8)%8;g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(q.x,y,0,q.x,y,100);gr.addColorStop(0,'rgba(170,200,255,.5)');gr.addColorStop(1,'rgba(170,200,255,0)');g.fillStyle=gr;g.fillRect(q.x-100,y-100,200,200);g.globalCompositeOperation='source-over';g.drawImage(IMG.ulomok,fr*256,0,256,256,q.x-44,y-44,88,88)}
@@ -1202,7 +1202,7 @@ function renderScreen(t,p,Z,cx,cy,inRoom){
   // HUD: pokusy (sviečky), úlomky, hudba – jeden teplý panel bez drobných popisov
   {g.save();const gr=g.createLinearGradient(0,6,0,66);gr.addColorStop(0,'rgba(40,26,18,.72)');gr.addColorStop(1,'rgba(20,12,10,.55)');g.fillStyle=gr;rr(VW-352,6,344,60,22);g.fill();g.strokeStyle='rgba(230,190,120,.35)';g.lineWidth=1.5;rr(VW-352,6,344,60,22);g.stroke();g.restore()}
   for(let i=0;i<3;i++){const x=VW-62-i*50,on=i<S.lives,im=IMG.zivot;if(!ok(im))continue;const fl=on?1+.03*Math.sin(t*9+i*2):1;g.save();if(on){g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(x+18,20,0,x+18,20,26);gr.addColorStop(0,'rgba(255,180,90,'+(.28+.06*Math.sin(t*7+i))+')');gr.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=gr;g.fillRect(x-10,-6,56,52);g.globalCompositeOperation='source-over'}g.drawImage(im,on?0:128,0,128,128,x,8,50*fl,50);g.restore()}
-  {g.save();g.font='600 '+Math.round(13*UIK)+'px "EB Garamond",serif';g.textAlign='center';if(Object.keys(S.inv).some(k=>S.inv[k])){g.fillStyle='rgba(8,6,16,.6)';rr(82,70,90,18,9);g.fill();g.fillStyle='#e9dcc0';g.fillText('vrecko',127,83)}g.restore()}
+  /* marti 27. 12. 15:01: nápis „vrecko“ netreba, stačí obrázok veci */
   if(ok(IMG.ulik)){g.drawImage(IMG.ulik,VW-250,16,36,36);g.font='700 '+Math.round(22*UIK)+'px "EB Garamond",serif';g.textAlign='left';g.fillStyle='#dfe8ff';g.fillText(S.shards.length+'/'+SHARDS.length,VW-210,42)}
   {g.font='700 '+Math.round(20*UIK)+'px "EB Garamond",serif';g.textAlign='center';g.fillStyle=MZ.on?'#f3dcae':'rgba(243,220,174,.4)';g.fillText(MZ.on?'♪':'♪̸',VW-310,44)}
   {let x=90;for(const [k,ik] of [['zosit','zosit'],['kluc','klucik'],['kyv','kyvadlo'],['ruc','rucicka'],['zav','zavazie']]){if(!S.inv[k])continue;const im=IMG['ik-'+ik];if(ok(im)){const h=44,w=im.naturalWidth/im.naturalHeight*h;g.fillStyle='rgba(10,8,20,.5)';g.beginPath();g.arc(x+22,38,28,0,7);g.fill();g.drawImage(im,x+22-w/2,16,w,h)}x+=62}}
