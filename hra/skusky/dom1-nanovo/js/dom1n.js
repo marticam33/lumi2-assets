@@ -21,7 +21,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2305z';
+const V='?v=2306a';
 const IMG={};for(const k of ['dom','kyvadlo','zivot','paka','paka-stena','tor-chrbat','lampas','zosit','vedro','poklop-diera','g-kukucka','g-zavazie','zavazie-strop','g-zrkadlo3','g-komoda','nab-truhla-povala','nab-postel','nab-stol-pracovna','nab-skrina','nab-kreslo','piv-vinica','piv-regal','piv-uhlie','piv-debny','piv-retaz','nab-policka-hracky','nab-stol-dielna','nab-konik','nab-otcove-hodiny-bez-kyvadla','nab-otcove-kyvadlo','cerv','zamok','dop-zavaraniny','mreza-mriez','mreza-rura','p28-kufre','p28-hodiny2','nab-truhla-telo','nab-truhla-veko','mreza-studna'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
@@ -1112,6 +1112,13 @@ function actDoor(D,dir){const p=S.p,f=p.f,FYf=x=>FY(f,x),kd=1-(FYf(D.p0)-D.dy)/7
     playAct(st,()=>{p.x=xo;p.y=FYf(xo);p.face=dir})}}
 // stĺp medzi izbami je rez steny: Tor v ňom nikdy nestojí (po skoku, po vyliezaní zo skrýše), posunie sa na bližšiu stranu
 function postFree(f,x,from){const fy=FY(f,x);for(const [a,b,c,d] of POSTS)if(fy>c&&fy<=d+40&&x>a-30&&x<b+30){const L=a-30,Rr=b+30;return from!=null?(from<(a+b)/2?L:Rr):(x-L<Rr-x?L:Rr)}return x}
+/* marti 27. 12. 15:46: Tor nesmie ísť popred stenu medzi izbami, ale viditeľne cez otvor dverí.
+   Spodná časť trámu je priechod (tma za Torom), po bokoch ostanú zárubne pred Torom, hore preklad, Tor v priechode stmavne. */
+function drawDoorGaps(pass){if(!ok(IMG.dom)||S.room)return;for(const [a,b,c,d] of POSTS){const fl=d<1100?1008:1532,top=fl-246,J=7;
+  if(pass===0){const gr=g.createLinearGradient(0,top,0,top+40);gr.addColorStop(0,'rgba(6,4,3,0)');gr.addColorStop(1,'rgba(6,4,3,.9)');g.fillStyle=gr;g.fillRect(a+J,top,b-a-2*J,40);g.fillStyle='rgba(6,4,3,.9)';g.fillRect(a+J,top+40,b-a-2*J,d-top-40);
+    g.fillStyle='rgba(0,0,0,.35)';g.fillRect(a+J,d-6,b-a-2*J,6)}
+  else{const p=S.p,inn=p.f===(fl===1008?2:1)&&p.x>a-60&&p.x<b+60;if(inn){const k=1-Math.min(1,Math.max(0,Math.max(a-p.x,p.x-b))/60);g.fillStyle='rgba(6,4,3,'+(.42*k).toFixed(3)+')';g.fillRect(a+J,top,b-a-2*J,d-top)}
+    g.drawImage(IMG.dom,a,top,J,d-top,a,top,J,d-top);g.drawImage(IMG.dom,b-J,top,J,d-top,b-J,top,J,d-top)}}}
 function drawPosts(){if(!ok(IMG.dom))return;for(const [a,b,c,d] of POSTS)g.drawImage(IMG.dom,a,c,b-a,d-c,a,c,b-a,d-c)}
 function render(){const Z=S.Z,cx=S.cam,cy=S.camY,t=S.t,p=S.p;
   if(S.room){renderRoom();renderScreen(t,p,Z,cx,cy,true);return}
@@ -1184,7 +1191,7 @@ function render(){const Z=S.Z,cx=S.cam,cy=S.camY,t=S.t,p=S.p;
   // všetko, čo stojí na podlahe, sa kreslí podľa hĺbky miesta, kde to stojí (vzdialenejšie skôr)
   const RH=()=>{const im=IMG['nab-konik'];if(ok(im)){const hh=125,ww=im.naturalWidth*hh/im.naturalHeight;fshadow(1020,1004,ww*.85);g.save();g.translate(1020,1004);g.rotate(S.horse.a);g.drawImage(im,-ww/2,-hh,ww,hh);g.restore()}};
   drawPipe();if(S.trap&&ok(IMG.rebrik)){g.save();g.beginPath();g.rect(1880,1622,230,440);g.clip();ladLean();g.restore()}drawFurn();drawGrate();drawPipeJoin();drawHoles();drawLeverWall();drawStone();
-  [[p.hide||p.uk>0?-9:pD,RP],[tD,RT],[dFeet(1020,990),RH],...TOYS.map(q=>[q.st==='stairs'?dFeet(q.x,q.sy+12):dFeet(q.x,FY(q.f,q.x)+12),()=>drawToy(q)])].sort((a,b)=>a[0]-b[0]).forEach(z=>z[1]());{const H=p.hide||(p.uk>0?p.uh:null);if(H&&!(S.flash>.5))drawHideSpr(H)}if(M.hid<=0)drawWorm();drawGears();/* marti 27. 12. 14:28: Tor nesmie ísť cez zárubňu, stĺpy už nie sú pred postavami */drawCellar();
+  drawDoorGaps(0);[[p.hide||p.uk>0?-9:pD,RP],[tD,RT],[dFeet(1020,990),RH],...TOYS.map(q=>[q.st==='stairs'?dFeet(q.x,q.sy+12):dFeet(q.x,FY(q.f,q.x)+12),()=>drawToy(q)])].sort((a,b)=>a[0]-b[0]).forEach(z=>z[1]());{const H=p.hide||(p.uk>0?p.uh:null);if(H&&!(S.flash>.5))drawHideSpr(H)}if(M.hid<=0)drawWorm();drawGears();drawDoorGaps(1);/* marti 27. 12. 14:28: Tor nesmie ísť cez zárubňu, stĺpy už nie sú pred postavami */drawCellar();
 
   if(ok(IMG.paka)&&!sprReady('tor23')){const e=(S.levT??0)<=0?0:(S.trap?1:S.levT),w=S.levW>0?Math.sin(S.levW*40)*.04:0;const ang=levAng(e)+w;g.save();g.translate(1286,1634);g.rotate(ang);g.scale(LEVK,LEVK);g.drawImage(IMG.paka,-110,-38);g.restore()}
   // zábradlie pred tým, kto je na schodoch; 
