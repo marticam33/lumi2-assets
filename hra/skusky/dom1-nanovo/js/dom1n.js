@@ -21,7 +21,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2306q';
+const V='?v=2306r';
 const IMG={};for(const k of ['dom','kyvadlo','zivot','paka','paka-stena','tor-chrbat','lampas','zosit','zosit2','zosit3','vedro','poklop-diera','g-kukucka','g-zavazie','zavazie-strop','g-zrkadlo3','g-komoda','nab-truhla-povala','nab-postel','nab-stol-pracovna','nab-skrina','nab-skrina-otv','nab-kreslo','piv-vinica','piv-regal','piv-uhlie','piv-debny','piv-retaz','nab-policka-hracky','nab-stol-dielna','nab-konik','nab-otcove-hodiny-bez-kyvadla','nab-otcove-kyvadlo','cerv','zamok','dop-zavaraniny','mreza-mriez','mreza-rura','p28-kufre','p28-hodiny2','nab-truhla-telo','nab-truhla-veko','nab-truhla-dielna','mreza-studna'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
@@ -158,7 +158,7 @@ const TOYS=[
   {k:'mys',f:1,x:2620,x0:2340,x1:2860,sp:165,dir:-1,w:70,h:52,run:3,lab:'Naťahovacia myš ťa zelektrizovala!'},
   /* marti 27. 12. 15:14: káča bola nevýrazná, namiesto nej padá zo stropu ťažké závažie z hodín na reťazi */
   {k:'zav',f:2,x:3060,w:80,h:400,st:'up',t:2,yb:0,lab:'Ťažké závažie z hodín ťa zrazilo k zemi!'},
-  {k:'zav',f:0,x:1625,w:80,h:300,st:'up',t:3,yb:0,lift:190,cy:1636,lab:'Ťažké závažie z hodín ťa zrazilo k zemi!'}];
+  {k:'zav',f:0,x:1625,w:80,h:300,st:'up',t:3,yb:0,lift:255,cy:1636,lab:'Ťažké závažie z hodín ťa zrazilo k zemi!'}];
   // lopta zrušená (marti 25. 12. 22:15)
 function toyHome(){for(const q of TOYS){if(q.hx==null)continue;q.lay=null;q.f=2;q.x=q.hx;q.st='rest';q.v=0;q.t=0;q.safe=0;q.armed=1}}
 function toyKick(q,dir,v,who){if(q.k==='lopta'){if(q.st!=='rest')return;q.st='roll';q.v=dir*v;q.safe=who==='tor'?4:0;sfx('s-land',.35,1.5)}
