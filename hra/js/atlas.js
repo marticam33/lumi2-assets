@@ -42,7 +42,7 @@ function atmos(g,px,py,cam,camY,t,VW,VH,warm){
   if(!ATM.vig){const c=document.createElement('canvas');c.width=VW/4;c.height=VH/4;const v=c.getContext('2d'),gr=v.createRadialGradient(c.width/2,c.height/2,c.height*.45,c.width/2,c.height/2,c.width*.62);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.55)');v.fillStyle=gr;v.fillRect(0,0,c.width,c.height);ATM.vig=c}
   g.drawImage(ATM.vig,0,0,VW,VH)}
 // popredie (Grokove tmavé siluety z prostredie/fg-*): bližšie ku kamere, posúva sa rýchlejšie ako dom → hĺbka 2.5D
-const FGI={};function fgLoad(k,src,dark){const i=new Image();i.src=src;
+const FGI={};function fgLoad(k,src,dark){const i=obr(src);
   i.onload=()=>{const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const x=c.getContext('2d');x.drawImage(i,0,0);x.globalCompositeOperation='source-atop';x.fillStyle=dark||(k==='pavucina'?'rgba(14,10,20,.45)':'rgba(10,7,12,.78)');x.fillRect(0,0,c.width,c.height);c.naturalWidth=c.width;c.naturalHeight=c.height;FGI[k]=c}}
 for(const k of ['kreslo','pavucina','retaze','stlp','tram','zarubna'])fgLoad(k,'img/prostredie/fg-'+k+'.webp');
 function fgAuto(rooms,FY,set){const L=[],hsh=n=>{n=Math.sin(n*12.9898)*43758.5453;return n-Math.floor(n)};set=set||['kreslo','pavucina','retaze','stlp','zarubna'];

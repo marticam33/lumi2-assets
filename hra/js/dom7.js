@@ -42,7 +42,7 @@ H.interact=(E,near)=>{const S=E.S,h=S.h,p=S.p,c=p.carry;
       if(!S.seen.maskh){S.seen.maskh=1;setTimeout(()=>E.hint('maskh','Prevlek: masky s rovnakou tvárou ťa nechajú na pokoji. Ďalším ↓ masku vymeníš.',9),2300)}}}}
   if(p.f===1&&Math.abs(p.x-DIRECTOR)<70&&!h.done){
     if(c&&h.given[c]===false)return{label:'↓ dať režisérovi: '+H.names[c],act:()=>{h.given[c]=true;p.carry=null;E.sfx.place();const n=Object.values(h.given).filter(Boolean).length;
-      E.npcSay(['Výborne! Ešte dve veci.','Skvelé! Už len jedna!','Všetko máme! Na miesta, predstavenie začína!'][n-1],DIRECTOR,1,3,'#f0e0c8');if(n===3)setTimeout(()=>E.mini(()=>finale(E),{imgs:['maska-kral','maska-sasko','maska-duch'].map(k=>{const i=new Image();i.src='img/dom7/'+k+'.webp';return i})}),2600)}};
+      E.npcSay(['Výborne! Ešte dve veci.','Skvelé! Už len jedna!','Všetko máme! Na miesta, predstavenie začína!'][n-1],DIRECTOR,1,3,'#f0e0c8');if(n===3)setTimeout(()=>E.mini(()=>finale(E),{imgs:['maska-kral','maska-sasko','maska-duch'].map(k=>{const i=obr('img/dom7/'+k+'.webp');return i})}),2600)}};
     return{label:'↓ režisér',act:()=>{E.npcSay('Masky ukradli, čo treba. Šošovka reflektora je hore na povrazisku, kľuka opony v podjavisku a scenár drží ten nezbedný šašo.',DIRECTOR,1,5,'#f0e0c8');
       setTimeout(()=>E.hint('dir','Na balkóne strážia masky kráľov, v podjavisku duchovia. Masky si nasadíš v šatni.',8),5200)}}}
   if(p.f===0&&Math.abs(p.x-CRANK)<60&&!h.crankTaken)return{label:'↓ odmontovať kľuku opony',act:()=>{if(c){E.say('Mám plné ruky. Najprv musím odniesť, čo nesiem.',2.4);return}h.crankTaken=true;p.carry='crank';E.sfx.lever();E.say('Kľuka opony! Bola priskrutkovaná k stroju.',2.6)}};

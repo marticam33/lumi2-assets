@@ -37,5 +37,6 @@ V("  const L=lightAt(x,y-80);tg.globalCompositeOperation='source-atop';","  tonu
 V("function drawLamp(x,y,rot,k=1){","function drawLamp(x,y,rot,k=1,bez=0){");V("vec('lampa',0,0,46*k,{ay:0});g.filter","if(!bez)vec('lampa',0,0,46*k,{ay:0});g.filter")
 open(R+'js/dom2l.js','w').write(out)
 h=open(R+'dom2n.html').read().replace('dom2n.js','dom2l.js').replace('2501b','2613h').replace('{done(){}}','{done(){},go(){location.reload()}}')
+h=h.replace('<script src="js/atlas.js','<script src="js/balik.js?v=2613q"></script>\n<script src="js/atlas.js')
 h=re.sub(r'content="Skúšobná verzia[^"]*"','content="Skúšobná verzia druhého domu detskej hry LUMI 2, dom lekárnika so skleníkom. Chlapec Tor prechádza zamrznutým domom, rozsvecuje päť starých lámp a veľkú pec v pivnici a dom sa po izbách rozmrazuje. Tmavá rozprávka z boku, ovládanie šípkami alebo dotykom."',h)
 open(R+'dom2l.html','w').write(h)
