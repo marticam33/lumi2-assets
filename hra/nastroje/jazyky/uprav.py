@@ -28,7 +28,7 @@ if 'jazyk.js' not in s:
         s,n=r.subn(lambda m:m[1]+b+m[2],s);assert n==1,(w,st,n)
     open(p,'w').write(s)
 shutil.copy(B+'hra/jazyk.js',H+'js/jazyk.js')
-for a,b in {'zosit':'snd/vo/zosit-ely','torela':'snd/vo/tor-ela','chyt':'snd/ela-chyt-ma','tu':'snd/ela-tu-som','fifo':'snd/tor-burka'}.items():
+for a,b in {'zosit':'snd/vo/zosit-ely','torela':'snd/vo/tor-ela','chyt':'snd/ela-chyt-ma','tu':'snd/ela-tu-som','fifo':'snd/tor-burka','list':'snd/vo/list-otca'}.items():
     for l in 'en','de':shutil.copy(f'{B}hlasy/hotove/{a}-{l}.mp3',f'{H}{b}_{l}.mp3')
 for v in 'intro','dom1-film','dom2-film':
-    for l in 'en','de':shutil.copy(f'{B}out/{v}_{l}.mp4',f'{H}video/{v}_{l}.mp4')
+    for l in 'en','de':shutil.copy(f'{B}zvf/{v}_{l}.mp3',f'{H}video/{v}_{l}.mp3')

@@ -449,8 +449,9 @@ const VZORY=[
 [/^Teraz ty! (\(.+\))$/,m=>'Your turn! '+m[1],m=>'Jetzt du! '+m[1]],
 [/^(\d+) FPS · snímka (.+) ms \(najhoršia (.+)\) · výpočet (.+)$/,m=>`${m[1]} FPS · frame ${m[2]} ms (worst ${m[3]}) · work ${m[4]}`,m=>`${m[1]} FPS · Bild ${m[2]} ms (längstes ${m[3]}) · Rechnung ${m[4]}`]];
 // hlasy a filmy, ktoré majú vlastnú nahrávku: snd/vo/zosit-ely.mp3 -> snd/vo/zosit-ely_en.mp3
-// Otcov hlas (snd/vo/list-otca) zatiaľ nie: marti ešte vyberá hlas. Keď bude nahratý, stačí ho sem doplniť.
-const NAHRATE=['snd/vo/zosit-ely.mp3','snd/vo/tor-ela.mp3','snd/ela-chyt-ma.mp3','snd/ela-tu-som.mp3','snd/tor-burka.mp3','video/intro.mp4','video/dom1-film.mp4','video/dom2-film.mp4'];
+const NAHRATE=['snd/vo/zosit-ely.mp3','snd/vo/list-otca.mp3','snd/vo/tor-ela.mp3','snd/ela-chyt-ma.mp3','snd/ela-tu-som.mp3','snd/tor-burka.mp3'];
+// filmy majú obraz spoločný (živá hra smie mať spolu najviac 256 MB), v inom jazyku k nemu hrá vlastná zvuková stopa video/intro_en.mp3
+const FILMY=/(^|\/)(video\/(?:intro|dom1-film|dom2-film))\.(?:mp4|webm)(\?.*)?$/;
 const JAZYKY=['sk','en','de'],NAZVY={sk:'Slovenčina',en:'English',de:'Deutsch'},KLUC='lumi2.lang',SK=/[áéíóúýčďľĺňŕšťžôÁÉÍÓÚÝČĎĽŇŠŤŽ]/;
 const cita=()=>{try{const v=JSON.parse(localStorage.getItem(KLUC));return JAZYKY.includes(v)?v:'sk'}catch(e){return 'sk'}};
 let L=cita(),i=JAZYKY.indexOf(L),D=new Map(),pamat=new Map();const DRZANE=[],CHYBA=new Set(),VYSTUP=new Set();
@@ -472,7 +473,20 @@ function LOC(u){if(!i)return u;const s=String(u);for(const f of NAHRATE){const a
  // domy delia dlhé vety na riadky cez split(' '): rozdelí sa už preložená veta
  const o=String.prototype.split;String.prototype.split=function(a,b){return i&&a===' '&&b===undefined&&this.length>8?o.call(TR(String(this)),' '):o.call(this,a,b)}}
 // ===== hlasy a filmy =====
-{const d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'src');Object.defineProperty(HTMLMediaElement.prototype,'src',{...d,set(v){d.set.call(this,LOC(v))}});
+{const d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'src');Object.defineProperty(HTMLMediaElement.prototype,'src',{...d,set(v){d.set.call(this,LOC(v));const m=i&&this instanceof HTMLVideoElement&&FILMY.exec(String(v));if(m&&!this.stopa)stopaFilmu(this,m[2]+'_'+L+'.mp3'+(m[3]||''))}});
+ // Obraz je natrvalo stíšený a hlasitosť, stíšenie, play() a pause() filmu ovládajú aj jeho zvukovú stopu, takže kód domov sa nemení.
+ function stopaFilmu(v,u){const M=HTMLMediaElement.prototype,a=document.createElement('audio'),vl=k=>Object.getOwnPropertyDescriptor(M,k);let zla=false,skok=0;a.preload='auto';d.set.call(a,u);v.stopa=a;
+  for(const k of ['volume','muted']){const p=vl(k);a[k]=p.get.call(v);Object.defineProperty(v,k,{configurable:true,get:()=>a[k],set(x){a[k]=x;if(zla)p.set.call(v,x)}})}
+  vl('muted').set.call(v,true);
+  const rovno=()=>{const n=performance.now();if(zla||v.paused)return;const r=v.currentTime-a.currentTime;
+   // malý rozdiel dobehne nebadane rýchlosťou, veľký skokom, ale len ak server vie stopu posunúť (inak by začala od nuly)
+   if(Math.abs(r)>2&&n-skok>1500&&a.seekable.length&&a.seekable.end(0)>=v.currentTime){skok=n;a.currentTime=v.currentTime;a.playbackRate=1}
+   else a.playbackRate=Math.abs(r)>.08?1+Math.max(-.12,Math.min(.12,r*.5)):1};
+  // keď sa stopa nedá prehrať, ostane pôvodný slovenský zvuk
+  a.onerror=()=>{zla=true;vl('volume').set.call(v,a.volume);vl('muted').set.call(v,a.muted)};
+  v.play=()=>{const o=M.play.call(v);if(zla)return o;const z=a.play().catch(e=>{if(zla||e.name==='AbortError')return;M.pause.call(v);throw e});return Promise.all([o,z]).then(()=>{},e=>{a.pause();throw e})};
+  v.addEventListener('pause',()=>a.pause());v.addEventListener('waiting',()=>a.pause());v.addEventListener('playing',()=>{if(zla)return;rovno();if(a.paused&&!v.paused&&!a.ended)a.play().catch(()=>{})});
+  v.addEventListener('timeupdate',rovno);v.addEventListener('seeked',()=>{skok=0;rovno()})}
  // nahrávky, ktoré si stránka drží (hlasy v menu), sa po prepnutí jazyka vymenia
  const A=window.Audio;window.Audio=function(u){if(u===undefined)return new A();const a=new A(LOC(u));if(NAHRATE.some(f=>String(u).includes(f)))DRZANE.push([new WeakRef(a),u]);return a};window.Audio.prototype=A.prototype;
  const f=window.fetch;if(f)window.fetch=function(u,o){return f.call(this,typeof u==='string'?LOC(u):u,o)}}
