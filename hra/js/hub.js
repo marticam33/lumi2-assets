@@ -85,7 +85,7 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
   const SROWS=[['Hudba','mus'],['Efekty','sfx'],['Titulky','sub'],['Úsporný režim (TV)','lite'],['Zavrieť','close']];
   function setChange(r,d){const k=SROWS[r][1];if(k==='mus'||k==='sfx'){SET[k]=Math.round(Math.min(1,Math.max(0,SET[k]+d*.1))*10)/10;saveSet()}else if(k==='sub'){SET.sub=!SET.sub;saveSet()}else if(k==='lite'){SET.lite=!SET.lite;saveSet()}else if(k==='close'&&d===0)M.modal=null}
   function menuKey(c){
-    if(M.modal==='confirm'){if(c==='ArrowLeft'||c==='ArrowRight')M.cs=1-M.cs;else if(c==='Escape')M.modal=null;else if(c==='Enter'||c==='Space'){if(M.cs===0){for(const k of ['lumi2.done','lumi2.shards','lumi2.last','lumi2.film1'])try{localStorage.removeItem(k)}catch(e){}playIntro()}else M.modal=null}return}
+    if(M.modal==='confirm'){if(c==='ArrowLeft'||c==='ArrowRight')M.cs=1-M.cs;else if(c==='Escape')M.modal=null;else if(c==='Enter'||c==='Space'){if(M.cs===0){for(const k of ['lumi2.done','lumi2.shards','lumi2.last','lumi2.film1','lumi2.olej','lumi2.postup'])try{localStorage.removeItem(k)}catch(e){}playIntro()}else M.modal=null}return}
     if(M.modal==='set'){if(c==='ArrowUp')M.ss=(M.ss+SROWS.length-1)%SROWS.length;else if(c==='ArrowDown')M.ss=(M.ss+1)%SROWS.length;else if(c==='ArrowLeft')setChange(M.ss,-1);else if(c==='ArrowRight')setChange(M.ss,1);else if(c==='Escape')M.modal=null;else if(c==='Enter'||c==='Space')setChange(M.ss,0);return}
     const n=items().length;if(c==='ArrowUp'||c==='KeyW')M.sel=(M.sel+n-1)%n;else if(c==='ArrowDown'||c==='KeyS')M.sel=(M.sel+1)%n;else if(c==='Enter'||c==='Space'||c==='ArrowRight')act(items()[M.sel][1])}
   const inR=(x,y,r)=>x>r[0]&&x<r[0]+r[2]&&y>r[1]&&y<r[1]+r[3];

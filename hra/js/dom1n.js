@@ -21,7 +21,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2306b';
+const V='?v=2306d';
 const IMG={};for(const k of ['dom','kyvadlo','zivot','paka','paka-stena','tor-chrbat','lampas','zosit','vedro','poklop-diera','g-kukucka','g-zavazie','zavazie-strop','g-zrkadlo3','g-komoda','nab-truhla-povala','nab-postel','nab-stol-pracovna','nab-skrina','nab-kreslo','piv-vinica','piv-regal','piv-uhlie','piv-debny','piv-retaz','nab-policka-hracky','nab-stol-dielna','nab-konik','nab-otcove-hodiny-bez-kyvadla','nab-otcove-kyvadlo','cerv','zamok','dop-zavaraniny','mreza-mriez','mreza-rura','p28-kufre','p28-hodiny2','nab-truhla-telo','nab-truhla-veko','mreza-studna'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
@@ -60,7 +60,7 @@ const MAP={ArrowLeft:'L',KeyA:'L',ArrowRight:'R',KeyD:'R',ArrowUp:'U',KeyW:'U',A
 let AC=null,started=false;const AU={};
 function snd(n,loop,vol){const a=new Audio('snd/'+n+'.mp3');a.loop=!!loop;a.volume=vol||0;return a}
 for(const ev of ['pointerdown','keydown','touchstart'])addEventListener(ev,()=>{try{audio()}catch(e){}},{capture:true,passive:true});
-function audio(){if(started)return;started=true;setTimeout(()=>{if(!S.elaSaid&&!FILMMODE){S.elaSaid=1;vo('tor-ela');say('Ela! Elaaa! Kde si?',3.5)}},900);if(acx())for(const n of SFXN)loadBuf(n);
+function audio(){if(started)return;started=true;setTimeout(()=>{if(!S.elaSaid&&!FILMMODE){S.elaSaid=1;vo('tor-ela');say('Ela! Elaaa! Kde si?',3.5)}else if(S.resumed===1){S.resumed=2;say('Pokračujem tam, kde som skončil.',3)}},900);if(acx())for(const n of SFXN)loadBuf(n);
   musStart();AU.ohen=snd('amb-ohen',true,0);AU.tik=snd('tik-strojcek',true,0);
   for(const k of ['ohen','tik'])AU[k].play().catch(()=>{})}
 // Hudba Domu 1 (26. 12., odvodená od hudby v menu): pokojná slučka 168 s a dramatická 72 s na tej istej mriežke 80 BPM.
@@ -136,7 +136,14 @@ const S={t:0,svk:{},emerge:1.6,safeT:3,p:{x:1175,y:474,f:3,face:1,wd:0,mv:false,
   lamp:true,horse:{a:0,v:0},cuck:{t:12,out:0},flash:0,tik:{x:2300,f:3,mode:'walk',alpha:1,face:-1,ph:0,wait:0,st:'patrol',tx:0,tt:0},dust:[],
   inv:{},used:{},lives:3,shards:[],msg:null,hide:null,hs:{t:4,flip:false},trap:false,keyDrop:false,steam:true,placed:{},mid:0,mirror:false,end:0,chase:0};
 // marti 27. 12. 03:32: koniec Domu 1 je spomienka → výber domov → (po výbere Domu 2) film → Dom 2. Film hrá dom1n.js pri #dom1n-film (hub.js), len raz.
-const FILMMODE=location.hash==='#dom1n-film';if(FILMMODE){S.end=3;S.pz={fin:1,b:[],e:0,t:0,done:1,moves:0};S.emerge=0}
+/* marti 27. 12. 21:10: postup v dome sa ukladá (lumi2.dom1n.save), aby nová verzia hry ani zatvorenie neposlali Tora od začiatku */
+const SAVEK='lumi2.postup',SAVEF=['inv','used','placed','shards','lives','trap','keyDrop','steam','mid','mirror','wellUp','krb','wellTry','stoneP','grU','roomSeen','readL','rShard','rChest','elaSaid','svk','keyF'];
+function saveGame(){if(S.end||S.death||S.flash>0||S.act||S.room||S.p.mode!=='walk'||S.p.hide||S.emerge>0)return;const o={v:1,p:[S.p.f,Math.round(S.p.x)],lock:!!S.lockT,grT:!!S.grT};for(const k of SAVEF)if(S[k]!==undefined)o[k]=S[k];try{const a=JSON.parse(localStorage.getItem(SAVEK)||'{}')||{};a.dom1=o;localStorage.setItem(SAVEK,JSON.stringify(a))}catch(e){}}
+function loadGame(){let o=null;try{o=(JSON.parse(localStorage.getItem(SAVEK))||{}).dom1}catch(e){}if(!o||o.v!==1)return false;for(const k of SAVEF)if(o[k]!==undefined)S[k]=o[k];if(o.lock)S.lockT=-9;if(o.grT)S.grT=-99;if(S.trap)S.trapT=1;if(S.used&&S.used.kluc)S.levF=S.trap?10:1;
+  S.p.f=o.p[0];S.p.x=o.p[1];S.p.y=FY(S.p.f,S.p.x);S.p.mode='walk';S.emerge=0;S.safeT=5;S.elaSaid=1;S.camSnap=1;S.resumed=1;return true}
+let saveT=4;function saveTick(dt){saveT-=dt;if(saveT<=0){saveT=2;saveGame()}}
+addEventListener('pagehide',()=>saveGame());document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame()});
+const FILMMODE=location.hash==='#dom1n-film';if(FILMMODE){S.end=3;S.pz={fin:1,b:[],e:0,t:0,done:1,moves:0};S.emerge=0}else loadGame();
 // hračky ako nástrahy: treba ich preskočiť (▲), dotyk = pokus preč
 const TOYS=[
   {k:'mys',f:2,x:2000,x0:1760,x1:2240,sp:200,dir:1,w:70,h:52,run:6,lab:'Naťahovacia myš ťa zelektrizovala!'},
@@ -386,7 +393,7 @@ function voStop(){if(!VO)return;VO.pause();VO=null;for(const k of['mus','tens','
 /* marti 27. 12. 15:12: ťuknutie na vec povie, čo to je (rovnako ako v Dome 2) */
 const INVL=[['zosit','zosit'],['kluc','klucik'],['kyv','kyvadlo'],['ruc','rucicka'],['zav','zavazie']];
 const INVN={kluc:'Kľúčik. Hodí sa do zámku na páke pri poklope.',kyv:'Kyvadielko. Patrí do otcových hodín.',ruc:'Veľká ručička. Patrí do otcových hodín.',zav:'Závažie. Patrí do otcových hodín.'};
-function invTap(x,y){if(y>74)return 0;let cx=90;for(const [k] of INVL){if(!S.inv[k])continue;if(Math.abs(x-(cx+22))<32){S.invPop={k,t:S.t};if(k==='zosit')openNote();else say(INVN[k],3);return 1}cx+=62}if(x>VW-260&&x<VW-170&&y<64){say('Kúsky Mesiaca. Sú poschovávané po celom dome.',3);return 1}return 0}
+function invTap(x,y){if(y>74)return 0;let cx=90;for(const [k] of INVL){if(!S.inv[k])continue;if(Math.abs(x-(cx+22))<32){S.invPop={k,t:S.t};if(k==='zosit')openNote();else say(INVN[k],3);return 1}cx+=62}if(x>VW-260&&x<VW-170&&y<64){say('Kúsky Mesiaca. Sú poschovávané po celom dome.',3);return 1}if(olejSum()>0&&x>VW-420&&x<VW-355&&y<64){say('Olej do lampy. Šetrím ho na tmavé miesta.',3);return 1}return 0}
 function openNote(){S.note={a:0};vo('zosit-ely');for(const k in pressed)pressed[k]=false}
 window.LUMI2={M:()=>M,S,midnight:()=>midnight(),near:()=>{const o=near(S.p);return o?(o.hide?"H:"+o.hide.lab:(typeof o.lab==="function"?o.lab():o.lab)+"@"+o.x):null},die:(a,b,c)=>die(a,b,c),enterRoom:()=>{loadLate();enterRoom()},openDial:()=>{loadLate();openDial()},TOYS,GR:()=>GR,MZ:()=>MZ,FM:()=>FMOON,caught:w=>caught(w),setToy:(a,b,c,l)=>{TOYP=[a,b,c];TOYLIFT=l||0}};
 for(let i=0;i<120;i++)S.dust.push({x:600+Math.random()*2600,y:300+Math.random()*1800,r:.8+Math.random()*1.8,vx:(Math.random()-.5)*5,vy:-2-Math.random()*4,ph:Math.random()*6});
@@ -522,12 +529,18 @@ function pzMake(){const n=PZN*PZN,b=[...Array(n).keys()];let e=n-1,last=-1;const
   return {b,e,anim:null,t:0,done:0,fin:0,moves:0}}
 function pzMove(t){const z=S.pz;if(z.done||z.anim)return;const e=z.e,ex=e%PZN,ey=(e/PZN)|0,tx=t%PZN,ty=(t/PZN)|0;if(Math.abs(ex-tx)+Math.abs(ey-ty)!==1)return;
   z.anim={from:t,to:e,k:0,v:z.b[t]};z.b[e]=z.b[t];z.b[t]=PZN*PZN-1;z.e=t;z.moves++;sfx('s-place',.3,1.3+Math.random()*.2)}
+/* marti 27. 12. 21:07: olej do petrolejovej lampy (ako piesok v LUMI 1). Zbiera sa za hádanky, prenáša sa medzi domami,
+   minie sa až v tmavom finále. localStorage lumi2.olej = {dom1:n, dom2:n…}, každý dom si drží svoje maximum. */
+function olejAll(){try{return JSON.parse(localStorage.getItem('lumi2.olej'))||{}}catch(e){return {}}}
+function olejSum(){const o=olejAll();let n=0;for(const k in o)n+=+o[k]||0;return n}
+function olejGive(n){const o=olejAll(),old=+o.dom1||0;if(n>old){o.dom1=n;try{localStorage.setItem('lumi2.olej',JSON.stringify(o))}catch(e){}}return Math.max(0,n-old)}
+function pzOil(z,skip){if(z.oil!=null)return;const n=skip?1:3+(z.moves<=60?2:z.moves<=120?1:0);z.oilN=n;z.oil=olejGive(n)}
 function pzUpdate(dt){if(S.end<1.6)return false;if(!S.pz){S.pz=pzMake();loadPZ()}const z=S.pz;if(z.fin)return false;z.t+=dt;
-  if(z.anim){z.anim.k+=dt/.14;if(z.anim.k>=1){z.anim=null;if(z.b.every((v,i)=>v===i)){z.done=z.t;sfx('memory',.6);setTimeout(()=>sfx('shard',.5),300)}}}
+  if(z.anim){z.anim.k+=dt/.14;if(z.anim.k>=1){z.anim=null;if(z.b.every((v,i)=>v===i)){z.done=z.t;pzOil(z,0);sfx('memory',.6);setTimeout(()=>sfx('shard',.5),300)}}}
   if(z.done){if(z.t-z.done>2.2&&(pressed.D||pressed.U||pressed.X)){z.fin=1;S.end=3.6}return true}
   const e=z.e,ex=e%PZN,ey=(e/PZN)|0;// šípka posunie diel smerom k prázdnemu miestu
   if(pressed.L&&ex<PZN-1)pzMove(e+1);else if(pressed.R&&ex>0)pzMove(e-1);else if(pressed.U&&ey<PZN-1)pzMove(e+PZN);else if(pressed.D&&ey>0)pzMove(e-PZN);
-  if(pressed.X&&z.t>3){z.fin=1;S.end=3.6}
+  if(pressed.X&&z.t>3){pzOil(z,1);z.fin=1;S.end=3.6}
   return true}
 // film na konci Domu 1 (Grokova PRIORITA 32, Tor rozpráva sám, verzia A): hrá po posúvačke, Esc alebo ▼ preskočí
 function filmUpdate(dt){if(!FILMMODE||!(S.pz&&S.pz.fin)||S.filmDone)return false;if(!started)return true;if(!S.film){const v=document.createElement('video');v.src=(v.canPlayType('video/mp4; codecs="avc1.4D401F"')?'video/dom1-film.mp4':'video/dom1-film.webm')+V;v.playsInline=true;v.preload='auto';v.volume=Math.min(1,LSET.mute?0:(LSET.sfx??1));
@@ -556,6 +569,7 @@ function pzDraw(){const z=S.pz,G=pzGeo(),im=IMG.pz;g.setTransform(1,0,0,1,0,0);
       if(!z.done){g.strokeStyle='rgba(255,230,170,.18)';g.lineWidth=1;g.strokeRect(G.x0+px+gap/2+.5,G.y0+py+gap/2+.5,G.c-gap-1,G.c-gap-1)}}
     if(z.done){const a=Math.max(0,1-(z.t-z.done)/1.6);g.save();g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,240,200,'+(.5*a)+')';g.fillRect(G.x0,G.y0,G.sz,G.sz);g.restore()}}
   g.font=''+Math.round(18*UIK)+'px "EB Garamond",serif';g.fillStyle='#cdbf9f';
+  if(z.done&&z.oilN){const a=Math.min(1,(z.t-z.done-.6)/.6);if(a>0){g.save();g.globalAlpha=a;const lx=G.x0/2,ly=VH/2;if(ok(IMG.lampas))g.drawImage(IMG.lampas,lx-24,ly-90,48,76);g.font='700 '+Math.round(26*UIK)+'px "EB Garamond",serif';g.fillStyle='#f3cf7a';g.textAlign='center';g.fillText('+'+z.oilN+' '+(z.oilN===1?'kvapka':z.oilN<5?'kvapky':'kvapiek'),lx,ly+24);g.font=''+Math.round(19*UIK)+'px "EB Garamond",serif';g.fillText('oleja do lampy',lx,ly+50);g.restore();g.textAlign='center';g.font=''+Math.round(18*UIK)+'px "EB Garamond",serif';g.fillStyle='#cdbf9f'}}
   g.fillText(z.done?(z.t-z.done>2.2?'▼ pokračovať':''):'◀ ▶ ▲ ▼ posúvaj diely do prázdneho miesta  ·  Esc preskočiť',VW/2,VH-22);
   g.textAlign='right';g.fillText('Kúsky Mesiaca '+S.shards.length+'/'+SHARDS.length+'  ·  ťahy '+z.moves,VW-30,52)}
 // Grok 27. 12.: odbitie 11:59 a otvorenie zrkadla má pôsobiť ako odmena. Každý úder pošle z otcových hodín zlatú vlnu a dom sa
@@ -1027,12 +1041,12 @@ function update(dt){if(S.note){S.note.a+=dt;if(S.note.a>.4&&Object.keys(pressed)
   if(S.safeT>0&&!(S.flash>0))S.safeT-=dt;if(S.flash>0){const o=S.flash;S.flash=Math.max(0,S.flash-dt);if(o>.5&&S.flash<=.5){const p=S.p;p.mode='walk';{const C=safeSpawn();p.f=C.f;p.x=C.x;p.vx=0;S.camSnap=1}p.y=FY(p.f,p.x);p.face=1;p.hide=null;p.jh=0}}
   if(S.end>0&&pzUpdate(dt)){for(const k in pressed)pressed[k]=false;return}
   if(S.end>0&&filmUpdate(dt)){for(const k in pressed)pressed[k]=false;return}
-  if(S.end>0){S.end+=dt;if(S.end>3.5&&!S.endDone){S.endDone=1;try{LUMI2HUB.done&&LUMI2HUB.done(1)}catch(e){}try{if(localStorage.getItem('lumi2.film1')==null)localStorage.setItem('lumi2.film1','1')}catch(e){}}if(S.end>3.5&&(pressed.D||pressed.U||pressed.X)){S.end=-1;try{LUMI2HUB.go(0)}catch(e){location.hash='mapa';location.reload()}}for(const k in pressed)pressed[k]=false;return}
+  if(S.end>0){S.end+=dt;if(S.end>3.5&&!S.endDone){S.endDone=1;try{const a=JSON.parse(localStorage.getItem(SAVEK)||'{}')||{};delete a.dom1;localStorage.setItem(SAVEK,JSON.stringify(a))}catch(e){}try{LUMI2HUB.done&&LUMI2HUB.done(1)}catch(e){}try{if(localStorage.getItem('lumi2.film1')==null)localStorage.setItem('lumi2.film1','1')}catch(e){}}if(S.end>3.5&&(pressed.D||pressed.U||pressed.X)){S.end=-1;try{LUMI2HUB.go(0)}catch(e){location.hash='mapa';location.reload()}}for(const k in pressed)pressed[k]=false;return}
   if(S.valve>0)S.valve-=dt;
   if(S.cut){S.cut.t+=dt;if(S.cut.t>1&&(pressed.D||pressed.U||pressed.X)||S.cut.t>4.5){S.cut=null}for(const k in pressed)pressed[k]=false;return}
   if(S.dial){updDial(dt);if(S.msg){S.msg.a+=dt;if(S.msg.a>S.msg.d)S.msg=null}for(const k in pressed)pressed[k]=false;return}
   if(S.room){updRoom(dt);if(started)musUpd(dt);if(S.msg){S.msg.a+=dt;if(S.msg.a>S.msg.d)S.msg=null}for(const k in pressed)pressed[k]=false;return}
-  if(S.death){const d=S.death;d.t+=dt;const u=Math.min(1,d.t/.55);if(d.kind==='grab'){S.p.x+=((M.x+M.dir*70)-S.p.x)*Math.min(1,dt*5)}else if(d.kind==='pull'){if(d.t<.45)S.p.x+=((M.x-M.dir*PULLX)-S.p.x)*Math.min(1,dt*9);else{if(d.t<dT0('pull')){const [a,b]=mEnds(M.f),tail=M.x-M.dir*MHO*2-M.dir*130*dt;if(tail>a+10&&tail<b-10)M.x-=M.dir*130*dt*Math.min(1,(d.t-.45)*3)}S.p.x+=((M.x-M.dir*PULLX)-S.p.x)*Math.min(1,dt*11)}S.p.x=clamp(S.p.x,FL[S.p.f].x0-60,FL[S.p.f].x1+60)}else if(d.kind!=='zap'&&d.kind!=='toy')S.p.x=clamp(d.x0+d.dir*55*(1-(1-u)*(1-u)),FL[S.p.f].x0,FL[S.p.f].x1);if(S.p.mode==='walk')S.p.y=FY(S.p.f,S.p.x);if(!d.st&&d.t>=dT0(d.kind)){d.st=1;sfx('shard',.45,1.25)}if(d.t>dT0(d.kind)+.9){S.death=null;caught(d.why)}}else{updTor(dt);updTik(dt);updTik2(dt);updBell(dt);updMonster(dt);updGear(dt)}updHoles(dt);
+  if(S.death){const d=S.death;d.t+=dt;const u=Math.min(1,d.t/.55);if(d.kind==='grab'){S.p.x+=((M.x+M.dir*70)-S.p.x)*Math.min(1,dt*5)}else if(d.kind==='pull'){if(d.t<.45)S.p.x+=((M.x-M.dir*PULLX)-S.p.x)*Math.min(1,dt*9);else{if(d.t<dT0('pull')){const [a,b]=mEnds(M.f),tail=M.x-M.dir*MHO*2-M.dir*130*dt;if(tail>a+10&&tail<b-10)M.x-=M.dir*130*dt*Math.min(1,(d.t-.45)*3)}S.p.x+=((M.x-M.dir*PULLX)-S.p.x)*Math.min(1,dt*11)}S.p.x=clamp(S.p.x,FL[S.p.f].x0-60,FL[S.p.f].x1+60)}else if(d.kind!=='zap'&&d.kind!=='toy')S.p.x=clamp(d.x0+d.dir*55*(1-(1-u)*(1-u)),FL[S.p.f].x0,FL[S.p.f].x1);if(S.p.mode==='walk')S.p.y=FY(S.p.f,S.p.x);if(!d.st&&d.t>=dT0(d.kind)){d.st=1;sfx('shard',.45,1.25)}if(d.t>dT0(d.kind)+.9){S.death=null;caught(d.why)}}else{updTor(dt);updTik(dt);updTik2(dt);saveTick(dt);updBell(dt);updMonster(dt);updGear(dt)}updHoles(dt);
   for(const q of TOYS){updToy(q,dt);const P=S.p,d=Math.abs(P.x-q.x);
     if(q.st==='stairs'){if(P.mode==='st'&&Math.abs(P.lt-q.lt)<.045&&q.safe<=0)die(q.lab,'zap',q.x)}
     else if(P.f===q.f&&P.mode==='walk'&&!P.hide&&d<q.w*.38+14&&(P.jh||0)<q.h*.8){if(toyDanger(q)){die(q.lab,'zap',q.x);if(q.k==='lopta'){q.v=(Math.sign(q.x-P.x)||1)*280;q.safe=3;sfx('s-land',.35,1.5)}else if(q.k==='mys')q.dir=Math.sign(q.x-P.x)||1}else if(q.st==='rest'&&Math.abs(P.vx||0)>20)toyKick(q,Math.sign(q.x-P.x)||P.face,170,'tor')}
@@ -1257,6 +1271,7 @@ function renderScreen(t,p,Z,cx,cy,inRoom){
   for(let i=0;i<3;i++){const x=VW-62-i*50,on=i<S.lives,im=IMG.zivot;if(!ok(im))continue;const fl=on?1+.03*Math.sin(t*9+i*2):1;g.save();if(on){g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(x+18,20,0,x+18,20,26);gr.addColorStop(0,'rgba(255,180,90,'+(.28+.06*Math.sin(t*7+i))+')');gr.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=gr;g.fillRect(x-10,-6,56,52);g.globalCompositeOperation='source-over'}g.drawImage(im,on?0:128,0,128,128,x,8,50*fl,50);g.restore()}
   /* marti 27. 12. 15:01: nápis „vrecko“ netreba, stačí obrázok veci */
   if(ok(IMG.ulik)){g.drawImage(IMG.ulik,VW-250,16,36,36);g.font='700 '+Math.round(22*UIK)+'px "EB Garamond",serif';g.textAlign='left';g.fillStyle='#dfe8ff';g.fillText(S.shards.length+'/'+SHARDS.length,VW-210,42)}
+  {const on=olejSum();if(on>0&&ok(IMG.lampas)){g.drawImage(IMG.lampas,VW-410,14,24,38);g.font='700 '+Math.round(22*UIK)+'px "EB Garamond",serif';g.textAlign='left';g.fillStyle='#f3cf7a';g.fillText(String(on),VW-382,42)}}
   {g.font='700 '+Math.round(20*UIK)+'px "EB Garamond",serif';g.textAlign='center';g.fillStyle=MZ.on?'#f3dcae':'rgba(243,220,174,.4)';g.fillText(MZ.on?'♪':'♪̸',VW-310,44)}
   {let x=90;for(const [k,ik] of INVL){if(!S.inv[k])continue;const im=IMG['ik-'+ik];if(ok(im)){const pp=S.invPop&&S.invPop.k===k?Math.max(0,1-(S.t-S.invPop.t)/.25):0,h=44*(1+.18*Math.sin(Math.PI*pp)),w=im.naturalWidth/im.naturalHeight*h;g.fillStyle='rgba(10,8,20,.5)';g.beginPath();g.arc(x+22,38,28,0,7);g.fill();g.drawImage(im,x+22-w/2,38-h/2,w,h)}x+=62}}
   if(S.msg){const a=Math.min(1,S.msg.a*4,(S.msg.d-S.msg.a)*3);g.save();g.globalAlpha=a;g.font='600 '+Math.round(22*UIK)+'px "EB Garamond",serif';g.textAlign='center';const mw=Math.min(VW-120,900),ws=S.msg.t.split(' '),L=[''];for(const w of ws){const c=L[L.length-1]?L[L.length-1]+' '+w:w;if(g.measureText(c).width>mw-40&&L[L.length-1])L.push(w);else L[L.length-1]=c}const h=22+L.length*28,low=(p.y-cy)*Z>VH*.62,y0=low&&!inRoom?92:VH-80-h;g.fillStyle='rgba(8,6,16,.86)';rr(VW/2-mw/2,y0,mw,h,12);g.fill();g.fillStyle='#f3e9d2';L.forEach((l,i)=>g.fillText(l,VW/2,y0+33+i*28));g.restore()}
