@@ -21,8 +21,8 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2306r';
-const IMG={};for(const k of ['dom','kyvadlo','zivot','paka','paka-stena','tor-chrbat','lampas','zosit','zosit2','zosit3','vedro','poklop-diera','g-kukucka','g-zavazie','zavazie-strop','g-zrkadlo3','g-komoda','nab-truhla-povala','nab-postel','nab-stol-pracovna','nab-skrina','nab-skrina-otv','nab-kreslo','piv-vinica','piv-regal','piv-uhlie','piv-debny','piv-retaz','nab-policka-hracky','nab-stol-dielna','nab-konik','nab-otcove-hodiny-bez-kyvadla','nab-otcove-kyvadlo','cerv','zamok','dop-zavaraniny','mreza-mriez','mreza-rura','p28-kufre','p28-hodiny2','nab-truhla-telo','nab-truhla-veko','nab-truhla-dielna','mreza-studna'])
+const V='?v=2306s';
+const IMG={};for(const k of ['dom','kyvadlo','zivot','paka','paka-stena','tor-chrbat','lampas','zosit','zosit2','zosit3','vedro','poklop-diera','g-kukucka','g-zavazie','zavazie-strop','g-zrkadlo3','g-komoda','nab-truhla-povala','nab-postel','nab-stol-pracovna','nab-skrina','nab-skrina-otv','nab-kreslo','piv-vinica','piv-regal','piv-uhlie','piv-debny','piv-retaz','nab-policka-hracky','nab-stol-dielna','nab-konik','nab-otcove-hodiny-bez-kyvadla','nab-otcove-kyvadlo','cerv','zamok','dop-zavaraniny','mreza-mriez','mreza-rura','p28-kufre','p28-hodiny2','nab-truhla-telo','nab-truhla-veko','nab-truhla-dielna','list-otca','mreza-studna'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
 IMG.rebrik=new Image();IMG.rebrik.src='img/dom1n/rebrik-rovny.webp'+V;
@@ -213,7 +213,7 @@ const LANTS=[{f:1,x:2580},{f:2,x:2050},{f:0,x:1720}];
 // 6 kúskov Mesiaca v Dome 1 (marti 26. 12. 03:15)
 // marti 27. 12. 22:07: 2 sviečky navyše rozhádzané po dome, každá = jeden život (keď niektorá dohorela)
 const CND=[{f:2,x:1720},{f:0,x:2270}];
-const SHARDS=[{f:1,x:3105},{room:1,x:1250},{f:2,x:3100},{f:3,x:1480},{f:0,x:2960},{f:1,x:1300}]/* marti 27. 12. 10:33: v pivnici dva kúsky (pod kotlom a za studňou), na poschodí jeden menej */;
+const SHARDS=[{f:1,x:3105},{room:1,x:1180},{f:2,x:3100},{f:3,x:1480},{f:0,x:2960},{f:1,x:1300}]/* marti 27. 12. 10:33: v pivnici dva kúsky (pod kotlom a za studňou), na poschodí jeden menej */;
 function say(t,d=3.6){S.msg={t,d,a:0}}
 // ===== animované akcie Tora: vec sa naozaj stane (Tor vylezie, natiahne sa, potiahne), nie len nápis =====
 const lerp=(a,b,u)=>a+(b-a)*u,ease=u=>u*u*(3-2*u);
@@ -631,12 +631,12 @@ function drawMidCard(){const F=S.midFx;if(!F||F.mo==null)return;const u=S.t-F.mo
   g.shadowBlur=0;g.fillStyle='#e9dcc0';g.font='600 '+Math.round(22*UIK)+'px "EB Garamond",serif';g.fillText('Otcove hodiny opäť idú. Zrkadlo sa otvorilo.',0,40*UIK);g.restore()}
 
 // ===== priestor pod studňou: otcova tajná dielňa (img/dom1n/komora.webp, 2400×1000) =====
-const RB=987,RM={W:2400,H:1000,Y:905,x0:150,x1:2260,K:1.4}/* marti 27. 12. 14:57 chcel menšieho (.9), 22:41: pri .9 bol ako stolička, akoby otec bol obor — 1.4 */,RBO=Math.round(67*1.22*RM.K*(173/136)),RZ=()=>VH/RM.H;
+const RB=987,RM={W:2400,H:1000,Y:905,x0:410,x1:2060,K:1.4}/* marti 27. 12. 14:57 chcel menšieho (.9), 22:41: pri .9 bol ako stolička, akoby otec bol obor — 1.4 */,RBO=Math.round(67*1.22*RM.K*(173/136)),RZ=()=>VH/RM.H;
 const ROBJ=[
-  {x:500,r:95,vis:()=>!S.inv.zav&&!S.used.zav,lab:()=>'vziať závažie zo stola',act(){/* marti 23:59: zo stola berie siahnutím do výšky dosky (Grokova PRIORITA 39) */roomAct(424,frOk('tor-vyssie16-16')?[{ks:['tor-vyssie16-1','tor-vyssie16-2','tor-vyssie16-4','tor-vyssie16-3'],d:.4},{ks:['tor-vyssie16-4'],d:.25,end:()=>{S.inv.zav=1;sfx('pick',.45)}},{ks:SEQ('tor-vyssie16',16,10),d:.7}]:frOk('tor-zdvst-16')?[{ks:SEQ('tor-zdvst',7),d:.75,end:()=>{S.inv.zav=1;sfx('pick',.45)}},{ks:SEQ('tor-zdvst',16,8),d:.95}]:[{ks:REACH,d:.5,end:()=>{S.inv.zav=1;sfx('pick',.45)}},{ks:['tor-stoji16-1'],d:.2}],()=>say('Mosadzné závažie z otcových hodín. Otec ho tu zachránil pred červom.',4))}},
-  {x:745,r:60,lab:()=>'otcove zápisky',act(){roomAct(650,frOk('tor-vyssie16-16')?[{ks:['tor-vyssie16-1','tor-vyssie16-2','tor-vyssie16-4','tor-vyssie16-3'],d:.4},{ks:['tor-vyssie16-4'],d:.25,end:()=>sfx('pick',.35,1.2)},{ks:SEQ('tor-vyssie16',16,10),d:.7}]:frOk('tor-zdvst-16')?[{ks:SEQ('tor-zdvst',7),d:.75,end:()=>sfx('pick',.35,1.2)},{ks:['tor-zdvst-7'],d:.35},{ks:SEQ('tor-zdvst',16,8),d:.9}]:[{ks:PICK,d:.6}],()=>{S.letter={a:0};S.readL=1;vo('list-otca');for(const k in pressed)pressed[k]=false})}},
+  {x:568,r:50,vis:()=>!S.inv.zav&&!S.used.zav,lab:()=>'vziať závažie zo stola',act(){/* marti 23:59: zo stola berie siahnutím do výšky dosky (Grokova PRIORITA 39) */roomAct(500,frOk('tor-vyssie16-16')?[{ks:['tor-vyssie16-1','tor-vyssie16-2','tor-vyssie16-4','tor-vyssie16-3'],d:.4},{ks:['tor-vyssie16-4'],d:.25,end:()=>{S.inv.zav=1;sfx('pick',.45)}},{ks:SEQ('tor-vyssie16',16,10),d:.7}]:frOk('tor-zdvst-16')?[{ks:SEQ('tor-zdvst',7),d:.75,end:()=>{S.inv.zav=1;sfx('pick',.45)}},{ks:SEQ('tor-zdvst',16,8),d:.95}]:[{ks:REACH,d:.5,end:()=>{S.inv.zav=1;sfx('pick',.45)}},{ks:['tor-stoji16-1'],d:.2}],()=>say('Mosadzné závažie z otcových hodín. Otec ho tu zachránil pred červom.',4))}},
+  {x:668,r:50,lab:()=>'otcove zápisky',act(){roomAct(600,frOk('tor-vyssie16-16')?[{ks:['tor-vyssie16-1','tor-vyssie16-2','tor-vyssie16-4','tor-vyssie16-3'],d:.4},{ks:['tor-vyssie16-4'],d:.25,end:()=>{S.rLetH=1;sfx('pick',.35,1.2)}},{ks:SEQ('tor-vyssie16',16,10),d:.7}]:frOk('tor-zdvst-16')?[{ks:SEQ('tor-zdvst',7),d:.75,end:()=>sfx('pick',.35,1.2)},{ks:['tor-zdvst-7'],d:.35},{ks:SEQ('tor-zdvst',16,8),d:.9}]:[{ks:PICK,d:.6}],()=>{S.letter={a:0};S.readL=1;vo('list-otca');for(const k in pressed)pressed[k]=false})}},
   {x:RB-RBO+20,r:90,lab:()=>'vliezť do vedra a vytiahnuť sa hore',act(){climbOut()}},
-  {x:1146,r:110,lab:()=>S.rChest?'truhlica':'otvoriť truhlicu',act(){if(S.rChest){say('Len otcove náradie a navinuté pružiny.');return}/* marti 27. 12. 23:39 + Grokova PRIORITA 40: Tor zdvihne veko (snímka 7 = truhlica otvorená), raz siahne dnu a v dlani má kúsok Mesiaca */const T=i=>'tor-truhlad16-'+i,R=(a,b)=>Array.from({length:b-a+1},(_,q)=>T(a+q));
+  {x:1166,r:100,lab:()=>S.rChest?'truhlica':'otvoriť truhlicu',act(){if(S.rChest){say('Len otcove náradie a navinuté pružiny.');return}/* marti 27. 12. 23:39 + Grokova PRIORITA 40: Tor zdvihne veko (snímka 7 = truhlica otvorená), raz siahne dnu a v dlani má kúsok Mesiaca */const T=i=>'tor-truhlad16-'+i,R=(a,b)=>Array.from({length:b-a+1},(_,q)=>T(a+q));
     if(!frOk('tor-truhlad16-16')){S.rChest=1;S.rShard=1;return}
     roomAct(RCHX,[{ks:R(1,6),d:.75},{ks:R(7,8),d:.25,on:()=>{S.rChest=1;sfx('s-place',.4,.55)}},{ks:R(9,12),d:.6},{ks:R(13,15),d:.8,on:()=>{S.rHand=1;sfx('secret',.35)}},{ks:[T(16)],d:.2,on:()=>{S.rHand=0;S.rShard=1;if(!S.shards.includes(1)){S.shards.push(1);sfx('shard',.6);say('Úlomok Mesiaca! ('+S.shards.length+'/'+SHARDS.length+') Bol v otcovej truhlici medzi náradím.',3.5)}}}],null,1)}},
 
@@ -706,14 +706,15 @@ function updRoom(dt){const p=S.p;if(S.rChest&&S.rChT!=null&&S.rChT<2)S.rChT+=dt;
   camRoom(dt)}
 function camRoom(dt){const vw=VW/RZ(),tx=clamp(S.p.x-vw/2,0,Math.max(0,RM.W-vw));S.rcam=S.rcam==null?tx:S.rcam+(tx-S.rcam)*Math.min(1,dt*3)}
 // truhlica v dielni: rovnaký pár obrázkov ako hádanková truhlica na povale (zatvorená/otvorená), prekryje namaľovanú truhlicu
-const RCHX=962;
-function drawRoomChest(){const C=IMG['nab-truhla-dielna'];if(!ok(C))return;/* Grokova PRIORITA 40: zatvorená (vľavo) a otvorená (vpravo) truhlica, spodok na rovnakej výške */const k=292/440,cx=1146,yb=874;
-  g.save();g.__F='brightness(.6) saturate(.8)';shadow(cx,yb-2,160,.45);g.drawImage(C,S.rChest?442:0,0,440,360,cx-220*k,yb-360*k,440*k,360*k);g.restore()}
+const RCHX=1022;
+function drawRoomChest(){const C=IMG['nab-truhla-dielna'];if(!ok(C))return;/* Grokova PRIORITA 40: zatvorená (vľavo) a otvorená (vpravo) truhlica, spodok na rovnakej výške */const k=212/440,cx=1166,yb=864;
+  g.save();g.__F='brightness(.84) saturate(.92)';shadow(cx,yb-2,125,.5);g.drawImage(C,S.rChest?442:0,0,440,360,cx-220*k,yb-360*k,440*k,360*k);g.restore()}
 function renderRoom(){const z=RZ(),cx=S.rcam||0,p=S.p,t=S.t;g.setTransform(1,0,0,1,0,0);g.fillStyle='#05040a';g.fillRect(0,0,VW,VH);
   g.setTransform(z,0,0,z,-cx*z,0);if(ok(IMG.komora))g.drawImage(IMG.komora,0,0);
   {const c=S.act&&S.act.cur,inB=c&&c.bk,BW=85*RM.K/1.45,BH=BW*102/72,ye=(inB?c.y:RM.Y)+4-188*TORK*RM.K*(inB?KBF(c.k):KB)*((SPR.tor22&&SPR.tor22.s)||1);if(ok(IMG.komora))for(let y=318;y<ye;y+=200)g.drawImage(IMG.komora,984,90,8,Math.min(200,ye-y),RB-4,y,8,Math.min(200,ye-y));
    const F=SPR.tor22&&SPR.tor22.fr['tor-dovedra-1'];if(!inB&&F&&sprReady('tor22')){const k=TORK*RM.K*KB*SPR.tor22.s,c0=60;g.drawImage(SPRI.tor22,F[0]+c0,F[1],F[2]-c0,F[3],RB+(F[4]+c0)*k,RM.Y+4+F[5]*k,(F[2]-c0)*k,F[3]*k)}}
-  if(!S.inv.zav&&!S.used.zav&&ok(IMG['ik-zavazie'])){const im=IMG['ik-zavazie'],h=64,w=im.naturalWidth/im.naturalHeight*h;g.drawImage(im,520-w/2,672-h,w,h)}
+  if(!S.inv.zav&&!S.used.zav&&ok(IMG['ik-zavazie'])){const im=IMG['ik-zavazie'],h=88,w=im.naturalWidth/im.naturalHeight*h;shadow(568,674,46,.5);g.save();g.__F='brightness(1.3) saturate(1.1)';g.drawImage(im,568-w/2,676-h,w,h);g.restore()}
+  if(!(S.rLetH&&(S.act||S.letter))&&ok(IMG['list-otca'])){const im=IMG['list-otca'],w=92,h=w*im.naturalHeight/im.naturalWidth;g.save();g.__F='brightness(.9)';g.drawImage(im,668-w/2,684-h,w,h);g.restore()}
   drawRoomChest();
   if(S.rShard&&!S.shards.includes(1)&&ok(IMG.ulomok)){const q=SHARDS[1],y=RM.Y-110+Math.sin(t*2)*10,fr=Math.floor(t*8)%8;g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(q.x,y,0,q.x,y,100);gr.addColorStop(0,'rgba(170,200,255,.5)');gr.addColorStop(1,'rgba(170,200,255,0)');g.fillStyle=gr;g.fillRect(q.x-100,y-100,200,200);g.globalCompositeOperation='source-over';g.drawImage(IMG.ulomok,fr*256,0,256,256,q.x-44,y-44,88,88)}
   shadow(S.act&&S.act.cur?S.act.cur.x:p.x,RM.Y+2,80,.5);
