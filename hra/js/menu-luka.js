@@ -175,6 +175,7 @@ function actor(g,id,t){const a=A[id],k=KK(a.z),x=a.x,y=KY(a.z);
   if(a.lift<14*k)grass(g,x,y+6*k,k)}
 const flies=Array.from({length:26},()=>({x:R()*VW,y:470+R()*220,p:R()*9,s:.4+R()*.8}));
 window.LUKA={
+  ticho(){for(const k in snd)snd[k].pause()},
   draw(g,t,lite,v){vol=v||0;const dt=last?Math.min(50,t-last):0;last=t;
     moonStep(t,dt);sim(t,dt);
     if(ok(BG))g.drawImage(BG,0,0,VW,VH);else{g.fillStyle='#0b0d24';g.fillRect(0,0,VW,VH)}
