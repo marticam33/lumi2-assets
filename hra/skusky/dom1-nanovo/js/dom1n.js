@@ -21,7 +21,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2306b';
+const V='?v=2306c';
 const IMG={};for(const k of ['dom','kyvadlo','zivot','paka','paka-stena','tor-chrbat','lampas','zosit','vedro','poklop-diera','g-kukucka','g-zavazie','zavazie-strop','g-zrkadlo3','g-komoda','nab-truhla-povala','nab-postel','nab-stol-pracovna','nab-skrina','nab-kreslo','piv-vinica','piv-regal','piv-uhlie','piv-debny','piv-retaz','nab-policka-hracky','nab-stol-dielna','nab-konik','nab-otcove-hodiny-bez-kyvadla','nab-otcove-kyvadlo','cerv','zamok','dop-zavaraniny','mreza-mriez','mreza-rura','p28-kufre','p28-hodiny2','nab-truhla-telo','nab-truhla-veko','mreza-studna'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
@@ -386,7 +386,7 @@ function voStop(){if(!VO)return;VO.pause();VO=null;for(const k of['mus','tens','
 /* marti 27. 12. 15:12: ťuknutie na vec povie, čo to je (rovnako ako v Dome 2) */
 const INVL=[['zosit','zosit'],['kluc','klucik'],['kyv','kyvadlo'],['ruc','rucicka'],['zav','zavazie']];
 const INVN={kluc:'Kľúčik. Hodí sa do zámku na páke pri poklope.',kyv:'Kyvadielko. Patrí do otcových hodín.',ruc:'Veľká ručička. Patrí do otcových hodín.',zav:'Závažie. Patrí do otcových hodín.'};
-function invTap(x,y){if(y>74)return 0;let cx=90;for(const [k] of INVL){if(!S.inv[k])continue;if(Math.abs(x-(cx+22))<32){S.invPop={k,t:S.t};if(k==='zosit')openNote();else say(INVN[k],3);return 1}cx+=62}if(x>VW-260&&x<VW-170&&y<64){say('Kúsky Mesiaca. Sú poschovávané po celom dome.',3);return 1}return 0}
+function invTap(x,y){if(y>74)return 0;let cx=90;for(const [k] of INVL){if(!S.inv[k])continue;if(Math.abs(x-(cx+22))<32){S.invPop={k,t:S.t};if(k==='zosit')openNote();else say(INVN[k],3);return 1}cx+=62}if(x>VW-260&&x<VW-170&&y<64){say('Kúsky Mesiaca. Sú poschovávané po celom dome.',3);return 1}if(olejSum()>0&&x>VW-420&&x<VW-355&&y<64){say('Olej do lampy. Šetrím ho na tmavé miesta.',3);return 1}return 0}
 function openNote(){S.note={a:0};vo('zosit-ely');for(const k in pressed)pressed[k]=false}
 window.LUMI2={M:()=>M,S,midnight:()=>midnight(),near:()=>{const o=near(S.p);return o?(o.hide?"H:"+o.hide.lab:(typeof o.lab==="function"?o.lab():o.lab)+"@"+o.x):null},die:(a,b,c)=>die(a,b,c),enterRoom:()=>{loadLate();enterRoom()},openDial:()=>{loadLate();openDial()},TOYS,GR:()=>GR,MZ:()=>MZ,FM:()=>FMOON,caught:w=>caught(w),setToy:(a,b,c,l)=>{TOYP=[a,b,c];TOYLIFT=l||0}};
 for(let i=0;i<120;i++)S.dust.push({x:600+Math.random()*2600,y:300+Math.random()*1800,r:.8+Math.random()*1.8,vx:(Math.random()-.5)*5,vy:-2-Math.random()*4,ph:Math.random()*6});
@@ -522,12 +522,18 @@ function pzMake(){const n=PZN*PZN,b=[...Array(n).keys()];let e=n-1,last=-1;const
   return {b,e,anim:null,t:0,done:0,fin:0,moves:0}}
 function pzMove(t){const z=S.pz;if(z.done||z.anim)return;const e=z.e,ex=e%PZN,ey=(e/PZN)|0,tx=t%PZN,ty=(t/PZN)|0;if(Math.abs(ex-tx)+Math.abs(ey-ty)!==1)return;
   z.anim={from:t,to:e,k:0,v:z.b[t]};z.b[e]=z.b[t];z.b[t]=PZN*PZN-1;z.e=t;z.moves++;sfx('s-place',.3,1.3+Math.random()*.2)}
+/* marti 27. 12. 21:07: olej do petrolejovej lampy (ako piesok v LUMI 1). Zbiera sa za hádanky, prenáša sa medzi domami,
+   minie sa až v tmavom finále. localStorage lumi2.olej = {dom1:n, dom2:n…}, každý dom si drží svoje maximum. */
+function olejAll(){try{return JSON.parse(localStorage.getItem('lumi2.olej'))||{}}catch(e){return {}}}
+function olejSum(){const o=olejAll();let n=0;for(const k in o)n+=+o[k]||0;return n}
+function olejGive(n){const o=olejAll(),old=+o.dom1||0;if(n>old){o.dom1=n;try{localStorage.setItem('lumi2.olej',JSON.stringify(o))}catch(e){}}return Math.max(0,n-old)}
+function pzOil(z,skip){if(z.oil!=null)return;const n=skip?1:3+(z.moves<=60?2:z.moves<=120?1:0);z.oilN=n;z.oil=olejGive(n)}
 function pzUpdate(dt){if(S.end<1.6)return false;if(!S.pz){S.pz=pzMake();loadPZ()}const z=S.pz;if(z.fin)return false;z.t+=dt;
-  if(z.anim){z.anim.k+=dt/.14;if(z.anim.k>=1){z.anim=null;if(z.b.every((v,i)=>v===i)){z.done=z.t;sfx('memory',.6);setTimeout(()=>sfx('shard',.5),300)}}}
+  if(z.anim){z.anim.k+=dt/.14;if(z.anim.k>=1){z.anim=null;if(z.b.every((v,i)=>v===i)){z.done=z.t;pzOil(z,0);sfx('memory',.6);setTimeout(()=>sfx('shard',.5),300)}}}
   if(z.done){if(z.t-z.done>2.2&&(pressed.D||pressed.U||pressed.X)){z.fin=1;S.end=3.6}return true}
   const e=z.e,ex=e%PZN,ey=(e/PZN)|0;// šípka posunie diel smerom k prázdnemu miestu
   if(pressed.L&&ex<PZN-1)pzMove(e+1);else if(pressed.R&&ex>0)pzMove(e-1);else if(pressed.U&&ey<PZN-1)pzMove(e+PZN);else if(pressed.D&&ey>0)pzMove(e-PZN);
-  if(pressed.X&&z.t>3){z.fin=1;S.end=3.6}
+  if(pressed.X&&z.t>3){pzOil(z,1);z.fin=1;S.end=3.6}
   return true}
 // film na konci Domu 1 (Grokova PRIORITA 32, Tor rozpráva sám, verzia A): hrá po posúvačke, Esc alebo ▼ preskočí
 function filmUpdate(dt){if(!FILMMODE||!(S.pz&&S.pz.fin)||S.filmDone)return false;if(!started)return true;if(!S.film){const v=document.createElement('video');v.src=(v.canPlayType('video/mp4; codecs="avc1.4D401F"')?'video/dom1-film.mp4':'video/dom1-film.webm')+V;v.playsInline=true;v.preload='auto';v.volume=Math.min(1,LSET.mute?0:(LSET.sfx??1));
@@ -556,6 +562,7 @@ function pzDraw(){const z=S.pz,G=pzGeo(),im=IMG.pz;g.setTransform(1,0,0,1,0,0);
       if(!z.done){g.strokeStyle='rgba(255,230,170,.18)';g.lineWidth=1;g.strokeRect(G.x0+px+gap/2+.5,G.y0+py+gap/2+.5,G.c-gap-1,G.c-gap-1)}}
     if(z.done){const a=Math.max(0,1-(z.t-z.done)/1.6);g.save();g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,240,200,'+(.5*a)+')';g.fillRect(G.x0,G.y0,G.sz,G.sz);g.restore()}}
   g.font=''+Math.round(18*UIK)+'px "EB Garamond",serif';g.fillStyle='#cdbf9f';
+  if(z.done&&z.oilN){const a=Math.min(1,(z.t-z.done-.6)/.6);if(a>0){g.save();g.globalAlpha=a;const lx=G.x0/2,ly=VH/2;if(ok(IMG.lampas))g.drawImage(IMG.lampas,lx-24,ly-90,48,76);g.font='700 '+Math.round(26*UIK)+'px "EB Garamond",serif';g.fillStyle='#f3cf7a';g.textAlign='center';g.fillText('+'+z.oilN+' '+(z.oilN===1?'kvapka':z.oilN<5?'kvapky':'kvapiek'),lx,ly+24);g.font=''+Math.round(19*UIK)+'px "EB Garamond",serif';g.fillText('oleja do lampy',lx,ly+50);g.restore();g.textAlign='center';g.font=''+Math.round(18*UIK)+'px "EB Garamond",serif';g.fillStyle='#cdbf9f'}}
   g.fillText(z.done?(z.t-z.done>2.2?'▼ pokračovať':''):'◀ ▶ ▲ ▼ posúvaj diely do prázdneho miesta  ·  Esc preskočiť',VW/2,VH-22);
   g.textAlign='right';g.fillText('Kúsky Mesiaca '+S.shards.length+'/'+SHARDS.length+'  ·  ťahy '+z.moves,VW-30,52)}
 // Grok 27. 12.: odbitie 11:59 a otvorenie zrkadla má pôsobiť ako odmena. Každý úder pošle z otcových hodín zlatú vlnu a dom sa
@@ -1257,6 +1264,7 @@ function renderScreen(t,p,Z,cx,cy,inRoom){
   for(let i=0;i<3;i++){const x=VW-62-i*50,on=i<S.lives,im=IMG.zivot;if(!ok(im))continue;const fl=on?1+.03*Math.sin(t*9+i*2):1;g.save();if(on){g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(x+18,20,0,x+18,20,26);gr.addColorStop(0,'rgba(255,180,90,'+(.28+.06*Math.sin(t*7+i))+')');gr.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=gr;g.fillRect(x-10,-6,56,52);g.globalCompositeOperation='source-over'}g.drawImage(im,on?0:128,0,128,128,x,8,50*fl,50);g.restore()}
   /* marti 27. 12. 15:01: nápis „vrecko“ netreba, stačí obrázok veci */
   if(ok(IMG.ulik)){g.drawImage(IMG.ulik,VW-250,16,36,36);g.font='700 '+Math.round(22*UIK)+'px "EB Garamond",serif';g.textAlign='left';g.fillStyle='#dfe8ff';g.fillText(S.shards.length+'/'+SHARDS.length,VW-210,42)}
+  {const on=olejSum();if(on>0&&ok(IMG.lampas)){g.drawImage(IMG.lampas,VW-410,14,24,38);g.font='700 '+Math.round(22*UIK)+'px "EB Garamond",serif';g.textAlign='left';g.fillStyle='#f3cf7a';g.fillText(String(on),VW-382,42)}}
   {g.font='700 '+Math.round(20*UIK)+'px "EB Garamond",serif';g.textAlign='center';g.fillStyle=MZ.on?'#f3dcae':'rgba(243,220,174,.4)';g.fillText(MZ.on?'♪':'♪̸',VW-310,44)}
   {let x=90;for(const [k,ik] of INVL){if(!S.inv[k])continue;const im=IMG['ik-'+ik];if(ok(im)){const pp=S.invPop&&S.invPop.k===k?Math.max(0,1-(S.t-S.invPop.t)/.25):0,h=44*(1+.18*Math.sin(Math.PI*pp)),w=im.naturalWidth/im.naturalHeight*h;g.fillStyle='rgba(10,8,20,.5)';g.beginPath();g.arc(x+22,38,28,0,7);g.fill();g.drawImage(im,x+22-w/2,38-h/2,w,h)}x+=62}}
   if(S.msg){const a=Math.min(1,S.msg.a*4,(S.msg.d-S.msg.a)*3);g.save();g.globalAlpha=a;g.font='600 '+Math.round(22*UIK)+'px "EB Garamond",serif';g.textAlign='center';const mw=Math.min(VW-120,900),ws=S.msg.t.split(' '),L=[''];for(const w of ws){const c=L[L.length-1]?L[L.length-1]+' '+w:w;if(g.measureText(c).width>mw-40&&L[L.length-1])L.push(w);else L[L.length-1]=c}const h=22+L.length*28,low=(p.y-cy)*Z>VH*.62,y0=low&&!inRoom?92:VH-80-h;g.fillStyle='rgba(8,6,16,.86)';rr(VW/2-mw/2,y0,mw,h,12);g.fill();g.fillStyle='#f3e9d2';L.forEach((l,i)=>g.fillText(l,VW/2,y0+33+i*28));g.restore()}
