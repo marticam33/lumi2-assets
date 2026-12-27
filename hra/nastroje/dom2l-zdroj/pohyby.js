@@ -28,7 +28,7 @@ const PAN={plavi:['pani1','plavi',12,1],hlada:['pani1','hlada',11,1],utoci:['pan
 const PCV=document.createElement('canvas');PCV.width=640;PCV.height=460;const pg=PCV.getContext('2d');
 function pani1(s,a,i,al,dir){if(al<=0||!ok(IMG['po-'+s]))return;const t=S.t,k=P.f===0?.86:1;pg.setTransform(1,0,0,1,0,0);pg.globalCompositeOperation='source-over';pg.clearRect(0,0,640,460);pg.translate(320,440);pohyb(pg,s,a,i,PMR[s]*k);pg.setTransform(1,0,0,1,0,0);
   const L=lightAt(P.x,FY(P.f)-160);pg.globalCompositeOperation='source-atop';pg.fillStyle='rgba(18,26,58,'+(.2-.06*L.w)+')';pg.fillRect(0,0,640,460);if(L.w>.05){pg.fillStyle='rgba(255,150,70,'+.05*L.w+')';pg.fillRect(0,0,640,460)}
-  g.save();g.globalAlpha=al;g.translate(P.x,FY(P.f)+6+Math.sin(t*1.3)*5);g.scale(dir,1);g.drawImage(PCV,-320,-440);g.restore()}
+  g.save();g.globalAlpha=al;const u=P.a<1&&(P.st==='hunt'||P.st==='chase')?1-ease(P.a):0;if(u>0&&P.typ!=='bok'){g.beginPath();g.rect(P.x-420,CEIL[P.f]-4,840,FY(P.f)+16-CEIL[P.f]);g.clip()}g.translate(P.x,FY(P.f)+6+Math.sin(t*1.3)*5+(P.typ==='strop'?-300*u:P.typ==='podlaha'?300*u:0));g.scale(dir,1);g.drawImage(PCV,-320,-440);g.restore()}
 const paniF=(n,t0)=>{const [s,a,v,l]=PAN[n],N=kolko(s,a),i=(S.t-(t0||0))*v;return [s,a,l?i%N:Math.min(N-1,i)]};
 function drawPani(){drawHmla(false);if(P.a<=0){drawHmla(true);return}drawViry(true);const e=ease(P.pk),z=P.a;shadow(P.x,FY(P.f)+4,110,.35*z);g.save();g.globalCompositeOperation='lighter';const cy=FY(P.f)-150,gr=g.createRadialGradient(P.x,cy,0,P.x,cy,260);gr.addColorStop(0,'rgba(90,150,255,'+.13*z+')');gr.addColorStop(1,'rgba(90,150,255,0)');g.fillStyle=gr;g.fillRect(P.x-260,cy-260,520,520);g.restore();
   if(P.dd!==P.dir){if(P.dd)P.ot=S.t;P.dd=P.dir}const o=(S.t-(P.ot??-9))/(P.st==='chase'?.32:.55);

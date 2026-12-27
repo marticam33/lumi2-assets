@@ -71,7 +71,7 @@ const VEC={olej:()=>'Olej do lampy. Šetrím ho na tmavé miesta.',kluc:()=>'Sta
 let VPL=[];const TUK={k:'',t:-9};
 function vecPlocha(k,x,y,w,h){const m=g.getTransform();VPL.push({k,x:m.a*x+m.e,y:m.d*y+m.f,w:w*m.a,h:h*m.d})}
 function vecSkok(k,x,y,f){const u=(S.t-TUK.t)/.25,s=TUK.k===k&&u>=0&&u<1?1+.18*Math.sin(Math.PI*u):1;g.save();g.translate(x,y);g.scale(s,s);g.translate(-x,-y);f();g.restore()}
-function vecPod(x,y){if(S.kon>0||S.pz||S.death||S.show>0)return null;const o=TEL?22:6;let b=null,bd=1e9;for(const q of VPL){const dx=Math.max(q.x-x,0,x-q.x-q.w),dy=Math.max(q.y-y,0,y-q.y-q.h),d=Math.hypot(dx,dy);if(d<o&&d<bd){b=q;bd=d}}return b}
+function vecPod(x,y){if(S.kon>0||S.pz||S.sk||S.death||S.show>0)return null;const o=TEL?22:6;let b=null,bd=1e9;for(const q of VPL){const dx=Math.max(q.x-x,0,x-q.x-q.w),dy=Math.max(q.y-y,0,y-q.y-q.h),d=Math.hypot(dx,dy);if(d<o&&d<bd){b=q;bd=d}}return b}
 {const xy=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*VW,(e.clientY-r.top)/r.height*VH]};
   cv.addEventListener('pointerdown',e=>{const q=vecPod(...xy(e));if(!q)return;TUK.k=q.k;TUK.t=S.t;say(VEC[q.k](),3);sfx('s-place',.2,1.5)});
   if(!MOB)cv.addEventListener('pointermove',e=>{const c=vecPod(...xy(e))?'pointer':'';if(cv.style.cursor!==c)cv.style.cursor=c})}
@@ -80,7 +80,7 @@ function drawBatoh(){let y=70;VPL=[];const box=(k,w,f)=>{const x=VW-276-w-Math.m
   if(SHARDS.some(q=>q.got))vecPlocha('ulomok',VW-128,70,116,46);if(glaN())vecPlocha('sklo',VW-140,122,128,46);
   if(OLEJ>0){const x=VW-140;vecPlocha('olej',x,174,128,46);g.fillStyle='rgba(10,8,20,.62)';g.beginPath();g.roundRect(x,174,128,46,23);g.fill();vecSkok('olej',x+36,197,()=>vec('lampa',x+36,216,39));g.font='700 22px "EB Garamond",serif';g.textAlign='left';g.fillStyle='#dfe8ff';g.fillText(OLEJ,x+64,205)}}
 // čo môže Tor práve teraz použiť
-function uloha(p){if(p.f===KOM)return PAC.got||Math.abs(p.x-PAC.x)>105?null:vLade(PAC)?{lab:'▼ roztopiť ľad',D:()=>rozmraz(PAC)}:{lab:'▼ zobrať páčidlo',D:()=>vezmi(PAC,()=>say('Páčidlo! Tým sa dá otvoriť aj to, čo sa nechce.',4))};
+function uloha(p){if(p.f===KOM)return PAC.got||Math.abs(p.x-PAC.x)>95?!S.elix&&!PAC.got&&vLade(PAC)&&Math.abs(p.x-SKB)<100?{lab:'▼ pozrieť skúmavky',D:kStolu}:null:vLade(PAC)?S.elix?{lab:'▼ poliať ľad',D:polejLad}:{lab:'▼ roztopiť ľad',D:skusLad}:{lab:'▼ zobrať páčidlo',D:()=>vezmi(PAC,()=>say('Páčidlo! Tým sa dá otvoriť aj to, čo sa nechce.',4))};
   if(p.f===0&&!lit(PEC)&&Math.abs(p.x-2680)<185)return !S.dv?PAC.got?{lab:'▼ vypáčiť dvierka',D:otvorPec}:{lab:'▼ pozrieť pec',D:pozriPec}:drN()===3?{lab:'▼ zakúriť v peci',D:zakur}:{lab:'▼ pozrieť pec',D:pozriPec};
   for(const o of DRV)if(!o.got&&o.f===p.f&&Math.abs(p.x-o.x)<84)return vLade(o)?{lab:'▼ roztopiť ľad',x:o.x,D:()=>rozmraz(o)}:{lab:'▼ zobrať drevo',x:o.x,D:()=>vezmi(o,()=>say(drN()===3?'Tri zväzky. To by na oheň mohlo stačiť.':'Suché drevo. ('+drN()+'/3)',3))};
   for(const q of HL)if(!q.hl&&q.f===p.f&&Math.abs(p.x-q.x)<84)return vLade(q)?{lab:'▼ roztopiť ľad',x:q.x,D:()=>rozmraz(q)}:{lab:'▼ prehľadať',x:q.x,D:()=>prehladaj(q)};return null}
