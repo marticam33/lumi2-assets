@@ -416,7 +416,7 @@ function vecPod(x,y){if(S.kon>0||S.pz||S.death||S.show>0)return null;const o=TEL
 {const xy=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*VW,(e.clientY-r.top)/r.height*VH]};
   cv.addEventListener('pointerdown',e=>{const q=vecPod(...xy(e));if(!q)return;TUK.k=q.k;TUK.t=S.t;say(VEC[q.k](),3);sfx('s-place',.2,1.5)});
   if(!MOB)cv.addEventListener('pointermove',e=>{const c=vecPod(...xy(e))?'pointer':'';if(cv.style.cursor!==c)cv.style.cursor=c})}
-function drawBatoh(){let y=70;VPL=[];const box=(k,w,f)=>{const x=VW-276-w;vecPlocha(k,x,y,w,46);g.fillStyle='rgba(10,8,20,.62)';g.beginPath();g.roundRect(x,y,w,46,23);g.fill();vecSkok(k,x+w/2,y+23,()=>f(x));y+=52};
+function drawBatoh(){let y=70;VPL=[];const box=(k,w,f)=>{const x=VW-276-w-Math.max(0,S.lives-3)*36;/* pri 4 a 5 sviečkach sa panel rozšíri doľava */vecPlocha(k,x,y,w,46);g.fillStyle='rgba(10,8,20,.62)';g.beginPath();g.roundRect(x,y,w,46,23);g.fill();vecSkok(k,x+w/2,y+23,()=>f(x));y+=52};
   if(S.kluc)box('kluc',62,x=>vec2('kluc',x+31,y+34,21));if(PAC.got&&!S.dv)box('pacidlo',62,x=>vec2('pacidlo',x+31,y+33,18));const n=drN();if(n&&!S.vlo)box('drevo',86,x=>{vec2('drevo',x+27,y+36,27);g.font='700 20px "EB Garamond",serif';g.textAlign='left';g.fillStyle='#dfe8ff';g.fillText(n+'/3',x+50,y+30)});
   if(SHARDS.some(q=>q.got))vecPlocha('ulomok',VW-128,70,116,46);if(glaN())vecPlocha('sklo',VW-140,122,128,46);
   if(OLEJ>0){const x=VW-140;vecPlocha('olej',x,174,128,46);g.fillStyle='rgba(10,8,20,.62)';g.beginPath();g.roundRect(x,174,128,46,23);g.fill();vecSkok('olej',x+36,197,()=>vec('lampa',x+36,216,39));g.font='700 22px "EB Garamond",serif';g.textAlign='left';g.fillStyle='#dfe8ff';g.fillText(OLEJ,x+64,205)}}
