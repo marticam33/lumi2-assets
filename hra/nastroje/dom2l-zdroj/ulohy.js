@@ -40,7 +40,18 @@ function drawRuka(){const c=S.act&&S.act.cur;for(const o of [PAC,...DRV,...GLA])
   if(c&&S.pac>0)vec2('pacidlo',DV.x+DV.w/2-6,DV.y-4,31,{r:-.62+S.pac*.55,ax:.06,ay:.55});if(c&&S.kl>0)vec2('kluc',c.x-46,c.y-22,26,{fl:1,r:.5,sy:Math.cos(S.kl*5),sx:1});
   if(c&&S.tri>0){const x=lerp(c.x+30,DV.x,S.tri),y=lerp(c.y-70,DV.y+26,S.tri)-40*Math.sin(S.tri*Math.PI),gr=g.createRadialGradient(x,y,0,x,y,46);gr.addColorStop(0,'rgba(255,220,130,.95)');gr.addColorStop(.3,'rgba(255,150,50,.5)');gr.addColorStop(1,'rgba(255,100,20,0)');g.save();g.globalCompositeOperation='lighter';g.fillStyle=gr;g.fillRect(x-46,y-46,92,92);g.restore()}
   for(const q of HL)if(q.let>0){q.let+=.016;const u=Math.min(1,q.let/1.1);if(q.let>1.4)q.let=0;g.save();g.globalAlpha=1-Math.max(0,u-.6)*2.5;if(q.co==='kluc')vec2('kluc',q.x,q.y-90-u*70,34);else if(ok(IMG.zivot))g.drawImage(IMG.zivot,0,0,128,128,q.x-30,q.y-140-u*70,60,60);g.restore()}}
-function drawBatoh(){let y=70;const box=(w,f)=>{const x=VW-276-w;g.fillStyle='rgba(10,8,20,.62)';g.beginPath();g.roundRect(x,y,w,46,23);g.fill();f(x);y+=52};if(S.kluc)box(62,x=>vec2('kluc',x+31,y+34,21));if(PAC.got&&!S.dv)box(62,x=>vec2('pacidlo',x+31,y+33,18));const n=drN();if(n&&!S.vlo)box(86,x=>{vec2('drevo',x+27,y+36,27);g.font='700 20px "EB Garamond",serif';g.textAlign='left';g.fillStyle='#dfe8ff';g.fillText(n+'/3',x+50,y+30)})}
+// ťuknutie na obrázok zobratej veci povie, čo to je (marti 27. 12. 15:12); stály nápis pri obrázku nie je
+const VEC={kluc:()=>'Starý kľúčik. Niečo ním odomknem.',pacidlo:()=>'Páčidlo. Otvorí aj to, čo sa nechce.',drevo:()=>drN()===3?'Suché drevo. To by na oheň mohlo stačiť.':'Suché drevo. Na poriadny oheň ho treba viac.',ulomok:()=>'Kúsky Mesiaca. Sú poschovávané po celom dome.',sklo:()=>'Farebné sklíčka. Patria do rozbitého okna.'};
+let VPL=[];const TUK={k:'',t:-9};
+function vecPlocha(k,x,y,w,h){const m=g.getTransform();VPL.push({k,x:m.a*x+m.e,y:m.d*y+m.f,w:w*m.a,h:h*m.d})}
+function vecSkok(k,x,y,f){const u=(S.t-TUK.t)/.25,s=TUK.k===k&&u>=0&&u<1?1+.18*Math.sin(Math.PI*u):1;g.save();g.translate(x,y);g.scale(s,s);g.translate(-x,-y);f();g.restore()}
+function vecPod(x,y){if(S.kon>0||S.pz||S.death||S.show>0)return null;const o=TEL?22:6;let b=null,bd=1e9;for(const q of VPL){const dx=Math.max(q.x-x,0,x-q.x-q.w),dy=Math.max(q.y-y,0,y-q.y-q.h),d=Math.hypot(dx,dy);if(d<o&&d<bd){b=q;bd=d}}return b}
+{const xy=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*VW,(e.clientY-r.top)/r.height*VH]};
+  cv.addEventListener('pointerdown',e=>{const q=vecPod(...xy(e));if(!q)return;TUK.k=q.k;TUK.t=S.t;say(VEC[q.k](),3);sfx('s-place',.2,1.5)});
+  if(!MOB)cv.addEventListener('pointermove',e=>{const c=vecPod(...xy(e))?'pointer':'';if(cv.style.cursor!==c)cv.style.cursor=c})}
+function drawBatoh(){let y=70;VPL=[];const box=(k,w,f)=>{const x=VW-276-w;vecPlocha(k,x,y,w,46);g.fillStyle='rgba(10,8,20,.62)';g.beginPath();g.roundRect(x,y,w,46,23);g.fill();vecSkok(k,x+w/2,y+23,()=>f(x));y+=52};
+  if(S.kluc)box('kluc',62,x=>vec2('kluc',x+31,y+34,21));if(PAC.got&&!S.dv)box('pacidlo',62,x=>vec2('pacidlo',x+31,y+33,18));const n=drN();if(n&&!S.vlo)box('drevo',86,x=>{vec2('drevo',x+27,y+36,27);g.font='700 20px "EB Garamond",serif';g.textAlign='left';g.fillStyle='#dfe8ff';g.fillText(n+'/3',x+50,y+30)});
+  if(SHARDS.some(q=>q.got))vecPlocha('ulomok',VW-128,70,116,46);if(glaN())vecPlocha('sklo',VW-140,122,128,46)}
 // čo môže Tor práve teraz použiť
 function uloha(p){if(p.f===KOM)return PAC.got||Math.abs(p.x-PAC.x)>105?null:vLade(PAC)?{lab:'▼ roztopiť ľad',D:()=>rozmraz(PAC)}:{lab:'▼ zobrať páčidlo',D:()=>vezmi(PAC,()=>say('Páčidlo! Tým sa dá otvoriť aj to, čo sa nechce.',4))};
   if(p.f===0&&!lit(PEC)&&Math.abs(p.x-2680)<185)return !S.dv?PAC.got?{lab:'▼ vypáčiť dvierka',D:otvorPec}:{lab:'▼ pozrieť pec',D:pozriPec}:drN()===3?{lab:'▼ zakúriť v peci',D:zakur}:{lab:'▼ pozrieť pec',D:pozriPec};
