@@ -307,8 +307,8 @@ function drawNab(n,over){const K=n.k+poza(n),i=IMG['nb-'+K];if(!ok(i))return;con
 const topOf=h=>h.top||h.y-(h.h||150),botOf=h=>h.bot||h.y;
 function drawHidden(){const p=S.p,inn=!!p.hide,h=p.hide||p.uh,k=clamp(inn?p.hk??1:p.uk,0,1),e=ease(k),x0=inn?p.hx0??h.x:h.x,pk=S.t%8,pu=k>=1&&inn&&pk<2.6?pk/2.6:-1;
   const key=k>=1&&inn?'tor-skryty-'+(pu>=0?1+Math.floor(pu*7.99):1):'tor-krci-'+(1+Math.floor(k*7.99)),set=setOf('boy',key),fr=SPR[set]&&SPR[set].fr[key];if(!fr||!sprReady(set))return;
-  const hh=-fr[5]*SPR[set].s*TORK,y0=FY(h.f),peek=pu>=0?20*Math.sin(Math.PI*Math.min(1,pu*1.6))*(pu<.62?1:Math.max(0,1-(pu-.62)/.38)):0,hx=h.x+(h.hx||0),x=lerp(x0,hx-14,e),y=lerp(y0,Math.min(topOf(h)-21+hh,h.y+22),e)-peek*.5;
-  g.save();if(k>.55){g.beginPath();const cw=lerp(200,h.cw||60,clamp((k-.55)/.4,0,1));g.rect(hx-cw,0,cw*2,botOf(h));g.clip()}g.filter='brightness('+(1-.28*e)+')';sprDraw(g,set,key,x,y,false,TORK);g.restore();if(k>.35)drawNab(h,1);
+  const hh=-fr[5]*SPR[set].s*TORK,y0=FY(h.f),peek=pu>=0?20*Math.sin(Math.PI*Math.min(1,pu*1.6))*(pu<.62?1:Math.max(0,1-(pu-.62)/.38)):0,hx=h.x+(h.hx||0),ex=ease(clamp(k/.5,0,1)),ey=ease(clamp((k-.5)/.5,0,1)),x=lerp(x0,hx-14,ex),y=lerp(y0,Math.min(topOf(h)-21+hh,h.y+22),ey)-peek*.5;/* najprv zájde za nábytok, až potom sa zdvihne, aby vedľa neho nestúpal vo vzduchu */
+  g.save();if(k>.44){g.beginPath();const cw=lerp(130,h.cw||60,clamp((k-.44)/.08,0,1));g.rect(hx-cw,0,cw*2,botOf(h));g.clip()}g.filter='brightness('+(1-.28*e)+')';sprDraw(g,set,key,x,y,false,TORK);g.restore();if(k>.35)drawNab(h,1);
   const l=.3*e,y2=topOf(h)+20,gr=g.createRadialGradient(hx,y2,0,hx,y2,120);gr.addColorStop(0,'rgba(255,165,75,'+l+')');gr.addColorStop(1,'rgba(255,120,40,0)');g.save();g.globalCompositeOperation='lighter';g.fillStyle=gr;g.fillRect(hx-120,y2-120,240,240);g.restore()}
 function hide(h){const p=S.p;p.saw=P.st==='chase'&&P.f===p.f&&Math.abs(P.x-p.x)<330&&!(P.wait>0);p.hide=h;p.hx0=p.x;p.vx=0;p.mv=false;p.hk=0;p.x=h.x;sfx('s-place',.2,1.6)}
 // marti 27. 12. 22:00: pri vyliezaní zo skrýše ho nesmie nič zabiť, má 1,4 s na to, aby odišiel
