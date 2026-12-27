@@ -1,0 +1,20 @@
+const {chromium,devices}=require('playwright'),fs=require('fs');const phone=process.argv[3]==='tel',l=process.argv[2],O=`shots/${l}${phone?'-tel':''}-`;fs.mkdirSync('shots',{recursive:true});
+(async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const c=await b.newContext(phone?{viewport:{width:780,height:360},hasTouch:true,isMobile:true,deviceScaleFactor:1}:{viewport:{width:1280,height:720}});
+const req=[],err=[];
+await c.addInitScript(l=>{if(!localStorage.getItem('lumi2.lang')&&l!=='sk')localStorage.setItem('lumi2.lang',JSON.stringify(l));
+ window.__t=new Map();const P=CanvasRenderingContext2D.prototype,o=P.fillText;P.fillText=function(s,...a){const r=o.call(this,s,...a);try{if(this.canvas.id==='c'){const m=this.getTransform(),w=this.measureText(s).width*m.a,X=m.a*a[0]+m.e,x0=this.textAlign==='center'?X-w/2:this.textAlign==='right'?X-w:X;__t.set(String(s),[Math.round(x0),Math.round(x0+w),this.canvas.width])}}catch(e){}return r}},l);
+const N=async(h)=>{const p=await c.newPage();p.on('pageerror',e=>err.push(h+' '+e.message));p.on('request',r=>{if(/_(en|de)\.|zosit-ely|tor-ela|film|intro|list-otca/.test(r.url()))req.push(r.url().replace(/.*8123\//,''))});p.on('requestfailed',r=>{if(r.url().includes('8123')&&!/ABORTED/.test(r.failure().errorText))err.push('FAIL '+r.url())});p.on('response',r=>{if(r.status()>=400&&r.url().includes('8123'))err.push(r.status()+' '+r.url())});await p.goto('http://localhost:8123/index.html'+h);return p};
+const rep=async(p,n)=>{const r=await p.evaluate(()=>({chyba:[...JAZYK.chyba],von:[...__t].filter(([s,[a,b,w]])=>a<-2||b>w+2).map(([s,v])=>s+' '+v),txt:[...__t.keys()]}));console.log('##',n,'NEPRELOŽENÉ',JSON.stringify(r.chyba),'MIMO',JSON.stringify(r.von));if(process.argv[4]==='v')console.log(r.txt.join(' | '))};
+const sh=(p,n)=>p.screenshot({path:O+n+'.jpg',type:'jpeg',quality:80});
+const m=await N('');await m.waitForTimeout(2500);await sh(m,'menu');await m.keyboard.press('ArrowUp');await m.keyboard.press('Enter');await m.waitForTimeout(300);await sh(m,'nastavenia');await m.keyboard.press('Escape');
+await m.evaluate(()=>{localStorage.setItem('lumi2.done','[1,2,3]');LUMI2HUB.go(0)});await m.waitForTimeout(1500);await sh(m,'mapa');await m.keyboard.press('KeyG');await m.waitForTimeout(400);await sh(m,'galeria');await m.keyboard.press('Enter');await m.waitForTimeout(300);await sh(m,'galeria2');await rep(m,'menu');await m.evaluate(()=>localStorage.clear());
+await m.evaluate(l=>localStorage.setItem('lumi2.lang',JSON.stringify(l)),l);await m.close();
+const go=async(p)=>{await p.waitForTimeout(2500);await p.mouse.click(640>p.viewportSize().width?390:640,300);await p.keyboard.press('Enter');await p.waitForTimeout(1500)};
+const d=await N('#dom1');await go(d);await sh(d,'d1');
+const S=async(p,f,n,w=350)=>{await p.evaluate(f);await p.waitForTimeout(w);if(n)await sh(p,n)};
+await S(d,()=>{LUMI2.S.note={a:0,pg:0,ft:0}},'zosit',900);await S(d,()=>{LUMI2.S.note=null;LUMI2.S.msg={t:'Studňu zakrýva ťažká železná mreža a vedro visí na západke. Od mreže vedie reťaz popod múr… k vystrčenému kameňu v stene vpravo od studne.',d:5,a:0}},'d1veta',500);
+await S(d,()=>{LUMI2.enterRoom()},0,2500);await S(d,()=>{LUMI2.S.letter={a:0}},'list',1200);await S(d,()=>{LUMI2.S.letter=null},0,300);await rep(d,'dom1');await d.close();
+const d3=await N('#dom1');await go(d3);await S(d3,()=>{LUMI2.openDial()},'cifernik',1500);await S(d3,()=>LUMI2HUB.koniec(1),'koniec',4200);await rep(d3,'dom1b');await d3.evaluate(()=>localStorage.removeItem('lumi2.odznova'));await d3.close();
+const f=await N('#dom1n-film');await f.waitForTimeout(2500);await f.mouse.click(400,200);await f.waitForTimeout(5000);await sh(f,'film1');await rep(f,'film1');await f.close();
+const e=await N('#dom2');await go(e);await sh(e,'d2');await e.evaluate(()=>document.querySelector('.znova').click());await e.waitForTimeout(300);await sh(e,'d2ot');await rep(e,'dom2');await e.close();
+console.log('súbory',[...new Set(req)].join('\n'));console.log('CHYBY',err);await b.close()})()

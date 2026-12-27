@@ -111,7 +111,9 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
   const M={sel:0,hover:-1,modal:null,ss:0,cs:1};
   const hasSave=()=>(store.get('lumi2.done')||[]).length>0||!!store.get('lumi2.last');
   const items=()=>{const a=[];if(hasSave())a.push(['Pokračovať','cont']);a.push(['Nová hra','new'],['Výber domu','map'],['Nastavenia','set']);return a};
-  const BX=56,BW=300,BH=54,BY=()=>VH-40-items().length*(BH+12);
+  const BX=56,BW=300,BH=54,BY=()=>VH-98-items().length*(BH+12);
+  // vlajky jazykov pod tlačidlami ako v LUMI 1 (marti 27. 12. 23:51), prepína ich aj kláves L a riadok Jazyk v Nastaveniach
+  const FW=46,flagR=i=>[BX+BW/2+(i-1)*72-34,VH-106,68,54];let fHover=-1;
   const btnRect=i=>[BX,BY()+i*(BH+12),BW,BH];
   const nextHouse=()=>{const l=store.get('lumi2.last');if(l&&!LUMI2HUB.isDone(l))return l;const h=HOUSES.find(h=>h.ready&&!LUMI2HUB.isDone(h.n));return h?h.n:1};
     // Úvodné video: ak existuje video/intro.mp4, Nová hra ho prehrá a potom ide rovno do Domu 1
@@ -126,8 +128,8 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
         v.play().catch(()=>{v.muted=true;v.play().catch(fin)})}).catch(done)}
     function act(k){if(k==='cont')LUMI2HUB.go(nextHouse());else if(k==='new'){if(hasSave()){M.modal='confirm';M.cs=1}else playIntro()}else if(k==='map')leaveTitle();else if(k==='izba'){location.hash='#dom1n';location.reload()}else if(k==='set'){M.modal='set';M.ss=0}}
   const saveSet=()=>{store.set('lumi2.set',SET);MUS.volume=.32*SET.mus;MUSM.volume=.4*SET.mus};
-  const SROWS=[['Hudba','mus'],['Efekty','sfx'],['Titulky','sub'],['Úsporný režim (TV)','lite'],['Zavrieť','close']];
-  function setChange(r,d){const k=SROWS[r][1];if(k==='mus'||k==='sfx'){SET[k]=Math.round(Math.min(1,Math.max(0,SET[k]+d*.1))*10)/10;saveSet()}else if(k==='sub'){SET.sub=!SET.sub;saveSet()}else if(k==='lite'){SET.lite=!SET.lite;saveSet()}else if(k==='close'&&d===0)M.modal=null}
+  const SROWS=[['Hudba','mus'],['Efekty','sfx'],['Titulky','sub'],['Jazyk','lang'],['Úsporný režim (TV)','lite'],['Zavrieť','close']];
+  function setChange(r,d){const k=SROWS[r][1];if(k==='mus'||k==='sfx'){SET[k]=Math.round(Math.min(1,Math.max(0,SET[k]+d*.1))*10)/10;saveSet()}else if(k==='sub'){SET.sub=!SET.sub;saveSet()}else if(k==='lang')JAZYK.dalsi(d||1);else if(k==='lite'){SET.lite=!SET.lite;saveSet()}else if(k==='close'&&d===0)M.modal=null}
   function menuKey(c){
     if(M.modal==='confirm'){if(c==='ArrowLeft'||c==='ArrowRight')M.cs=1-M.cs;else if(c==='Escape')M.modal=null;else if(c==='Enter'||c==='Space'){if(M.cs===0){for(const k of ['lumi2.done','lumi2.shards','lumi2.last','lumi2.film1','lumi2.olej','lumi2.postup'])try{localStorage.removeItem(k)}catch(e){}playIntro()}else M.modal=null}return}
     if(M.modal==='set'){if(c==='ArrowUp')M.ss=(M.ss+SROWS.length-1)%SROWS.length;else if(c==='ArrowDown')M.ss=(M.ss+1)%SROWS.length;else if(c==='ArrowLeft')setChange(M.ss,-1);else if(c==='ArrowRight')setChange(M.ss,1);else if(c==='Escape')M.modal=null;else if(c==='Enter'||c==='Space')setChange(M.ss,0);return}
@@ -145,11 +147,12 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
     else if(b.k==='full'){for(const [sx,sy] of [[-1,-1],[1,-1],[1,1],[-1,1]]){g.beginPath();g.moveTo(sx*12,sy*5);g.lineTo(sx*12,sy*12);g.lineTo(sx*5,sy*12);g.stroke()}}
     else{g.beginPath();g.arc(0,0,6,0,TAU);g.stroke();for(let a=0;a<8;a++){g.beginPath();g.moveTo(Math.cos(a*TAU/8)*9,Math.sin(a*TAU/8)*9);g.lineTo(Math.cos(a*TAU/8)*13,Math.sin(a*TAU/8)*13);g.stroke()}}
     g.restore()})}
-  const SX=VW/2-300,SY=150;const srow=i=>[SX+30,SY+84+i*66,540,56];
+  const SX=VW/2-300,SY=110,SH=506;const srow=i=>[SX+30,SY+84+i*66,540,56];
   function menuPtr(x,y,down){if(!M.modal){const ti=TOP().findIndex(b=>inR(x,y,b.r));topHover=ti;if(ti>=0){if(down)topAct(TOP()[ti].k);return}}
     if(M.modal==='confirm'){const r0=[VW/2-200,VH/2+10,180,54],r1=[VW/2+20,VH/2+10,180,54];if(inR(x,y,r0)){M.cs=0;if(down)menuKey('Enter')}else if(inR(x,y,r1)){M.cs=1;if(down)menuKey('Enter')}return}
-    if(M.modal==='set'){for(let i=0;i<SROWS.length;i++){const r=srow(i);if(inR(x,y,r)){M.ss=i;if(down){if(i<2){setChange(i,x<r[0]+r[2]-145?-1:1)}else setChange(i,0)}}}if(down&&!inR(x,y,[SX,SY,600,440]))M.modal=null;return}
+    if(M.modal==='set'){for(let i=0;i<SROWS.length;i++){const r=srow(i);if(inR(x,y,r)){M.ss=i;if(down){if(i<2){setChange(i,x<r[0]+r[2]-145?-1:1)}else setChange(i,0)}}}if(down&&!inR(x,y,[SX,SY,600,SH]))M.modal=null;return}
     if(down&&NEW&&inR(x,y,VR)){novaVerzia();return}
+    fHover=JAZYK.jazyky.findIndex((l,i)=>inR(x,y,flagR(i)));if(fHover>=0){M.hover=-1;if(down)JAZYK.set(JAZYK.jazyky[fHover]);return}
     let h=-1;items().forEach((it,i)=>{if(inR(x,y,btnRect(i)))h=i});M.hover=h;if(h>=0){M.sel=h;if(down)act(items()[h][1])}else if(down&&window.LUKA)LUKA.tap(x,y)}
   cv.addEventListener('pointermove',e=>{{const r=cv.getBoundingClientRect();PX=(e.clientX-r.left)/r.width*VW;PY=(e.clientY-r.top)/r.height*VH;if(!title)topHover=TOP().findIndex(b=>inR(PX,PY,b.r))}if(!title||fade)return;const r=cv.getBoundingClientRect();menuPtr((e.clientX-r.left)/r.width*VW,(e.clientY-r.top)/r.height*VH,false)});
   function panel(x,y,w,h,on){g.save();g.fillStyle=on?'rgba(40,26,18,.82)':'rgba(14,10,24,.72)';if(on){g.shadowColor='#ffcf7a';g.shadowBlur=22}g.beginPath();g.roundRect(x,y,w,h,14);g.fill();g.shadowBlur=0;
@@ -157,17 +160,19 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
   function menuDraw(t){const it=items();if(M.sel>=it.length)M.sel=0;
     if(title)it.forEach(([lab],i)=>{const [x,y,w,h]=btnRect(i),on=i===M.sel;g.save();g.fillStyle=on?'#e6b65c':'rgba(16,18,29,.78)';if(on){g.shadowColor='rgba(230,182,92,.55)';g.shadowBlur=18}g.beginPath();g.roundRect(x,y,w,h,12);g.fill();g.shadowBlur=0;g.strokeStyle='rgba(230,182,92,.85)';g.lineWidth=2;g.stroke();g.restore();
       g.textAlign='center';g.font=(on?'700 ':'500 ')+'27px "Alegreya Sans","EB Garamond"';g.fillStyle=on?'#1a1206':'#ece6d2';g.fillText(lab,x+w/2,y+h/2+9);});
-    if(M.modal==='set'){g.fillStyle='rgba(4,3,10,.6)';g.fillRect(0,0,VW,VH);panel(SX,SY,600,440,false);g.textAlign='center';g.fillStyle='#f0e2bf';g.font='700 34px "Cinzel Decorative",serif';g.fillText('Nastavenia',VW/2,SY+58);
+    if(title)JAZYK.jazyky.forEach((l,i)=>{const r=flagR(i);JAZYK.vlajka(g,l,r[0]+r[2]/2,r[1]+r[3]/2,FW,l===JAZYK.l||i===fHover)});
+    if(M.modal==='set'){g.fillStyle='rgba(4,3,10,.6)';g.fillRect(0,0,VW,VH);panel(SX,SY,600,SH,false);g.textAlign='center';g.fillStyle='#f0e2bf';g.font='700 34px "Cinzel Decorative",serif';g.fillText('Nastavenia',VW/2,SY+58);
       SROWS.forEach(([lab,k],i)=>{const [x,y,w,h]=srow(i),on=i===M.ss;panel(x,y,w,h,on);g.textAlign='left';g.font='600 27px "EB Garamond"';g.fillStyle=on?'#ffe3a3':'#e9dcc0';
         if(k==='close'){g.textAlign='center';g.fillText('Zavrieť',x+w/2,y+40);return}g.fillText(lab,x+24,y+40);g.textAlign='right';
-        if(k==='sub'||k==='lite')g.fillText(SET[k]?'zapnuté':'vypnuté',x+w-24,y+38);
+        if(k==='lang')g.fillText('◀  '+JAZYK.nazov()+'  ▶',x+w-24,y+38);
+        else if(k==='sub'||k==='lite')g.fillText(SET[k]?'zapnuté':'vypnuté',x+w-24,y+38);
         else{const bx=x+w-260,v=SET[k];g.fillStyle='rgba(255,255,255,.15)';g.fillRect(bx+40,y+27,150,6);g.fillStyle='#f0c878';g.fillRect(bx+40,y+27,150*v,6);g.beginPath();g.arc(bx+40+150*v,y+30,9,0,Math.PI*2);g.fill();
           g.font='700 30px "EB Garamond"';g.textAlign='center';g.fillStyle='#ffe3a3';g.fillText('−',bx+16,y+41);g.fillText('+',bx+214,y+41);g.font='600 20px "EB Garamond"';g.fillText(Math.round(v*100)+' %',bx+115,y+56)}});
-      g.textAlign='center';g.font='600 19px "EB Garamond"';g.fillStyle='#bfb0d6';g.fillText('Ovládanie: ← → chôdza · ↑ skok / rebrík · ↓ použiť, plaziť sa, schovať sa · M zvuk · Esc pauza',VW/2,SY+422)}
+      g.textAlign='center';g.font='600 19px "EB Garamond"';g.fillStyle='#bfb0d6';g.fillText('Ovládanie: ← → chôdza · ↑ skok / rebrík · ↓ použiť, plaziť sa, schovať sa · M zvuk · Esc pauza',VW/2,SY+488,572)}
     if(M.modal==='confirm'){g.fillStyle='rgba(4,3,10,.6)';g.fillRect(0,0,VW,VH);panel(VW/2-260,VH/2-110,520,210,false);g.textAlign='center';g.fillStyle='#f0e2bf';g.font='600 30px "EB Garamond"';g.fillText('Začať novú hru?',VW/2,VH/2-55);
       g.font='600 21px "EB Garamond"';g.fillStyle='#cdb9e6';g.fillText('Doterajší postup a úlomky sa vymažú.',VW/2,VH/2-20);
       [['Áno',VW/2-200],['Nie',VW/2+20]].forEach(([l,x],i)=>{panel(x,VH/2+10,180,54,M.cs===i);g.font='700 27px "EB Garamond"';g.fillStyle=M.cs===i?'#ffe3a3':'#e9dcc0';g.fillText(l,x+90,VH/2+46)})}}
-  addEventListener('keydown',e=>{if(e.code==='KeyM'&&title){setMute(!muted);return}if(title){if(!fade)menuKey(e.code==='KeyW'?'ArrowUp':e.code==='KeyS'?'ArrowDown':e.code==='NumpadEnter'?'Enter':e.code);e.preventDefault();return}if(e.code==='KeyM'){setMute(!muted)}
+  addEventListener('keydown',e=>{if(e.code==='KeyL'&&!e.repeat){JAZYK.dalsi();e.preventDefault();return}if(e.code==='KeyM'&&title){setMute(!muted);return}if(title){if(!fade)menuKey(e.code==='KeyW'?'ArrowUp':e.code==='KeyS'?'ArrowDown':e.code==='NumpadEnter'?'Enter':e.code);e.preventDefault();return}if(e.code==='KeyM'){setMute(!muted)}
     if(M.modal){menuKey(e.code);e.preventDefault();return}if(e.code==='KeyG'||(gal&&e.code==='Escape')){gal=!gal;big=false;e.preventDefault();return}if(e.code==='Escape'||e.code==='Backspace'){toTitle();e.preventDefault();return}
     if(gal){if(e.code==='ArrowRight')gsel=Math.min(9,gsel+1);if(e.code==='ArrowLeft')gsel=Math.max(0,gsel-1);if(e.code==='ArrowDown')gsel=Math.min(9,gsel+5);if(e.code==='ArrowUp'){if(big)big=false;else if(gsel<5)gal=false;else gsel-=5}
       if(e.code==='Enter'||e.code==='Space'){if(done(HOUSES[gsel].n))big=!big}e.preventDefault();return}
