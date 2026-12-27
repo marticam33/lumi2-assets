@@ -27,6 +27,19 @@ canvas{display:block;background:#07050c;touch-action:none}
 #touch2 button{cursor:pointer}
 #touch2[style*="display: none"]~.znova{display:none}
 @media (pointer:fine){#touch2 button,.znova{width:44px;height:44px;font-size:19px}.znova{top:62px;font-size:23px}}
+.koniec{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(14px,2vh);background:radial-gradient(circle at 50% 30%,#141a33 0,#07070f 62%);animation:zjav .9s both;text-align:center}
+.koniec .luna{background:none;height:auto;width:min(34vh,300px);filter:drop-shadow(0 0 34px #8fb0ff66);animation:zjav 1.6s 1.7s both}
+.koniec .sviecky{display:flex;gap:18px}
+.koniec i{width:min(13vh,96px);aspect-ratio:1;background:url(img/dom1n/zivot.webp) 0 0/200% 100%}
+.koniec i.tma{background-position:100% 0}
+.koniec i.posl{animation:dohor 1.7s steps(1) both}
+.koniec h1{margin:0;font:700 min(11vh,68px)/1 'EB Garamond',Georgia,serif;color:#e6b65c;animation:zjav .8s 2s both}
+.koniec p{margin:0;font-size:min(6vh,26px);animation:zjav .8s 2.2s both}
+.koniec .volby{animation:zjav .6s 2.6s both}
+.koniec button{min-height:48px;margin:0 8px;padding:8px 24px;border-radius:12px;border:2px solid #c9a24a;background:#241a30;color:#f3e9d2;font:600 21px 'EB Garamond',Georgia,serif;cursor:pointer}
+.koniec .ano{background:#e6b65c;color:#1a1206}
+@keyframes zjav{from{opacity:0}}
+@keyframes dohor{0%,46%,58%,70%{background-position:0 0;filter:brightness(1)}40%,52%,64%{background-position:0 0;filter:brightness(.55)}78%,100%{background-position:100% 0;filter:none}}
 .otazka{position:fixed;inset:0;display:grid;place-items:center;background:#04030acc;z-index:9}
 .ram{padding:22px 26px;border-radius:18px;border:2px solid #c9a24a;background:#17111f;text-align:center;font-size:24px}
 .ram p{margin:0 0 16px}
@@ -47,6 +60,6 @@ canvas{display:block;background:#07050c;touch-action:none}
 </div>
 <div id="touch2"><button data-k="Escape" aria-label="pauza / späť">❚❚</button></div>
 <!-- pri novej verzii zmeň v= aj data-cas (rovnaké číslo, potom dátum a čas nahratia), menu ich ukazuje -->
-<script src="js/hub.js?v=2614b" data-cas="2614b 27. 12. 2026 21:58"></script>
+<script src="js/hub.js?v=2614c" data-cas="2614c 27. 12. 2026 22:09"></script>
 </body>
 </html>

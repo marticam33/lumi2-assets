@@ -23,7 +23,19 @@ const HOUSES=[
   {n:9,name:'Výroba hračiek',ready:true,mem:'img/dom9/spomienka-oci.webp',cap:'Hračkár prišil Torove oči plyšovému vlkovi Guľkošovi.'},
   {n:10,name:'Mesačná veža',ready:true,mem:'img/dom10/spomienka-pravda.webp',cap:'Celá pravda. Ale Ela je doma. A to stačí.'}];
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-window.LUMI2HUB={
+// ===== koniec hry (marti 27. 12. 22:07) =====
+// Rovnaká obrazovka pre všetky domy: LUMI2HUB.koniec(n). Dohorí posledná sviečka, Mesiac sa zaškerí
+// a dom n sa začne odznova. Uložený postup domu zmaže rovnaká značka ako pri tlačidle ↻.
+function koniecHry(n){if(document.querySelector('.koniec'))return;store.set('lumi2.odznova','dom'+n);
+  const el=(t,c,x)=>{const e=document.createElement(t);e.className=c;if(x)e.textContent=x;return e},o=el('div','koniec'),m=el('canvas','luna'),s=el('div','sviecky'),znova=el('button','ano','Skúsiť znova'),mapa=el('button','','Na mapu'),b=el('div','volby');
+  document.querySelector('.otazka')?.remove();m.width=m.height=300;for(let i=0;i<3;i++)s.append(el('i',i<2?'tma':'posl'));b.append(znova,mapa);o.append(m,s,el('h1','','Koniec hry'),el('p','','Všetky sviečky dohoreli.'),b);document.body.append(o);
+  const I=new Image();I.onload=()=>{const c=document.createElement('canvas');c.width=I.width;c.height=I.height;const q=c.getContext('2d');q.drawImage(I,0,0);const T=q.getImageData(0,0,c.width,c.height),g=m.getContext('2d'),D=g.createImageData(300,300);
+    for(let y=0;y<300;y++)for(let x=0;x<300;x++){const X=(x-149.5)/148,Y=(y-149.5)/148,r=X*X+Y*Y;if(r>1)continue;const Z=Math.sqrt(1-r),u=(Math.atan2(X,Z)/(2*Math.PI)+1)%1,v=.5+Math.asin(Y)/Math.PI,k=((v*(T.height-1)|0)*T.width+(u*(T.width-1)|0))*4,j=(y*300+x)*4,l=.28+.8*Z;D.data[j]=T.data[k]*l;D.data[j+1]=T.data[k+1]*l;D.data[j+2]=Math.min(255,T.data[k+2]*l*1.08);D.data[j+3]=Math.min(1,(1-Math.sqrt(r))*60)*255}
+    g.putImageData(D,0,0)};I.src='img/menu/mesiac-usmev.webp';
+  const T0=performance.now(),smie=()=>performance.now()-T0>2600,hraj=()=>{if(smie())location.reload()},von=()=>{if(smie()){location.hash='#mapa';location.reload()}};
+  znova.onclick=hraj;mapa.onclick=von;
+  addEventListener('keydown',e=>{e.stopImmediatePropagation();if(e.repeat)return;if(e.code==='Escape')von();else if(['Enter','Space','ArrowDown'].includes(e.code)&&document.activeElement!==mapa){e.preventDefault();hraj()}},true)}
+window.LUMI2HUB={koniec:koniecHry,
   houses:HOUSES,
   go(n){if(n)store.set('lumi2.last',n);/* marti 27. 12.: po výbere Domu 2 sa raz prehrá film Domu 1 (hrá ho dom1n.js) */if(n===2&&store.get('lumi2.film1')===1){store.set('lumi2.film1',2);location.hash='dom1n-film';location.reload();return}location.hash=n?(n===1?'dom1n':'dom'+n):'mapa';location.reload()},
   done(n){const d=store.get('lumi2.done')||[];if(!d.includes(n)){d.push(n);store.set('lumi2.done',d)}},
