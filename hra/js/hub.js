@@ -30,7 +30,10 @@ window.LUMI2HUB={
   isDone(n){return (store.get('lumi2.done')||[]).includes(n)},
   shards(n){const a=store.get('lumi2.shards')||{};return n?(a[n]||[]).length:Object.values(a).reduce((s,x)=>s+x.length,0)}
 };
-const VER=(document.currentScript&&document.currentScript.src.split('v=')[1])||'0';const load=src=>new Promise((ok,err)=>{const s=document.createElement('script');s.src=src+'?v='+VER;s.onload=ok;s.onerror=err;document.body.appendChild(s)});
+const VER=(document.currentScript&&document.currentScript.src.split('v=')[1])||'0';
+// Čas nahratia je v index.html pri hub.js: data-cas="<verzia> <dátum a čas>". Ukáže sa, len keď sedí s číslom vo v=.
+const CAS=((document.currentScript&&document.currentScript.dataset.cas)||'').split(' '),VERT='Verzia '+VER+(CAS[0]===VER?' · '+CAS.slice(1).join(' '):'');
+const load=src=>new Promise((ok,err)=>{const s=document.createElement('script');s.src=src+'?v='+VER;s.onload=ok;s.onerror=err;document.body.appendChild(s)});
 const m=/^#dom(\d+)$/.exec(location.hash),h=m&&HOUSES.find(x=>x.n===+m[1]&&x.ready);
 const hideLoad=()=>{const l=document.getElementById('load');if(l)l.remove()};
 if(location.hash==='#izba'||location.hash==='#dom1n'){(async()=>{try{await load('js/atlas.js');await load('js/sprites.js');await load(location.hash==='#izba'?'js/izba.js':'js/dom1n.js')}catch(e){document.getElementById('load').textContent='Izba sa nepodarilo načítať.';return}hideLoad()})()}
@@ -102,6 +105,7 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
   function menuPtr(x,y,down){if(!M.modal){const ti=TOP().findIndex(b=>inR(x,y,b.r));topHover=ti;if(ti>=0){if(down)topAct(TOP()[ti].k);return}}
     if(M.modal==='confirm'){const r0=[VW/2-200,VH/2+10,180,54],r1=[VW/2+20,VH/2+10,180,54];if(inR(x,y,r0)){M.cs=0;if(down)menuKey('Enter')}else if(inR(x,y,r1)){M.cs=1;if(down)menuKey('Enter')}return}
     if(M.modal==='set'){for(let i=0;i<SROWS.length;i++){const r=srow(i);if(inR(x,y,r)){M.ss=i;if(down){if(i<2){setChange(i,x<r[0]+r[2]-145?-1:1)}else setChange(i,0)}}}if(down&&!inR(x,y,[SX,SY,600,440]))M.modal=null;return}
+    if(down&&NEW&&inR(x,y,VR)){novaVerzia();return}
     let h=-1;items().forEach((it,i)=>{if(inR(x,y,btnRect(i)))h=i});M.hover=h;if(h>=0){M.sel=h;if(down)act(items()[h][1])}else if(down&&window.LUKA)LUKA.tap(x,y)}
   cv.addEventListener('pointermove',e=>{{const r=cv.getBoundingClientRect();PX=(e.clientX-r.left)/r.width*VW;PY=(e.clientY-r.top)/r.height*VH;if(!title)topHover=TOP().findIndex(b=>inR(PX,PY,b.r))}if(!title||fade)return;const r=cv.getBoundingClientRect();menuPtr((e.clientX-r.left)/r.width*VW,(e.clientY-r.top)/r.height*VH,false)});
   function panel(x,y,w,h,on){g.save();g.fillStyle=on?'rgba(40,26,18,.82)':'rgba(14,10,24,.72)';if(on){g.shadowColor='#ffcf7a';g.shadowBlur=22}g.beginPath();g.roundRect(x,y,w,h,14);g.fill();g.shadowBlur=0;
@@ -152,6 +156,18 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
       g.fillStyle='rgba(12,8,20,.85)';g.beginPath();g.roundRect(VW/2-480,622,960,64,32);g.fill();g.font='600 28px "EB Garamond"';g.fillStyle='#fff4dc';g.fillText(HOUSES[i].cap,VW/2,663)}}
   let PX=VW/2,PY=VH/2;if(title)load('js/menu-luka.js').catch(()=>{});
 
+  // Číslo verzie pod tlačidlami. Hra sa pozrie na server, či tam nie je novší index.html (prehliadač môže držať starý).
+  // Keď sa to zistiť nedá, ostane len číslo a čas, nikdy netvrdí, že je verzia posledná.
+  const VR=[BX-10,VH-42,480,40],URL0=location.href.split('#')[0];let NEW='',verT=-1e9;
+  const novsia=(a,b)=>{const p=v=>v.match(/\d+|[a-z]+/g)||[],A=p(a),B=p(b);for(let i=0;i<Math.max(A.length,B.length);i++){const x=A[i]||'',y=B[i]||'';if(x!==y)return x.length!==y.length?x.length>y.length:x>y}return false};
+  async function verCheck(){if(performance.now()-verT<60000)return;verT=performance.now();try{const r=await fetch(URL0,{cache:'no-store'});if(!r.ok)return;const v=/js\/hub\.js\?v=(\w+)/.exec(await r.text());if(v&&novsia(v[1],VER))NEW=v[1]}catch(e){}}
+  async function novaVerzia(){try{await fetch(URL0,{cache:'reload'})}catch(e){}location.reload()}
+  verCheck();setInterval(()=>{if(title&&!document.hidden)verCheck()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()});
+  function verDraw(){g.save();g.textAlign='left';g.shadowColor='#000';g.shadowBlur=6;
+    if(NEW){g.fillStyle='rgba(120,34,20,.92)';g.beginPath();g.roundRect(...VR,10);g.fill();g.font='700 20px "Alegreya Sans","EB Garamond"';g.fillStyle='#fff1d6';g.fillText('Hráš starú verziu '+VER+'. Ťukni sem a načítaj '+NEW+'.',BX+4,VH-15)}
+    else{g.font='500 20px "Alegreya Sans","EB Garamond"';g.fillStyle='#d9d2e6';g.fillText(VERT,BX+4,VH-15)}
+    g.restore()}
+
   // Menu „naháňačka na lúke“ (marti 26. 12.) je v js/menu-luka.js
   function titleDraw(t){titleT=t;
     if(window.LUKA)LUKA.draw(g,t,!!SET.lite,muted?0:SET.sfx);else{g.fillStyle='#0b0d24';g.fillRect(0,0,VW,VH)}
@@ -159,7 +175,7 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
     const vg=g.createLinearGradient(0,0,470,0);vg.addColorStop(0,'rgba(5,6,20,.62)');vg.addColorStop(1,'rgba(5,6,20,0)');g.fillStyle=vg;g.fillRect(0,0,470,VH);
     const cx=BX+BW/2;g.textAlign='center';g.shadowColor='#bcd4ff';g.shadowBlur=30;g.fillStyle='#f6ecd6';g.font='700 76px "Cinzel Decorative",serif';g.fillText('LUMI 2',cx,118);g.shadowBlur=0;
     g.font='600 29px "EB Garamond"';g.fillStyle='#e7dcff';g.fillText('Torovo dobrodružstvo',cx,158);
-    menuDraw(t);topDraw()}
+    verDraw();menuDraw(t);topDraw()}
   // v úvodnom menu sa ťuká priamo na tlačidlá, dotykové šípky by ich vľavo zakrývali
   const TB=document.getElementById('touch');
   function draw(t){if(TB)TB.style.visibility=title?'hidden':'';
