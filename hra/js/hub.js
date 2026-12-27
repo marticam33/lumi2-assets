@@ -100,7 +100,7 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
   // domy pozdĺž kľukatej cesty k Mesačnej veži
   // poloha domov na namaľovanej mape (img/mapa.webp, 1280×720)
   const P=[[100,540],[305,500],[510,455],[640,405],[785,370],[1015,345],[625,240],[800,185],[1020,170],[1215,120]].map(([x,y])=>({x,y}));
-  const MAPI=new Image();MAPI.src='img/mapa.webp';
+  const MAPI=new Image();MAPI.src='img/mapa.webp?v=2614v';
   let title=location.hash!=='#mapa',titleT=0,fade=0;
   const flies=Array.from({length:40},()=>({p:Math.random()*9,o:Math.random()*6.28,s:.02+Math.random()*.04}));
   let sel=Math.max(0,HOUSES.findIndex(h=>h.ready&&!LUMI2HUB.isDone(h.n)));if(sel<0)sel=0;
