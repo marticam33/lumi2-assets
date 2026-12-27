@@ -21,7 +21,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2306l';
+const V='?v=2306m';
 const IMG={};for(const k of ['dom','kyvadlo','zivot','paka','paka-stena','tor-chrbat','lampas','zosit','zosit2','zosit3','vedro','poklop-diera','g-kukucka','g-zavazie','zavazie-strop','g-zrkadlo3','g-komoda','nab-truhla-povala','nab-postel','nab-stol-pracovna','nab-skrina','nab-skrina-otv','nab-kreslo','piv-vinica','piv-regal','piv-uhlie','piv-debny','piv-retaz','nab-policka-hracky','nab-stol-dielna','nab-konik','nab-otcove-hodiny-bez-kyvadla','nab-otcove-kyvadlo','cerv','zamok','dop-zavaraniny','mreza-mriez','mreza-rura','p28-kufre','p28-hodiny2','nab-truhla-telo','nab-truhla-veko','mreza-studna'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
@@ -211,7 +211,7 @@ const SOLIDS=[];
 const LANTS=[{f:1,x:2580},{f:2,x:2050},{f:0,x:1720}];
 // 6 kúskov Mesiaca v Dome 1 (marti 26. 12. 03:15)
 // marti 27. 12. 22:07: 2 sviečky navyše rozhádzané po dome, každá = jeden život (keď niektorá dohorela)
-const CND=[{f:2,x:1720},{f:0,x:2330}];
+const CND=[{f:2,x:1720},{f:0,x:2270}];
 const SHARDS=[{f:1,x:3105},{room:1,x:1250},{f:2,x:3100},{f:3,x:1480},{f:0,x:2960},{f:1,x:1300}]/* marti 27. 12. 10:33: v pivnici dva kúsky (pod kotlom a za studňou), na poschodí jeden menej */;
 function say(t,d=3.6){S.msg={t,d,a:0}}
 // ===== animované akcie Tora: vec sa naozaj stane (Tor vylezie, natiahne sa, potiahne), nie len nápis =====
@@ -1136,7 +1136,7 @@ function update(dt){if(S.over)return;if(S.note){const n=S.note;n.a+=dt;n.ft=Math
   for(const k in pressed)pressed[k]=false}
 
 // ===== kreslenie =====
-const KYX=2560,KYY=1625,GX=2615,GW=236,GH=320,GCEIL=1648,GSTOP=2589;function grShut(){return (S.grU||0)<.8}
+const KYX=2560,KYY=1625,GX=2615,GW=236,GH=320,GCEIL=1648,GSTOP=2397;function grShut(){return (S.grU||0)<.8}
 // mreža pred studňou (marti 03:37): zdvihne ju parný piest, keď Tor pustí paru z kotla do potrubia
 const PX0=1117;// potrubie odbočuje z komína kotla (marti 27. 12.: má ísť priamo od kotla)
 function drawPipe(){const P=IMG['mreza-rura'];if(!ok(P))return;const x0=BRX+1;
@@ -1150,7 +1150,7 @@ function drawPipe(){const P=IMG['mreza-rura'];if(!ok(P))return;const x0=BRX+1;
   // kladka s reťazou visí zo stropu pivnice
   {const im=IMG['piv-retaz'];if(ok(im)){const H=200,w=im.naturalWidth*H/im.naturalHeight,sw=Math.sin(S.t*.9)*.015;g.save();g.translate(1652,1632);g.rotate(sw);g.drawImage(im,-w/2,0,w,H);g.restore()}}}
 // šikmá parná brána k studni (Grok P37, marti 26. 12. 22:20): 8 snímok otvárania v atlase mreza-mriez, obláčiky pary pod nimi
-const BRX=2492,BRY=1711,BRW=224,BRH=372;// opening spans depth ~1997–2080, Tor's walk line 2042 passes through its middle
+const BRX=2300,BRY=1711,BRW=224,BRH=372;// opening spans depth ~1997–2080, Tor's walk line 2042 passes through its middle
 // marti 27. 12. 10:32: rúrka sa končila vo vzduchu a k piestu viedla len tenká čiara; šikmý kus rúrky v rovnakej hrúbke ako potrubie, s objímkami
 function drawPipeJoin(){const P=IMG['mreza-rura'];if(!ok(P))return;const x1=BRX-6,y1=BRY+1,x2=BRX+71,y2=BRY+32,L=Math.hypot(x2-x1,y2-y1),a=Math.atan2(y2-y1,x2-x1),ph=14;
   g.save();g.__F='brightness(.75)';g.translate(x1,y1);g.rotate(a);for(let x=0;x<L;x+=44){const w=Math.min(46,L-x);g.drawImage(P,0,0,w*2,46,x,-ph/2,w,ph)}
