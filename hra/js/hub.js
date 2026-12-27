@@ -65,6 +65,12 @@ const hideLoad=()=>{const l=document.getElementById('load');if(l)l.remove()};
 {const Z='lumi2.odznova',z=store.get(Z);if(z){try{localStorage.removeItem(Z)}catch(e){}const p=store.get('lumi2.postup');if(p&&p[z]){delete p[z];store.set('lumi2.postup',p)}}
   const n=location.hash==='#dom1n'?1:h?h.n:0;if(n){const el=(t,c,x)=>{const e=document.createElement(t);e.className=c;if(x)e.textContent=x;return e},b=el('button','znova','↻');b.title='Začať dom odznova';b.setAttribute('aria-label',b.title);document.body.append(b);
     const t2=document.getElementById('touch2');if(t2)t2.classList.add('vdome');
+    // ♪ hudba a 🔊 zvuky sa vypínajú zvlášť v každom dome (marti 27. 12. 22:37). Spoločné nastavenie lumi2.set {mus,sfx}: menu ho číta cez SET, domy cez LSET (atlas.js). Hlasy patria k zvukom.
+    {const gL=()=>typeof LSET!=='undefined'?LSET:null,cur=k=>{const LS=gL();return ((LS?LS[k]:(store.get('lumi2.set')||{})[k])??1)>0},put=(k,on)=>{const v=on?1:0,o=store.get('lumi2.set')||{},LS=gL();o[k]=v;if(on)o.mute=false;if(LS){LS[k]=v;if(on)LS.mute=false}store.set('lumi2.set',o)};
+      const tip=x=>{document.querySelector('.celatip')?.remove();const q=el('div','celatip',x);document.body.append(q);setTimeout(()=>q.remove(),1800)};
+      const mk=(k,cls,on,off,lab)=>{const b=el('button','znova '+cls);const upd=()=>{const o=cur(k);b.textContent=o?on:off;b.classList.toggle('vyp',!o);b.title=lab+(o?' – vypnúť':' – zapnúť');b.setAttribute('aria-label',b.title)};upd();
+        b.addEventListener('click',()=>{b.blur();const o=!cur(k);put(k,o);upd();tip(lab+(k==='sfx'?(o?' zapnuté':' vypnuté'):(o?' zapnutá':' vypnutá')));try{window.dispatchEvent(new CustomEvent('lumi2set',{detail:{k,on:o}}))}catch(e){}});document.body.append(b)};
+      mk('mus','hudba','♪','♪','Hudba');mk('sfx','zvuk','🔊','🔇','Zvuky')}
     // ⛶ celá obrazovka aj v dome (marti 27. 12. 22:31). Ak to prehliadač alebo okno artefaktu nedovolí, povie to nápisom.
     {const d=document,f=el('button','znova cela','⛶');f.title='Celá obrazovka';f.setAttribute('aria-label',f.title);document.body.append(f);
       const tip=x=>{const q=el('div','celatip',x);document.body.append(q);setTimeout(()=>q.remove(),3800)};
