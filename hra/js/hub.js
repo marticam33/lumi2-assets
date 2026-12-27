@@ -25,7 +25,7 @@ const HOUSES=[
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 window.LUMI2HUB={
   houses:HOUSES,
-  go(n){if(n)store.set('lumi2.last',n);location.hash=n?(n===1?'dom1n':'dom'+n):'mapa';location.reload()},
+  go(n){if(n)store.set('lumi2.last',n);/* marti 27. 12.: po výbere Domu 2 sa raz prehrá film Domu 1 (hrá ho dom1n.js) */if(n===2&&store.get('lumi2.film1')===1){store.set('lumi2.film1',2);location.hash='dom1n-film';location.reload();return}location.hash=n?(n===1?'dom1n':'dom'+n):'mapa';location.reload()},
   done(n){const d=store.get('lumi2.done')||[];if(!d.includes(n)){d.push(n);store.set('lumi2.done',d)}},
   isDone(n){return (store.get('lumi2.done')||[]).includes(n)},
   shards(n){const a=store.get('lumi2.shards')||{};return n?(a[n]||[]).length:Object.values(a).reduce((s,x)=>s+x.length,0)}
@@ -36,7 +36,7 @@ const CAS=((document.currentScript&&document.currentScript.dataset.cas)||'').spl
 const load=src=>new Promise((ok,err)=>{const s=document.createElement('script');s.src=src+'?v='+VER;s.onload=ok;s.onerror=err;document.body.appendChild(s)});
 const m=/^#dom(\d+)$/.exec(location.hash),h=m&&HOUSES.find(x=>x.n===+m[1]&&x.ready);
 const hideLoad=()=>{const l=document.getElementById('load');if(l)l.remove()};
-if(location.hash==='#izba'||location.hash==='#dom1n'){(async()=>{try{await load('js/atlas.js');await load('js/sprites.js');await load(location.hash==='#izba'?'js/izba.js':'js/dom1n.js')}catch(e){document.getElementById('load').textContent='Izba sa nepodarilo načítať.';return}hideLoad()})()}
+if(location.hash==='#izba'||location.hash==='#dom1n'||location.hash==='#dom1n-film'){(async()=>{try{await load('js/atlas.js');await load('js/sprites.js');await load(location.hash==='#izba'?'js/izba.js':'js/dom1n.js')}catch(e){document.getElementById('load').textContent='Izba sa nepodarilo načítať.';return}hideLoad()})()}
 else if(h){
   (async()=>{try{await load('js/atlas.js');await load('js/sprites.js');await load('js/mini.js');if(h.n===1)await load('js/dom1.js');else if(h.n===2)await load('js/dom2l.js');else{await load('js/engine.js');await load('js/dom'+h.n+'.js')}}catch(e){document.getElementById('load').textContent='Dom sa nepodarilo načítať.';return}hideLoad()})();
 }else{hideLoad();mapScreen()}
@@ -85,7 +85,7 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
   const SROWS=[['Hudba','mus'],['Efekty','sfx'],['Titulky','sub'],['Úsporný režim (TV)','lite'],['Zavrieť','close']];
   function setChange(r,d){const k=SROWS[r][1];if(k==='mus'||k==='sfx'){SET[k]=Math.round(Math.min(1,Math.max(0,SET[k]+d*.1))*10)/10;saveSet()}else if(k==='sub'){SET.sub=!SET.sub;saveSet()}else if(k==='lite'){SET.lite=!SET.lite;saveSet()}else if(k==='close'&&d===0)M.modal=null}
   function menuKey(c){
-    if(M.modal==='confirm'){if(c==='ArrowLeft'||c==='ArrowRight')M.cs=1-M.cs;else if(c==='Escape')M.modal=null;else if(c==='Enter'||c==='Space'){if(M.cs===0){for(const k of ['lumi2.done','lumi2.shards','lumi2.last'])try{localStorage.removeItem(k)}catch(e){}playIntro()}else M.modal=null}return}
+    if(M.modal==='confirm'){if(c==='ArrowLeft'||c==='ArrowRight')M.cs=1-M.cs;else if(c==='Escape')M.modal=null;else if(c==='Enter'||c==='Space'){if(M.cs===0){for(const k of ['lumi2.done','lumi2.shards','lumi2.last','lumi2.film1'])try{localStorage.removeItem(k)}catch(e){}playIntro()}else M.modal=null}return}
     if(M.modal==='set'){if(c==='ArrowUp')M.ss=(M.ss+SROWS.length-1)%SROWS.length;else if(c==='ArrowDown')M.ss=(M.ss+1)%SROWS.length;else if(c==='ArrowLeft')setChange(M.ss,-1);else if(c==='ArrowRight')setChange(M.ss,1);else if(c==='Escape')M.modal=null;else if(c==='Enter'||c==='Space')setChange(M.ss,0);return}
     const n=items().length;if(c==='ArrowUp'||c==='KeyW')M.sel=(M.sel+n-1)%n;else if(c==='ArrowDown'||c==='KeyS')M.sel=(M.sel+1)%n;else if(c==='Enter'||c==='Space'||c==='ArrowRight')act(items()[M.sel][1])}
   const inR=(x,y,r)=>x>r[0]&&x<r[0]+r[2]&&y>r[1]&&y<r[1]+r[3];
