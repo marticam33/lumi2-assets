@@ -1,33 +1,33 @@
 // ===== krátke scény =====
 function scena(kroky,koniec){S.cut={kroky,i:0,t:0,koniec};S.p.vx=0;S.p.mv=false;S.p.hide=null;S.msg=null}
-function updScena(dt){const c=S.cut;if(!c||!c.kroky)return;const k=c.kroky[c.i];if(!c.t&&k.on)k.on(c);c.t+=dt;if(k.fok)c.fok=k.fok;if(k.tik)k.tik(clamp(c.t/k.d,0,1),dt,c);if(c.t>=k.d||pressed.X){if(k.end)k.end(c);c.i++;c.t=0;if(c.i>=c.kroky.length){S.cut=null;c.koniec&&c.koniec()}}}
-const EL={v:0,a:'hojdacka',i:0,x:3680,y:1545};
+function updScena(dt){const c=S.cut;if(!c||!c.kroky)return;const k=c.kroky[c.i];if(!c.t&&k.on)k.on(c);c.t+=dt;if(k.fok)c.fok=k.fok;if(k.z)c.z=k.z;if(k.tik)k.tik(clamp(c.t/k.d,0,1),dt,c);if(c.t>=k.d||pressed.X){if(k.end)k.end(c);c.i++;c.t=0;if(c.i>=c.kroky.length){S.cut=null;c.koniec&&c.koniec()}}}
+const EL={v:0,a:'hojdacka',i:0,x:3656,y:1545};
 function uvod(){const p=S.p;p.x=40;FI.x=-60;S.snap=1;scena([{d:1.5,tik:(u,dt)=>{p.mv=true;p.vx=200;p.x=lerp(40,190,u);p.wd+=dt*200;FI.an='beh';FI.x=lerp(-60,85,u);FI.wd+=dt*200}},{d:.5,on:()=>{p.mv=false;p.vx=0;FI.an='sedi';FI.x=85}},
-  {d:3.4,fok:{x:1010,y:1100},on:()=>{EL.v=1;EL.a='silueta';sfx('h-chichot',.45)},tik:u=>{EL.i=u*15.9}},{d:1.2,fok:{x:300,y:1545},on:()=>{EL.v=0}}],()=>{S.q.vid.uvod=1;say('Ela! Je tam vnútri.',3.4)})}
-function zazvon(){const p=S.p;S.q.zvon=1;S.q.srd=null;p.x=3110;p.y=FL[3].y;p.face=1;p.f=3;FI.st='za';FI.uloha=null;
+  {d:3.4,z:.85,fok:{x:1200,y:1100},on:()=>{EL.v=1;EL.a='silueta';sfx('h-chichot',.45)},tik:u=>{EL.i=u*15.9}},{d:1.4,z:ZK,fok:{x:300,y:1545},on:()=>{EL.v=0}}],()=>{S.q.vid.uvod=1;say('Ela! Je tam vnútri.',3.4)})}
+function zazvon(){const p=S.p;S.q.zvon=1;S.q.srd=null;U.on=1;p.x=3110;p.y=FL[3].y;p.face=1;p.f=3;FI.st='za';FI.uloha=null;
   if(U.f===3)Object.assign(U,{f:1,x:2700});if(U.f===0)Object.assign(U,{f:1,x:1300});U.tr=null;U.y=FL[U.f].y;U.st='stoji';U.an=0;U.at=0;U.dl=99;U.dir=1;let w=0;
-  scena([{d:4.6,on:()=>sfx('zvon-veza',.95),tik:(u,dt,c)=>{c.tz=(u*3%1)*15.9;S.zv=Math.sin(u*Math.PI*6-.7)*.34*Math.min(1,u*4)}},
-   {d:3.6,fok:U,tik:(u,dt,c)=>{S.zv*=.985;c.uc=['koniec',u*23.9]},on:()=>{S.titul=['Zvoní? Tak teda… koniec vyučovania.',3.4]}},
+  scena([{d:4.6,z:.85,fok:{x:3110,y:470},on:()=>sfx('zvon-veza',.95),tik:(u,dt,c)=>{c.tz=(u*3%1)*15.9;S.zv=Math.sin(u*Math.PI*6-.7)*.34*Math.min(1,u*4)}},
+   {d:3.6,z:1,fok:U,tik:(u,dt,c)=>{S.zv*=.985;c.uc=['koniec',u*23.9]},on:()=>{S.titul=['Zvoní? Tak teda… koniec vyučovania.',3.4]}},
    {d:3.2,fok:U,tik:(u,dt,c)=>{S.zv*=.985;U.x+=dt*165;w+=dt*165;c.uc=['chodi',cyk(w,215,24)]},end:()=>{S.q.zvon=2;U.on=0}},
-   {d:1.8,fok:{x:3300,y:FL[1].y,f:1},on:()=>{sfx('door',.6)},tik:u=>{S.von=u},end:()=>{S.q.von=1}},{d:.9,fok:p}],()=>{S.zv=0;say('Išiel domov. A nechal otvorené!',3.4)})}
-function elaScena(){const p=S.p;S.q.zav=1;EL.v=1;EL.x=3680;let w=0;FI.uloha=null;FI.st='za';
-  scena([{d:3.6,fok:{x:3600,y:1545},on:()=>{sfx('ela-tu-som',.0);sfx('h-chichot',.5);FI.an='sedi'},tik:(u,dt)=>{EL.a='hojdacka';EL.i=S.t*7%16;}},
-   {d:1.5,fok:{x:3620,y:1545},tik:(u,dt)=>{EL.a='hojdacka';EL.i=S.t*7%16;FI.an='beh';FI.dir=1;FI.f=1;FI.y=FL[1].y;FI.x=lerp(p.x-60,3585,u);FI.wd+=dt*300},end:()=>{sfx('bark',.5);FI.an='sedi'}},
-   {d:3.2,fok:{x:3620,y:1545},tik:(u,dt)=>{EL.a='zlakne';EL.i=u*23.9;if(u<.45){p.mv=true;p.vx=150;p.x=Math.min(3500,p.x+dt*110);p.wd+=dt*110}else{p.mv=false;p.vx=0}},on:()=>{S.titul=['Fifo?… Kostlivec!',2.8]}},
-   {d:1.7,fok:{x:3640,y:1545},tik:(u,dt)=>{EL.a='uteka';EL.i=S.t*15%16;EL.x+=dt*230;EL.al=1-ease(clamp(u*1.4-.3,0,1))}},
-   {d:3.4,fok:{x:3620,y:1545},on:()=>{EL.v=0;say('Nespoznala ma. Ale viem, kam beží.',3.4)},tik:u=>{S.stopy=u}},{d:1.2,fok:{x:3620,y:1545},tik:u=>{S.tma=u}}],()=>{S.tma=0;S.q.zav=2;otvorFoto()})}
+   {d:1.8,fok:{x:3300,y:FL[1].y,f:1},on:()=>{sfx('door',.6)},tik:u=>{S.von=u},end:()=>{S.q.von=1}},{d:1.2,z:ZK,fok:p}],()=>{S.zv=0;say('Išiel domov. A nechal otvorené!',3.4)})}
+function elaScena(){const p=S.p;S.q.zav=1;EL.v=1;EL.al=1;EL.x=SX;let w=0;FI.uloha=null;FI.st='za';
+  scena([{d:3.8,z:1.35,fok:{x:3600,y:1500},on:()=>{sfx('ela-tu-som',.0);sfx('h-chichot',.5);FI.an='sedi'},tik:(u,dt)=>{EL.a='hojdacka';EL.i=S.t*7%16;}},
+   {d:1.5,fok:{x:3600,y:1500},tik:(u,dt)=>{EL.a='hojdacka';EL.i=S.t*7%16;FI.an='beh';FI.dir=1;FI.f=1;FI.y=FL[1].y;FI.x=lerp(p.x-60,3585,u);FI.wd+=dt*300},end:()=>{sfx('bark',.5);FI.an='sedi'}},
+   {d:3.2,fok:{x:3600,y:1500},tik:(u,dt)=>{EL.a='zlakne';EL.i=u*23.9;if(u<.45){p.mv=true;p.vx=150;p.x=Math.min(3500,p.x+dt*110);p.wd+=dt*110}else{p.mv=false;p.vx=0}},on:()=>{S.titul=['Fifo?… Kostlivec!',2.8]}},
+   {d:1.7,fok:{x:3620,y:1500},tik:(u,dt)=>{EL.a='uteka';EL.i=S.t*15%16;EL.x+=dt*230;EL.al=1-ease(clamp(u*1.4-.3,0,1))}},
+   {d:3.4,fok:{x:3600,y:1500},on:()=>{EL.v=0;say('Nespoznala ma. Ale viem, kam beží.',3.4)},tik:u=>{S.stopy=u}},{d:1.2,fok:{x:3600,y:1500},tik:u=>{S.tma=u}}],()=>{S.tma=0;S.q.zav=2;otvorFoto()})}
 // ===== kreslenie domu =====
 const cr=(x,y,w,h,f)=>{g.save();g.beginPath();g.rect(x,y,w,h);g.clip();f();g.restore()};
 const LIST=Array.from({length:70},(_,i)=>[rnd(-96,96),rnd(-20,5),rnd(4,9),rnd(0,3),['#8a4a1c','#a8632a','#6e3a18','#b67a34'][i%4]]);
 function nabytok(n){tien(n.x,n.y+6,n.w*.62,.5);vec(n.k,n.x,n.y);}
 // dvere v bočnej stene vidno zboku, preto sa obrázok zúži a stúpa do diaľky
 function dvereBok(x0,x1,yh0,yh1,yd0,yd1,al=1,co='dvere'){const q=ATL.veci[co][0],I=IMG.veci;if(!ok(I))return;const n=Math.abs(Math.round(x1-x0)),s=Math.sign(x1-x0);g.save();g.globalAlpha=al;for(let i=0;i<n;i+=2){const u=i/n,a=lerp(yh0,yh1,u),b=lerp(yd0,yd1,u);g.drawImage(I,q[0]+u*(q[2]-6),q[1],q[2]/n*2,q[3],x0+s*i,a,2.6,b-a)}g.fillStyle='rgba(12,8,14,.35)';g.beginPath();g.moveTo(x0,yh0);g.lineTo(x1,yh1);g.lineTo(x1,yd1);g.lineTo(x0,yd0);g.fill();g.restore()}
-function drawDom(){const q=S.q;if(ok(IMG.dom))g.drawImage(IMG.dom,0,0);
+function drawDom(){const q=S.q;if(ok(IMG.dom)){g.drawImage(IMG.dom,0,0);if(S.cam<0){g.save();g.scale(-1,1);g.drawImage(IMG.dom,0,0,302,H,-2,0,302,H);g.restore()}}
   // zvon vo veži
-  g.save();g.translate(3110,178);g.rotate(S.zv||0);if(ok(IMG.zvon))g.drawImage(IMG.zvon,-90,-8);if(q.zvon){vec('zvon-srdce',0,208,.62)}g.restore();if(q.zvon){const p=new Path2D();const x=3110+Math.sin(S.zv||0)*-60;p.moveTo(x,372);p.quadraticCurveTo(3110,440,3110,512);lanoCiara(p,6)}
+  g.save();g.translate(3110,178);g.rotate(S.zv||0);if(ok(IMG.zvon))g.drawImage(IMG.zvon,-90,-8);if(q.zvon){vec('zvon-srdce',0,208,.62)}g.restore();if(q.zvon&&!(S.cut&&S.cut.i===0)){const p=new Path2D();const x=3110+Math.sin(S.zv||0)*-60;p.moveTo(x,372);p.quadraticCurveTo(3110,440,3110,512);lanoCiara(p,6)}
   // dvere na výťahu, dvere do veže, zadné dvere
   if(!q.vez)dvereBok(2836,2770,212,250,590,540);
-  const vo=q.von?1:S.von||0;if(vo>0){g.save();g.globalAlpha=vo;const z=g.createLinearGradient(3350,0,3396,0);z.addColorStop(0,'#0b1420');z.addColorStop(1,'#1c2c42');g.fillStyle=z;g.beginPath();g.moveTo(3352,1242);g.lineTo(3392,1222);g.lineTo(3392,1546);g.lineTo(3352,1452);g.fill();g.restore();svetlo(3372,1400,150,'120,160,220',.18*vo)}
+  const vo=q.von?1:S.von||0;if(vo>0){g.save();g.globalAlpha=vo;const z=g.createLinearGradient(3350,0,3396,0);z.addColorStop(0,'#070c14');z.addColorStop(1,'#131c2a');g.fillStyle=z;g.beginPath();g.moveTo(3352,1242);g.lineTo(3392,1222);g.lineTo(3392,1546);g.lineTo(3352,1452);g.fill();g.restore();svetlo(3372,1400,150,'120,160,220',.1*vo)}
   // veci na stenách
   vec('kabatik',1046,1424);if(!q.kk)vec('kluc-katedra',1036,1222,.42);if(!q.kv)vec('kluc-veza',2560,800,.62);if(!q.srd&&!q.vyt&&!S.nes&&!q.zvon)vec('zvon-srdce',2626,1376,.9);
   if(S.kres>0||q.vid.kres||1)g.save(),g.translate(1370,890),g.rotate(-.04),g.scale(.16,.16),vec('kresba',0,0),g.restore();
@@ -52,14 +52,15 @@ function drawDom(){const q=S.q;if(ok(IMG.dom))g.drawImage(IMG.dom,0,0);
 function drawVpredu(){const q=S.q;{const z=ease(S.mre)*370;cr(1700,1606,300,470,()=>dvereBok(MRE-34,MRE+22,1606-z,1640-z,2052-z,1912-z,1,'mreza'))}
   // stĺpy medzi izbami stoja pred postavami
   if(ok(IMG.dom))for(const [x,y,w,h] of [[1896,1105,40,445],[1830,619,40,430],[1832,170,40,380],[2832,110,40,440]])g.drawImage(IMG.dom,x,y,w,h,x,y,w,h);
-  if(S.stopy)cr(3420,1400,420*S.stopy,300,()=>{g.globalAlpha=.8;vec('stopy',3660,1560,.8);svetlo(3660,1545,150,'150,200,255',.2);g.globalAlpha=1})}
-function drawEla(){if(!EL.v)return;const a=EL.a;if(a==='silueta'){const u=EL.i/15.9;lit('ela','silueta',EL.i,1130+u*150,FL[2].y-30,false,1,.55,Math.sin(Math.PI*clamp(u*1.05,0,1)))}else{const sw=a==='hojdacka';if(!sw)drawSed(0);if(sw)drawSed(1);lit('ela',a,EL.i,EL.x,sw?1512:1545,false,1,0,EL.al??1)}}
-// reťaze hojdačky po trám
-function drawSed(plna){const i=plna?EL.i:S.t*5%16,x=3680,f=ATL.ela[plna?'hojdacka':'sedadlo'][Math.floor(i)%16];if(!plna)spr(g,'ela','sedadlo',i,x,1512);const top=1512+f[5],cx=x+f[4]+f[2]/2;g.strokeStyle='#5d5348';g.lineWidth=4;for(const s of [-1,1]){g.beginPath();g.moveTo(cx+s*(f[2]/2-7),top+3);g.lineTo(x+s*30,1120);g.stroke()}}
+  if(S.stopy>0){cr(3530,1400,310*S.stopy,300,()=>{g.globalAlpha=.85;vec('stopy',3690,1562,.8);g.globalAlpha=1});svetlo(3530+250*S.stopy,1550,150,'150,200,255',.16)}}
+function drawEla(){const a=EL.a;if(!EL.v||a==='silueta')drawSed('uteka');if(!EL.v)return;if(a==='silueta'){const u=EL.i/15.9;lit('ela','silueta',EL.i,1130+u*150,FL[2].y-30,false,1,.55,Math.sin(Math.PI*clamp(u*1.05,0,1)))}else{drawSed(a);lit('ela',a,EL.i,EL.x,a==='uteka'?1545:1512,false,1,0,EL.al??1)}}
+// reťaze hojdačky po trám: v obrázkoch siahajú len 194 px nad zem, vyššie ich dokreslí kód od toho istého miesta
+const SX=3656,RET={hojdacka:[[-3,51],[-5,49],[-11,45],[-17,38],[-25,32],[-32,26],[-37,21],[-37,21],[-34,24],[-29,29],[-21,35],[-14,41],[-8,47],[-4,50],[-2,52],[-2,52]],zlakne:[[-3,51],[-5,51],[-12,47],[-19,41],[-19,42],[-10,50],[-2,57],[2,60],[1,57],[-3,53],[-8,47],[-9,46],[-6,47],[7,56],[12,61],[16,67],[21,72],[25,75],[27,77],[25,75],[15,66],[3,55],[6,58],[18,69]]};
+function drawSed(a){const r=a==='uteka'?[-3,49]:RET[a][Math.floor(EL.i)%RET[a].length];if(a==='uteka')spr(g,'ela','sedadlo',0,SX,1512);for(let i=0;i<2;i++){const p=[SX+r[i],1320],q=[SX+[0,50][i],1124];for(const [c,w,d] of [['#23252c',5,[]],['#6f7480',3,[6,3]]]){g.strokeStyle=c;g.lineWidth=w;g.setLineDash(d);g.beginPath();g.moveTo(...p);g.lineTo(...q);g.stroke()}g.setLineDash([])}}
 function drawAim(){const a=S.aim;if(!a)return;const r=rameno(),u=uhol(),vx=Math.cos(u)*a.v,vy=-Math.sin(u)*a.v,c=a.c;let h=1;for(let i=1;i<26;i++){const t=i*.036,x=r.x+vx*t,y=r.y+vy*t+GR*t*t/2;h=Math.min(h,Math.hypot(x-c.tx,y-c.ty)/48);g.fillStyle='rgba(255,236,190,'+(.95-i*.03)+')';g.beginPath();g.arc(x,y,7-i*.16,0,7);g.fill()}
   g.strokeStyle=h<1?'#ffe08a':'rgba(255,236,190,.6)';g.lineWidth=h<1?7:4;g.beginPath();g.arc(c.tx,c.ty,44+4*Math.sin(S.t*6),0,7);g.stroke()}
 // ===== obraz =====
-function kamera(dt){const p=S.p,c=S.cut&&S.cut.fok,Z=S.Z=ZK,w=VW/Z,h=VH/Z,F=S.aim?{x:(p.x+S.aim.c.tx)/2,y:p.y}:S.ruka&&S.ruka.st==='leti'?{x:S.ruka.x,y:p.y}:c||p,lx=c||S.aim?0:p.face*70;const tx=clamp(F.x+lx-w/2,0,W-w),ty=clamp(F.y-150-h/2-(TEL?20:60),0,H-h);if(S.snap){S.cam=tx;S.camY=ty;S.snap=0;return}const k=1-Math.exp(-dt*(c?2.6:3.4));S.cam+=(tx-S.cam)*k;S.camY+=(ty-S.camY)*k}
+function kamera(dt){const p=S.p,c=S.cut&&S.cut.fok,cz=S.cut?S.cut.z||ZK:ZK,Z=S.Z=S.snap?cz:S.Z+(cz-S.Z)*(1-Math.exp(-dt*2.2)),w=VW/Z,h=VH/Z,F=S.aim?{x:(p.x+S.aim.c.tx)/2,y:p.y}:S.ruka&&S.ruka.st==='leti'?{x:S.ruka.x,y:p.y}:c||p,lx=c||S.aim?0:p.face*70;const tx=clamp(F.x+lx-w/2,MOB?-300:0,W-w),ty=clamp(F.y-150-h/2-(TEL?20:60),0,H-h);if(S.snap){S.cam=tx;S.camY=ty;S.snap=0;return}const k=1-Math.exp(-dt*(c?2.6:3.4));S.cam+=(tx-S.cam)*k;S.camY+=(ty-S.camY)*k}
 let VPL=[];
 const VEC={'kluc-katedra':'Kľúčik od katedry.','kluc-veza':'Ťažký kľúč od veže.','zvon-cap':'Čap. Na ňom zvon visí.','zvon-lano':'Lano od zvona.','zvon-srdce':'Srdce zvona. Bez neho zvon mlčí.'};
 function drawHUD(){const q=S.q;g.textAlign='left';VPL=[];const n=Math.max(3,S.lives);g.save();g.translate(VW,0);g.scale(UI,UI);let x=-14-n*36;g.fillStyle='rgba(10,8,20,.62)';g.beginPath();g.roundRect(x-8,12,n*36+14,48,24);g.fill();if(ok(IMG.zivot))for(let i=0;i<n;i++){const I=IMG.zivot,k=I.naturalWidth/2;g.drawImage(I,i<S.lives?0:k,0,k,I.naturalHeight,x+i*36,16,38,38)}
@@ -76,7 +77,7 @@ function drawKoniec(){const k=S.kon,a=clamp(k*1.4,0,1);g.fillStyle='#070610';g.f
   const R=[['ulik',S.q.ul.length+'/6','úlomky Mesiaca'],['foto',S.q.fo.length+'/6','kúsky fotografie']];R.forEach(([i,t,n],z)=>{const x=VW/2+(z?150:-150);if(ok(IMG[i]))i==='foto'?g.drawImage(IMG.foto,x-48,250,96,54):g.drawImage(IMG[i],x-30,246,60,60);g.font='700 32px "EB Garamond",serif';g.fillStyle='#fff';g.fillText(t,x,346);g.font='500 21px "EB Garamond",serif';g.fillStyle='#cdb9e6';g.fillText(n,x,374)});
   tien(VW/2-60,602,60);spr(g,'tor','stojan',0,VW/2-60,604);spr(g,'fifo','sedi',cyk(k,1.4,7),VW/2+50,604,true);if(k>1.6)pilulka('▼ ísť ďalej na kolotoč',VW/2,660,'600 26px','#ffe9b8');g.globalAlpha=1}
 function render(){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#07050c';g.fillRect(0,0,VW,VH);if(S.kon>0){drawKoniec();return}if(S.mini){S.mini.k==='zvon'?drawZvon():drawFoto();return}
-  g.save();g.scale(S.Z,S.Z);g.translate(-S.cam,-S.camY);drawDom();drawUcitel(true);drawFifo(true);drawTor(true);if(S.p.hide&&S.p.hide.k!=='stojan'&&S.p.hide.k!=='kabaty')vec(S.p.hide.k,S.p.hide.x,S.p.hide.y);drawEla();drawUcitel(false);drawFifo(false);
+  g.save();g.scale(S.Z,S.Z);g.translate(-S.cam,-S.camY);drawDom();drawUcitel(true);drawFifo(true);drawTor(true);if(S.p.hide&&S.p.hide.k!=='stojan')vec(S.p.hide.k,S.p.hide.x,S.p.hide.y);drawEla();drawUcitel(false);drawFifo(false);
   if(S.cut&&S.cut.tz!=null&&S.cut.i===0){tien(3110,562,56);lit('tor','zvoni',S.cut.tz,3110,564,false)}else drawTor(false);
   const h=S.ruka;if(h&&h.st!=='nesie'){g.save();g.translate(h.x,h.y);g.rotate(h.st==='leti'?h.r:0);vec('ruka',0,h.st==='leti'?16:8,.85);g.restore()}drawVpredu();drawAim();
   for(const q of S.prach){g.globalAlpha=1-q.t/q.l;g.fillStyle='rgb('+q.c+')';g.beginPath();g.ellipse(q.x,q.y,q.r,q.r*.6,q.t*9,0,7);g.fill()}g.globalAlpha=1;drawHviezdy();
@@ -93,7 +94,10 @@ const POS=(()=>{const K='lumi2.postup',vs=()=>{try{const o=JSON.parse(localStora
   addEventListener('pagehide',uloz);document.addEventListener('visibilitychange',()=>{if(document.hidden)uloz()});
   return {obnov(){const d=vs().dom3;if(!d||d.v!==3||!FL[d.f]||!isFinite(d.x))return false;S.q=Object.assign(q0(),d.q);const p=S.p,q=S.q;p.f=d.f;p.x=clamp(d.x,xMin(d.f),xMax(d.f));p.y=FL[d.f].y;S.lives=clamp(d.l|0,1,5);S.popl=q.popl===2?1:0;S.lav=q.lav;S.mre=q.mre;if(d.u&&!q.zvon){U.on=1;U.f=p.f===1?3:1;U.x=1300;U.y=FL[U.f].y;ciel()}Object.assign(FI,{f:p.f,x:p.x-100,y:p.y});S.safeT=5;S.snap=1;return true},tik(dt){n+=dt;if(n>2){n=0;uloz()}},hotovo(){kon=1;pis(null)}}})();
 // ===== hlavná slučka =====
-function update(dt){S.t+=dt;const c=()=>{for(const k in pressed)pressed[k]=false;KLIK=null};if(S.kohut){hudba(dt);c();return}
+// v minihrách a v scénach šípky na telefóne nezavadzajú, labka je len vtedy, keď Fifo môže štekať
+const TL=[document.getElementById('labka'),document.getElementById('touch')];let tlS='';
+function tlacidla(){const a=S.q.dole&&!S.cut&&!S.mini&&!S.kon&&S.q.zvon<1?1:0,b=S.mini||S.cut&&S.cut.kroky?0:1,o=FI.hv>0?.45:1,k=a+'|'+b+'|'+o;if(k===tlS)return;tlS=k;TL[0].style.display=a?'block':'none';TL[0].style.opacity=o;if(TL[1])TL[1].style.visibility=b?'':'hidden'}
+function update(dt){S.t+=dt;tlacidla();const c=()=>{for(const k in pressed)pressed[k]=false;KLIK=null};if(S.kohut){hudba(dt);c();return}
   if(S.kon>0){S.kon+=dt;if(S.kon>1.8&&(pressed.D||pressed.U||KLIK))LUMI2HUB.go(4);else if(pressed.X)LUMI2HUB.go(0);hudba(dt);c();return}
   if(S.mini){S.mini.k==='zvon'?updZvon(dt):updFoto(dt);hudba(dt);c();return}
   if(pressed.X&&!(S.cut&&S.cut.kroky)){LUMI2HUB.go(0);c();return}
@@ -107,7 +111,7 @@ function update(dt){S.t+=dt;const c=()=>{for(const k in pressed)pressed[k]=false
     else if(S.auto){keys.D=true;if(p.tr){p.tr.hore?0:0;updTor(dt)}if(!p.tr){S.auto=0;keys.D=false;if(p.f===0&&!S.q.dole){S.q.dole=1;p.x=236;p.face=1;Object.assign(FI,{f:0,x:210,y:FL[0].y});S.snap=0;say('Chodba popod školu. Ideme, Fifo.',3)}}}
     else updTor(dt);
     updUcitel(dt);updFifo(dt);updNastrahy(dt);updZber();if(S.q.von&&!S.q.zav&&p.f===1&&p.x>3440&&!p.jh)elaScena()}
-  if(S.ruka)updRuka(dt);updPad(dt);if(S.cas.length){const v=S.cas;S.cas=[];for(const c of v){c.t-=dt;if(c.t<=0)c.fn();else S.cas.push(c)}}POS.tik(dt);kamera(dt);hudba(dt);const L=document.getElementById('labka');if(L){const v=S.q.dole&&!S.cut&&!S.mini&&!S.kon&&S.q.zvon<1?'block':'none';if(L.style.display!==v)L.style.display=v;const o=FI.hv>0?.45:1;if(+L.style.opacity!==o)L.style.opacity=o}c()}
+  if(S.ruka)updRuka(dt);updPad(dt);if(S.cas.length){const v=S.cas;S.cas=[];for(const c of v){c.t-=dt;if(c.t<=0)c.fn();else S.cas.push(c)}}POS.tik(dt);kamera(dt);hudba(dt);c()}
 window.LUMI2={S,U,FI,GLO,KNI,PAS,FL,near,update,render,hod,uhol,lanoVedie,otocLano,otvorFoto,zazvon,elaScena,EL,keys,pressed,cv,schovaj,NAB,tp(f,x){S.p.f=f;S.p.x=x;S.p.y=FL[f].y;S.p.tr=S.p.hide=null;S.snap=1}};
 if(POS.obnov())say('Pokračujem tam, kde som skončil.',3.5);else uvod();
 let last=performance.now();

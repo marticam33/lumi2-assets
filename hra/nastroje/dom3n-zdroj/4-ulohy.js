@@ -24,17 +24,17 @@ function updPad(dt){const d=S.pad;if(!d)return;const fy=FL[d.f].y-6;if(d.z){d.z-
 function poloz(){S.nes=0;S.q.srd={f:S.p.f,x:S.p.x+S.p.face*42};sfx('s-land',.4,.8)}
 // ===== čo sa dá na danom mieste robiť =====
 function uloha(x,f,bl){const q=S.q,p=S.p,D=(lab,fn)=>({lab:'▼ '+lab,D:fn});
-  if(f===4){if(bl(300,46)&&!q.popl)return D('skúsiť dvere',()=>hraj([...dojdi(300,false),{a:'zdvihne',i0:12,i1:15,d:.5,fl:false,on:()=>sfx('rattle',.5)},{a:'zdvihne',i0:15,i1:12,d:.4,fl:false}],()=>{say('Reťaz. Ela prešla cez zavreté dvere.',3.6);hladajPoklop()}));
+  if(f===4){if(bl(300,46)&&!q.popl&&!FI.uloha)return D('skúsiť dvere',()=>hraj([...dojdi(300,false),{a:'zdvihne',i0:12,i1:15,d:.5,fl:false,on:()=>sfx('rattle',.5)},{a:'zdvihne',i0:15,i1:12,d:.4,fl:false}],()=>{say('Reťaz. Ela prešla cez zavreté dvere.',3.6);hladajPoklop()}));
     if(bl(196,60)&&q.popl===1)return D('zdvihnúť poklop',()=>hraj([...dojdi(120,false),{a:'zdvihne',i0:0,i1:7,d:.7,fl:false},{a:'zdvihne',i0:7,i1:15,d:1,fl:false,on:()=>sfx('door',.45,.8),tik:u=>{S.popl=u}}],()=>{q.popl=2;S.popl=1;say('Elina stuha! Išla tadiaľto.',3.2)}));
     if(bl(196,95)&&q.popl===2)return D('zliezť dole',()=>{hraj(dojdi(196,false).concat({a:'stojan',i0:0,i1:0,d:.05,x:196}),()=>{start(p,SCH.s,false);S.auto=1})})}
   if(f===1){if(!q.kk&&x>690&&x<1000&&!(U.on&&U.f===1))return D('hodiť ruku na kľúčik',()=>mier('kk'));
     if(!q.srd&&!q.vyt&&!S.nes&&x>2400&&x<2560)return D('hodiť ruku na hák',()=>mier('srd'));
-    if(bl(2058,70)){if(S.nes)return D('naložiť do výťahu',()=>hraj([...dojdi(2058,false),{a:'zdvihne',i0:9,i1:14,d:.6,fl:false,on:()=>{S.nes=0;q.vyt=1;sfx('door',.35,1.3)}}],()=>say('Dole je lano. Fifo, zvládneš to?',3)));if(q.vyt===1)return D('poslať Fifa k lanu',vytah)}}
+    if(bl(2058,70)){if(S.nes)return D('naložiť do výťahu',()=>hraj([...dojdi(2058,false),{a:'zdvihne',i0:9,i1:14,d:.6,fl:false,on:()=>{S.nes=0;q.vyt=1;sfx('door',.35,1.3)}}],()=>say('Dole je lano. Fifo, zvládneš to?',3)));if(q.vyt===1&&!FI.uloha)return D('poslať Fifa k lanu',vytah)}}
   if(f===2){if(bl(610,90)&&q.kk&&!q.kat)return D('odomknúť katedru',()=>hraj(siahni(560,false,()=>{q.kat=1;q.cap=1;sfx('pick',.6);sfx('lever',.3,1.4)}),()=>say('Čap zo zvona! Kto ho sem zamkol?',3.2),{tajne:1}));
     if(bl(1370,55)&&!q.vid.kres)return D('pozrieť kresbu',()=>{q.vid.kres=1;S.kres=4.6;sfx('memory',.35);say('To nakreslila Ela. Takého si ma pamätá.',4.4)});
     if(!q.kv&&x>2320&&x<2510)return D('hodiť ruku na policu',()=>mier('kv'))}
   if(f===0){if(!q.mre&&x>1560&&x<1810)return D('hodiť ruku na páku',()=>mier('mre'));
-    if(q.mre&&!q.uhl&&bl(2300,120))return D('poslať Fifa hrabať',hrab);
+    if(q.mre&&!q.uhl&&!FI.uloha&&bl(2300,120))return D('poslať Fifa hrabať',hrab);
     if(bl(2058,60)&&q.vyt===1&&!q.vid.lano)return D('pozrieť lano',()=>{q.vid.lano=1;say('Moje kosti ho neutiahnu. Fifo áno.',3)})}
   if(f===3){if(!q.lav&&x>2240&&x<2400&&!S.nes)return D('hodiť ruku na páku',()=>mier('lav'));
     if(bl(1420,90)&&!q.vid.kniha)return D('čítať triednu knihu',()=>{q.vid.kniha=1;sfx('s-place',.3,1.3);say('„Ela – chýba.“ Pri všetkých ostatných dňoch tiež.',4.6)});
@@ -44,7 +44,7 @@ function uloha(x,f,bl){const q=S.q,p=S.p,D=(lab,fn)=>({lab:'▼ '+lab,D:fn});
   if(q.srd&&!S.nes&&q.srd.f===f&&bl(q.srd.x,64)&&!S.pad&&!q.zvon)return D('zdvihnúť srdce',()=>hraj([{a:'zdvihne',i0:1,i1:7,d:.5}, {a:'zdvihne',i0:7,i1:10,d:.4,on:()=>{q.srd=null;S.nes=1}}],()=>raz('srdce','Srdce zvona! Je strašne ťažké.',3)));
   return null}
 // ===== úlohy pre Fifa =====
-function hladajPoklop(){FI.st='za';FI.uloha={k:0,t:0,krok(d){if(!this.k){FI.an='beh';if(chod(FI,4,150,330,d)){this.k=1;FI.dir=1;FI.t=0}}else{FI.an='hrabe';this.t+=d;if(this.t>.5&&!this.z){this.z=1;sfx('burka',.4)}for(let i=0;i<2;i++)if(Math.random()<.5)S.prach.push({x:200+rnd(-20,30),y:1535,vx:rnd(-160,60),vy:rnd(-260,-80),t:0,l:.8,c:'196,112,44',r:5});if(this.t>2.2){S.q.popl=1;S.popl=0;say('Fifo niečo našiel! Poklop.',3);return true}}return false}}}
+function hladajPoklop(){FI.st='za';FI.uloha={k:0,t:0,krok(d){if(!this.k){FI.an='beh';if(chod(FI,4,150,330,d)){this.k=1;FI.dir=1;FI.t=0}}else{FI.an='hrabe';this.t+=d;if(this.t>.5&&!this.z){this.z=1;sfx('burka',.4)}for(let i=0;i<2;i++)if(Math.random()<.5)S.prach.push({x:200+rnd(-20,30),y:1535,vx:rnd(-160,60),vy:rnd(-260,-80),t:0,l:.8,c:'196,112,44',r:5});if(this.t>2.2){S.q.popl=1;S.popl=0;this.z=2;FI.uloha={krok(d){FI.an='beh';if(chod(FI,4,310,300,d)){FI.dir=-1;FI.an='sedi';return S.q.popl===2}FI.dir=1;return false}};say('Fifo niečo našiel! Poklop.',3);return false}}return false}}}
 function hrab(){S.p.face=1;FI.st='za';FI.uloha={k:0,t:0,krok(d){if(!this.k){FI.an='beh';if(chod(FI,0,2200,420,d)){this.k=1;FI.dir=1;FI.t=0}}else{FI.an='hrabe';this.t+=d;for(let i=0;i<2;i++)if(Math.random()<.6)S.prach.push({x:2260+rnd(-20,40),y:1960,vx:rnd(-220,40),vy:rnd(-300,-90),t:0,l:.8,c:'30,30,34',r:6});if(this.t>2.4){S.q.uhl=1;S.q.lano=1;sfx('pick',.6);sfx('bark',.35);say('Lano od zvona! Dobrý pes.',3);return true}}return false}}}
 // výťah: Fifo prelezie mriežkou do podzemia a potiahne lano
 function vytah(){S.cut={fok:FI,t:0};FI.st='za';FI.uloha={k:0,t:0,krok(d){const q=S.q;if(this.k===0){FI.an='beh';if(chod(FI,1,540,900,d)){this.k=1;FI.skry=1;sfx('s-place',.3,1.4)}}else if(this.k===1){this.t+=d;FI.y=lerp(1540,2036,ease(clamp(this.t/.7,0,1)));if(this.t>.7){FI.f=0;FI.y=2036;FI.skry=0;this.k=2;this.t=0}}
@@ -59,7 +59,7 @@ function updZber(){const p=S.p,q=S.q;if(!volny()||p.tr||p.hide||p.pad)return;con
 // ===== nástrahy =====
 const PAS=[{f:1,x:1560,t:0},{f:0,x:2440,t:0}],GLO={st:0,t:6,x:0},KNI={f:3,x:1690,t:0},KRU={x:2790,y:1104};
 const kruX=()=>KRU.x-105*Math.cos(S.t*2.2);
-function updNastrahy(dt){const p=S.p,zije=volny()&&!p.tr&&!p.hide&&!p.pad&&!(p.kopa>0);
+function updNastrahy(dt){const p=S.p,zije=!(p.vyl&&S.t-p.vyl<.9)&&volny()&&!p.tr&&!p.hide&&!p.pad&&!(p.kopa>0);
   for(const n of PAS){if(n.t>0){n.t+=dt;if(n.t>5)n.t=0}else if(zije&&!S.ruka&&p.f===n.f&&Math.abs(p.x-n.x)<34&&p.jh<30){n.t=.01;sfx('bonk',.5,1.4);zomri('pasca')}}
   // glóbus sa kotúľa cez triedu, keď je Tor na poschodí
   if(!GLO.st){if(p.f===2&&U.on&&!p.tr){GLO.t-=dt;if(GLO.t<=0){GLO.st=1;GLO.dir=p.x<1500?-1:1;GLO.x=GLO.dir<0?1790:520;if(p.x>1850){GLO.dir=-1;GLO.x=3300}GLO.t=0;GLO.r=0;sfx('s-toy',.5,.7)}}}else{GLO.x+=GLO.dir*300*dt;GLO.r+=300*dt;const b=GLO.dir<0?(p.x>1850||GLO.x>1850?1900:500):1800;if(GLO.dir<0?GLO.x<b:GLO.x>b){GLO.st=0;GLO.t=rnd(16,26);sfx('bonk',.3)}if(zije&&p.f===2&&Math.abs(p.x-GLO.x)<46&&p.jh<46)zomri('globus')}

@@ -76,5 +76,9 @@ for n,b in (('paka0',(0,0,256,512)),('paka1',(256,0,512,512))):
 anim(N,'lavka',B+'sheet-lavka.png',768,.62,744,618);anim(N,'mreza',B+'sheet-mreza.png',512,.46,256,975,h=1024);anim(N,'poklop',B+'sheet-poklop-dvor.png',512,.52,256,451)
 anim(N,'dvere',B+'sheet-dvere-veza.png',512,.5,256,742,h=768,pick=[0]);anim(N,'dvere2',B+'sheet-dvere-dvor.png',512,.5,256,742,h=768,pick=[0])
 for n,k in (('globus',.36),('knihy',.42),('pasca',.3),('kruhy',.72)):anim(N,n,'dom3/nastrahy/sheet-'+n+'.png',512,k,256,482 if n!='kruhy' else 0)
+# pestré knihy, žlté kruhy a modrá mreža sa stlmia do svetla školy
+from PIL import ImageEnhance
+ST={'knihy':(.5,.62),'kruhy':(.75,.82),'mreza':(.45,.75),'globus':(.8,.85),'kabatik':(.8,.85)}
+N=[(n,ImageEnhance.Brightness(ImageEnhance.Color(q).enhance(ST[n][0])).enhance(ST[n][1]) if n in ST else q,ox,oy) for n,q,ox,oy in N]
 pack('veci',N)
 open('/tmp/w/dom3n-data.js','w').write('const ATL='+json.dumps(DATA,separators=(',',':'))+';\n')
