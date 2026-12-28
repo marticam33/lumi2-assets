@@ -30,7 +30,7 @@ Nahrádza PRIORITU 2 a riadok „Dom 3“ v PRIORITE 18. Staré obrázky v `dom3
 
 **Oprava prierezu (28. 12. 02:45):** druhý prierez má správne rozloženie miestností, ale izby sú ploché. Treba ho nakresliť nanovo s hĺbkou ako v Dome 1 a s novým vstupom podzemím (marti, 28. 12. 02:38). Pôvodné zadanie pýtalo príliš úzku podlahu, to bola chyba zadania, nie tvoja.
 
-**Dej v troch vetách:** Tor je už kostlivec a so šteňaťom Fifom hľadá sestru Elu. Jej stopy vedú k zamknutej škole, preto sa dnu dostanú podzemnou chodbou. V škole sa hodina, lebo Mesiac rozobral zvon vo veži. Prísny učiteľ prírodopisu si myslí, že mu z kabinetu ušla učebná kostra, a chce si Tora zavesiť späť na stojan. Tor odopína a hádže ruku na nedostupné miesta, s Fifom nájde diely zvona a zazvoní na koniec hodiny.
+**Dej v troch vetách:** Tor je už kostlivec a so šteňaťom Fifom hľadá sestru Elu. Jej stopy vedú k zamknutej škole, preto sa dnu dostanú podzemnou chodbou. V škole sa hodina nikdy neskončila, lebo Mesiac rozobral zvon vo veži. Prísny učiteľ prírodopisu si myslí, že mu z kabinetu ušla učebná kostra, a chce si Tora zavesiť späť na stojan. Tor odopína a hádže ruku na nedostupné miesta, s Fifom nájde diely zvona a zazvoní na koniec hodiny.
 
 **Predlohy:**
 - `dom1/dom1-prierez-cisty.png` (na `main`): **štýl, kamera, hĺbka izieb a hrúbka stien.** Tvar domu z neho NEBER.
