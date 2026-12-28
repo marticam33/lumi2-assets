@@ -82,7 +82,7 @@ const hideLoad=()=>{const l=document.getElementById('load');if(l)l.remove()};
       const zavri=()=>{o.remove();removeEventListener('keydown',kl,true)},ano=()=>{store.set(Z,'dom'+n);location.reload()},kl=e=>{e.stopImmediatePropagation();if(e.code==='Escape')zavri()};addEventListener('keydown',kl,true);a.onclick=ano;r.onclick=zavri})}}
 if(location.hash==='#izba'||location.hash==='#dom1n'||location.hash==='#dom1n-film'){(async()=>{try{await load('js/balik.js');await load('js/atlas.js');await load('js/sprites.js');await load(location.hash==='#izba'?'js/izba.js':'js/dom1n.js')}catch(e){document.getElementById('load').textContent='Izba sa nepodarilo načítať.';return}hideLoad()})()}
 else if(h){
-  (async()=>{try{await load('js/balik.js');await load('js/atlas.js');await load('js/sprites.js');await load('js/mini.js');if(h.n===1)await load('js/dom1n.js');else if(h.n===2)await load('js/dom2l.js');else{await load('js/engine.js');await load('js/dom'+h.n+'.js')}}catch(e){document.getElementById('load').textContent='Dom sa nepodarilo načítať.';return}hideLoad()})();
+  (async()=>{try{await load('js/balik.js');await load('js/atlas.js');await load('js/sprites.js');await load('js/mini.js');if(h.n===1)await load('js/dom1n.js');else if(h.n===2)await load('js/dom2l.js');else if(h.n===3)await load('js/dom3n.js');else{await load('js/engine.js');await load('js/dom'+h.n+'.js')}}catch(e){document.getElementById('load').textContent='Dom sa nepodarilo načítať.';return}hideLoad()})();
 }else{hideLoad();mapScreen()}
 
 function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.visibility='hidden'}

@@ -1,0 +1,4 @@
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();const c=await b.newContext({...devices['Pixel 7 landscape']});const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('response',r=>{if(r.status()>=400)console.log(r.status(),r.url())});
+await p.goto('http://localhost:8123/#dom3');await p.waitForFunction(()=>window.LUMI2);await p.waitForFunction(()=>!LUMI2.S.cut,null,{timeout:40000});
+await p.evaluate(()=>{const L=LUMI2,q=L.S.q;q.dole=1;q.popl=2;q.mre=q.lano=q.uhl=q.kk=q.cap=q.kat=q.kv=1;L.tp(2,2400);L.S.safeT=99;L.otvorFoto()});await p.waitForTimeout(1500);await p.screenshot({path:'/tmp/w/go1.png'});
+await p.evaluate(()=>{const S=LUMI2.S;S.mini=null;S.lives=1;S.safeT=0;S.death={t:0,typ:'x',x:S.p.x,y:S.p.y}});await p.waitForTimeout(5000);await p.screenshot({path:'/tmp/w/go2.png'});console.log(await p.evaluate(()=>[LUMI2.S.lives,location.hash,localStorage['lumi2.postup']]));await b.close()})()
