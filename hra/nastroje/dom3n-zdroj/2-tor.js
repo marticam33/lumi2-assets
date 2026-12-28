@@ -1,7 +1,7 @@
 // ===== nábytok a úkryty. y = spodná hrana pri zadnej stene, top = odkiaľ trčí Torova hlava =====
 const NAB=[{k:'kabaty',f:1,x:820,y:1444,w:260,h:1,vis:1,hx:6,n:'medzi kabáty'},{k:'straty',f:1,x:1210,y:1444,w:150,h:1,n:'do debny'},{k:'lopty',f:1,x:2330,y:1444,w:190,h:1,n:'medzi lopty'},{k:'zinenky',f:1,x:3118,y:1444,w:230,h:1,hx:-56,n:'za žinenky'},
- {k:'katedra',f:2,x:610,y:996,w:240,h:1,n:'za katedru'},{k:'lavica',f:2,x:1080,y:996,w:125},{k:'lavica',f:2,x:1225,y:996,w:125},{k:'lavica-ela',f:2,x:1370,y:996,w:125},{k:'stojan',f:2,x:2790,y:996,w:90,h:1,stoj:1,n:'na stojan'},{k:'medved',f:2,x:3020,y:996,w:195,h:1,bok:-74,n:'za medveďa'},
- {k:'riaditel-stol',f:3,x:1420,y:534,w:250,h:1,hx:60,n:'za stôl'},{k:'zvon-maly',f:3,x:2975,y:536,w:126,h:1,n:'za starý zvon',tv:34},{k:'uhlie',f:0,x:2300,y:1922,w:220,h:1,n:'za vozík',tv:66,cy:62}];
+ {k:'katedra',f:2,x:610,y:996,w:240,h:1,n:'za katedru'},{k:'lavica',f:2,x:1080,y:996,w:125},{k:'lavica',f:2,x:1225,y:996,w:125},{k:'lavica-ela',f:2,x:1370,y:996,w:125},{k:'stojan',f:2,x:2850,y:996,w:90,h:1,stoj:1,n:'na stojan'},{k:'medved',f:2,x:3020,y:996,w:195,h:1,bok:-74,n:'za medveďa'},
+ {k:'riaditel-stol',f:3,x:1420,y:534,w:250,h:1,hx:60,n:'za stôl'},{k:'zvon-maly',f:3,x:2975,y:536,w:126,h:1,n:'za starý zvon',tv:34},{k:'uhlie',f:0,x:2330,y:1944,w:220,h:1,n:'za vozík',tv:66,cy:62}];
 for(const n of NAB){const q=ATL.veci[n.k][0];n.vh=q[3];n.top=n.y-q[3]+(n.tv||0)}
 const vysk=216;
 function schovaj(n){const p=S.p;p.videl=U.on&&U.st==='honi'&&U.f===p.f&&Math.abs(U.x-p.x)<(n.stoj?150:260);p.hide=n;p.hk=0;p.hx0=p.x;p.vx=0;p.mv=false;sfx('s-place',.25,1.4)}

@@ -6,7 +6,7 @@ const MOB=matchMedia('(pointer:coarse)').matches,TEL=MOB&&Math.min(innerWidth,in
 {const t=document.getElementById('touch2');if(t)t.style.visibility='visible'}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,u)=>a+(b-a)*u,ease=u=>u*u*(3-2*u),rnd=(a,b)=>a+Math.random()*(b-a);
 const IMG={},im=(k,s)=>{IMG[k]=new Image();IMG[k].src=s+(/\?/.test(s)?'':VER3)},ok=i=>i&&i.complete&&i.naturalWidth>0;
-for(const k of ['dom','zvon','tor','ucitel','fifo','ela','veci'])im(k,'img/dom3n/'+k+'.webp');im('foto','img/dom3n/foto.webp');
+im('dom','img/dom3n/skola.webp');for(const k of ['zvon','tor','ucitel','fifo','ela','veci'])im(k,'img/dom3n/'+k+'.webp');im('foto','img/dom3n/foto.webp');
 im('zivot','img/dom1n/zivot.webp');im('ulomok','img/efekty/ulomok.webp');im('ulik','img/efekty/ulomok-ikona.webp');im('mes0','img/menu/mesiac-tvar.webp');im('mes1','img/menu/mesiac-usmev.webp');
 const W=3840,H=2160;
 // ===== ovládanie =====
@@ -28,15 +28,15 @@ function say(t,d=3.4){S.msg={t,d,a:0}}
 const raz=(k,t,d)=>{if(!S.q.vid[k]){S.q.vid[k]=1;if(t)say(t,d);return true}return false};
 // ===== podlahy a cesty =====
 const FL=[{n:'kotolňa',y:2036,x0:196,x1:2850},{n:'prízemie',y:1536,x0:476,x1:3352},{n:'poschodie',y:1046,x0:476,x1:3352},{n:'podkrovie',y:560,x0:1056,x1:3330},{n:'dvor',y:1545,x0:40,x1:330}];
-const DIERA=[2404,2716],MRE=1850,VEZ=2838;
+const DIERA=[2404,2716],MRE=1875,VYT=2095,VEZ=2838;
 const xMin=f=>FL[f].x0,xMax=f=>f===1&&S.q.von?3790:FL[f].x1;
 // pts od dolného konca po horný; medzi gap[0] a gap[1] postavu zakrýva podlaha a trám
-const SCH={k:{a:0,b:1,pts:[[1745,2036],[1722,1908],[1478,1474],[1456,1536]],gap:[1492,1600]},t:{a:1,b:2,pts:[[1790,1536],[1765,1442],[1499,1004],[1478,1046]],gap:[1021,1106]},p:{a:2,b:3,pts:[[2424,1046],[2402,1000],[2150,538],[2128,560]],gap:[549,619]},
-  r:{a:1,b:2,reb:1,pts:[[3277,1536],[3277,1440],[3268,1016],[3222,1046]],gap:[1033,1106]},s:{a:0,b:4,reb:1,sach:1,pts:[[196,2036],[196,2030],[196,1552],[196,1545]],gap:[0,0]}};
+const SCH={k:{a:0,b:1,pts:[[1762,2036],[1756,1922],[1478,1602],[1570,1578],[1570,1468],[1570,1536]],gap:[1470,1602]},t:{a:1,b:2,pts:[[1762,1536],[1744,1436],[1440,1108],[1500,1082],[1500,984],[1490,1046]],gap:[986,1108]},p:{a:2,b:3,pts:[[2492,1046],[2490,968],[2168,622],[2264,596],[2264,486],[2252,560]],gap:[488,620]},
+  r:{a:1,b:2,reb:1,pts:[[3247,1536],[3247,1440],[3258,1108],[3262,986],[3262,1046]],gap:[1000,1108]},s:{a:0,b:4,reb:1,sach:1,pts:[[196,2036],[196,2030],[196,1552],[196,1545]],gap:[0,0]}};
 const DRAHA=[SCH.k,SCH.t,SCH.p];
 function start(o,L,hore){const P=hore?L.pts:[...L.pts].reverse(),d=[];let s=0;for(let i=1;i<P.length;i++){s+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);d.push(s)}o.tr={L,P,d,s:0,hore};o.vx=0}
 // posun po schodoch, vráti true, keď je hore alebo dole
-function krokTr(o,ds){const T=o.tr;T.s=clamp(T.s+ds,0,T.d[T.d.length-1]);let i=0;while(i<T.d.length-1&&T.s>T.d[i])i++;const a=i?T.d[i-1]:0,u=(T.s-a)/Math.max(1,T.d[i]-a),A=T.P[i],B=T.P[i+1];o.x=lerp(A[0],B[0],u);o.y=lerp(A[1],B[1],u);T.i=i;T.clip=i===1;if(Math.abs(B[0]-A[0])>2)T.sm=Math.sign(B[0]-A[0]);
+function krokTr(o,ds){const T=o.tr;T.s=clamp(T.s+ds,0,T.d[T.d.length-1]);let i=0;while(i<T.d.length-1&&T.s>T.d[i])i++;const a=i?T.d[i-1]:0,u=(T.s-a)/Math.max(1,T.d[i]-a),A=T.P[i],B=T.P[i+1];o.x=lerp(A[0],B[0],u);o.y=lerp(A[1],B[1],u);T.i=i;T.clip=!!T.L.gap[1]&&i>0&&i<T.d.length-1;if(Math.abs(B[0]-A[0])>2)T.sm=Math.sign(B[0]-A[0]);
   if(T.s>=T.d[T.d.length-1]){o.f=T.hore?T.L.b:T.L.a;o.y=FL[o.f].y;o.tr=null;return true}if(T.s<=0){o.f=T.hore?T.L.a:T.L.b;o.y=FL[o.f].y;o.tr=null;return true}return false}
 // cesta učiteľa a Fifa na iné poschodie po schodoch
 function chod(o,tf,tx,sp,dt){o.mv=true;if(o.tr){if(o.tr.sm)o.dir=o.tr.sm;krokTr(o,sp*dt);o.wd+=sp*dt;return false}if(o.f===4)tf=4;let cx=tx,L=null,hore=tf>o.f;if(tf!==o.f){L=DRAHA[hore?o.f:o.f-1];if(!L)return true;cx=(hore?L.pts[0]:L.pts[L.pts.length-1])[0]}
@@ -45,7 +45,7 @@ function chod(o,tf,tx,sp,dt){o.mv=true;if(o.tr){if(o.tr.sm)o.dir=o.tr.sm;krokTr(
 const N=(s,a)=>ATL[s][a].length;
 function spr(c,s,a,i,x,y,fl,k=1){const I=IMG[s];if(!ok(I))return;const A=ATL[s][a],q=A[clamp(Math.floor(i),0,A.length-1)];if(fl){c.save();c.translate(x,y);c.scale(-k,k);c.drawImage(I,q[0],q[1],q[2],q[3],q[4],q[5],q[2],q[3]);c.restore()}else c.drawImage(I,q[0],q[1],q[2],q[3],x+q[4]*k,y+q[5]*k,q[2]*k,q[3]*k)}
 const TC=document.createElement('canvas');TC.width=900;TC.height=560;const tg=TC.getContext('2d');
-const LAMPY=[[612,1235],[1826,1228],[2340,1238],[2940,1235],[1110,758],[1618,758],[2404,756],[2726,756],[1362,322],[2334,328],[1906,1776],[2402,1770]];
+const LAMPY=[[654,1194],[1768,1194],[2342,1210],[2908,1210],[1046,726],[1547,726],[2452,712],[2764,712],[1338,262],[2356,268],[1822,1692],[2380,1692],[2650,1860]];
 function svet(x,y){let b=0;for(const [a,c] of LAMPY){const d=Math.hypot(x-a,(y-c)*.8);b=Math.max(b,1-d/560)}return clamp(b,0,1)}
 // postava v svetle izby: ďaleko od lampy stmavne a zmodrie
 function lit(s,a,i,x,y,fl,k=1,tma=0,al=1){tg.setTransform(1,0,0,1,0,0);tg.globalCompositeOperation='source-over';tg.clearRect(0,0,900,560);spr(tg,s,a,i,450,530,fl,k);const b=svet(x,y-90);tg.globalCompositeOperation='source-atop';tg.fillStyle='rgba(10,16,34,'+clamp(.42-.34*b+tma,0,.85)+')';tg.fillRect(0,0,900,560);if(b>.1){tg.fillStyle='rgba(255,176,86,'+.09*b+')';tg.fillRect(0,0,900,560)}g.globalAlpha=al;g.drawImage(TC,x-450,y-530);g.globalAlpha=1}
