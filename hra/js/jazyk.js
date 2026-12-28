@@ -166,6 +166,7 @@ const SLOVA=[
 ['✕ pokračovať','✕ continue','✕ weiter'],
 ['A pokračovať','A continue','A weiter'],
 ['○  Preskočiť ›','○  Skip ›','○  Überspringen ›'],
+['B  Preskočiť ›','B  Skip ›','B  Überspringen ›'],
 ['Náhradné závažie do otcových hodín. Otec ho tu schoval pred červom.','A spare weight for Dad’s clock. Dad hid it here from the worm.','Ein Ersatzgewicht für Papas Uhr. Papa hat es hier vor dem Wurm versteckt.'],
 ['Otcova dielňa pod studňou.','Dad’s workshop beneath the well.','Papas Werkstatt unter dem Brunnen.'],
 ['Pod studňou je ukrytá otcova tajná dielňa…','Dad’s secret workshop is hidden beneath the well…','Unter dem Brunnen liegt Papas geheime Werkstatt…'],
