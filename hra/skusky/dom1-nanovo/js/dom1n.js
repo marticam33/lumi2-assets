@@ -21,7 +21,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2306v';
+const V='?v=2306w';
 const IMG={};for(const k of ['dom','kyvadlo','zivot','paka','paka-stena','tor-chrbat','lampas','zosit','zosit2','zosit3','vedro','poklop-diera','g-kukucka','g-zavazie','zavazie-strop','g-zrkadlo3','g-komoda','nab-truhla-povala','nab-postel','nab-stol-pracovna','nab-skrina','nab-skrina-otv','nab-kreslo','piv-vinica','piv-regal','piv-uhlie','piv-debny','piv-retaz','nab-policka-hracky','nab-stol-dielna','nab-konik','nab-otcove-hodiny-bez-kyvadla','nab-otcove-kyvadlo','cerv','zamok','dop-zavaraniny','mreza-mriez','mreza-rura','p28-kufre','p28-hodiny2','nab-truhla-telo','nab-truhla-veko','nab-truhla-dielna','list-otca','mreza-studna'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
@@ -85,7 +85,7 @@ function musUpd(dt){const p=S.p,same=pFloor()===GR.f,gd=Math.abs(GR.x-p.x),away=
   else if(MZ.el){MZ.el[0].volume=clamp(c,0,1);MZ.el[1].volume=clamp(d,0,1);if(MZ.el[2])MZ.el[2].volume=clamp(w,0,1);S.muT=(S.muT||0)-dt;if(S.muT<=0){S.muT=2;for(const e of MZ.el)if(e.paused)e.play().catch(()=>{})}}}
 
 const kd=k=>{if(!keys[k])pressed[k]=true;keys[k]=true;audio()},ku=k=>{keys[k]=false};
-addEventListener('keydown',e=>{if(e.code==='KeyH'){S.dbgD=!S.dbgD;return}if(e.code==='KeyZ'&&S.inv.zosit&&!S.note){openNote();return}const k=MAP[e.code];if(k){kd(k);e.preventDefault()}});
+addEventListener('keydown',e=>{if(e.code==='KeyH'){S.dbgD=!S.dbgD;return}if(e.code==='KeyZ'&&S.inv.zosit&&!S.note){openNote();return}const k=MAP[e.code];if(k){kd(k);if(e.code==='Space'&&!e.repeat)pressed.J=true;e.preventDefault()}});
 addEventListener('keyup',e=>{const k=MAP[e.code];if(k)ku(k)});
 for(const b of document.querySelectorAll('#touch button,#touch2 button')){const k=MAP[b.dataset.k];
   b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('on');kd(k);if(MOB)goFull()});
@@ -425,7 +425,7 @@ const ROOML={w:.55,c:[255,175,95],m:.22};function lightAt(x,y){if(S.room)return 
 
 // ===== postavy zafarbené svetlom izby =====
 const TC=document.createElement('canvas');TC.width=600;TC.height=600;const tg=TC.getContext('2d');tg.imageSmoothingQuality='high';g.imageSmoothingQuality='high';
-let TONE=0;const SKOKK=1.38;// snímky skoku sú v starom atlase boy kreslené menšie ako chôdza z tor23 (marti 03:31: Tor sa pri skoku zmenší)
+let TONE=0;const SKOKK=1.22;// snímky skoku sú v starom atlase boy kreslené menšie ako chôdza z tor23 (marti 03:31: Tor sa pri skoku zmenší)
 function litSprite(set,key,x,y,flip,k){set=setOf(set,key);if(key&&key.startsWith('tor-skok-'))k*=SKOKK;if(!sprReady(set))return;const f=SPR[set].fr[key];if(!f)return;const s=SPR[set].s*k;
   const ox=300,oy=580,rw=Math.ceil(f[2]*s)+4,rh=Math.ceil(f[3]*s)+4,rx=clamp(Math.floor(flip?ox-(f[4]*s+f[2]*s):ox+f[4]*s)-2,0,600),ry=clamp(Math.floor(oy+f[5]*s)-2,0,600),RW=Math.min(rw,600-rx),RH=Math.min(rh,600-ry);if(RW<=0||RH<=0)return;
   tg.setTransform(1,0,0,1,0,0);tg.globalCompositeOperation='source-over';tg.clearRect(0,0,600,600);tg.save();/* celé: pri kopírovaní s vyhladzovaním sa inak pritiahol okraj zvyšku z predošlej postavy (tenká čiarka pri Torovi) */tg.translate(ox,oy);if(flip)tg.scale(-1,1);tg.drawImage(SPRI[set],f[0]+1,f[1]+1,f[2]-2,f[3]-2,(f[4]+1)*s,(f[5]+1)*s,(f[2]-2)*s,(f[3]-2)*s);tg.restore();
@@ -461,6 +461,8 @@ function boyKey(p){
   const n=nfr('boy','tor-stoji-');return 'tor-stoji-'+(1+Math.floor(S.t*4*n/6)%n)}
 
 // ===== pohyb Tora =====
+function chaseNear(p){return GR.st==='roll'&&GR.f===p.f}
+function jumpAhead(p,ax){for(const q of TOYS){if(q.f!==p.f||q.k==='zav')continue;const d=(q.x-p.x)*ax;if(d>0&&d<270)return true}return false}
 function linkAt(p,dir){// dir +1 = hore, -1 = dole
   for(const L of LINKS){const e=dir>0?L.a:L.b;if(e.f===p.f&&Math.abs(p.x-e.x)<(L.k==='st'?60:45))return L}return null}
 function updTor(dt){const p=S.p;if(S.emerge>0){if(!started)return;if(!S.emSnd){S.emSnd=1;sfx('mirror',.6)}S.emerge-=dt;const k=clamp(1-S.emerge/1.6,0,1);p.x=1175+75*k*k*(3-2*k);p.face=1;p.mv=k>.15&&k<.95;p.wd=(p.wd||0)+(p.mv?110*dt:0);p.y=FY(3,p.x);return}for(const D of DOORS){if(D.opT>0){D.opT-=dt/2.2;D.op=Math.min(1,(D.op||0)+dt/.35)}else if(D.op>0)D.op=Math.max(0,D.op-dt/.5)}if(S.act){updAct(dt);return}if(S.levT>0&&S.levT<1)S.levT=Math.min(1,S.levT+dt/.6);if(S.levW>0)S.levW-=dt;if(S.trap&&(S.trapT??1)<1)S.trapT=Math.min(1,S.trapT+dt/1.8);if(p.hide&&(p.hk??1)<1)p.hk=Math.min(1,p.hk+dt/(p.hide.crawl?1.6:.42));if(p.uk>0){p.uk-=dt/(p.uh&&p.uh.crawl?1.8:.42);p.mv=false;return}
@@ -468,11 +470,12 @@ function updTor(dt){const p=S.p;if(S.emerge>0){if(!started)return;if(!S.emSnd){S
   if(p.mode==='walk'){
     if(p.hide){p.mv=false;if(pressed.U||pressed.D||ax){if(pressed.D)interact();else unhide()}return}
     if(pressed.U&&!p.jh&&near(p)&&near(p).up){interact()}
-    else if(pressed.U&&!p.jh){const L=linkAt(p,1);if(L&&!(L.trap&&!S.trap)){p.mode=L.k;p.lk=L;p.lt=0;p.x=L.a.x;if(L.k==='lad')p.face=1}else{p.jv=560;p.jh=.01;sfx('s-jump',.3)}}
+    else if((pressed.U||(p.drz&&keys.U))&&!p.jh){/* marti 28. 12. 00:43 (Dom 2): pri chôdzi ▲ = skok, na schody len zo státia alebo pri držaní ▲ po doskoku; medzerník vždy skok; pri naháňačke bez prekážky hneď schody */const L=linkAt(p,1),ok=L&&!(L.trap&&!S.trap),walking=ax&&p.mv;p.drz=0;
+      if(ok&&!pressed.J&&(!walking||!pressed.U||(chaseNear(p)&&!jumpAhead(p,ax)))){p.mode=L.k;p.lk=L;p.lt=0;p.x=L.a.x;if(L.k==='lad')p.face=1}else if(pressed.U){p.jv=560;p.jh=.01;p.jU=1;sfx('s-jump',.3)}}
     else if(pressed.D&&!p.jh){const L=linkAt(p,-1);if(L&&!(L.trap&&!S.trap)&&!(L.trap&&near(p)&&near(p).hide)){p.mode=L.k;p.lk=L;p.lt=1;p.x=L.b.x;if(L.path)p.lt=.999}else interact()}
     if(p.mode==='walk'){if(ax)p.face=ax;p.vx=p.vx||0;const tv=ax*(M.st==='chase'&&M.f===p.f?470:400),ac=300/(ax?.1:.09);p.vx+=clamp(tv-p.vx,-ac*dt,ac*dt);p.mv=Math.abs(p.vx)>25;const F=FL[p.f];const ox=p.x;p.x=clamp(p.x+p.vx*dt,F.x0,F.x1);if(p.f===0&&grShut()&&p.x>GSTOP&&p.x<GSTOP+130)p.x=GSTOP;if(p.x===F.x0||p.x===F.x1)p.vx=0;if(p.jh&&postFree(p.f,p.x)!==p.x&&postFree(p.f,ox)===ox){p.x=ox;p.vx=0}/* marti 27. 12. 00:24: dvere sú stále otvorené, Tor prechádza rovno na jednej výške (stĺp sa kreslí pred ním) */for(const o of SOLIDS){if(o.f!==p.f||(p.jh||0)>o.h)continue;const a=o.x0-34,b=o.x1+34;if(p.x>a&&p.x<b){const c=(o.x0+o.x1)/2;if(Math.abs(p.x-c)<Math.abs(ox-c))p.x=ox}}p.wd+=Math.abs(p.x-ox);p.y=FY(p.f,p.x);
       if(p.mv&&Math.floor((p.wd-Math.abs(p.x-ox))/176)!==Math.floor(p.wd/176))sfx('s-step',.2,.9+Math.random()*.2);if(!p.mv&&!ax)p.wd=0;
-      if(p.jh){p.jv-=1700*dt;p.jh=Math.max(0,p.jh+p.jv*dt);if(!p.jh){sfx('s-land',.3);p.jv=0}}}
+      if(p.jh){p.jv-=1700*dt;p.jh=Math.max(0,p.jh+p.jv*dt);if(!p.jh){sfx('s-land',.3);p.jv=0;p.drz=p.jU&&keys.U?1:0;p.jU=0}}}
   }else if(p.mode==='lad'&&ax&&p.lt>.04&&p.lt<.97){const L=p.lk,ya=FY(L.a.f,L.a.x);const h=ya-p.y;if(h<330){p.mode='walk';p.f=L.a.f;p.face=ax;p.x=clamp(p.x+ax*22,FL[p.f].x0,FL[p.f].x1);if(p.f===0&&grShut()&&p.x>GSTOP&&p.x<GSTOP+130)p.x=GSTOP;p.jh=Math.max(.01,h);p.jv=260;p.y=FY(p.f,p.x);sfx('s-jump',.3)}}
   else{const L=p.lk,len=L.k==='st'?1.2:1.05;/* marti 27. 12. 23:53: Tor svižnejší (×1,33) */const dir=(keys.U||keys.R&&L.k==='st'?1:0)-(keys.D||keys.L&&L.k==='st'?1:0);
     p.lt=clamp(p.lt+dir*dt/len,0,1);p.mv=!!dir;p.cl=(p.cl||0)+(dir?dt:0);
@@ -1350,7 +1353,7 @@ function renderScreen(t,p,Z,cx,cy,inRoom){
   // šípka „odkiaľ príde červ“ zrušená (marti 22:14)
   }
   // nápoveda pri predmetoch
-  let hint='';const nb=near(p);if(S.fade||S.wellBusy){}else if(p.hide)hint='▼ vyliezť zo skrýše';else if(p.mode==='walk'&&!p.jh){if(linkAt(p,1)&&!(linkAt(p,1).trap&&!S.trap))hint=linkAt(p,1).k==='st'?'▲ hore po schodoch':'▲ vyliezť';else if(nb&&nb.up)hint='▲ '+nb.lab();else if(nb&&!(linkAt(p,-1)&&!(linkAt(p,-1).trap&&!S.trap)))hint='▼ '+nb.lab();else if(linkAt(p,-1)&&!(linkAt(p,-1).trap&&!S.trap))hint=linkAt(p,-1).k==='st'?'▼ dole po schodoch':'▼ zliezť dole';}
+  let hint='';const nb=near(p);if(S.fade||S.wellBusy){}else if(p.hide)hint='▼ vyliezť zo skrýše';else if(p.mode==='walk'&&!p.jh){if(linkAt(p,1)&&!(linkAt(p,1).trap&&!S.trap)){if(!p.mv)hint=linkAt(p,1).k==='st'?'▲ hore po schodoch':'▲ vyliezť'}else if(nb&&nb.up)hint='▲ '+nb.lab();else if(nb&&!(linkAt(p,-1)&&!(linkAt(p,-1).trap&&!S.trap)))hint='▼ '+nb.lab();else if(linkAt(p,-1)&&!(linkAt(p,-1).trap&&!S.trap))hint=linkAt(p,-1).k==='st'?'▼ dole po schodoch':'▼ zliezť dole';}
   if(hint){let ax=p.x,ay=p.y-250;if(p.hide){ax=p.hide.x;ay=p.hide.fy-p.hide.h-40}else if(nb&&!linkAt(p,1)&&!linkAt(p,-1)){if(nb.hide){ax=nb.hide.x;ay=nb.hide.fy-nb.hide.h-40}else{ax=nb.x;ay=nb.ly??FY(p.f,nb.x)-260}}else{const L=linkAt(p,1)||linkAt(p,-1);if(L){const e=linkAt(p,1)?L.a:L.b;ax=e.x;ay=FY(e.f,e.x)-270}}pill(hint,(ax-cx)*Z,clamp((ay-cy)*Z,40,VH-60))}
   // HUD: pokusy (sviečky), úlomky, hudba – jeden teplý panel bez drobných popisov
   {g.save();const gr=g.createLinearGradient(0,6,0,66);gr.addColorStop(0,'rgba(40,26,18,.72)');gr.addColorStop(1,'rgba(20,12,10,.55)');g.fillStyle=gr;rr(VW-352,6,344,60,22);g.fill();g.strokeStyle='rgba(230,190,120,.35)';g.lineWidth=1.5;rr(VW-352,6,344,60,22);g.stroke();g.restore()}
