@@ -12,14 +12,17 @@ function stairs(up){const p=S.p,y1=FY(1),y2=FY(2);
 const TOP=[1800,2070],LIDQ={by:1514,fy:1578,b0:1815,b1:2054,f0:1800,f1:2070},LADY=[1548,2056];
 // rebrík v studenom svetle, kým sa pivnica nerozohreje
 let LADC=null;function ladIce(){if(!LADC){const i=IMG.rebrik,c=LADC=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const o=c.getContext('2d');o.drawImage(i,0,0);o.globalCompositeOperation='source-atop';o.fillStyle='rgba(26,54,116,.55)';o.fillRect(0,0,c.width,c.height)}return LADC}
-function drawTrap(){const u=S.lid;if(ok(IMG.rebrik)){g.save();const P=new Path2D();P.rect(1700,1637,480,460);if(u>0)P.addPath(poly([[LIDQ.b0+6,LIDQ.by+3],[LIDQ.b1-6,LIDQ.by+3],[LIDQ.f1-9,LIDQ.fy-6],[LIDQ.f0+9,LIDQ.fy-6]]));
-    if(u>0){const q=LIDQ;g.save();g.clip(poly([[q.b0+4,q.by+2],[q.b1-4,q.by+2],[q.f1-7,q.fy-5],[q.f0+7,q.fy-5]]));const gr=g.createLinearGradient(0,q.by,0,q.fy);gr.addColorStop(0,'#1d1410');gr.addColorStop(.35,'#0c0809');gr.addColorStop(1,'#050407');g.fillStyle=gr;g.fillRect(1780,1500,320,90);g.restore()}
-    shadow(TR.x,2056,70,.5);g.clip(P);const w=clamp((S.fire[PEC]-3)/4,0,1),L=[TR.x-40,LADY[0]-16,80,LADY[1]-LADY[0]+16];const F='brightness(.62)';if(w>0)g.drawImage(predfilter('reb',IMG.rebrik,F,L[2],L[3]),...L);if(w<1&&ladIce()){g.globalAlpha=1-w;g.drawImage(predfilter('rebl',LADC,F,L[2],L[3]),...L)}g.restore()}
-  if(u<=0)return;// veko: riadky namaľovaného veka premietnuté do pootočenej roviny (hĺbka 120, pánty vzadu)
-  const c=hc();if(!c)return;const q=LIDQ,th=u*1.85,D=118,dep=Math.cos(th),up=Math.sin(th),N=32,pt=v=>{const z=v*D*dep,h=v*D*up,k=z/D,sc=1+k*.13;return {y:q.by+(q.fy-q.by)*k-h*sc*.86,a:lerp(q.b0,TR.x,0)-(TR.x-q.b0)*(sc-1)*.98,b:q.b1+(q.b1-TR.x)*(sc-1)*.98}};
-  g.save();if(th>.9)g.filter='brightness('+lerp(.8,.55,clamp((th-.9)/.6,0,1))+')';
-  for(let i=0;i<N;i++){const v0=i/N,v1=(i+1)/N,A=pt(v0),B=pt(v1),sy=q.by+(q.fy-q.by)*v0,sh=(q.fy-q.by)/N,sa=lerp(q.b0,q.f0,v0),sb=lerp(q.b1,q.f1,v0),y=Math.min(A.y,B.y),h=Math.abs(B.y-A.y);if(h<.05)continue;g.drawImage(c,sa,sy,sb-sa,Math.max(.8,sh),A.a,y-.4,A.b-A.a,h+.9)}
-  g.restore();const E=pt(1),t=7*Math.min(1,u*3);g.fillStyle='#17100c';g.fillRect(E.a,E.y-(th>1.57?0:0),E.b-E.a,t*Math.abs(dep)+2)}
+// v pivnici stojí rebrík stále (je v nehybnej vrstve), otvor s vekom sa kreslí naživo len vtedy, keď sa poklop hýbe alebo je otvorený
+function rebrikP(){const w=clamp((S.fire[PEC]-3)/4,0,1),L=[TR.x-40,LADY[0]-16,80,LADY[1]-LADY[0]+16],F='brightness(.62)';if(w>0)g.drawImage(predfilter('reb',IMG.rebrik,F,L[2],L[3]),...L);if(w<1&&ladIce()){g.globalAlpha=1-w;g.drawImage(predfilter('rebl',LADC,F,L[2],L[3]),...L)}}
+function drawTrap(){if(!ok(IMG.rebrik))return;g.save();shadow(TR.x,2056,70,.5);g.beginPath();g.rect(1700,1637,480,460);g.clip();rebrikP();g.restore()}
+function drawVeko(){const u=S.lid;if(!(u>0))return;const q=LIDQ;
+  if(ok(IMG.rebrik)){g.save();g.clip(poly([[q.b0+4,q.by+2],[q.b1-4,q.by+2],[q.f1-7,q.fy-5],[q.f0+7,q.fy-5]]));const gr=g.createLinearGradient(0,q.by,0,q.fy);gr.addColorStop(0,'#1d1410');gr.addColorStop(.35,'#0c0809');gr.addColorStop(1,'#050407');g.fillStyle=gr;g.fillRect(1780,1500,320,90);rebrikP();g.restore()}
+  // veko: riadky namaľovaného veka premietnuté do pootočenej roviny (hĺbka 120, pánty vzadu)
+  const c=hc();if(!c)return;const th=u*1.85,D=118,dep=Math.cos(th),up=Math.sin(th),N=32,pt=v=>{const z=v*D*dep,h=v*D*up,k=z/D,sc=1+k*.13;return {y:q.by+(q.fy-q.by)*k-h*sc*.86,a:lerp(q.b0,TR.x,0)-(TR.x-q.b0)*(sc-1)*.98,b:q.b1+(q.b1-TR.x)*(sc-1)*.98}};
+  g.imageSmoothingQuality='high';for(let i=0;i<N;i++){const v0=i/N,v1=(i+1)/N,A=pt(v0),B=pt(v1),sy=q.by+(q.fy-q.by)*v0,sh=(q.fy-q.by)/N,sa=lerp(q.b0,q.f0,v0),sb=lerp(q.b1,q.f1,v0),y=Math.min(A.y,B.y),h=Math.abs(B.y-A.y);if(h<.05)continue;g.drawImage(c,sa,sy,sb-sa,Math.max(.8,sh),A.a,y-.4,A.b-A.a,h+.9)}
+  // odvrátené veko je v tieni
+  if(th>.9){const P=[];for(let i=0;i<=8;i++){const A=pt(i/8);P.push([A.b,A.y]);P.unshift([A.a,A.y])}g.save();g.fillStyle='rgba(0,0,0,'+(1-lerp(.8,.55,clamp((th-.9)/.6,0,1)))+')';g.fill(poly(P));g.restore()}
+  const E=pt(1),t=7*Math.min(1,u*3);g.fillStyle='#17100c';g.fillRect(E.a,E.y,E.b-E.a,t*Math.abs(dep)+2)}
 const lidTo=(a,b,d,x,y,fl)=>({d,on:()=>sfx('door',.3,1.25),f:u=>{S.lid=lerp(a,b,ease(u));return {k:'tor-truhla-'+(b>a?1+Math.min(5,Math.floor(u*6)):6-Math.min(5,Math.floor(u*6))),x,y,fl}}});
 function trapDown(){const p=S.p,y1=FY(1),y0=FY(0),X=TR.stoj;playAct([...(Math.abs(p.x-X)>4?[seg([p.x,y1],[X,y1],Math.abs(p.x-X)/300,p.x>X)]:[]),lidTo(0,1,.9,X,y1,true),
   {d:.55,f:u=>({k:walkK(u*7),x:lerp(X,TR.x,u),y:lerp(y1,LADY[0]+6,u),fl:true,clip:'diera'})},

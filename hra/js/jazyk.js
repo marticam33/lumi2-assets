@@ -336,6 +336,8 @@ const SLOVA=[
 ['Moje ruky… Mesiac ma začaroval!','My hands… the Moon has put a spell on me!','Meine Hände… der Mond hat mich verzaubert!'],
 ['Vzal mi moje telo. Ale Elu mu nenechám.','He took my body. But I won’t let him have Ela.','Er hat mir meinen Körper genommen. Aber Ela bekommt er nicht.'],
 ['Ťukni a sklíčko sa otočí. Potiahni ho do okna.','Tap a piece to turn it. Drag it into the window.','Tippe ein Glasstück an, um es zu drehen. Zieh es ins Fenster.'],
+['◀ ▶ vybrať   △ otočiť   ✕ vložiť','◀ ▶ choose   △ turn   ✕ place','◀ ▶ auswählen   △ drehen   ✕ einsetzen'],
+['◀ ▶ vybrať   Y otočiť   A vložiť','◀ ▶ choose   Y turn   A place','◀ ▶ auswählen   Y drehen   A einsetzen'],
 ['◀ ▶ vybrať   ▲ otočiť   ▼ vložiť   alebo myšou: klik otočí, potiahnutie vloží','◀ ▶ choose   ▲ turn   ▼ place   or with the mouse: click to turn, drag to place','◀ ▶ auswählen   ▲ drehen   ▼ einsetzen   oder mit der Maus: Klick dreht, Ziehen setzt ein'],
 ['Dom lekárnika je opäť teplý.','The apothecary’s house is warm again.','Das Haus des Apothekers ist wieder warm.'],
 ['ďalej do školy','on to the school','weiter zur Schule'],

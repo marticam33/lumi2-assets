@@ -23,20 +23,29 @@ function polejLad(){const l=S.p.x<=PAC.x,z=PAC.roz||0;actAt(PAC.x+(l?-58:58),!l,
 function skKlik(i){const z=S.sk;if(z.an||z.done)return;z.kur=i;z.rada=null;
   if(z.sel<0){if(!z.a[i].length||skCista(z.a[i])){z.zle[i]=.35;sfx('s-wrong',.12,1.3);return}z.sel=i;sfx('s-place',.25,1.7);return}
   if(z.sel===i){z.sel=-1;sfx('s-place',.2,1.3);return}
-  const n=skKolko(z.a,z.sel,i);if(!n){z.zle[i]=.35;sfx('s-wrong',.18);if(z.a[i].length&&!skCista(z.a[i]))z.sel=i;return}
-  z.h.push(z.a);z.tah++;z.an={i:z.sel,j:i,n,t:0,c:z.a[z.sel][z.a[z.sel].length-1],zn:0};z.sel=-1}
+  const n=skKolko(z.a,z.sel,i);if(!n){z.zle[i]=.35;sfx('s-wrong',.18);if(!z.kl&&z.a[i].length&&!skCista(z.a[i]))z.sel=i;return}// myšou sa vyberie druhá, z ruky (klávesy, ovládač) skúmavka neuskočí
+  z.h.push(z.a);z.tah++;z.an={i:z.sel,j:i,n,t:0,x0:z.nx??SKX(z.sel),y0:z.ny??SKH-46,r0:z.nr||0,c:z.a[z.sel][z.a[z.sel].length-1],zn:0};z.sel=-1}
 function skSpat(){const z=S.sk;if(z.an||z.done||!z.h.length)return;z.a=z.h.pop();z.sel=-1;z.rada=null;sfx('s-place',.2,1.1)}
 function skZnova(){const z=S.sk;if(z.an||z.done||!z.h.length)return;z.a=z.z0;z.h=[];z.tah=0;z.sel=-1;z.rada=null;sfx('mirror',.25,.9)}
 function skRada(){const z=S.sk;if(z.an||z.done)return;let c=skCesta(z.a);while(!c&&z.h.length){z.a=z.h.pop();c=skCesta(z.a)}if(!c||!c.length)return;z.pom++;z.sel=-1;z.rada={m:c[0],t:0};sfx('shard',.3,1.3)}
 const SKT1=.32,SKL=.34,SKT2=.3;
+// podržanie ◀ ▶ posúva ďalej samo (marti 28. 12. 18:22: na ovládači sa skúmavka nedala preniesť na kraj); vráti -1, 0 alebo 1
+function drzSmer(z,dt){const d=(keys.R?1:0)-(keys.L?1:0),t=(pressed.R?1:0)-(pressed.L?1:0);if(t){z.kl=1;z.rp=.34;return t}if(!d){z.rp=0;return 0}if((z.rp-=dt)<=0){z.rp=.15;return d*2}return 0}
+// skúmavka v ruke putuje s výberom: drží sa vedľa vybranej, na strane, z ktorej prišla, aby bolo vidno, kam sa bude liať
+const skNes=z=>z.sel<0||z.sel===z.kur?0:z.sel<z.kur?-1:1,vidKur=z=>!z.done&&!z.an&&(!MOB||z.kl||window.LUMIPAD);
 function updSk(dt){const z=S.sk;z.t+=dt;if(pressed.X){zavriSk();return}
-  if(pressed.R)z.kur=(z.kur+1)%SKN;if(pressed.L)z.kur=(z.kur+SKN-1)%SKN;if(pressed.D||pressed.U)skKlik(z.kur);
+  const q=drzSmer(z,dt);if(q)z.kur=Math.abs(q)===1?(z.kur+q+SKN)%SKN:clamp(z.kur+q/2,0,SKN-1);
+  // ▲ zdvihne, ▼ (✕ na ovládači) zdvihne aj naleje; medzerník a △ vrátia ťah. Šikmá páčka pri posúvaní nič nenaleje
+  if(pressed.J)skSpat();else if(pressed.D&&!keys.L&&!keys.R||pressed.U&&z.sel<0&&!keys.L&&!keys.R)skKlik(z.kur);
   if(!S.sk)return;for(let i=0;i<SKN;i++){z.up[i]+=((z.sel===i?1:0)-z.up[i])*Math.min(1,dt*16);z.zle[i]=Math.max(0,z.zle[i]-dt);z.lesk[i]=Math.max(0,z.lesk[i]-dt)}
+  {const s=skNes(z),k=Math.min(1,dt*13),i=z.sel;if(i<0)z.nx=undefined;else{if(z.nx===undefined){z.nx=SKX(i);z.ny=SKH;z.nr=0}z.nx+=(SKX(z.kur)+s*53-z.nx)*k;z.ny+=(SKH-(s?74:46)-z.ny)*k;z.nr+=(-s*.13-z.nr)*k}}
   if(z.rada){z.rada.t+=dt;if(z.rada.t>4)z.rada=null}
   const A=z.an;if(A){A.t+=dt;const L=SKL*A.n;if(!A.zn&&A.t>SKT1-.05){A.zn=1;sfxSeg('skumavka-liatie',.15,.5+L,.6,1+.12*z.a[A.j].length)}
     if(A.t>=SKT1+L&&!A.ok){A.ok=1;z.a=skTah(z.a,A.i,A.j,A.n);if(skCista(z.a[A.j])){z.lesk[A.j]=1;sfx('shard',.4,1.2)}}
     if(A.t>=SKT1+L+SKT2){z.an=null;if(skHotovo(z.a)){z.done=.01;z.olej=1+(z.pom?0:1)+(!z.pom&&z.tah<=z.min+3?1:0);S.olS=Math.max(S.olS||0,z.olej);olejDaj(S.olS);sfx('secret',.5)}}}
   if(z.done){z.done+=dt;if(z.done>3.6){zavriSk();S.elix=1;say('Teplý elixír! Hreje aj cez sklo.',3);polejLad()}}}
+// L1 a R1 na ovládači (hub.js ich posiela ako Q a F)
+addEventListener('keydown',e=>{if(!S.sk||e.repeat||S.sk.t<.3)return;if(e.code==='KeyQ')skZnova();else if(e.code==='KeyF')skRada()});
 // umiestnenie maľby stola na obrazovke
 const skM=()=>{const s=Math.max(1,VW/1280);return {s,x:VW/2-640*s,y:-(720*s-VH)*.35}};
 const SKG=[['↶','krok späť',skSpat],['↻','odznova',skZnova],['?','poradiť',skRada]],skGx=i=>VW/2+(i-1)*190*Math.min(UI,1.15);
@@ -65,17 +74,19 @@ function drawSk(){const z=S.sk,m=skM(),t=z.t,a=ease(clamp(t/.4,0,1)),D=clamp(z.d
   g.save();g.globalCompositeOperation='lighter';svetlo(92,408,120,'70,130,255',.22+.08*Math.sin(t*9)+.05*Math.sin(t*23));g.restore();
   const A=z.an,vr=(v)=>v.map(c=>[SKF[c],SKV]);let prud=null,ruka=null;const ziar=[];
   for(let i=0;i<SKN;i++){let V=vr(z.a[i]),x=SKX(i),y=SKH-46*ease(z.up[i]),r=0;
+    if(!A&&i===z.sel&&z.nx!==undefined){ruka=[z.nx,z.ny,z.nr,V,i];continue}
     if(z.zle[i]>0)x+=Math.sin(z.zle[i]*46)*5;
     if(A&&(i===A.i||i===A.j)){const L=SKL*A.n,u=clamp((A.t-SKT1)/L,0,1);
       if(i===A.j){if(!A.ok&&u>0)V=[...V,[SKF[A.c],SKV*A.n*u]]}
       else{ // z ruky nad druhú skúmavku: náklon presne taký, aby hladina siahala po okraj
         const ply=z.a[i].length-(A.ok?0:A.n),W=(A.ok?z.a[i]:z.a[i].slice(0,ply)),zv=A.ok?0:SKV*A.n*(1-u);V=vr(W);if(zv>0)V.push([SKF[A.c],zv]);const dr=A.j>A.i?1:-1,H=V.reduce((s,q)=>s+q[1],0),nak=Math.atan((SKLN-7-H-14)/(SKW/2-4)),e=ease(clamp(A.t/SKT1,0,1))*(1-ease(clamp((A.t-SKT1-L)/SKT2,0,1)));r=dr*nak*e;
-        const R0=SKW/2+2,cx=SKX(A.j)-dr*3-dr*R0*Math.cos(nak),cy=SKH-26-R0*Math.sin(nak);x=lerp(SKX(i),cx,e);y=lerp(SKH-46*(A.t<SKT1?1:0)*(1-e),cy,e);
+        const R0=SKW/2+2,cx=SKX(A.j)-dr*3-dr*R0*Math.cos(nak),cy=SKH-26-R0*Math.sin(nak);{const zac=A.t<SKT1+L;x=lerp(zac?A.x0:SKX(i),cx,e);y=lerp(zac?A.y0:SKH,cy,e);if(zac)r+=A.r0*(1-e)}
         if(u>0&&u<1){const X=SKX(A.j),Y0=SKH-26,Y1=SKD-7-z.a[A.j].length*SKV-SKV*A.n*u,C=SKF[A.c];prud=()=>{const q=Math.min(1,u*9,(1-u)*7),gr=g.createLinearGradient(X-5,0,X+5,0);gr.addColorStop(0,'rgba('+C+',.75)');gr.addColorStop(.45,'rgba(255,255,255,.75)');gr.addColorStop(1,'rgba('+C+',.85)');g.fillStyle=gr;g.beginPath();g.moveTo(X-5*q-dr*3,Y0);g.quadraticCurveTo(X-2.6*q,Y0+24,X-2.4*q,Y1);g.lineTo(X+2.4*q,Y1);g.quadraticCurveTo(X+2.6*q,Y0+24,X+5*q-dr*3,Y0-2);g.fill();g.fillStyle='rgba('+C+',.6)';for(let k=0;k<4;k++){const w=(t*5+k*.25)%1;g.beginPath();g.arc(X+(k-1.5)*7*w,Y1-16*Math.sin(w*Math.PI),2.2*(1-w*.6),0,7);g.fill()}}}
         ruka=[x,y,r,V,i];continue}}
     skumavka(x,y,r,V,ease(D),i);{const q=Math.max(skCista(z.a[i])?.3+.1*Math.sin(t*2+i):0,z.lesk[i],D*.6);if(q>0&&V.length)ziar.push([x,y+SKLN*.55,D>.5?'255,190,90':V[V.length-1][0],q])}
     skHrana(i,400,420);if(y>SKH-12)skHrana(i,492,520);
-    if(z.sel<0&&!z.done&&!MOB&&i===z.kur||z.rada&&z.rada.m.includes(i)){const rd=z.rada&&z.rada.m.includes(i),k=rd?(z.rada.m[0]===i?0:.5):0;svetlo(SKX(i),532,60,'255,205,110',rd?.6+.4*Math.sin((t+k)*6):.55);
+    if(vidKur(z)&&i===z.kur&&z.sel>=0&&skNes(z)){const yy=SKH-30+6*Math.sin(t*5);svetlo(SKX(i),532,60,'255,205,110',.75);g.fillStyle='#ffd987';g.beginPath();for(const [dx,dy] of [[0,15],[13,-3],[-13,-3]])g.lineTo(SKX(i)+dx,yy+dy);g.closePath();g.fill()}
+    if(z.sel<0&&vidKur(z)&&i===z.kur||z.rada&&z.rada.m.includes(i)){const rd=z.rada&&z.rada.m.includes(i),k=rd?(z.rada.m[0]===i?0:.5):0;svetlo(SKX(i),532,60,'255,205,110',rd?.6+.4*Math.sin((t+k)*6):.55);
       if(rd){const s=z.rada.m[0]===i,yy=SKH-34+7*Math.sin(t*5);g.fillStyle='#ffd987';g.beginPath();for(const [dx,dy] of s?[[0,-14],[12,2],[-12,2]]:[[0,14],[12,-2],[-12,-2]])g.lineTo(SKX(i)+dx,yy+dy);g.closePath();g.fill()}}}
   if(ziar.length){g.save();g.globalCompositeOperation='lighter';for(const [x,y,c,q] of ziar)svetlo(x,y,130,c,q*.55);g.restore()} // žiara čistých tinktúr aj cez stojan
   if(prud)prud();if(ruka)skumavka(...ruka.slice(0,4),0,ruka[4]); // skúmavka v ruke je pred ostatnými
@@ -84,7 +95,7 @@ function drawSk(){const z=S.sk,m=skM(),t=z.t,a=ease(clamp(t/.4,0,1)),D=clamp(z.d
   if(D>0){g.save();g.globalCompositeOperation='lighter';svetlo(640,330,480,'255,180,80',.34*D);g.restore()}
   if(D>0)svetlo(640,120,150,'255,200,110',D*(.55+.15*Math.sin(t*4)));
   g.restore();
-  g.textAlign='center';if(!z.done){const k=Math.min(UI,1.15);SKG.forEach(([s,n],i)=>{const x=skGx(i),vy=i<2&&!z.h.length;g.save();g.globalAlpha=a*(vy?.4:1);g.translate(x,VH-40);g.scale(k,k);g.fillStyle='rgba(10,8,20,.78)';g.beginPath();g.roundRect(-84,-23,168,46,23);g.fill();g.strokeStyle='rgba(201,167,101,.55)';g.lineWidth=1.5;g.stroke();g.fillStyle='#ffd987';g.font='700 24px "EB Garamond",serif';g.fillText(s,-56,8);g.fillStyle='#f3e9d2';g.font='600 20px "EB Garamond",serif';g.fillText(n,16,7);g.restore()});
+  g.textAlign='center';if(!z.done){const k=Math.min(UI,1.15);SKG.forEach(([s0,n],i)=>{const s=window.LUMIPAD?(LUMIPAD==='A'?['Y','LB','RB']:['△','L1','R1'])[i]:s0,x=skGx(i),vy=i<2&&!z.h.length;g.save();g.globalAlpha=a*(vy?.4:1);g.translate(x,VH-40);g.scale(k,k);g.fillStyle='rgba(10,8,20,.78)';g.beginPath();g.roundRect(-84,-23,168,46,23);g.fill();g.strokeStyle='rgba(201,167,101,.55)';g.lineWidth=1.5;g.stroke();g.fillStyle='#ffd987';g.font='700 24px "EB Garamond",serif';g.fillText(s,-56,8);g.fillStyle='#f3e9d2';g.font='600 20px "EB Garamond",serif';g.fillText(n,16,7);g.restore()});
     const T='Lekárnikove tinktúry sa pomiešali. Oddeľ ich.';g.save();g.globalAlpha=a*clamp(z.tah?0:12-t,0,1);g.translate(VW/2,46);g.scale(k,k);g.font='600 23px "EB Garamond",serif';const w=g.measureText(T).width+44;g.fillStyle='rgba(10,8,22,.78)';g.beginPath();g.roundRect(-w/2,-23,w,44,22);g.fill();g.fillStyle='#f3e9d2';g.fillText(T,0,7);g.restore();
     g.fillStyle='rgba(10,8,20,.7)';g.beginPath();g.arc(46,46,26,0,7);g.fill();g.fillStyle='#f3e9d2';g.font='600 26px "EB Garamond",serif';g.fillText('✕',46,55)}
   else{const T=olejText(z.olej);g.save();g.globalAlpha=a*clamp((z.done-.8)*3,0,1);g.font='700 26px "EB Garamond",serif';const w=g.measureText(T).width+84;g.fillStyle='rgba(10,8,20,.82)';g.beginPath();g.roundRect(VW/2-w/2,VH-68,w,54,27);g.fill();vec('lampa',VW/2-w/2+34,VH-20,44);g.fillStyle='#ffdf9a';g.fillText(T,VW/2+22,VH-33);g.restore()}

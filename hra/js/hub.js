@@ -9,10 +9,12 @@ addEventListener('gamepadconnected',e=>{const ps=/054c|sony|dualsense|dualshock|
 const okno=()=>{let S=null;try{S=window.LUMI2&&LUMI2.S}catch(e){}return !S||!!(S.note||S.letter||S.dial||S.pz||S.sk||S.mini||S.film||S.cut||S.aim||S.paused||S.over||S.end>0||S.kon>0||S.ui||S.mem>0||window.LUMI2MINI&&LUMI2MINI.active&&LUMI2MINI.active()||document.querySelector('.koniec'))};let krizik=0;
 const loop=()=>{let ps=[],dole=0;try{ps=navigator.getGamepads()||[]}catch(e){}const want={};
 for(const g of ps){if(!g)continue;const b=i=>!!(g.buttons[i]&&g.buttons[i].pressed),ax=g.axes||[];
- if(b(14)||ax[0]<-.5)want.ArrowLeft=1;if(b(15)||ax[0]>.5)want.ArrowRight=1;if(b(12)||ax[1]<-.6)want.ArrowUp=1;if(b(13)||ax[1]>.6)want.ArrowDown=1;
- if(b(0))dole=1;if(b(2)){want.KeyE=1;want.Enter=1}if(b(1)||b(9))want.Escape=1;if(b(3))want.Space=1;if(b(8))want.KeyZ=1;/* R1 = štekot Fifa v Dome 3 */if(b(5)&&location.hash==='#dom3')want.KeyF=1}
+ // páčka pustí smer až pod .3, aby sa na hranici neklikalo viackrát; v menu a minihrách platí len silnejší smer, šikmá páčka nepotvrdí omylom
+ const w=okno(),X=w&&Math.abs(ax[1]||0)>Math.abs(ax[0]||0)?0:ax[0]||0,Y=w&&Math.abs(ax[0]||0)>=Math.abs(ax[1]||0)?0:ax[1]||0,pr=(k,m)=>st[k]?.3:m;
+ if(b(14)||X<-pr('ArrowLeft',.5))want.ArrowLeft=1;if(b(15)||X>pr('ArrowRight',.5))want.ArrowRight=1;if(b(12)||Y<-pr('ArrowUp',.6))want.ArrowUp=1;if(b(13)||Y>pr('ArrowDown',.6))want.ArrowDown=1;
+ if(b(0))dole=1;if(b(2)){want.KeyE=1;want.Enter=1}if(b(1)||b(9))want.Escape=1;if(b(3))want.Space=1;if(b(8))want.KeyZ=1;/* R1 = štekot Fifa v Dome 3 */if(b(5)&&location.hash==='#dom3')want.KeyF=1;/* L1, R1 = odznova a poradiť pri skúmavkách v Dome 2 */if(location.hash==='#dom2'){if(b(4))want.KeyQ=1;if(b(5))want.KeyF=1}}
  krizik=dole?krizik||(okno()?1:2):0;if(krizik===1){want.KeyE=1;want.Enter=1}else if(krizik===2)want.Space=1;
-for(const c of ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyE','Enter','Escape','Space','KeyZ','KeyF'])send(c,!!want[c]);requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
+for(const c of ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyE','Enter','Escape','Space','KeyZ','KeyF','KeyQ'])send(c,!!want[c]);requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
 // LUMI 2 – mapa domov a nahrávanie jednotlivých domov
 {
 const HOUSES=[

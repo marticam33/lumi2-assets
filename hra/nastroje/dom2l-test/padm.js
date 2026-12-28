@@ -1,0 +1,9 @@
+// minihry Domu 2 so simulovaným ovládačom: node pad.js
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1280,height:720}});p.on('pageerror',e=>console.log('CHYBA',e.message));
+await p.addInitScript(()=>{const P={id:'DualSense Wireless Controller',mapping:'standard',connected:true,index:0,axes:[0,0,0,0],buttons:Array.from({length:18},()=>({pressed:false}))};window.PAD=P;navigator.getGamepads=()=>[P];addEventListener('load',()=>setTimeout(()=>{const e=new Event('gamepadconnected');e.gamepad=P;dispatchEvent(e)},300))});
+await p.goto('http://localhost:8799/index.html#dom2');await p.waitForTimeout(5000);
+const W=ms=>p.waitForTimeout(ms),bt=async i=>{await p.evaluate(i=>PAD.buttons[i].pressed=true,i);await W(70);await p.evaluate(i=>PAD.buttons[i].pressed=false,i);await W(70)},ax=(x,y)=>p.evaluate(([x,y])=>{PAD.axes[0]=x;PAD.axes[1]=y},[x,y]),z=()=>p.evaluate(()=>{const z=LUMI2.S.sk;return z&&{kur:z.kur,sel:z.sel,tah:z.tah,an:!!z.an,h:z.h.length,rada:z.rada&&z.rada.m,done:z.done>0}}),sh=n=>p.screenshot({path:'/tmp/mz/'+n+'.jpg',type:'jpeg',quality:80});
+const flik=async(x,y=0)=>{await ax(x,y);await W(80);await ax(0,0);await W(60)};
+for(let i=0;i<3;i++)await p.keyboard.press('KeyK',{delay:40});await W(7500);await bt(2);for(let i=0;i<60&&!(await p.evaluate(()=>!!LUMI2.S.pz));i++)await W(100);await W(600);await ax(-1,.6);await W(1300);await ax(0,0);console.log('mozaika držím vľavo',await p.evaluate(()=>LUMI2.S.pz&&[LUMI2.S.pz.sel,LUMI2.S.pz.zle]));await sh('pad5');
+let k=0;for(;k<60;k++){const s=await p.evaluate(()=>{const z=LUMI2.S.pz;return z?[z.done>0,z.k[z.sel].r,z.sel]:null});if(!s||s[0])break;if(s[1])await bt(3);else await bt(0)}
+console.log('mozaika △ ✕ krokov',k,'zle',await p.evaluate(()=>LUMI2.S.pz&&[LUMI2.S.pz.zle,LUMI2.S.pz.done>0]));await b.close()})()
