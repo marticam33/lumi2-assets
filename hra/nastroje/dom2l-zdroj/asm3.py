@@ -19,6 +19,7 @@ keys=re.sub(r"if\(e\.code==='KeyZ'.*?return\}","",keys)
 keys=re.sub(r"cv\.addEventListener\('pointerdown'.*?\n.*?\n","cv.addEventListener('pointerdown',()=>{audio();if(MOB)goFull()});\n",keys)
 keys=re.sub(r"const MUS_CALM.*\n","const MUS_CALM='hudba-dom2-sneh',MUS_CHASE='hudba-dom2-pani';\n",keys)
 keys=keys.replace('let AC=null,started','let started')
+assert 'if(k){kd(k);' in keys;keys=keys.replace('if(k){kd(k);',"if(k){if(e.code==='Space'&&!keys.U)pressed.J=true;kd(k);",1) # medzerník je vždy len skok
 out+=keys+n('new2.js')
 out+="const VE={lampa:[668,962,66,112],cencul:[623,962,41,120],lad:[404,962,215,190],hv0:[1136,962,80,80],hv1:[1220,962,80,80],hv2:[1304,962,80,80],hv3:[1388,962,80,80]};\n"+'\n'.join(o[find('function vec('):find('const ITEMS')])+'\n'
 out+=rng('function playAct','const DVIHA')+n('new3.js')+n('lights.js')

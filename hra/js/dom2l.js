@@ -32,7 +32,7 @@ function snd(n,loop,vol){const a=new Audio('snd/'+n+'.mp3');a.loop=!!loop;a.volu
 const MUS_CALM='hudba-dom2-sneh',MUS_CHASE='hudba-dom2-pani';
 function audio(){if(started)return;started=true;AU.mus=snd(MUS_CALM,true,.4*(LSET.mus??1));AU.chase=snd(MUS_CHASE,true,0);AU.fire=snd('amb-ohen',true,0);for(const k in AU)AU[k].play().catch(()=>{})}
 const kd=k=>{if(!keys[k])pressed[k]=true;keys[k]=true;audio()},ku=k=>{keys[k]=false};
-addEventListener('keydown',e=>{const k=MAP[e.code];if(k){kd(k);e.preventDefault()}});
+addEventListener('keydown',e=>{const k=MAP[e.code];if(k){if(e.code==='Space'&&!keys.U)pressed.J=true;kd(k);e.preventDefault()}});
 addEventListener('keyup',e=>{const k=MAP[e.code];if(k)ku(k)});
 for(const b of document.querySelectorAll('#touch button,#touch2 button')){const k=MAP[b.dataset.k];
   b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('on');kd(k);if(MOB)goFull()});
@@ -143,7 +143,7 @@ function light(i){const q=LAMPS[i],left=S.p.x<q.x,X=q.x+(left?-54:54);actAt(X,!l
   const n=5-LAMPS.filter((q,j)=>j<PEC&&lit(j)).length;if(n)say(q.n+' sa oteplilo, ale zima sa drží v kútoch.',4);else say('Svietia všetky! Ale zima ťahá zdola, z pivnice…',4.5)})}
 function near(p){if(p.mode!=='walk'||S.act||p.jh)return null;const skr=()=>{for(const h of HIDES)if(h.f===p.f&&Math.abs(h.x-p.x)<Math.max(58,h.w*.4))return {lab:'▼ schovať sa',D:()=>hide(h),h:1}},ul=uloha(p);if(P.st==='warn'&&P.t>1.5||P.a>.3&&(P.st==='hunt'||P.st==='chase')){const h=skr();if(h)return h}if(!S.vitr&&B.st==='lad'&&p.f===3&&Math.abs(p.x-BX)<90)return {lab:lit(PEC)?'▼ zohriať Fifa':'▼ pozrieť do ľadu',D:zohrej};if(cajOk(p))return {lab:'▼ uvariť bylinkový čaj',D:caj};if(p.f===KOM&&p.x<400)return {lab:'▼ späť do pivnice',D:zKomory};if(p.f===KOM)return uloha(p);if(p.f===0&&p.x<1040&&(!lit(PEC)||SHARDS.some(q=>q.f===KOM&&!q.got)))return {lab:'▼ vliezť do diery',D:doKomory};for(let i=0;i<PEC;i++){const q=LAMPS[i];if(!lit(i)&&q.f===p.f&&Math.abs(q.x-p.x)<95&&!(ul&&ul.x&&Math.abs(ul.x-p.x)<Math.abs(q.x-p.x)))return {lab:'▼ rozsvietiť lampu',D:()=>light(i),x:q.x}}
   const poklop=S.odom?trapDown:S.kluc?odomkni:zamknute,plab=S.odom?'▼ otvoriť poklop':S.kluc?'▼ odomknúť poklop':'▼ skúsiť poklop';if(ul)return ul;
-  if(p.f===1&&p.x>1960&&p.x<2150)return {lab:Math.abs(p.x-TR.stoj)<100?'▲ hore schodmi · '+plab:'▲ hore schodmi',U:()=>stairs(1),D:Math.abs(p.x-TR.stoj)<100?poklop:null};
+  if(p.f===1&&p.x>1970&&p.x<2110){const d=Math.abs(p.x-TR.stoj)<100,ide=vChodzi(p);return {lab:ide?d?plab:'':d?'▲ hore schodmi · '+plab:'▲ hore schodmi',U:()=>stairs(1),D:d?poklop:null}}
   if(p.f===1&&p.x>1760&&p.x<2160)return {lab:plab,D:poklop};
   if(p.f===2&&p.x>1660&&p.x<1830)return {lab:'▼ dole schodmi',D:()=>stairs(0)};
   if(p.f===0&&Math.abs(p.x-TR.x)<60)return {lab:'▲ hore cez poklop',U:trapUp};
@@ -666,7 +666,7 @@ function caj(){actAt(1215,false,[{ks:sn('miesa',...rad(1,6)),d:1.2},{ks:sn('mies
 const CEIL=[1628,1086,548,178],CH=[104,104,104,84];
 const CEN=[{f:2,x:1580},{f:2,x:1960},{f:1,x:1180},{f:0,x:1120},{f:0,x:1660},{f:0,x:2440},{f:3,x:1834},{f:3,x:2370}].map(q=>({...q,s:0,t:0,y:0,v:0}));
 const KAL=[{f:1,x:1260,w:210},{f:2,x:1950,w:230},{f:0,x:1420,w:200},{f:3,x:1500,w:200}],naLade=(f,x)=>KAL.some(q=>q.f===f&&Math.abs(q.x-x)<q.w*.42&&warmAt(q.f,q.x)<.5);
-const BAN=[{f:1,a:1780,b:1930,x:1860,d:1},{f:0,a:2190,b:2500,x:2260,d:1}].map((q,i)=>({...q,t:i*.23}));
+const BAN=[{f:1,a:1740,b:1870,x:1800,d:1},{f:0,a:2190,b:2500,x:2260,d:1}].map((q,i)=>({...q,t:i*.23}));
 const SKU={f:1,x0:3030,x1:2290,t:7,s:0,x:0},RAS={x:1922,y:478,s:0,t:0,fl:true};
 const zasah=(x,r,h,d=0)=>{const p=S.p;return p.mode==='walk'&&!p.hide&&!(p.uk>0)&&!S.act&&!S.death&&!(S.safeT>0)&&!(S.poAkte>S.t)&&!(S.vyT>S.t)&&Math.abs(p.x-x)<r&&(p.jh||0)<h&&(p.jh||0)+205>d};
 const crepy=(x,y,c=0)=>{for(let i=0;i<7;i++)S.fog.push({x,y:y-8,vx:(Math.random()-.5)*230,vy:-50-Math.random()*90,r:5+Math.random()*8,t:0,l:.7,c})};
@@ -770,11 +770,13 @@ const POS=(()=>{const K='lumi2.postup',V=1;let n=0,konec=0,peciem=null;
   return {obnov,tik,hotovo(){konec=1;pis(null)}}})();
 // marti 27. 12. 23:53: Tor má byť svižnejší. TCH chôdza (bolo 300), TSCH schody a rebríky (bolo 330), TCIN zrýchlenie činností; príbehové scény (S.act.pribeh) idú pôvodným tempom
 const TCH=400,TSCH=440,TCIN=1.4;
+// marti 28. 12. 01:43: ▲ je skok aj schody. V chôdzi ▲ vždy skočí, na schody či rebrík ide len stojaci Tor, alebo keď hráč ▲ drží aj po doskoku. Medzerník (pressed.J) je vždy skok. Pred paňou ide na schody hneď, ak pred ním nie je fľaštička
+const vChodzi=p=>keys.R!==keys.L&&(keys.R||keys.L)&&Math.abs(p.vx||0)>25&&!(P.st==='chase'&&P.f===p.f&&!BAN.some(q=>q.f===p.f&&!lit(PEC)&&Math.abs(q.x-p.x)<270&&(q.x-p.x)*(keys.R?1:-1)>0));
 const ax0=()=>(pressed.R?1:0)-(pressed.L?1:0);
 function updTor(dt){const p=S.p;if(S.act){updAct(dt);return}if(S.show>0){p.mv=false;return}if(p.hide&&(p.hk??1)<1)p.hk=Math.min(1,p.hk+dt/.3);if(p.uk>0){p.uk-=dt/.26;p.mv=false;return}if(p.hide){p.mv=false;if(pressed.U||pressed.D||p.hk>=1&&ax0())unhide();return}const ax=(keys.R?1:0)-(keys.L?1:0);
-  if(p.mode==='walk'){const n=near(p);if(pressed.D&&n&&n.D){n.D();return}if(pressed.U&&n&&n.U){n.U();return}
-    const L=linkAt(p,pressed.U?1:-1);if((pressed.U||pressed.D)&&!p.jh&&L){p.mode='lad';p.lk=L;p.lt=pressed.U?0:1;p.x=pressed.U?L.a.x:L.b.x;p.vx=0;return}
-    if(pressed.U&&!p.jh){p.jv=560;p.jh=.01;sfx('s-jump',.3)}
+  if(p.mode==='walk'){const n=near(p);if(pressed.D&&n&&n.D){n.D();return}if(!keys.U)p.drz=0;const hore=!p.jh&&(p.drz||pressed.U&&!pressed.J&&!vChodzi(p));if(hore&&n&&n.U){p.drz=0;n.U();return}
+    const L=linkAt(p,hore?1:-1);if((hore||pressed.D)&&!p.jh&&L){p.drz=0;p.mode='lad';p.lk=L;p.lt=hore?0:1;p.x=hore?L.a.x:L.b.x;p.vx=0;return}
+    if(pressed.U&&!p.jh){p.drz=pressed.J?0:1;p.jv=560;p.jh=.01;sfx('s-jump',.3)}
     if(ax)p.face=ax;p.vx=p.vx||0;const tv=ax*TCH,ac=TCH/(!p.jh&&naLade(p.f,p.x)?1.1:ax?.1:.09);p.vx+=clamp(tv-p.vx,-ac*dt,ac*dt);p.mv=Math.abs(p.vx)>25;const F=FL[p.f],ox=p.x;p.x=clamp(p.x+p.vx*dt,F.x0,F.x1);if(p.x===F.x0||p.x===F.x1)p.vx=0;const o=p.wd;p.wd+=Math.abs(p.x-ox);p.y=FY(p.f);
     if(p.mv&&Math.floor(o/160)!==Math.floor(p.wd/160))sfx('s-step',.2,.9+Math.random()*.2);if(!p.mv&&!ax)p.wd=0;
     if(p.jh){p.jv-=1700*dt;p.jh=Math.max(0,p.jh+p.jv*dt);if(!p.jh){sfx('s-land',.3);p.jv=0}}
