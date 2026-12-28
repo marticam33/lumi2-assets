@@ -4,7 +4,7 @@ def find(p,s=0):return next(i for i in range(s,len(o)) if o[i].startswith(p))
 def rng(a,b):return '\n'.join(o[find(a):find(b)])+'\n'
 head='\n'.join(o[4:find('const W=3840')])
 i=head.index('for(const k of [\'dom\'');j=head.index('const ok=i=>')
-head=head[:i]+"for(const k of ['teplo','mraz'])im(k,'img/dom2l/'+k+'.webp'+(k==='mraz'?'?n=2614r':''));im('veci','img/dom2n/veci.webp');im('zivot','img/dom1n/zivot.webp');im('ulomok','img/efekty/ulomok.webp');im('ulik','img/efekty/ulomok-ikona.webp');im('lampa6','img/dom2l/lampa.webp');im('pec','img/dom2l/pec.webp');\n"+head[j:]
+head=head[:i]+"for(const k of ['teplo','mraz'])im(k,'img/dom2l/'+k+'.webp?n=2615c');im('veci','img/dom2n/veci.webp');im('zivot','img/dom1n/zivot.webp');im('ulomok','img/efekty/ulomok.webp');im('ulik','img/efekty/ulomok-ikona.webp');im('lampa6','img/dom2l/lampa.webp');im('pec','img/dom2l/pec.webp');\n"+head[j:]
 # Tik v Dome 2 nie je
 head=re.sub(r"SPR\.tik2[12]=\{.*?\}\};?","",head);head=re.sub(r"SPR\.drob=\{.*?\}\}(?=\})","",head)
 head=head.replace("img/tor21.webp?v=2302p","img/dom2l/tor21.webp?v=2613h").replace("img/tor22.webp?v=2302y","img/dom2l/tor22.webp?v=2613h") # Dom 1 si vlastné atlasy skladá inak, Dom 2 má svoje kópie

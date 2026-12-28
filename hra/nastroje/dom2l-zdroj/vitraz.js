@@ -1,6 +1,6 @@
 // ===== puzzle po dome: rozbitá vitráž zo skleníka. Šesť sklíčok je zastrčených za nábytkom, Tor ich nájde, keď tam vlezie =====
-im('vitraz','img/dom2l/mozaika.webp');im('ram','img/dom2l/ram.webp');
-const VIT={x:1586,y:314,h:300}; // okno je vsadené do sklenej steny medzi dva hlavné nosníky, nad úrovňou kvetináčov
+im('vitraz','img/dom2l/mozaika.webp');im('ram','img/dom2l/ram.webp?n=2615c');
+const VIT={x:1585,y:388,h:346}; // okno je v kamennom múre, ktorý je zapečený v maľbách domu (nastroje/dom2l-mur.py); ram.webp je jeho kamenné ostenie
 // Mozaika je tá istá ako vo filme (dom2l-mozaika.py). Súradnice: x 0–1 na šírku, y 0–AS na výšku, hore oblúk
 const AS=1200/754,OBS=(800-199)/1935*AS,OBR=(800-205)/1935*AS,obl=(a,b,n)=>Array.from({length:n+1},(_,i)=>{const u=(a+(b-a)*i/n)*Math.PI;return [.5+.495*Math.cos(u),OBS-OBR*Math.sin(u)]});
 const OBLUK=[...obl(1,0,28),[.995,AS*.997],[.005,AS*.997]];
@@ -17,11 +17,13 @@ function drawLesk(){const t=S.t;for(const q of GLA){const n=q.n;if(q.got)continu
 function updGla(dt){const p=S.p;for(const q of GLA)if(q.got)q.gt+=dt;if(!p.hide||(p.hk??1)<.6)return;const q=GLA.find(v=>v.n===p.hide&&!v.got);if(!q)return;q.got=1;q.gt=0;sfx('mirror',.3,1.5);sklSprava()}
 function sklSprava(){const n=glaN();say(n===1?'Farebné sklíčko! Odkiaľ sa asi vylomilo?':n===6?'Posledné sklíčko. Už viem, kam patria.':'Ďalšie sklíčko. ('+n+'/6)',3.2)}
 function drawGlaLet(){for(const q of GLA)if(q.got&&q.gt<.9){const k=q.gt/.9;g.save();g.globalAlpha=1-k*k;sklo(q.i,q.n.x+q.s*(1-k)*q.n.w/2,topOf(q.n)-20-k*110,92+40*k,q.s*.5*(1-k));g.restore()}}
-// rám so sklom v scéne; O = otvor rámu v obrázku (zlomky šírky a výšky)
-const RO=[.1066,.0556,.8967,.9376];
-function drawRam(x,y,h,full){const I=IMG.ram;if(!ok(I))return null;const w=h*I.naturalWidth/I.naturalHeight,X=x-w/2,Y=y-h,o=[X+RO[0]*w,Y+RO[1]*h,(RO[2]-RO[0])*w,(RO[3]-RO[1])*h];g.fillStyle='rgba(14,22,48,.62)';cesta(OBLUK,o[0],o[1],o[2]);g.fill();if(full)g.drawImage(IMG.vitraz,...o);g.drawImage(I,X,Y,w,h);return o}
+// miesto mozaiky v obrázku ostenia (zlomky šírky a výšky), na okrajoch zachádza za kameň
+const RO=[.1599,.0991,.8482,.9114];
 let VTC=null,VTK='';function drawVitraz(){if(!ok(IMG.ram)||!ok(IMG.vitraz))return;const w=Math.round(warmAt(3,VIT.x)*20)/20,k=w+'|'+(S.vitr?1:0),sw=VIT.h*IMG.ram.naturalWidth/IMG.ram.naturalHeight,Q=1.5;
-  if(k!==VTK){VTK=k;VTC=novePl(sw*Q,VIT.h*Q);const z=g,t=novePl(sw*Q,VIT.h*Q);g=t.getContext('2d');g.scale(Q,Q);g.imageSmoothingQuality='high';const o=drawRam(sw/2,VIT.h,VIT.h,S.vitr);if(o&&!S.vitr){g.save();cesta(OBLUK,o[0],o[1],o[2]);g.clip();g.strokeStyle='#1a1620';g.lineWidth=4;g.lineJoin='round';for(const P of VB){cesta(P,o[0],o[1],o[2]);g.stroke()}g.restore()}g=VTC.getContext('2d');g.filter='brightness('+(.62+.3*w)+') saturate('+(.55+.4*w)+')';g.drawImage(t,0,0);g=z}
+  if(k!==VTK){VTK=k;VTC=novePl(sw*Q,VIT.h*Q);const z=g,t=novePl(sw*Q,VIT.h*Q),o=[RO[0]*sw,RO[1]*VIT.h,(RO[2]-RO[0])*sw,(RO[3]-RO[1])*VIT.h];g=t.getContext('2d');g.scale(Q,Q);g.imageSmoothingQuality='high';
+    if(S.vitr)g.drawImage(IMG.vitraz,...o);else{g.fillStyle='rgba(120,160,215,'+(.16-.08*w)+')';cesta(OBLUK,...o);g.fill();g.lineJoin='round';for(const [c,l] of [['#120f16',4.5],['rgba(150,175,215,.35)',1.2]]){g.strokeStyle=c;g.lineWidth=l;for(const P of VB){cesta(P,...o);g.stroke()}}}
+    // sklo je za kamenným ostením, preto z neho ostane len to, čo vidno v otvore
+    g.globalCompositeOperation='destination-out';g.drawImage(IMG.ram,0,0,sw,VIT.h);g=VTC.getContext('2d');g.filter='brightness('+(.7+.3*w)+') saturate('+(.6+.4*w)+')';g.drawImage(t,0,0);g=z}
   g.drawImage(VTC,VIT.x-sw/2,VIT.y-VIT.h,sw,VIT.h)}
 // farebné svetlo Mesiaca cez hotové okno na Tora
 // svetlo z filmu: zvrchu dopadá modrý lúč, na dlážke leží farebný odraz mozaiky a okolo Tora sa točí stuha svetla

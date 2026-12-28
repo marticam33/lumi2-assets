@@ -1,6 +1,6 @@
 // ===== malé nástrahy: baňky, skúmavky, cencúle, ľad na podlahe a chňapajúca rastlina =====
 const CEIL=[1628,1086,548,178],CH=[104,104,104,84];
-const CEN=[{f:2,x:1580},{f:2,x:1960},{f:1,x:1180},{f:0,x:1120},{f:0,x:1660},{f:0,x:2440},{f:3,x:1760},{f:3,x:2370}].map(q=>({...q,s:0,t:0,y:0,v:0}));
+const CEN=[{f:2,x:1580},{f:2,x:1960},{f:1,x:1180},{f:0,x:1120},{f:0,x:1660},{f:0,x:2440},{f:3,x:1834},{f:3,x:2370}].map(q=>({...q,s:0,t:0,y:0,v:0}));
 const KAL=[{f:1,x:1260,w:210},{f:2,x:1950,w:230},{f:0,x:1420,w:200},{f:3,x:1500,w:200}],naLade=(f,x)=>KAL.some(q=>q.f===f&&Math.abs(q.x-x)<q.w*.42&&warmAt(q.f,q.x)<.5);
 const BAN=[{f:1,a:1780,b:1930,x:1860,d:1},{f:0,a:2190,b:2500,x:2260,d:1}].map((q,i)=>({...q,t:i*.23}));
 const SKU={f:1,x0:3030,x1:2290,t:7,s:0,x:0},RAS={x:1922,y:478,s:0,t:0,fl:true};
