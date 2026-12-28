@@ -35,7 +35,6 @@ function prehladaj(q){const H=sn.bind(0,'hlad'),V=sn.bind(0,'vys'),n=q.n,k=n.k,n
   actAt(X,!l,PP([...kroky,{ks:nizko?H(16):V(10,11),d:.3}]),()=>{n.po='';q.hl=1;if(q.co==='kluc'){S.kluc=1;sfx('secret',.45);say('Starý kľúč! Čo asi odomyká?',3.5)}else if(q.co==='sviecka'){S.lives++;say('Náhradná sviečka! Mám o pokus viac.',3.2)}else say(['Len zvädnuté bylinky a prach.','Samé recepty na čaj. Kľúč tu nie je.','Samé fľaštičky s liekmi. Nič viac.'][HL.indexOf(q)],3);if(k==='kniha')S.zap=3.4})}
 // prečo Mesiac Tora premení: zápisok lekárnika v knihe a Mesiac, ktorý sa po rozkúrení vážne otočí k domu
 function updMesiac(dt){if(S.zap>0&&!S.act&&!S.death){S.zap-=dt;if(S.zap<=0)say('Lekárnikov zápisok: „Mesiac dom uspal. Kto zobudí, čo má spať, draho zaplatí.“',7)}
-  if(S.vitr){if(!S.divV){S.divV=1;S.divM=99;Object.assign(FMOON,{ph:'in',t:0,len:3.2,a:180,sm:0})}if(FMOON.ph==='hold')FMOON.t=0;return}// pri premene sa Mesiac pomaly usmeje
   if(!S.divM&&lit(PEC)&&!(S.show>0)&&S.p.f===3&&S.p.mode==='walk'&&!S.act){S.divM=1;Object.assign(FMOON,{ph:'in',t:0,len:3.2,a:180,sm:0});sfx('memory',.25)}if(S.divM&&S.divM<14){const o=S.divM;S.divM+=dt;if(o<3.6&&S.divM>=3.6)say('Prečo sa na mňa Mesiac tak díva?',4.5);if(FMOON.ph==='calm')FMOON.t=0}
   // kým dom spí, Mesiac sa často otočí a zaškerí. Keď ho Tor zobudí, už z neho tvár neodvráti
   if(S.divM>=14){if(FMOON.ph==='out'||FMOON.ph==='plain'||FMOON.ph==='in')Object.assign(FMOON,{ph:'calm',t:0,len:4+Math.random()*4,a:360,sm:0})}else if(FMOON.ph==='plain'&&FMOON.len>11)FMOON.len=S.t<9?5:7+Math.random()*4}
