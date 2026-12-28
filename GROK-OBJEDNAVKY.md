@@ -26,7 +26,9 @@ Nahrádza PRIORITU 2 a riadok „Dom 3“ v PRIORITE 18. Staré obrázky v `dom3
 
 **Tón:** detská hra, milá, ale strašidelná ako Little Nightmares. Krivé, preveľké a tajomné veci, žiadna krv ani hnus.
 
-**Dej v troch vetách:** Tor je už kostlivec a so šteňaťom Fifom príde zľava do prázdnej školy, kde sa vyučovanie nikdy neskončilo, lebo Mesiac ukradol zo zvona srdce a posledné zvonenie nezaznelo. Kriedový učiteľ prechádza z tabule na tabuľu a hľadá žiačku, ktorá chýba v tretej lavici. Tor kreslí kriedou veci, ktoré ožijú, a nakoniec na veži zazvoní.
+**Zmena príbehu (marti, 28. 12. 02:16): „Školská kostra na úteku“.** Žiadna magická krieda, nič nakreslené neožíva. **Časť A (prierez) sa nemení**, platí tak, ako je. Časti B až E sú prepísané, staré znenie neplatí.
+
+**Dej v troch vetách:** Tor je už kostlivec a so šteňaťom Fifom príde zľava do školy, kde sa hodina nikdy neskončila, lebo Mesiac rozobral zvon vo veži. Prísny učiteľ prírodopisu si myslí, že mu z kabinetu ušla učebná kostra, a chce si Tora zavesiť späť na stojan. Tor odopína a hádže ruku na nedostupné miesta, s Fifom nájde diely zvona a zazvoní na koniec hodiny.
 
 **Predlohy:**
 - `dom1/dom1-prierez-cisty.png` (na `main`): **štýl, kamera, hĺbka izieb a hrúbka stien.** Tvar domu z neho NEBER.
@@ -81,23 +83,27 @@ Pravidlá ako pri nábytku Domu 2: každý kus samostatne, priehľadné pozadie,
 | 7 | ⬜ | `nab3-zvon-maly.png` | zvonica 3030, 440 | 150×170 | Prasknutý menší zvon položený na podlahe. |
 | 8 | ⬜ | `nab3-uhlie.png` | kotolňa 1700, 2004 | 220×160 | Vozík s uhlím a lopatou. |
 | 9 | ⬜ | `nab3-lavica-ela.png` | trieda 1055, 996 | 130×116 | Malá školská lavica s vyrytou mašľou. Nie je to úkryt. |
-| | ⬜ | `krieda3-biela.png`, `-cervena.png`, `-modra.png` | do ruky | 512×512 | Tri hrubé kriedy, jemne žiaria. |
-| | ⬜ | `srdce-zvona.png` | do ruky | 512×512 | Ťažké železné srdce zvona s okom na zavesenie. |
-| | ⬜ | `kreslene-most.png`, `-kluc.png`, `-lano.png`, `-dvere.png` | | most 1680×200, ostatné 512×512, dvere 512×1024 | Veci nakreslené detskou rukou kriedou, ktoré ožili: biely most, červený kľúč, modré lano, dvere všetkými tromi farbami. Hrubé kriedové čiary, priehľadné pozadie. |
+| 10 | ⬜ | `sheet-lavka.png` | hala, medzera 1420–2260, y 1040 | bunka 1024×640 | 12 snímok: drevená sklápacia lávka z dvoch polovíc na pántoch a reťaziach. Na začiatku sú obe polovice zdvihnuté pri balkónoch, na konci ležia vodorovne a stretnú sa v strede. |
+| 11 | ⬜ | `paka-stena.png` | pravý balkón a za mrežou kotolne | 512×512 | Liatinová páka na stene, dva stavy vedľa seba: hore a dole. |
+| | ⬜ | `zvon-srdce.png`, `zvon-lano.png`, `zvon-cap.png` | do ruky | 512×512 | Tri diely zvona: ťažké železné srdce s okom, zvinuté hrubé lano, hrubý mosadzný čap. |
+| | ⬜ | `kluc-veza.png`, `kluc-katedra.png` | do ruky | 512×512 | Veľký starý kľúč od veže a malý kľúčik od katedry. |
+| | ⬜ | `ruka-leti.png` | | 512×512 | Torova odopnutá kostená ruka s natiahnutými prstami. |
 
-### C. Kriedový učiteľ (priečinok `dom3/ucitel/`) – AŽ PO SCHVÁLENÍ PRIEREZU
-Najprv karta postavy, tú ukáž martimu. Vychádza z `tien/tien-karta.png` (okrúhle okuliare, biele vlasy, briadka, ukazovadlo), ale je **vysoký a chudý, takmer dvakrát vyšší ako Tor**, s dlhými rukami. Telo je tmavé ako bridlica s bielymi kriedovými obrysmi, z kabáta sa mu sype kriedový prach. Namiesto očí má prázdne biele sklá okuliarov. Skoro nevidí, zato výborne počuje. Je prísny a smutný, nie zlý. Bunka 768×768, chodidlá na y 737, pohľad doprava, priehľadné pozadie, všade rovnaká mierka.
+### C. Učiteľ prírodopisu (priečinok `dom3/ucitel/`) – AŽ PO SCHVÁLENÍ PRIEREZU
+**Nie je z kriedy, je to skutočná postava.** Najprv karta postavy, tú ukáž martimu. Veľmi vysoký, chudý a zhrbený, **takmer dvakrát vyšší ako Tor**, na poschodí sa hlavou skoro dotýka stropu. Dlhé tenké nohy a ruky, obnosený tmavozelený tvídový kabát so záplatami na lakťoch, vesta, vyviazaný sivý šál, riedke biele vlasy. Hrubé okrúhle okuliare, v ktorých sa odráža svetlo, takže mu nevidno oči. Na opasku veľký zväzok kľúčov, na kabáte prišpendlené papierové štítky ako na exponátoch (bez písmen). V ruke **dlhá drevená tyč s mosadzným hákom**, ktorou vešia kostru na stojan. Je prísny, krátkozraký a trochu smutný, nie zlý. Žiadna krv. Bunka 768×768, chodidlá na y 737, pohľad doprava, priehľadné pozadie, všade rovnaká mierka.
 
 | Stav | Súbor | Snímok | Čo kresliť |
 |---|---|---|---|
 | ⬜ | `ucitel-karta.png` | 1 | Zboku, spredu, zozadu. |
-| ⬜ | `sheet-ucitel-tabula.png` | 20 | Na prázdnej tabuli sa sám nakreslí ako plochá kresba a potom z nej vystúpi celý. Tabuľu nekresli. Hra to prehrá aj opačne. |
-| ⬜ | `sheet-ucitel-chodi.png` | 24 | Pomalá chôdza, poklepáva ukazovadlom. Slučka. |
-| ⬜ | `sheet-ucitel-pocuva.png` | 20 | Zastane, nakloní hlavu a priloží dlaň k uchu. |
-| ⬜ | `sheet-ucitel-nahana.png` | 16 | Rýchlo kráča naklonený dopredu, ruka natiahnutá. Slučka. |
-| ⬜ | `sheet-ucitel-chyti.png` | 16 | Schmatne pred sebou, Tora nekresli. |
+| ⬜ | `sheet-ucitel-chodi.png` | 24 | Pomalá zhrbená chôdza, kľúče sa hojdajú, tyč drží ako palicu. Slučka. |
+| ⬜ | `sheet-ucitel-pocuva.png` | 20 | Zastane, chytí kľúče, aby stíchli, a nakloní hlavu. |
+| ⬜ | `sheet-ucitel-hlada.png` | 20 | Skloní sa a zblízka si cez okuliare obzerá miesto pred sebou. |
+| ⬜ | `sheet-ucitel-nahana.png` | 16 | Dlhé rýchle kroky, tyč s hákom natiahnutá dopredu. Slučka. |
+| ⬜ | `sheet-ucitel-chyti.png` | 16 | Zahákne niečo pred sebou a zdvihne to na tyči do výšky očí. Tora nekresli. |
+| ⬜ | `sheet-ucitel-spokojny.png` | 20 | Pozrie na stojan pred sebou, poopraví na ňom štítok, spokojne prikývne a otočí sa preč. Stojan ani kostru nekresli. |
 | ⬜ | `sheet-ucitel-pes.png` | 16 | Pozrie dolu na šteňa (nekresli ho), pohrozí prstom a ukáže von. |
-| ⬜ | `sheet-ucitel-koniec.png` | 24 | Počuje zvon, zloží okuliare, ukloní sa a pokojne sa rozsype na kriedový prach. |
+| ⬜ | `sheet-ucitel-otocka.png` | 12 | Otočí sa sprava doľava. |
+| ⬜ | `sheet-ucitel-koniec.png` | 24 | Počuje zvon, vydýchne, zloží okuliare a utrie si ich do šálu. Oprie tyč, nasadí si klobúk a mierne sa ukloní. |
 
 ### D. Tor a Fifo – AŽ PO SCHVÁLENÍ PRIEREZU
 **Tor kostlivec** (`tor-kostlivec/`) presne podľa `tor-kostlivec/sheet-chodza.png`: holé kosti, tmavomodrý motýlik, modré oči, žiadne oblečenie. Bunka 512×512, chodidlá na y 481, pohľad doprava, priehľadné pozadie.
@@ -108,24 +114,25 @@ Najprv karta postavy, tú ukáž martimu. Vychádza z `tien/tien-karta.png` (okr
 | ⬜ | `tor-kostlivec/sheet-kost-beh.png` | 16 | Beh. Slučka. |
 | ⬜ | `tor-kostlivec/sheet-kost-chodza24.png` | 24 | Plynulá chôdza. Slučka. |
 | ⬜ | `tor-kostlivec/sheet-kost-tichy.png` | 16 | Zakráda sa po špičkách, ruky si drží na rebrách, aby neštrkal. Slučka. |
-| ⬜ | `tor-kostlivec/sheet-kost-hod-ruky.png` | 16 | Vytiahne si ľavú ruku z ramena a hodí ju dopredu, ostane bez nej. Letiacu ruku nekresli. |
-| ⬜ | `tor-kostlivec/sheet-kost-nasadi-ruku.png` | 12 | Vezme ruku zo zeme a nasadí si ju späť. |
+| ⬜ | `tor-kostlivec/sheet-kost-hod-ruky.png` | 16 | Odopne si ľavú ruku z ramena a hodí ju dopredu a hore, ostane bez nej. Letiacu ruku nekresli. |
+| ⬜ | `tor-kostlivec/sheet-kost-nasadi-ruku.png` | 12 | Vezme ruku zo zeme a zacvakne si ju späť. |
 | ⬜ | `tor-kostlivec/sheet-kost-stojan.png` | 12 | Vystúpi na stojan a stuhne ako školská kostra, na konci žmurkne. Stojan nekresli. |
-| ⬜ | `tor-kostlivec/sheet-kost-kresli.png` | 16 | Chrbtom k nám kreslí kriedou na tabuľu. Tabuľu nekresli. |
+| ⬜ | `tor-kostlivec/sheet-kost-na-haku.png` | 12 | Visí za kľúčnu kosť na háku a kope nohami. Hák nekresli. |
+| ⬜ | `tor-kostlivec/sheet-kost-nesie-tazke.png` | 16 | Kráča prehnutý dozadu a oboma rukami nesie ťažké srdce zvona. Slučka. |
+| ⬜ | `tor-kostlivec/sheet-kost-zvoni.png` | 16 | Chytí lano nad hlavou, celou váhou potiahne, lano ho nadvihne a dopadne. Slučka. |
 | ⬜ | `burka/sheet-fifo-ruka.png` | 16 | Beží s Torovou kostenou rukou v papuli. Slučka. |
-| ⬜ | `burka/sheet-fifo-krieda.png` | 16 | Beží s kriedou v papuli, ňufák má od kriedy biely. Slučka. |
 | ⬜ | `burka/sheet-fifo-taha.png` | 16 | Zahryznutý do lana cúva a ťahá. Slučka. |
 | ⬜ | `burka/sheet-fifo-steka.png` | 12 | Veselo šteká a poskakuje na mieste. |
 
 ### E. Nástrahy (priečinok `dom3/nastrahy/`) – AŽ PO SCHVÁLENÍ PRIEREZU
-Musia byť viditeľné na prvý pohľad, so svetlým kriedovým obrysom. Bunka 512×512, spodok y 481.
+Sú to obyčajné školské veci, žiadne kúzla. Musia byť viditeľné na prvý pohľad, svetlejšie než pozadie. Bunka 512×512, spodok y 481.
 
 | Stav | Súbor | Snímok | Čo kresliť |
 |---|---|---|---|
-| ⬜ | `sheet-kruzidlo.png` | 16 | Veľké kovové kružidlo kráča po svojich dvoch hrotoch. Slučka. |
-| ⬜ | `sheet-globus.png` | 16 | Glóbus vypadnutý zo stojana sa kotúľa. Slučka. |
-| ⬜ | `sheet-lietadielko.png` | 8 | Papierové lietadielko s ostrým nosom letí doprava. Slučka. |
-| ⬜ | `sheet-kalamar.png` | 16 | Kalamár na zemi sa zachveje a vychrlí hore gejzír atramentu. |
+| ⬜ | `sheet-globus.png` | 16 | Veľký glóbus vypadnutý zo stojana sa kotúľa. Slučka. |
+| ⬜ | `sheet-knihy.png` | 16 | Stĺp ťažkých kníh sa na polici rozkýve, spadne a ostane ležať. |
+| ⬜ | `sheet-pasca.png` | 8 | Veľká pasca na myši so syrom sklapne. |
+| ⬜ | `sheet-kruhy.png` | 16 | Gymnastické kruhy na lanách sa hojdajú zľava doprava. Slučka, závesy hore uprostred bunky. |
 
 ---
 
