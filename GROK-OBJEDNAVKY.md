@@ -30,6 +30,19 @@ Nahrádza PRIORITU 2 a riadok „Dom 3“ v PRIORITE 18. Staré obrázky v `dom3
 
 **Oprava prierezu (28. 12. 02:45):** druhý prierez má správne rozloženie miestností, ale izby sú ploché. Treba ho nakresliť nanovo s hĺbkou ako v Dome 1 a s novým vstupom podzemím (marti, 28. 12. 02:38). Pôvodné zadanie pýtalo príliš úzku podlahu, to bola chyba zadania, nie tvoja.
 
+**⭐ OPRAVY TRETIEHO PRIEREZU (28. 12., `dom3/dom3-prierez.png` na `main`):** rozloženie, hĺbka izieb, výšky podláh, výťah a rebriny sú správne, **nemeň ich**. Oprav len týchto 11 miest, čísla sú v `dom3/ref/ref-dom3-opravy-1.jpg`. Opravené miesta namaľuj v rovnakom štýle ako zvyšok, nie ako nalepené záplaty.
+1. Diera v podkroví (x 2390–2720, y 525–615): teraz je to sivý obdĺžnik na tráme. Má to byť skutočná diera cez celú hĺbku podlahy aj cez predný trám, s ulomenými doskami po krajoch, a cez ňu vidno dolu do kabinetu.
+2. Podzemná chodba (x 120–1400, y 1917–2050): teraz vyzerá ako plný múr. Má byť dutá: tmavý vnútrajšok s kamennou podlahou, zadnou stenou v tieni a koreňmi. Šachta vľavo aj šachtička x 470–560 do nej ústia zhora. Vpravo ústi do kotolne čistým otvorom v ľavej bočnej stene, tmavú dosku pri x 1380–1465 odstráň.
+3. Pás lístia pod zemou (y 2070–2160) odstráň, má tam byť len tmavá hlina.
+4. Vchod vľavo: biele reťaze visia vo vzduchu a jedna je aj dnu. Jedna tmavá železná reťaz so zámkom, len zvonka na dverách.
+5. Schodiská pri otvoroch v podlahe (x 1520/y 1060, x 1480/y 1550, x 2150/y 570): schody a zábradlie idú cez prednú časť podlahy. Majú zmiznúť v otvore v zadnej polovici, predná polovica podlahy ostane voľná.
+6. Chodba: nízke okno x 1320–1440 odstráň, zakrýva háčik, a na jeho miesto daj školské hodiny bez číslic. Kruh za schodmi pri x 1690 odstráň. Vysoký háčik pri x 1035 pripevni na doštičku.
+7. Vetracia mriežka x 540: mriežka má zakrývať otvor, nie ležať vedľa neho.
+8. Detské kresby v triede: spodné dve zasahujú do podlahy a opakujú sa. Štyri rôzne kresby, všetky medzi y 700 a 835.
+9. Portrét, vtáky a nádoby sú len obrysy. Namaľuj ich rovnako podrobne ako drevo a steny: starý olejový portrét prísneho pána, skutočne vyzerajúce vypchaté vtáky, sklo s odleskom.
+10. Hojdačka je odrezaná okrajom obrázka a za ňou je rozmazaný plot a strom. Celý rám sa má zmestiť medzi x 3560 a 3800, stred 3680.
+11. Kotol má stáť na podlahe na nohách, nie visieť na stene.
+
 **Dej v troch vetách:** Tor je už kostlivec a so šteňaťom Fifom hľadá sestru Elu. Jej stopy vedú k zamknutej škole, preto sa dnu dostanú podzemnou chodbou. V škole sa hodina nikdy neskončila, lebo Mesiac rozobral zvon vo veži. Prísny učiteľ prírodopisu si myslí, že mu z kabinetu ušla učebná kostra, a chce si Tora zavesiť späť na stojan. Tor odopína a hádže ruku na nedostupné miesta, s Fifom nájde diely zvona a zazvoní na koniec hodiny.
 
 **Predlohy:**
@@ -39,11 +52,11 @@ Nahrádza PRIORITU 2 a riadok „Dom 3“ v PRIORITE 18. Staré obrázky v `dom3
 ### A. Prierez školy ⭐ NAJPRV TOTO
 | Stav | Súbor | Čo kresliť |
 |---|---|---|
-| ⬜ | `dom3/dom3-prierez.png` | Celá škola v reze, 3840×2160, nepriehľadný, bez postáv, bez textu. |
+| 🔧 opraviť 11 miest | `dom3/dom3-prierez.png` | Celá škola v reze, 3840×2160, nepriehľadný, bez postáv, bez textu. |
 
 **Čím sa líši od Domov 1 a 2 (dôležité):** ozajstná stará dedinská škola. Na každom poschodí sú len **dve dlhé miestnosti**, nie tri malé izby, a priechod medzi nimi je otvorený. Budova je široká a nízka, hore má dlhú šikmú strechu a vpravo z nej vystupuje veža so zvonom. **Žiadna vysoká hala, žiadne balkóny, žiadna obrovská tabuľa, nič, čo pripomína kostol alebo kaplnku.** Okná sú obyčajné školské, obdĺžnikové a delené na tabuľky, nie gotické.
 
-**Farby:** studená zelenomodrá olejová farba na stenách do výšky pása, nad ňou ošúpaná krémová omietka, tmavé drevo, liatina. Slabé žlté školské lampy, oknami padá dnu mesačné svetlo. Dom 1 bol hnedý a teplý, Dom 2 ľadovo modrý, škola má byť zelenkavá a zaprášená. Vonku **jeseň a hmla, žiadny sneh**: mokré lístie, holé stromy, liatinový plot, vľavo školská brána a dláždená cestička ku škole, vpravo dvor, na ňom x 3600–3830 drevený rám hojdačky **bez sedadla a reťazí** (tie sa v hre hýbu).
+**Farby:** studená zelenomodrá olejová farba na stenách do výšky pása, nad ňou ošúpaná krémová omietka, tmavé drevo, liatina. Slabé žlté školské lampy, oknami padá dnu mesačné svetlo. Dom 1 bol hnedý a teplý, Dom 2 ľadovo modrý, škola má byť zelenkavá a zaprášená. Vonku **jeseň a hmla, žiadny sneh**: mokré lístie, holé stromy, liatinový plot, vľavo školská brána a dláždená cestička ku škole, vpravo dvor, na ňom x 3560–3800 drevený rám hojdačky **bez sedadla a reťazí** (tie sa v hre hýbu).
 
 **Podlahy, po ktorých Tor chodí (predná hrana, rovné a vodorovné):** podkrovie y 570, 1. poschodie y 1060, prízemie y 1550, kotolňa y 2050. Tor má výšku 210 px.
 
@@ -104,21 +117,21 @@ Pravidlá ako pri nábytku Domu 2: každý kus samostatne, priehľadné pozadie,
 | 14 | ⬜ | `sheet-dvere-veza.png` | medzi podkrovím a vežou 2840, 570 | bunka 512×768 | 8 snímok: ťažké drevené dvere s veľkým zámkom sa otvoria. |
 | 15 | ⬜ | `sheet-dvere-dvor.png` | telocvičňa vpravo 3420, 1550 | bunka 512×768 | 8 snímok: zadné školské dvere sa otvoria na dvor v hmle. |
 | 16 | ⬜ | `sheet-poklop-dvor.png` | dvor vľavo 195, 1560 | bunka 512×512 | 8 snímok: hrdzavé železné veko šachty prikryté mokrým lístím sa zdvihne a preklopí dozadu. |
-| 17 | ⬜ | `sheet-hojdacka.png` | dvor vpravo 3715 | bunka 512×512 | 16 snímok: sedadlo hojdačky na reťaziach sa samo jemne hojdá. Slučka, rám nekresli. |
+| 17 | ⬜ | `sheet-hojdacka.png` | dvor vpravo 3680 | bunka 512×512 | 16 snímok: sedadlo hojdačky na reťaziach sa samo jemne hojdá. Slučka, rám nekresli. |
 | Ela | ⬜ | `ela-stopy.png` | cestička | 1024×256 | Rad drobných detských šľapají, slabo svietia do modra, priehľadné pozadie. |
 | Ela | ⬜ | `ela-stuha.png` | na poklope a do ruky | 512×512 | Elina stuha z vlasov, presne podľa `ela/ela-karta.png`. |
 | Ela | ⬜ | `ela-kabatik.png` | chodba, nízky háčik | 256×384 | Malý detský kabátik na háčiku, veľkosťou pre Elu. |
 | Ela | ⬜ | `ela-kresba.png` | na Elinej lavici | 1024×768 | Čerstvá detská kresba farbičkami: **živý chlapec Tor** (podľa `tor-chlapec/`, s tmavomodrým motýlikom) drží za ruku dievčatko, vedľa beží šteňa. **Žiadny kostlivec**, Ela o premene nevie. Bez textu. |
 | Ela | ⬜ | `sheet-ela-silueta.png` | okno triedy, dvor | bunka 512×512 | 16 snímok: priesvitná modrá silueta Ely (podľa `dom10/ela-duch-karta.png`) prejde okolo, zastane, otočí hlavu a rozplynie sa. |
-| Ela | ⬜ | `sheet-ela-hojdacka.png` | dvor vpravo 3715 | bunka 512×512 | 16 snímok: Ela ako priesvitný modrý duch (podľa `dom10/ela-duch-karta.png`) sedí na hojdačke a smutne sa hojdá. Slučka. Sedadlo a reťaze nakresli s ňou, rovnaké ako v `sheet-hojdacka.png`. Rám nekresli. |
-| Ela | ⬜ | `sheet-ela-zlakne.png` | dvor vpravo 3715 | bunka 512×512 | 24 snímok, začína rovnako ako hojdanie: zbadá vľavo dole šteňa a rozžiari sa, natiahne k nemu ruku. Potom zdvihne oči, uvidí kostlivca (nekresli ho), zľakne sa, zakryje si ústa a zoskočí z hojdačky. Prázdne sedadlo sa ďalej kýve. |
+| Ela | ⬜ | `sheet-ela-hojdacka.png` | dvor vpravo 3680 | bunka 512×512 | 16 snímok: Ela ako priesvitný modrý duch (podľa `dom10/ela-duch-karta.png`) sedí na hojdačke a smutne sa hojdá. Slučka. Sedadlo a reťaze nakresli s ňou, rovnaké ako v `sheet-hojdacka.png`. Rám nekresli. |
+| Ela | ⬜ | `sheet-ela-zlakne.png` | dvor vpravo 3680 | bunka 512×512 | 24 snímok, začína rovnako ako hojdanie: zbadá vľavo dole šteňa a rozžiari sa, natiahne k nemu ruku. Potom zdvihne oči, uvidí kostlivca (nekresli ho), zľakne sa, zakryje si ústa a zoskočí z hojdačky. Prázdne sedadlo sa ďalej kýve. |
 | Ela | ⬜ | `sheet-ela-uteka.png` | dvor vpravo | bunka 512×512 | 16 snímok: ten istý duch Ely beží doprava, raz sa vystrašene obzrie a rozplýva sa do hmly. |
 | | ⬜ | `zvon-srdce.png`, `zvon-lano.png`, `zvon-cap.png` | do ruky | 512×512 | Tri diely zvona: ťažké železné srdce s okom, zvinuté hrubé lano, hrubý mosadzný čap. |
 | | ⬜ | `kluc-veza.png`, `kluc-katedra.png` | do ruky | 512×512 | Veľký starý kľúč od veže a malý kľúčik od katedry. |
 | | ⬜ | `ruka-leti.png` | | 512×512 | Torova odopnutá kostená ruka s natiahnutými prstami. |
 
 ### C. Učiteľ prírodopisu (priečinok `dom3/ucitel/`) – AŽ PO SCHVÁLENÍ PRIEREZU
-**Nie je z kriedy, je to skutočná postava.** Najprv karta postavy, tú ukáž martimu. Veľmi vysoký, chudý a zhrbený, **takmer dvakrát vyšší ako Tor**, na poschodí sa hlavou skoro dotýka stropu. Dlhé tenké nohy a ruky, obnosený tmavozelený tvídový kabát so záplatami na lakťoch, vesta, vyviazaný sivý šál, riedke biele vlasy. Hrubé okrúhle okuliare, v ktorých sa odráža svetlo, takže mu nevidno oči. Na opasku veľký zväzok kľúčov, na kabáte prišpendlené papierové štítky ako na exponátoch (bez písmen). V ruke **dlhá drevená tyč s mosadzným hákom**, ktorou vešia kostru na stojan. Je prísny, krátkozraký a trochu smutný, nie zlý. Žiadna krv. Bunka 768×768, chodidlá na y 737, pohľad doprava, priehľadné pozadie, všade rovnaká mierka.
+**Nie je z kriedy, je to skutočná postava.** Najprv karta postavy, tú ukáž martimu. **Kartu `ucitel-karta.png` môžeš urobiť hneď**, od prierezu nezávisí. Veľmi vysoký, chudý a zhrbený, **takmer dvakrát vyšší ako Tor**, na poschodí sa hlavou skoro dotýka stropu. Dlhé tenké nohy a ruky, obnosený tmavozelený tvídový kabát so záplatami na lakťoch, vesta, vyviazaný sivý šál, riedke biele vlasy. Hrubé okrúhle okuliare, v ktorých sa odráža svetlo, takže mu nevidno oči. Na opasku veľký zväzok kľúčov, na kabáte prišpendlené papierové štítky ako na exponátoch (bez písmen). V ruke **dlhá drevená tyč s mosadzným hákom**, ktorou vešia kostru na stojan. Je prísny, krátkozraký a trochu smutný, nie zlý. Žiadna krv. Bunka 768×768, chodidlá na y 737, pohľad doprava, priehľadné pozadie, všade rovnaká mierka.
 
 | Stav | Súbor | Snímok | Čo kresliť |
 |---|---|---|---|
