@@ -19,7 +19,7 @@ function zavriSk(){S.sk=null;TOU('')}
 function kStolu(){actAt(SKB,false,PP([{ks:sn('spic',1,11,11,12),d:.7,on:()=>sfx('mirror',.2,1.6)}]),otvorSk)}
 // lampáš na hrubý ľad v dielni nestačí
 function skusLad(){const l=S.p.x<=PAC.x;S.tep=1;actAt(PAC.x+(l?-66:66),!l,[{ks:sn('hreje',...rad(1,6)),d:.8},{ks:sn('hreje',...rad(7,12)),d:1.1,on:()=>sfx('ice',.2,.7)},{ks:sn('hreje',...rad(15,20)),d:.7}],()=>say('Tento ľad je hrubší než ostatný, lampáš naň nestačí. Čo to má lekárnik na stole?',5))}
-function polejLad(){const l=S.p.x<=PAC.x,z=PAC.roz||0;actAt(PAC.x+(l?-58:58),!l,[{ks:sn('zapali',1,2,3),d:.5},{ks:sn('zapali',4,5,6,7,8,9,10),d:2,on:()=>{sfx('skumavka-liatie',.5,.8);sfx('ice',.3,.8)},tick:u=>{PAC.roz=Math.max(z,u)}},{ks:sn('zapali',11,12,13),d:.5,on:()=>{PAC.roz=1;sfx('ice',.35,1.4)}}],()=>say('Roztopil sa ako cukor v čaji!',3))}
+function polejLad(){const l=S.p.x<=PAC.x,z=PAC.roz||0;actAt(PAC.x+(l?-58:58),!l,[{ks:sn('zapali',1,2,3),d:.5},{ks:sn('zapali',4,5,6,7,8,9,10),d:2,on:()=>{sfx('skumavka-liatie',.5,.8);sfx('ice',.3,.8)},tick:u=>{PAC.roz=Math.max(z,u)}},{ks:sn('zapali',11,12,13),d:.5,on:()=>{PAC.roz=1;sfx('ice',.35,1.4)}}],()=>{})}
 function skKlik(i){const z=S.sk;if(z.an||z.done)return;z.kur=i;z.rada=null;
   if(z.sel<0){if(!z.a[i].length||skCista(z.a[i])){z.zle[i]=.35;sfx('s-wrong',.12,1.3);return}z.sel=i;sfx('s-place',.25,1.7);return}
   if(z.sel===i){z.sel=-1;sfx('s-place',.2,1.3);return}
