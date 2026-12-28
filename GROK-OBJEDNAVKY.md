@@ -108,9 +108,11 @@ Pravidlá ako pri nábytku Domu 2: každý kus samostatne, priehľadné pozadie,
 | Ela | ⬜ | `ela-stopy.png` | cestička | 1024×256 | Rad drobných detských šľapají, slabo svietia do modra, priehľadné pozadie. |
 | Ela | ⬜ | `ela-stuha.png` | na poklope a do ruky | 512×512 | Elina stuha z vlasov, presne podľa `ela/ela-karta.png`. |
 | Ela | ⬜ | `ela-kabatik.png` | chodba, nízky háčik | 256×384 | Malý detský kabátik na háčiku, veľkosťou pre Elu. |
-| Ela | ⬜ | `ela-kresba.png` | na Elinej lavici | 1024×768 | Čerstvá detská kresba farbičkami: kostlivec s tmavomodrým motýlikom drží za ruku dievčatko, vedľa beží šteňa. Bez textu. |
+| Ela | ⬜ | `ela-kresba.png` | na Elinej lavici | 1024×768 | Čerstvá detská kresba farbičkami: **živý chlapec Tor** (podľa `tor-chlapec/`, s tmavomodrým motýlikom) drží za ruku dievčatko, vedľa beží šteňa. **Žiadny kostlivec**, Ela o premene nevie. Bez textu. |
 | Ela | ⬜ | `sheet-ela-silueta.png` | okno triedy, dvor | bunka 512×512 | 16 snímok: priesvitná modrá silueta Ely (podľa `dom10/ela-duch-karta.png`) prejde okolo, zastane, otočí hlavu a rozplynie sa. |
-| Ela | ⬜ | `sheet-ela-hojdacka.png` | dvor vpravo 3715 | bunka 512×512 | 24 snímok: Ela ako priesvitný modrý duch (podľa `dom10/ela-duch-karta.png`) sedí na hojdačke a hojdá sa, otočí hlavu k nám, usmeje sa a rozplynie sa. Sedadlo a reťaze nakresli s ňou, rovnaké ako v `sheet-hojdacka.png`. Rám nekresli. |
+| Ela | ⬜ | `sheet-ela-hojdacka.png` | dvor vpravo 3715 | bunka 512×512 | 16 snímok: Ela ako priesvitný modrý duch (podľa `dom10/ela-duch-karta.png`) sedí na hojdačke a smutne sa hojdá. Slučka. Sedadlo a reťaze nakresli s ňou, rovnaké ako v `sheet-hojdacka.png`. Rám nekresli. |
+| Ela | ⬜ | `sheet-ela-zlakne.png` | dvor vpravo 3715 | bunka 512×512 | 24 snímok, začína rovnako ako hojdanie: zbadá vľavo dole šteňa a rozžiari sa, natiahne k nemu ruku. Potom zdvihne oči, uvidí kostlivca (nekresli ho), zľakne sa, zakryje si ústa a zoskočí z hojdačky. Prázdne sedadlo sa ďalej kýve. |
+| Ela | ⬜ | `sheet-ela-uteka.png` | dvor vpravo | bunka 512×512 | 16 snímok: ten istý duch Ely beží doprava, raz sa vystrašene obzrie a rozplýva sa do hmly. |
 | | ⬜ | `zvon-srdce.png`, `zvon-lano.png`, `zvon-cap.png` | do ruky | 512×512 | Tri diely zvona: ťažké železné srdce s okom, zvinuté hrubé lano, hrubý mosadzný čap. |
 | | ⬜ | `kluc-veza.png`, `kluc-katedra.png` | do ruky | 512×512 | Veľký starý kľúč od veže a malý kľúčik od katedry. |
 | | ⬜ | `ruka-leti.png` | | 512×512 | Torova odopnutá kostená ruka s natiahnutými prstami. |
