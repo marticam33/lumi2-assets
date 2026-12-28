@@ -1,0 +1,4 @@
+const lw=w*.7;let lh=h*.042,R=[];g.fillStyle='rgba(52,34,20,.9)';g.textAlign='left';const px=x0+w*.14,py=y0+h*.12;
+  // písmo sa zmenší, kým sa list v každom jazyku nezmestí nad ozubené koliesko
+  for(;;){g.font='italic '+Math.round(lh*.66)+'px "EB Garamond",serif';R=[];let y=0;for(const para of FATHER){let line='';for(const wd of para.split(' ')){const t=line?line+' '+wd:wd;if(line&&g.measureText(t).width>lw){R.push([line,y]);y++;line=wd}else line=t}R.push([line,y]);y+=1.3}if(R[R.length-1][1]*lh<=h*.7||lh<h*.028)break;lh-=h*.001}
+  for(const r of R)g.fillText(r[0],px,py+r[1]*lh);

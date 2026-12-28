@@ -36,7 +36,12 @@ const SLOVA=[
 ['Enter = zväčšiť','Enter = enlarge','Enter = vergrößern'],
 ['G alebo Esc = späť na mapu','G or Esc = back to the map','G oder Esc = zurück zur Karte'],
 ['Preskočiť ›','Skip ›','Überspringen ›'],
-['🎮 Ovládač pripojený','🎮 Controller connected','🎮 Controller verbunden'],
+['🎮 ✕ skok · □ použiť, schovať sa · ○ späť','🎮 ✕ jump · □ use, hide · ○ back','🎮 ✕ springen · □ benutzen, verstecken · ○ zurück'],
+['🎮 A skok · X použiť, schovať sa · B späť','🎮 A jump · X use, hide · B back','🎮 A springen · X benutzen, verstecken · B zurück'],
+['✕ zavrieť knihu','✕ close the book','✕ Buch schließen'],
+['A zavrieť knihu','A close the book','A Buch schließen'],
+['✕ zavrieť','✕ close','✕ schließen'],
+['A zavrieť','A close','A schließen'],
 ['Ovládač odpojený','Controller disconnected','Controller getrennt'],
 ['Stará hodináreň','The Old Clock House','Das alte Uhrmacherhaus'],
 ['Dom lekárnika','The Apothecary’s House','Das Haus des Apothekers'],
@@ -154,6 +159,9 @@ const SLOVA=[
 ['Dnes v noci zastali všetky hodiny v dome, minútu pred polnocou. Červ vyliezol zo stien a rozbil moje veľké hodiny v hale, ktoré ho kedysi uspávali.','Tonight every clock in the house stopped, one minute before midnight. The worm left the walls and broke my big clock in the hall, which once lulled it to sleep.','Heute Nacht blieben alle Uhren stehen, eine Minute vor Mitternacht. Der Wurm kam aus den Wänden und zerschlug meine große Uhr in der Diele, die ihn einst einschläferte.'],
 ['Ručička aj kyvadielko sa stratili v dome. Toto závažie sa mi ešte podarilo zachrániť a schovať sem, kým ho stihol zničiť. Už ho však počujem v stenách… cvaká a škrabe čoraz bližšie.','The hand and the pendulum are lost in the house. I saved this weight and hid it here before it was destroyed. But I can hear the worm in the walls… clicking, scratching, ever closer.','Zeiger und Pendel sind im Haus verschwunden. Dieses Gewicht konnte ich retten und hier verstecken. Doch ich höre den Wurm in den Wänden… er klickt und kratzt immer näher.'],
 ['Kto tie hodiny opraví a spustí, nech ich nastaví na čas, keď zastali. Vraj o polnoci sa otvorí, čo je zatvorené.','Whoever mends the clock, set it to the time when it stopped. They say that at midnight, what is closed will open.','Wer die Uhr repariert, stelle sie auf die Zeit, zu der sie stehen blieb. Um Mitternacht, heißt es, öffnet sich, was verschlossen ist.'],
+['Našťastie mám náhradné diely. Poschovával som ich po dome, aby ich červ nenašiel: kyvadielko do starej truhlice s hračkami na povale, ručičku do kotla v pivnici a závažie nechávam tu na stole. Už ho počujem v stenách… cvaká a škrabe čoraz bližšie.','Luckily, I have spare parts. I hid them around the house so the worm wouldn’t find them: the pendulum in the old toy chest in the attic, the hand in the boiler in the cellar, and the weight I leave here on the table. I can already hear it in the walls… clicking, scratching, ever closer.','Zum Glück habe ich Ersatzteile. Ich habe sie im Haus versteckt, damit der Wurm sie nicht findet: das Pendel in der alten Spielzeugtruhe auf dem Dachboden, den Zeiger im Kessel im Keller, und das Gewicht lasse ich hier auf dem Tisch. Ich höre ihn schon in den Wänden… er klickt und kratzt immer näher.'],
+['Kto diely nájde, nech hodiny opraví a spustí a nastaví ich na čas, keď zastali. Vraj o polnoci sa otvorí, čo je zatvorené.','Whoever finds the parts, mend the clock, start it, and set it to the time when it stopped. They say that at midnight, what is closed will open.','Wer die Teile findet, repariere die Uhr, setze sie in Gang und stelle sie auf die Zeit, zu der sie stehen blieb. Um Mitternacht, heißt es, öffnet sich, was verschlossen ist.'],
+['Náhradné závažie do otcových hodín. Otec ho tu schoval pred červom.','A spare weight for Dad’s clock. Dad hid it here from the worm.','Ein Ersatzgewicht für Papas Uhr. Papa hat es hier vor dem Wurm versteckt.'],
 ['Otcova dielňa pod studňou.','Dad’s workshop beneath the well.','Papas Werkstatt unter dem Brunnen.'],
 ['Pod studňou je ukrytá otcova tajná dielňa…','Dad’s secret workshop is hidden beneath the well…','Unter dem Brunnen liegt Papas geheime Werkstatt…'],
 ['Späť v pivnici. Závažie patrí do otcových hodín v hale.','Back in the cellar. The weight belongs in Dad’s clock in the hall.','Zurück im Keller. Das Gewicht gehört in Papas Uhr in der Diele.'],
@@ -552,7 +560,9 @@ const VZORY=[
 [/^Teraz ty! (\(.+\))$/,m=>'Your turn! '+m[1],m=>'Jetzt du! '+m[1]],
 [/^(\d+) FPS · snímka (.+) ms \(najhoršia (.+)\) · výpočet (.+)$/,m=>`${m[1]} FPS · frame ${m[2]} ms (worst ${m[3]}) · work ${m[4]}`,m=>`${m[1]} FPS · Bild ${m[2]} ms (längstes ${m[3]}) · Rechnung ${m[4]}`]];
 // hlasy a filmy, ktoré majú vlastnú nahrávku: snd/vo/zosit-ely.mp3 -> snd/vo/zosit-ely_en.mp3
-const NAHRATE=['snd/vo/zosit-ely.mp3','snd/vo/list-otca.mp3','snd/vo/tor-ela.mp3','snd/ela-chyt-ma.mp3','snd/ela-tu-som.mp3','snd/tor-burka.mp3'];
+// pri každej zmene cudzojazyčných nahrávok zvýšiť, inak prehliadač hrá staré z pamäte
+const NAHRANE='j=2615n';
+const NAHRATE=['snd/vo/zosit-ely.mp3','snd/vo/list-otca.mp3','snd/vo/tor-ela.mp3','snd/tor-ela.mp3','snd/ela-chyt-ma.mp3','snd/ela-tu-som.mp3','snd/tor-burka.mp3'];
 // filmy majú obraz spoločný (živá hra smie mať spolu najviac 256 MB), v inom jazyku k nemu hrá vlastná zvuková stopa video/intro_en.mp3
 const FILMY=/(^|\/)(video\/(?:intro|dom1-film|dom2-film))\.(?:mp4|webm)(\?.*)?$/;
 const JAZYKY=['sk','en','de'],NAZVY={sk:'Slovenčina',en:'English',de:'Deutsch'},KLUC='lumi2.lang',SK=/[áéíóúýčďľĺňŕšťžôÁÉÍÓÚÝČĎĽŇŠŤŽ]/;
@@ -570,13 +580,13 @@ function hladaj(s){const p=D.get(s);if(p!==undefined)return p;
 function TR(s){if(!i||typeof s!=='string'||s.length<2)return s;let x=pamat.get(s);if(x!==undefined)return x;x=hladaj(s);
   if(x===undefined){x=s;if(SK.test(s)&&!VYSTUP.has(s))CHYBA.add(s)}else if(x!==s)VYSTUP.add(x);if(pamat.size>3000)pamat.clear();pamat.set(s,x);return x}
 // súbor v zvolenom jazyku; cesta môže mať pred sebou adresu a za sebou ?v=
-function LOC(u){if(!i)return u;const s=String(u);for(const f of NAHRATE){const a=s.indexOf(f);if(a>=0&&(a===0||s[a-1]==='/')&&(s.length===a+f.length||s[a+f.length]==='?')){const k=a+f.lastIndexOf('.');return s.slice(0,k)+'_'+L+s.slice(k)}}return u}
+function LOC(u){if(!i)return u;const s=String(u);for(const f of NAHRATE){const a=s.indexOf(f);if(a>=0&&(a===0||s[a-1]==='/')&&(s.length===a+f.length||s[a+f.length]==='?')){const k=a+f.lastIndexOf('.');return s.slice(0,k)+'_'+L+s.slice(k)+(s.includes('?')?'&':'?')+NAHRANE}}return u}
 // ===== text na plátne =====
 {const P=CanvasRenderingContext2D.prototype;for(const k of ['fillText','strokeText','measureText']){const o=P[k];P[k]=function(s,...a){return o.call(this,i?TR(s):s,...a)}}
  // domy delia dlhé vety na riadky cez split(' '): rozdelí sa už preložená veta
  const o=String.prototype.split;String.prototype.split=function(a,b){return i&&a===' '&&b===undefined&&this.length>8?o.call(TR(String(this)),' '):o.call(this,a,b)}}
 // ===== hlasy a filmy =====
-{const d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'src');Object.defineProperty(HTMLMediaElement.prototype,'src',{...d,set(v){d.set.call(this,LOC(v));const m=i&&this instanceof HTMLVideoElement&&FILMY.exec(String(v));if(m&&!this.stopa)stopaFilmu(this,m[2]+'_'+L+'.mp3'+(m[3]||''))}});
+{const d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'src');Object.defineProperty(HTMLMediaElement.prototype,'src',{...d,set(v){d.set.call(this,LOC(v));const m=i&&this instanceof HTMLVideoElement&&FILMY.exec(String(v));if(m&&!this.stopa)stopaFilmu(this,m[2]+'_'+L+'.mp3'+(m[3]||'')+(m[3]?'&':'?')+NAHRANE)}});
  // Obraz je natrvalo stíšený a hlasitosť, stíšenie, play() a pause() filmu ovládajú aj jeho zvukovú stopu, takže kód domov sa nemení.
  function stopaFilmu(v,u){const M=HTMLMediaElement.prototype,a=document.createElement('audio'),vl=k=>Object.getOwnPropertyDescriptor(M,k);let zla=false,skok=0;a.preload='auto';d.set.call(a,u);v.stopa=a;
   for(const k of ['volume','muted']){const p=vl(k);a[k]=p.get.call(v);Object.defineProperty(v,k,{configurable:true,get:()=>a[k],set(x){a[k]=x;if(zla)p.set.call(v,x)}})}
