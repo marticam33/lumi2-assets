@@ -1,5 +1,5 @@
 # Dom 3: prierez školy poskladaný z malieb jednotlivých izieb (rovnaký štýl ako Domy 1 a 2).
-# python3 hra/nastroje/dom3n-izby.py          → hra/img/dom3n/dom.webp
+# python3 hra/nastroje/dom3n-izby.py          → hra/img/dom3n/skola.webp
 # Maľby: hra/nastroje/zdroje/dom3-prierez/. Kotvy (podiel v maľbe → súradnica sveta) musia sedieť s SCH, LAMPY a CIELE v kóde.
 import os, sys
 import numpy as np
@@ -127,5 +127,5 @@ kamen(1366, 1602, 1412, 1872, 300); kamen(1366, 2050, 2942, 2098, 0); kamen(2895
 D[2050:2056, 1412:2895] //= 2
 # zem okolo základov stmavne smerom dole
 o = D[2098:, :].astype(np.float32); D[2098:, :] = (o * np.linspace(.85, .5, H - 2098)[:, None, None]).astype(np.uint8)
-I = Image.fromarray(D); I.save(K + '/../img/dom3n/dom.webp', quality=88, method=6)
+I = Image.fromarray(D); I.save(K + '/../img/dom3n/skola.webp', quality=88, method=6)
 if len(sys.argv) > 1: I.save(sys.argv[1])

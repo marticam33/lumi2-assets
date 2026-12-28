@@ -6,7 +6,7 @@ const MOB=matchMedia('(pointer:coarse)').matches,TEL=MOB&&Math.min(innerWidth,in
 {const t=document.getElementById('touch2');if(t)t.style.visibility='visible'}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,u)=>a+(b-a)*u,ease=u=>u*u*(3-2*u),rnd=(a,b)=>a+Math.random()*(b-a);
 const IMG={},im=(k,s)=>{IMG[k]=new Image();IMG[k].src=s+(/\?/.test(s)?'':VER3)},ok=i=>i&&i.complete&&i.naturalWidth>0;
-for(const k of ['dom','zvon','tor','ucitel','fifo','ela','veci'])im(k,'img/dom3n/'+k+'.webp');im('foto','img/dom3n/foto.webp');
+im('dom','img/dom3n/skola.webp');for(const k of ['zvon','tor','ucitel','fifo','ela','veci'])im(k,'img/dom3n/'+k+'.webp');im('foto','img/dom3n/foto.webp');
 im('zivot','img/dom1n/zivot.webp');im('ulomok','img/efekty/ulomok.webp');im('ulik','img/efekty/ulomok-ikona.webp');im('mes0','img/menu/mesiac-tvar.webp');im('mes1','img/menu/mesiac-usmev.webp');
 const W=3840,H=2160;
 // ===== ovládanie =====
