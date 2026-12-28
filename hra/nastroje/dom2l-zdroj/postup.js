@@ -6,12 +6,12 @@ const POS=(()=>{const K='lumi2.postup',V=1;let n=0,konec=0,peciem=null;
   const pokoj=()=>{const p=S.p;return !konec&&S.t>4&&p.mode==='walk'&&!p.hide&&!(p.uk>0)&&!(p.jh>0)&&!S.act&&!S.death&&!(S.flash>0)&&!(S.show>0)&&!S.pz&&!S.sk&&!(S.kon>0)&&!S.vitr};
   function uloz(){if(!pokoj())return;const p=S.p,b=a=>a.map(q=>q.got?1:0),r=a=>a.map(q=>+(q.roz||0).toFixed(2));
     pis({v:V,f:p.f,x:Math.round(p.x),fc:p.face,fire:S.fire.map(q=>q>0?1:0),lives:S.lives,cp:S.cp??null,svi:SVI.got?1:0,kluc:S.kluc?1:0,odom:S.odom?1:0,dv:S.dv?1:0,vlo:S.vlo||0,tep:S.tep?1:0,elix:S.elix?1:0,olS:S.olS||0,divM:S.divM?1:0,seen:S.seen,
-      caj:Math.max(0,Math.round((S.cajT||0)-S.t)),kon:P.kon?1:0,pes:B.st,sh:b(SHARDS),gla:b(GLA),drv:b(DRV),drvR:r(DRV),pac:[PAC.got?1:0,+(PAC.roz||0).toFixed(2)],hl:HL.map(q=>[q.co,q.hl?1:0,+(q.roz||0).toFixed(2)])})}
+      caj:Math.max(0,Math.round((S.cajT||0)-S.t)),kon:P.kon?1:0,pes:B.st,sh:b(SHARDS),mi:HOD.map(q=>[q.f,q.x]),gla:b(GLA),drv:b(DRV),drvR:r(DRV),pac:[PAC.got?1:0,+(PAC.roz||0).toFixed(2)],hl:HL.map(q=>[q.co,q.hl?1:0,+(q.roz||0).toFixed(2)])})}
   function obnov(){const d=vsetko().dom2;if(!d)return false;
     try{if(d.v!==V||!FL[d.f]||!isFinite(d.x)||d.fire.length!==6||d.hl.length!==HL.length||d.sh.length!==SHARDS.length||d.gla.length!==GLA.length||d.drv.length!==DRV.length)throw 0;
       const p=S.p;p.f=d.f;p.x=clamp(d.x,FL[d.f].x0,FL[d.f].x1);p.y=FY(d.f,p.x);p.face=d.fc<0?-1:1;
       S.lives=clamp(d.lives|0,1,5);if(d.cp!=null&&LAMPS[d.cp])S.cp=d.cp;if(d.kluc)S.kluc=1;if(d.odom)S.odom=1;if(d.dv)S.dv=1;if(d.vlo)S.vlo=d.vlo;if(d.tep)S.tep=1;if(d.elix)S.elix=1;if(d.olS)S.olS=d.olS;if(d.divM)S.divM=14;Object.assign(S.seen,d.seen);if(d.caj)S.cajT=d.caj;if(d.svi)SVI.got=1,SVI.gt=9;
-      const g=(a,z)=>a.forEach((q,i)=>{if(z[i]){q.got=1;q.gt=9}});g(SHARDS,d.sh);g(GLA,d.gla);g(DRV,d.drv);DRV.forEach((q,i)=>{if(d.drvR[i])q.roz=d.drvR[i]});if(d.pac[0])PAC.got=1;if(d.pac[1])PAC.roz=d.pac[1];
+      const g=(a,z)=>a.forEach((q,i)=>{if(z[i]){q.got=1;q.gt=9}});g(SHARDS,d.sh);if(d.mi&&d.mi.length===HOD.length)HOD.forEach((q,i)=>{[q.f,q.x]=d.mi[i]});g(GLA,d.gla);g(DRV,d.drv);DRV.forEach((q,i)=>{if(d.drvR[i])q.roz=d.drvR[i]});if(d.pac[0])PAC.got=1;if(d.pac[1])PAC.roz=d.pac[1];
       d.hl.forEach(([co,h,r],i)=>{const q=HL[i];q.co=co;if(h)q.hl=1;if(r)q.roz=r});
       d.fire.forEach((z,i)=>{if(z)S.fire[i]=30});peciem=d.fire[PEC]?[PEC]:d.fire.map((z,i)=>z?i:-1).filter(i=>i>=0);
       if(d.fire[PEC]){P.kon=1;P.st='away';P.a=0;S.fire=S.fire.map(()=>30)}

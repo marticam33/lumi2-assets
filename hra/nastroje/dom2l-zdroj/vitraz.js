@@ -9,14 +9,16 @@ const VB=(()=>{const P=(x,y)=>[x,y*AS],b=[P(.005,.37),P(.24,.41),P(.5,.345),P(.7
   return [[...obl(1,.5,14),v1,b[2],b[1],b[0]],[...obl(.5,0,14),b[4],b[3],b[2],v1],[b[0],b[1],b[2],v2,c[2],c[1],c[0]],[b[2],b[3],b[4],c[4],c[3],c[2],v2],[c[0],c[1],c[2],v3,d[1],d[0]],[c[2],c[3],c[4],d[2],d[1],v3]]})();
 const VC=VB.map(p=>{const X=p.map(q=>q[0]),Y=p.map(q=>q[1]);return [(Math.min(...X)+Math.max(...X))/2,(Math.min(...Y)+Math.max(...Y))/2]});
 const cesta=(P,x=0,y=0,m=1)=>{g.beginPath();P.forEach((q,j)=>g[j?'lineTo':'moveTo'](x+q[0]*m,y+q[1]*m));g.closePath()};
-const GLA=[{k:'kvetinac',s:1},{k:'postel',s:-1},{k:'kreslo',s:1},{k:'kredenc',s:-1},{k:'pult',s:1},{k:'regal',s:1}].map((q,i)=>{const n=NB.find(n=>n.k===q.k);return {...q,i,n,f:n.f,x:n.x+q.s*(n.w/2+7)}}),glaN=()=>GLA.filter(q=>q.got).length;
+// marti 28. 12. 01:48: sklíčka ani úlomky nemajú byť schované za nábytkom, sú len tak pohodené po izbách, v každej hre inde. MIESTA = voľné miesta na dlážke podľa poschodí, na každom ležia dve veci
+const GLA=[0,1,2,3,4,5].map(i=>({i,f:0,x:0})),glaN=()=>GLA.filter(q=>q.got).length;
+const MIESTA=[[1360,1665,2870,2965],[1075,1185,1310,2780],[1062,1760,1850,2010],[1560,1660,1740,2120]],HOD=[...GLA,...SHARDS.filter(q=>q.h)];
+(function rozhod(){const zam=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},v=zam([...HOD]);MIESTA.forEach((m,f)=>{const a=zam([...m]),x=a.find(b=>Math.abs(b-a[0])>140);for(const X of [a[0],x]){const q=v.pop();q.f=f;q.x=X}});HOD.forEach(q=>{q.r=(Math.random()-.5)*(q.h?1.2:5)})})();
 function sklo(i,x,y,m,r=0,tma=0){const I=IMG.vitraz;if(!ok(I))return;const c=VC[i];g.save();g.translate(x,y);g.rotate(r);g.scale(m,m);g.translate(-c[0],-c[1]);g.beginPath();VB[i].forEach((q,j)=>j?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.save();g.clip();g.drawImage(I,0,0,1,AS);if(tma){g.fillStyle='rgba(8,12,34,'+tma+')';g.fillRect(0,0,1,AS)}g.restore();g.lineJoin='round';g.strokeStyle='#17131c';g.lineWidth=.016;g.stroke();g.strokeStyle='rgba(205,220,255,.28)';g.lineWidth=.004;g.stroke();g.restore()}
-// sklíčko opreté o nábytok, polovica je schovaná za ním
-function drawSkla(){for(const q of GLA)if(!q.got&&!q.ruka)sklo(q.i,q.x,q.n.y-21,92,q.s*.5,.2)}
-function drawLesk(){const t=S.t;for(const q of GLA){const n=q.n;if(q.got)continue;const x=n.x+q.s*(n.w/2+7),y=n.y-21;const u=Math.max(0,Math.sin(t*1.4+q.i*1.9))**8;if(u>.02){g.save();g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(x+q.s*6,y-4,0,x+q.s*6,y-4,36);gr.addColorStop(0,'rgba(190,215,255,'+.6*u+')');gr.addColorStop(1,'rgba(150,190,255,0)');g.fillStyle=gr;g.fillRect(x-42,y-42,90,84);g.restore()}}}
-function updGla(dt){const p=S.p;for(const q of GLA)if(q.got)q.gt+=dt;if(!p.hide||(p.hk??1)<.6)return;const q=GLA.find(v=>v.n===p.hide&&!v.got);if(!q)return;q.got=1;q.gt=0;sfx('mirror',.3,1.5);sklSprava()}
+// sklíčko leží na dlážke, preto je v šikmom pohľade sploštené; nakreslí sa raz a jemne žiari, aby ho bolo hneď vidieť
+const SKC2=[];function drawSkla(){if(!ok(IMG.vitraz))return;for(const q of GLA)if(!q.got&&!q.ruka){let c=SKC2[q.i];if(!c){c=SKC2[q.i]=novePl(240,240);const z=g;g=c.getContext('2d');g.setTransform(1.5,0,0,1.5,80*1.5,80*1.5);g.imageSmoothingQuality='high';g.scale(1,.72);g.filter='brightness(1.25) saturate(1.2)';sklo(q.i,0,0,118,q.r);g=z}
+  const y=FY(q.f)-19;shadow(q.x,y+13,58,.65);svetlo(q.x,y,74,'255,214,150',.3);g.drawImage(c,q.x-80,y-80,160,160)}}
+function drawLesk(){const t=S.t;for(const q of GLA){if(q.got||q.ruka)continue;const x=q.x,y=FY(q.f)-16,u=Math.max(0,Math.sin(t*1.4+q.i*1.9))**8;if(u>.02){g.save();g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(x+6,y-4,0,x+6,y-4,36);gr.addColorStop(0,'rgba(190,215,255,'+.6*u+')');gr.addColorStop(1,'rgba(150,190,255,0)');g.fillStyle=gr;g.fillRect(x-42,y-42,90,84);g.restore()}}}
 function sklSprava(){const n=glaN();say(n===1?'Farebné sklíčko! Odkiaľ sa asi vylomilo?':n===6?'Posledné sklíčko. Už viem, kam patria.':'Ďalšie sklíčko. ('+n+'/6)',3.2)}
-function drawGlaLet(){for(const q of GLA)if(q.got&&q.gt<.9){const k=q.gt/.9;g.save();g.globalAlpha=1-k*k;sklo(q.i,q.n.x+q.s*(1-k)*q.n.w/2,topOf(q.n)-20-k*110,92+40*k,q.s*.5*(1-k));g.restore()}}
 // miesto mozaiky v obrázku ostenia (zlomky šírky a výšky), na okrajoch zachádza za kameň
 const RO=[.1599,.0991,.8482,.9114];
 let VTC=null,VTK='';function drawVitraz(){if(!ok(IMG.ram)||!ok(IMG.vitraz))return;const w=Math.round(warmAt(3,VIT.x)*20)/20,k=w+'|'+(S.vitr?1:0),sw=VIT.h*IMG.ram.naturalWidth/IMG.ram.naturalHeight,Q=1.5;
