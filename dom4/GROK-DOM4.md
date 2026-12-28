@@ -1,5 +1,7 @@
 # PRIORITA 42 ⬜ – DOM 4: KOLOTOČ (28. 12. 2026)
 
+**⛔ POZASTAVENÉ (28. 12. 2026): príbeh sa mení, zatiaľ nič nekresli.**
+
 **Grok, na tejto vetve pre Dom 4 platí len tento súbor.** Nahrádza staršie objednávky Domu 4. Staré obrázky v `dom4/` a `koniky/` ber len ako inšpiráciu na farby, nie ako štýl ani rozloženie.
 
 **Teraz kresli LEN časť A (prierez) a ukáž ho martimu.** Všetko v časti B je len výhľad, aby bolo jasné, prečo majú niektoré miesta ostať prázdne. Zadania k B prídu až po schválení prierezu.
