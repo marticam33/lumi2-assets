@@ -23,9 +23,33 @@ const HOUSES=[
   {n:9,name:'Výroba hračiek',ready:true,mem:'img/dom9/spomienka-oci.webp',cap:'Hračkár prišil Torove oči plyšovému vlkovi Guľkošovi.'},
   {n:10,name:'Mesačná veža',ready:true,mem:'img/dom10/spomienka-pravda.webp',cap:'Celá pravda. Ale Ela je doma. A to stačí.'}];
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-window.LUMI2HUB={
+// ===== koniec hry (marti 27. 12. 22:07) =====
+// Rovnaká obrazovka pre všetky domy: LUMI2HUB.koniec(n). Dohorí posledná sviečka, Mesiac sa zaškerí
+// a dom n sa začne odznova. Uložený postup domu zmaže rovnaká značka ako pri tlačidle ↻.
+function koniecHry(n){if(document.querySelector('.koniec'))return;store.set('lumi2.odznova','dom'+n);
+  const el=(t,c,x)=>{const e=document.createElement(t);e.className=c;if(x)e.textContent=x;return e},o=el('div','koniec'),q=el('div','scena'),m=el('canvas','luna'),d=el('canvas','dym'),b=el('div','volby');
+  const kos=(x,y,a,b)=>`M${x} ${y-b}L${x+a} ${y}L${x} ${y+b}L${x-a} ${y}Z`,TV='M13 0H279L284 5L292 33L284 61L279 66H13L8 61L0 33L8 5Z',TV2='M15.5 5.5H276.5L280 9L286.5 33L280 57L276.5 60.5H15.5L12 57L5.5 33L12 9Z';
+  const tl=(t,ano)=>{const e=el('button',ano?'ano':'',t);e.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 292 66" aria-hidden="true"><defs><linearGradient id="kg${+ano}" x2="0" y2="1">${ano?'<stop stop-color="#e2bd74"/><stop offset=".5" stop-color="#c79c50"/><stop offset="1" stop-color="#94702f"/>':'<stop stop-color="#1d2740"/><stop offset="1" stop-color="#0b1122"/>'}</linearGradient></defs><path d="${TV}" fill="url(#kg${+ano})" stroke="${ano?'#ecca86':'#a98448'}" stroke-width="2"/><path d="${TV2}" fill="none" stroke="${ano?'#f3d9a0':'#a98448'}" stroke-opacity=".5"/><path d="${kos(29,33,4.5,5.5)+kos(263,33,4.5,5.5)}" fill="${ano?'#f1d79c':'#b08b50'}"/></svg>`);return e},znova=tl('Skúsiť znova',true),mapa=tl('Na mapu',false);
+  document.querySelector('.otazka')?.remove();b.append(znova,mapa);q.append(el('div','poz'),el('div','ziara'),m);[40.4,50,59.6].forEach((x,i)=>{const e=el('i',i<2?'tma':'posl');e.style.left=x+'%';q.append(e)});q.append(d,el('h1','','Koniec hry'));
+  q.insertAdjacentHTML('beforeend',`<svg class="linka" viewBox="-340 -20 680 40" aria-hidden="true"><defs><linearGradient id="kl"><stop stop-color="#c79c50" stop-opacity="0"/><stop offset=".5" stop-color="#c79c50"/><stop offset="1" stop-color="#c79c50" stop-opacity="0"/></linearGradient></defs><path d="M-310-.6H-32V.6H-310ZM32-.6H310V.6H32Z" fill="url(#kl)"/><path d="${kos(-76,0,3,3.5)+kos(76,0,3,3.5)+kos(-17,0,4,5)+kos(17,0,4,5)}" fill="#b98d44"/><path d="${kos(0,0,8,11)+kos(0,0,3.5,5)}" fill="#e3bd74" fill-rule="evenodd"/><path d="M-20-6C-30-6-34-1-31 2.5C-29 5-25 3-26.5.5M20-6C30-6 34-1 31 2.5C29 5 25 3 26.5.5" fill="none" stroke="#b98d44" stroke-width="1.2"/></svg>`);
+  q.append(el('p','','Všetky sviečky dohoreli.'),b);o.append(q);document.body.append(o);
+  // Mesiac je guľa s textúrou: privráti sa tvárou a potom sa len jemne pokyvuje. Dym je tenká stužka nad každým knôtom, nad poslednou až keď dohorí
+  const T0=performance.now(),N=Math.min(560,Math.max(300,Math.round(m.clientWidth*(devicePixelRatio||1)))),pokoj=matchMedia('(prefers-reduced-motion:reduce)').matches;m.width=m.height=N;const g=m.getContext('2d'),I=new Image();let T=null,D,px,L,mes=0;
+  I.onload=()=>{const c=document.createElement('canvas');c.width=I.width;c.height=I.height;const k=c.getContext('2d');k.drawImage(I,0,0);T=k.getImageData(0,0,c.width,c.height);D=g.createImageData(N,N);L=[];const h=N/2;
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++){const X=(x+.5-h)/(h-1),Y=(y+.5-h)/(h-1),r=X*X+Y*Y;if(r>1)continue;const Z=Math.sqrt(1-r),j=(y*N+x)*4;L.push(j,((.5+Math.asin(Y)/Math.PI)*(T.height-1)|0)*T.width,(Math.atan2(X,Z)/(2*Math.PI)+1)*T.width,.3+.78*Z);D.data[j+3]=Math.min(1,(1-Math.sqrt(r))*h*.7)*255}L=Float32Array.from(L);px=T.data;mes=0};I.src='img/menu/mesiac-usmev.webp';
+  const gula=t=>{const W=T.width,u=clampK((t-1.5)/1.9),r=(1-u*u*(3-2*u))*.3-(pokoj?0:Math.sin((t-3.4)*.5)*.011*u),A=D.data,o=r*W+W;for(let i=0;i<L.length;i+=4){const a=L[i],k=(L[i+1]+(L[i+2]+o|0)%W)*4,l=L[i+3];A[a]=px[k]*l;A[a+1]=px[k+1]*l;A[a+2]=Math.min(255,px[k+2]*l*1.08)}g.putImageData(D,0,0)},clampK=v=>v<0?0:v>1?1:v;
+  const DS=1.5;d.width=640*DS;d.height=180*DS;const h=d.getContext('2d');h.lineCap='round';
+  const dym=t=>{h.setTransform(DS,0,0,DS,0,0);h.clearRect(0,0,640,180);[40.4,50,59.6].forEach((x,i)=>{const od=i<2?.3:1.5,z=clampK((t-od)/2.5);if(z<=0)return;const X=x*19.2-640-13.5,H=(86+14*Math.sin(t*.35+i*2))*z,B=k=>[X+Math.sin(k*5.2-t*.85+i*2.1)*k*13+Math.sin(k*2.3-t*.4+i)*k*9,170-k*H];
+      for(const [w,a] of [[5,.1],[2.6,.2],[1.2,.26]])for(let s=0;s<34;s++){const k=s/34,p=B(k),e=B((s+1.15)/34);h.strokeStyle=`rgba(205,218,242,${a*Math.min(1,k*9)*Math.pow(1-k,1.15)})`;h.lineWidth=w*(.6+k*1.5);h.beginPath();h.moveTo(p[0],p[1]);h.lineTo(e[0],e[1]);h.stroke()}})};
+  (function krok(){if(!o.isConnected)return;requestAnimationFrame(krok);const t=(performance.now()-T0)/1000;if(t-mes>.045){mes=t;if(T&&(!pokoj||t<4))gula(t);dym(pokoj?6:t)}})();
+  const smie=()=>performance.now()-T0>2600,hraj=()=>{if(smie())location.reload()},von=()=>{if(smie()){location.hash='#mapa';location.reload()}};
+  znova.onclick=hraj;mapa.onclick=von;
+  addEventListener('keydown',e=>{e.stopImmediatePropagation();if(e.repeat)return;if(e.code==='Escape')von();else if(['Enter','Space','ArrowDown'].includes(e.code)&&document.activeElement!==mapa){e.preventDefault();hraj()}},true)}
+// obrázky konca hry sa načítajú dopredu, aby scéna neprišla po častiach
+if(/^#dom\d/.test(location.hash))setTimeout(()=>['koniec','koniec-sviecka','mesiac-usmev'].forEach(k=>{new Image().src='img/menu/'+k+'.webp'}),6000);
+window.LUMI2HUB={koniec:koniecHry,
   houses:HOUSES,
-  go(n){if(n)store.set('lumi2.last',n);location.hash=n?(n===1?'dom1n':'dom'+n):'mapa';location.reload()},
+  go(n){if(n)store.set('lumi2.last',n);/* marti 27. 12.: po výbere Domu 2 sa raz prehrá film Domu 1 (hrá ho dom1n.js) */if(n===2&&store.get('lumi2.film1')===1){store.set('lumi2.film1',2);location.hash='dom1n-film';location.reload();return}location.hash=n?(n===1?'dom1n':'dom'+n):'mapa';location.reload()},
   done(n){const d=store.get('lumi2.done')||[];if(!d.includes(n)){d.push(n);store.set('lumi2.done',d)}},
   isDone(n){return (store.get('lumi2.done')||[]).includes(n)},
   shards(n){const a=store.get('lumi2.shards')||{};return n?(a[n]||[]).length:Object.values(a).reduce((s,x)=>s+x.length,0)}
@@ -36,16 +60,37 @@ const CAS=((document.currentScript&&document.currentScript.dataset.cas)||'').spl
 const load=src=>new Promise((ok,err)=>{const s=document.createElement('script');s.src=src+'?v='+VER;s.onload=ok;s.onerror=err;document.body.appendChild(s)});
 const m=/^#dom(\d+)$/.exec(location.hash),h=m&&HOUSES.find(x=>x.n===+m[1]&&x.ready);
 const hideLoad=()=>{const l=document.getElementById('load');if(l)l.remove()};
-if(location.hash==='#izba'||location.hash==='#dom1n'){(async()=>{try{await load('js/atlas.js');await load('js/sprites.js');await load(location.hash==='#izba'?'js/izba.js':'js/dom1n.js')}catch(e){document.getElementById('load').textContent='Izba sa nepodarilo načítať.';return}hideLoad()})()}
+// ↻ začať dom odznova (marti 27. 12. 21:56). Tlačidlo je mimo plátna, preto funguje, aj keď sa hra v dome zasekne.
+// Postup sa maže až po načítaní, lebo dom si ho pri odchode zo stránky ešte raz uloží.
+{const Z='lumi2.odznova',z=store.get(Z);if(z){try{localStorage.removeItem(Z)}catch(e){}const p=store.get('lumi2.postup');if(p&&p[z]){delete p[z];store.set('lumi2.postup',p)}}
+  const n=location.hash==='#dom1n'?1:h?h.n:0;if(n){const el=(t,c,x)=>{const e=document.createElement(t);e.className=c;if(x)e.textContent=x;return e},b=el('button','znova','↻');b.title='Začať dom odznova';b.setAttribute('aria-label',b.title);document.body.append(b);
+    const t2=document.getElementById('touch2');if(t2)t2.classList.add('vdome');
+    // ♪ hudba a 🔊 zvuky sa vypínajú zvlášť v každom dome (marti 27. 12. 22:37). Spoločné nastavenie lumi2.set {mus,sfx}: menu ho číta cez SET, domy cez LSET (atlas.js). Hlasy patria k zvukom.
+    {const gL=()=>typeof LSET!=='undefined'?LSET:null,cur=k=>{const LS=gL();return ((LS?LS[k]:(store.get('lumi2.set')||{})[k])??1)>0},put=(k,on)=>{const v=on?1:0,o=store.get('lumi2.set')||{},LS=gL();o[k]=v;if(on)o.mute=false;if(LS){LS[k]=v;if(on)LS.mute=false}store.set('lumi2.set',o)};
+      const tip=x=>{document.querySelector('.celatip')?.remove();const q=el('div','celatip',x);document.body.append(q);setTimeout(()=>q.remove(),1800)};
+      const mk=(k,cls,on,off,lab)=>{const b=el('button','znova '+cls);const upd=()=>{const o=cur(k);b.textContent=o?on:off;b.classList.toggle('vyp',!o);b.title=lab+(o?' – vypnúť':' – zapnúť');b.setAttribute('aria-label',b.title)};upd();
+        b.addEventListener('click',()=>{b.blur();const o=!cur(k);put(k,o);upd();tip(lab+(k==='sfx'?(o?' zapnuté':' vypnuté'):(o?' zapnutá':' vypnutá')));try{window.dispatchEvent(new CustomEvent('lumi2set',{detail:{k,on:o}}))}catch(e){}});document.body.append(b)};
+      mk('mus','hudba','♪','♪','Hudba');mk('sfx','zvuk','🔊','🔇','Zvuky')}
+    // ⛶ celá obrazovka aj v dome (marti 27. 12. 22:31). Ak to prehliadač alebo okno artefaktu nedovolí, povie to nápisom.
+    {const d=document,f=el('button','znova cela','⛶');f.title='Celá obrazovka';f.setAttribute('aria-label',f.title);document.body.append(f);
+      const tip=x=>{const q=el('div','celatip',x);document.body.append(q);setTimeout(()=>q.remove(),3800)};
+      const upd=()=>{f.textContent=(d.fullscreenElement||d.webkitFullscreenElement)?'🗗':'⛶'};d.addEventListener('fullscreenchange',upd);d.addEventListener('webkitfullscreenchange',upd);
+      f.addEventListener('click',()=>{f.blur();if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}
+        const e=d.documentElement,rq=e.requestFullscreen||e.webkitRequestFullscreen;if(!rq||d.fullscreenEnabled===false){tip('Tu sa celá obrazovka nedá zapnúť. Otvor hru v prehliadači cez odkaz alebo ju na telefóne pridaj na plochu.');return}
+        try{const r=rq.call(e);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(x){}}).catch(()=>tip('Prehliadač celú obrazovku nepovolil.'))}catch(x){tip('Prehliadač celú obrazovku nepovolil.')}})}
+    b.addEventListener('click',()=>{b.blur();if(document.querySelector('.otazka'))return;const o=el('div','otazka'),k=el('div','ram'),a=el('button','ano','Áno, odznova'),r=el('button','','Nie, hrať ďalej');k.append(el('p','','Začať tento dom odznova?'),a,r);o.append(k);document.body.append(o);
+      const zavri=()=>{o.remove();removeEventListener('keydown',kl,true)},ano=()=>{store.set(Z,'dom'+n);location.reload()},kl=e=>{e.stopImmediatePropagation();if(e.code==='Escape')zavri()};addEventListener('keydown',kl,true);a.onclick=ano;r.onclick=zavri})}}
+if(location.hash==='#izba'||location.hash==='#dom1n'||location.hash==='#dom1n-film'){(async()=>{try{await load('js/balik.js');await load('js/atlas.js');await load('js/sprites.js');await load(location.hash==='#izba'?'js/izba.js':'js/dom1n.js')}catch(e){document.getElementById('load').textContent='Izba sa nepodarilo načítať.';return}hideLoad()})()}
 else if(h){
-  (async()=>{try{await load('js/atlas.js');await load('js/sprites.js');await load('js/mini.js');if(h.n===1)await load('js/dom1.js');else if(h.n===2)await load('js/dom2l.js');else{await load('js/engine.js');await load('js/dom'+h.n+'.js')}}catch(e){document.getElementById('load').textContent='Dom sa nepodarilo načítať.';return}hideLoad()})();
+  (async()=>{try{await load('js/balik.js');await load('js/atlas.js');await load('js/sprites.js');await load('js/mini.js');if(h.n===1)await load('js/dom1n.js');else if(h.n===2)await load('js/dom2l.js');else if(h.n===3)await load('js/dom3n.js');else{await load('js/engine.js');await load('js/dom'+h.n+'.js')}}catch(e){document.getElementById('load').textContent='Dom sa nepodarilo načítať.';return}hideLoad()})();
 }else{hideLoad();mapScreen()}
 
 function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.visibility='hidden'}
   const cv=document.getElementById('c'),g=cv.getContext('2d'),VW=1280,VH=720,TAU=Math.PI*2;
   // hudba mapy (spustí sa po prvom dotyku / klávese, prehliadač inak nedovolí)
-  const SET=Object.assign({mus:1,sfx:1,sub:true},store.get('lumi2.set')||{});const MUS=new Audio('snd/hudba-mapa.mp3?v=2012f');MUS.loop=true;MUS.volume=.32*SET.mus;const MUSM=new Audio('snd/hudba-menu.mp3?v=2012k');MUSM.loop=true;MUSM.volume=.4*SET.mus;let muted=!!SET.mute;MUS.muted=MUSM.muted=muted;
-  const startMus=()=>{if(muted)return;(title&&!fade?MUSM:MUS).play().catch(()=>{})};
+  const SET=Object.assign({mus:1,sfx:1,sub:true},store.get('lumi2.set')||{});const MUS=new Audio('snd/hudba-mapa.mp3?v=2012f');MUS.loop=true;MUS.volume=.32*SET.mus;const MUSM=new Audio('snd/hudba-menu.mp3?v=2615k');MUSM.loop=true;MUSM.volume=.4*SET.mus;let muted=!!SET.mute;MUS.muted=MUSM.muted=muted;
+  let INTRO=false;/* hrá úvodný film: menu pod ním stojí a mlčí (marti 28. 12. 00:26) */
+  const startMus=()=>{if(muted||INTRO)return;(title&&!fade?MUSM:MUS).play().catch(()=>{})};
   const setMute=m=>{muted=m;SET.mute=m;store.set('lumi2.set',SET);MUS.muted=MUSM.muted=m;if(!m)startMus()};
   addEventListener('keydown',startMus,{once:true});cv.addEventListener('pointerdown',startMus,{once:true});
   // galéria spomienok
@@ -55,7 +100,7 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
   // domy pozdĺž kľukatej cesty k Mesačnej veži
   // poloha domov na namaľovanej mape (img/mapa.webp, 1280×720)
   const P=[[100,540],[305,500],[510,455],[640,405],[785,370],[1015,345],[625,240],[800,185],[1020,170],[1215,120]].map(([x,y])=>({x,y}));
-  const MAPI=new Image();MAPI.src='img/mapa.webp';
+  const MAPI=new Image();MAPI.src='img/mapa.webp?v=2614v';
   let title=location.hash!=='#mapa',titleT=0,fade=0;
   const flies=Array.from({length:40},()=>({p:Math.random()*9,o:Math.random()*6.28,s:.02+Math.random()*.04}));
   let sel=Math.max(0,HOUSES.findIndex(h=>h.ready&&!LUMI2HUB.isDone(h.n)));if(sel<0)sel=0;
@@ -67,11 +112,13 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
   const M={sel:0,hover:-1,modal:null,ss:0,cs:1};
   const hasSave=()=>(store.get('lumi2.done')||[]).length>0||!!store.get('lumi2.last');
   const items=()=>{const a=[];if(hasSave())a.push(['Pokračovať','cont']);a.push(['Nová hra','new'],['Výber domu','map'],['Nastavenia','set']);return a};
-  const BX=56,BW=300,BH=54,BY=()=>VH-40-items().length*(BH+12);
+  const BX=56,BW=300,BH=54,BY=()=>VH-98-items().length*(BH+12);
+  // vlajky jazykov pod tlačidlami ako v LUMI 1 (marti 27. 12. 23:51), prepína ich aj kláves L a riadok Jazyk v Nastaveniach
+  const FW=46,flagR=i=>[BX+BW/2+(i-1)*72-34,VH-106,68,54];let fHover=-1;
   const btnRect=i=>[BX,BY()+i*(BH+12),BW,BH];
   const nextHouse=()=>{const l=store.get('lumi2.last');if(l&&!LUMI2HUB.isDone(l))return l;const h=HOUSES.find(h=>h.ready&&!LUMI2HUB.isDone(h.n));return h?h.n:1};
     // Úvodné video: ak existuje video/intro.mp4, Nová hra ho prehrá a potom ide rovno do Domu 1
-    function playIntro(){const done=()=>LUMI2HUB.go(1);
+    function playIntro(){if(INTRO)return;INTRO=true;MUSM.pause();MUS.pause();if(window.LUKA)LUKA.ticho();const done=()=>LUMI2HUB.go(1);
       fetch('video/intro.mp4?v=2101e',{method:'HEAD'}).then(r=>{if(!r.ok)return done();
         try{MUSM&&MUSM.pause&&MUSM.pause();MUS&&MUS.pause&&MUS.pause()}catch(e){}
         const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;background:#000;z-index:99;display:flex;align-items:center;justify-content:center';
@@ -82,10 +129,10 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
         v.play().catch(()=>{v.muted=true;v.play().catch(fin)})}).catch(done)}
     function act(k){if(k==='cont')LUMI2HUB.go(nextHouse());else if(k==='new'){if(hasSave()){M.modal='confirm';M.cs=1}else playIntro()}else if(k==='map')leaveTitle();else if(k==='izba'){location.hash='#dom1n';location.reload()}else if(k==='set'){M.modal='set';M.ss=0}}
   const saveSet=()=>{store.set('lumi2.set',SET);MUS.volume=.32*SET.mus;MUSM.volume=.4*SET.mus};
-  const SROWS=[['Hudba','mus'],['Efekty','sfx'],['Titulky','sub'],['Úsporný režim (TV)','lite'],['Zavrieť','close']];
-  function setChange(r,d){const k=SROWS[r][1];if(k==='mus'||k==='sfx'){SET[k]=Math.round(Math.min(1,Math.max(0,SET[k]+d*.1))*10)/10;saveSet()}else if(k==='sub'){SET.sub=!SET.sub;saveSet()}else if(k==='lite'){SET.lite=!SET.lite;saveSet()}else if(k==='close'&&d===0)M.modal=null}
+  const SROWS=[['Hudba','mus'],['Efekty','sfx'],['Titulky','sub'],['Jazyk','lang'],['Úsporný režim (TV)','lite'],['Zavrieť','close']];
+  function setChange(r,d){const k=SROWS[r][1];if(k==='mus'||k==='sfx'){SET[k]=Math.round(Math.min(1,Math.max(0,SET[k]+d*.1))*10)/10;saveSet()}else if(k==='sub'){SET.sub=!SET.sub;saveSet()}else if(k==='lang')JAZYK.dalsi(d||1);else if(k==='lite'){SET.lite=!SET.lite;saveSet()}else if(k==='close'&&d===0)M.modal=null}
   function menuKey(c){
-    if(M.modal==='confirm'){if(c==='ArrowLeft'||c==='ArrowRight')M.cs=1-M.cs;else if(c==='Escape')M.modal=null;else if(c==='Enter'||c==='Space'){if(M.cs===0){for(const k of ['lumi2.done','lumi2.shards','lumi2.last'])try{localStorage.removeItem(k)}catch(e){}playIntro()}else M.modal=null}return}
+    if(M.modal==='confirm'){if(c==='ArrowLeft'||c==='ArrowRight')M.cs=1-M.cs;else if(c==='Escape')M.modal=null;else if(c==='Enter'||c==='Space'){if(M.cs===0){for(const k of ['lumi2.done','lumi2.shards','lumi2.last','lumi2.film1','lumi2.olej','lumi2.postup'])try{localStorage.removeItem(k)}catch(e){}playIntro()}else M.modal=null}return}
     if(M.modal==='set'){if(c==='ArrowUp')M.ss=(M.ss+SROWS.length-1)%SROWS.length;else if(c==='ArrowDown')M.ss=(M.ss+1)%SROWS.length;else if(c==='ArrowLeft')setChange(M.ss,-1);else if(c==='ArrowRight')setChange(M.ss,1);else if(c==='Escape')M.modal=null;else if(c==='Enter'||c==='Space')setChange(M.ss,0);return}
     const n=items().length;if(c==='ArrowUp'||c==='KeyW')M.sel=(M.sel+n-1)%n;else if(c==='ArrowDown'||c==='KeyS')M.sel=(M.sel+1)%n;else if(c==='Enter'||c==='Space'||c==='ArrowRight')act(items()[M.sel][1])}
   const inR=(x,y,r)=>x>r[0]&&x<r[0]+r[2]&&y>r[1]&&y<r[1]+r[3];
@@ -101,11 +148,12 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
     else if(b.k==='full'){for(const [sx,sy] of [[-1,-1],[1,-1],[1,1],[-1,1]]){g.beginPath();g.moveTo(sx*12,sy*5);g.lineTo(sx*12,sy*12);g.lineTo(sx*5,sy*12);g.stroke()}}
     else{g.beginPath();g.arc(0,0,6,0,TAU);g.stroke();for(let a=0;a<8;a++){g.beginPath();g.moveTo(Math.cos(a*TAU/8)*9,Math.sin(a*TAU/8)*9);g.lineTo(Math.cos(a*TAU/8)*13,Math.sin(a*TAU/8)*13);g.stroke()}}
     g.restore()})}
-  const SX=VW/2-300,SY=150;const srow=i=>[SX+30,SY+84+i*66,540,56];
+  const SX=VW/2-300,SY=110,SH=506;const srow=i=>[SX+30,SY+84+i*66,540,56];
   function menuPtr(x,y,down){if(!M.modal){const ti=TOP().findIndex(b=>inR(x,y,b.r));topHover=ti;if(ti>=0){if(down)topAct(TOP()[ti].k);return}}
     if(M.modal==='confirm'){const r0=[VW/2-200,VH/2+10,180,54],r1=[VW/2+20,VH/2+10,180,54];if(inR(x,y,r0)){M.cs=0;if(down)menuKey('Enter')}else if(inR(x,y,r1)){M.cs=1;if(down)menuKey('Enter')}return}
-    if(M.modal==='set'){for(let i=0;i<SROWS.length;i++){const r=srow(i);if(inR(x,y,r)){M.ss=i;if(down){if(i<2){setChange(i,x<r[0]+r[2]-145?-1:1)}else setChange(i,0)}}}if(down&&!inR(x,y,[SX,SY,600,440]))M.modal=null;return}
+    if(M.modal==='set'){for(let i=0;i<SROWS.length;i++){const r=srow(i);if(inR(x,y,r)){M.ss=i;if(down){if(i<2){setChange(i,x<r[0]+r[2]-145?-1:1)}else setChange(i,0)}}}if(down&&!inR(x,y,[SX,SY,600,SH]))M.modal=null;return}
     if(down&&NEW&&inR(x,y,VR)){novaVerzia();return}
+    fHover=JAZYK.jazyky.findIndex((l,i)=>inR(x,y,flagR(i)));if(fHover>=0){M.hover=-1;if(down)JAZYK.set(JAZYK.jazyky[fHover]);return}
     let h=-1;items().forEach((it,i)=>{if(inR(x,y,btnRect(i)))h=i});M.hover=h;if(h>=0){M.sel=h;if(down)act(items()[h][1])}else if(down&&window.LUKA)LUKA.tap(x,y)}
   cv.addEventListener('pointermove',e=>{{const r=cv.getBoundingClientRect();PX=(e.clientX-r.left)/r.width*VW;PY=(e.clientY-r.top)/r.height*VH;if(!title)topHover=TOP().findIndex(b=>inR(PX,PY,b.r))}if(!title||fade)return;const r=cv.getBoundingClientRect();menuPtr((e.clientX-r.left)/r.width*VW,(e.clientY-r.top)/r.height*VH,false)});
   function panel(x,y,w,h,on){g.save();g.fillStyle=on?'rgba(40,26,18,.82)':'rgba(14,10,24,.72)';if(on){g.shadowColor='#ffcf7a';g.shadowBlur=22}g.beginPath();g.roundRect(x,y,w,h,14);g.fill();g.shadowBlur=0;
@@ -113,17 +161,19 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
   function menuDraw(t){const it=items();if(M.sel>=it.length)M.sel=0;
     if(title)it.forEach(([lab],i)=>{const [x,y,w,h]=btnRect(i),on=i===M.sel;g.save();g.fillStyle=on?'#e6b65c':'rgba(16,18,29,.78)';if(on){g.shadowColor='rgba(230,182,92,.55)';g.shadowBlur=18}g.beginPath();g.roundRect(x,y,w,h,12);g.fill();g.shadowBlur=0;g.strokeStyle='rgba(230,182,92,.85)';g.lineWidth=2;g.stroke();g.restore();
       g.textAlign='center';g.font=(on?'700 ':'500 ')+'27px "Alegreya Sans","EB Garamond"';g.fillStyle=on?'#1a1206':'#ece6d2';g.fillText(lab,x+w/2,y+h/2+9);});
-    if(M.modal==='set'){g.fillStyle='rgba(4,3,10,.6)';g.fillRect(0,0,VW,VH);panel(SX,SY,600,440,false);g.textAlign='center';g.fillStyle='#f0e2bf';g.font='700 34px "Cinzel Decorative",serif';g.fillText('Nastavenia',VW/2,SY+58);
+    if(title)JAZYK.jazyky.forEach((l,i)=>{const r=flagR(i);JAZYK.vlajka(g,l,r[0]+r[2]/2,r[1]+r[3]/2,FW,l===JAZYK.l||i===fHover)});
+    if(M.modal==='set'){g.fillStyle='rgba(4,3,10,.6)';g.fillRect(0,0,VW,VH);panel(SX,SY,600,SH,false);g.textAlign='center';g.fillStyle='#f0e2bf';g.font='700 34px "Cinzel Decorative",serif';g.fillText('Nastavenia',VW/2,SY+58);
       SROWS.forEach(([lab,k],i)=>{const [x,y,w,h]=srow(i),on=i===M.ss;panel(x,y,w,h,on);g.textAlign='left';g.font='600 27px "EB Garamond"';g.fillStyle=on?'#ffe3a3':'#e9dcc0';
         if(k==='close'){g.textAlign='center';g.fillText('Zavrieť',x+w/2,y+40);return}g.fillText(lab,x+24,y+40);g.textAlign='right';
-        if(k==='sub'||k==='lite')g.fillText(SET[k]?'zapnuté':'vypnuté',x+w-24,y+38);
+        if(k==='lang')g.fillText('◀  '+JAZYK.nazov()+'  ▶',x+w-24,y+38);
+        else if(k==='sub'||k==='lite')g.fillText(SET[k]?'zapnuté':'vypnuté',x+w-24,y+38);
         else{const bx=x+w-260,v=SET[k];g.fillStyle='rgba(255,255,255,.15)';g.fillRect(bx+40,y+27,150,6);g.fillStyle='#f0c878';g.fillRect(bx+40,y+27,150*v,6);g.beginPath();g.arc(bx+40+150*v,y+30,9,0,Math.PI*2);g.fill();
           g.font='700 30px "EB Garamond"';g.textAlign='center';g.fillStyle='#ffe3a3';g.fillText('−',bx+16,y+41);g.fillText('+',bx+214,y+41);g.font='600 20px "EB Garamond"';g.fillText(Math.round(v*100)+' %',bx+115,y+56)}});
-      g.textAlign='center';g.font='600 19px "EB Garamond"';g.fillStyle='#bfb0d6';g.fillText('Ovládanie: ← → chôdza · ↑ skok / rebrík · ↓ použiť, plaziť sa, schovať sa · M zvuk · Esc pauza',VW/2,SY+422)}
+      g.textAlign='center';g.font='600 19px "EB Garamond"';g.fillStyle='#bfb0d6';g.fillText('Ovládanie: ← → chôdza · ↑ skok / rebrík · ↓ použiť, plaziť sa, schovať sa · M zvuk · Esc pauza',VW/2,SY+488,572)}
     if(M.modal==='confirm'){g.fillStyle='rgba(4,3,10,.6)';g.fillRect(0,0,VW,VH);panel(VW/2-260,VH/2-110,520,210,false);g.textAlign='center';g.fillStyle='#f0e2bf';g.font='600 30px "EB Garamond"';g.fillText('Začať novú hru?',VW/2,VH/2-55);
       g.font='600 21px "EB Garamond"';g.fillStyle='#cdb9e6';g.fillText('Doterajší postup a úlomky sa vymažú.',VW/2,VH/2-20);
       [['Áno',VW/2-200],['Nie',VW/2+20]].forEach(([l,x],i)=>{panel(x,VH/2+10,180,54,M.cs===i);g.font='700 27px "EB Garamond"';g.fillStyle=M.cs===i?'#ffe3a3':'#e9dcc0';g.fillText(l,x+90,VH/2+46)})}}
-  addEventListener('keydown',e=>{if(e.code==='KeyM'&&title){setMute(!muted);return}if(title){if(!fade)menuKey(e.code==='KeyW'?'ArrowUp':e.code==='KeyS'?'ArrowDown':e.code==='NumpadEnter'?'Enter':e.code);e.preventDefault();return}if(e.code==='KeyM'){setMute(!muted)}
+  addEventListener('keydown',e=>{if(INTRO){e.preventDefault();return}if(e.code==='KeyL'&&!e.repeat){JAZYK.dalsi();e.preventDefault();return}if(e.code==='KeyM'&&title){setMute(!muted);return}if(title){if(!fade)menuKey(e.code==='KeyW'?'ArrowUp':e.code==='KeyS'?'ArrowDown':e.code==='NumpadEnter'?'Enter':e.code);e.preventDefault();return}if(e.code==='KeyM'){setMute(!muted)}
     if(M.modal){menuKey(e.code);e.preventDefault();return}if(e.code==='KeyG'||(gal&&e.code==='Escape')){gal=!gal;big=false;e.preventDefault();return}if(e.code==='Escape'||e.code==='Backspace'){toTitle();e.preventDefault();return}
     if(gal){if(e.code==='ArrowRight')gsel=Math.min(9,gsel+1);if(e.code==='ArrowLeft')gsel=Math.max(0,gsel-1);if(e.code==='ArrowDown')gsel=Math.min(9,gsel+5);if(e.code==='ArrowUp'){if(big)big=false;else if(gsel<5)gal=false;else gsel-=5}
       if(e.code==='Enter'||e.code==='Space'){if(done(HOUSES[gsel].n))big=!big}e.preventDefault();return}
@@ -178,7 +228,7 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
     verDraw();menuDraw(t);topDraw()}
   // v úvodnom menu sa ťuká priamo na tlačidlá, dotykové šípky by ich vľavo zakrývali
   const TB=document.getElementById('touch');
-  function draw(t){if(TB)TB.style.visibility=title?'hidden':'';
+  function draw(t){if(INTRO)return;if(TB)TB.style.visibility=title?'hidden':'';
     if(title){titleDraw(t);if(fade){const a=Math.min(1,(t-fade)/600);g.fillStyle='rgba(4,3,10,'+a+')';g.fillRect(0,0,VW,VH);if(a>=1){title=false;fade=t;MUSM.pause();if(!muted)MUS.play().catch(()=>{})}}requestAnimationFrame(draw);return}
     if(MAPI.complete&&MAPI.naturalWidth)g.drawImage(MAPI,0,0,VW,VH);else{g.fillStyle='#0b0d24';g.fillRect(0,0,VW,VH)}
     for(const f of flies){const u=(f.p+t*f.s/1000)%9,i=Math.floor(u),fr=u-i,a=P[i],b=P[Math.min(9,i+1)],x=a.x+(b.x-a.x)*fr+Math.sin(t/700+f.o)*14,y=a.y+(b.y-a.y)*fr+18+Math.cos(t/900+f.o)*10;g.globalAlpha=.35+.35*Math.sin(t/400+f.o);g.fillStyle='#ffe9b0';g.beginPath();g.arc(x,y,2,0,TAU);g.fill()}g.globalAlpha=1;
