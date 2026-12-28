@@ -388,7 +388,9 @@ const POS=(()=>{const K='lumi2.postup',vs=()=>{try{const o=JSON.parse(localStora
 // ===== hlavná slučka =====
 // v minihrách a v scénach šípky na telefóne nezavadzajú, labka je len vtedy, keď Fifo môže štekať
 const TL=[document.getElementById('labka'),document.getElementById('touch')];let tlS='';
-function tlacidla(){const a=S.q.dole&&!S.cut&&!S.mini&&!S.kon&&S.q.zvon<1?1:0,b=S.mini||S.cut&&S.cut.kroky?0:1,o=FI.hv>0?.45:1,k=a+'|'+b+'|'+o;if(k===tlS)return;tlS=k;TL[0].style.display=a?'block':'none';TL[0].style.opacity=o;if(TL[1])TL[1].style.visibility=b?'':'hidden'}
+function tlacidla(){const a=S.q.dole&&!S.cut&&!S.mini&&!S.kon&&S.q.zvon<1?1:0,b=S.mini||S.cut&&S.cut.kroky?0:1,o=FI.hv>0?.45:1,m=TEL&&S.mini?1:0,k=a+'|'+b+'|'+o+'|'+m;if(k===tlS)return;tlS=k;TL[0].style.display=a?'block':'none';TL[0].style.opacity=o;if(TL[1])TL[1].style.visibility=b?'':'hidden';
+  // na telefóne ♪ a 🔊 ležia v druhom stĺpci nad útržkami, počas minihry preto zmiznú
+  for(const e of document.querySelectorAll('.znova.hudba,.znova.zvuk'))e.style.visibility=m?'hidden':''}
 function update(dt){S.t+=dt;tlacidla();const c=()=>{for(const k in pressed)pressed[k]=false;KLIK=null};if(S.kohut){hudba(dt);c();return}
   if(S.kon>0){S.kon+=dt;if(S.kon>1.8&&(pressed.D||pressed.U||KLIK))LUMI2HUB.go(4);else if(pressed.X)LUMI2HUB.go(0);hudba(dt);c();return}
   if(S.mini){S.mini.k==='zvon'?updZvon(dt):updFoto(dt);hudba(dt);c();return}
