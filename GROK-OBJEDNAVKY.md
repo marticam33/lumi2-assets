@@ -22,7 +22,7 @@ https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-2wmple/GRO
 
 Nahrádza PRIORITU 2 a riadok „Dom 3“ v PRIORITE 18. Staré obrázky v `dom3/` a `tien/` ber len ako inšpiráciu, nie ako štýl.
 
-**Poradie: najprv LEN časť A (prierez).** Ukáž ho martimu. Časti B až E rob, až keď prierez schváli, lebo nábytok musí sadnúť do hotového obrázka.
+**Poradie (28. 12. 03:45):** dokonči rozrobené časti B až E a nahraj ich na `main`. Hneď potom oprav prierez podľa zoznamu nižšie. Miesta nábytku sa opravou nemenia.
 
 **Tón:** detská hra, milá, ale strašidelná ako Little Nightmares. Krivé, preveľké a tajomné veci, žiadna krv ani hnus.
 
@@ -94,7 +94,7 @@ Nahrádza PRIORITU 2 a riadok „Dom 3“ v PRIORITE 18. Staré obrázky v `dom3
 **Prompt (môžeš použiť priamo):**
 > Dark whimsical storybook game background, Little Nightmares mood but child friendly, highly detailed 2.5D painted cutaway cross-section of an old abandoned village school at night, front view, camera slightly above, same rendering style as the reference dom1-prierez-cisty. EVERY ROOM IS A DEEP 3D BOX like in the reference: back wall set far back, visible left and right side walls in perspective, ceiling beams, wide receding wooden floor planks, doorways seen in the side walls, warm lamp light falling on the floor and dark corners; not a flat wall. Wide low school building with only two very long connected rooms on each floor, open doorways between them. Ground floor: long cloakroom corridor with rows of coat hooks, then a long gymnasium with wall bars and a basketball hoop. First floor: long classroom with an ordinary blackboard and a row of windows, then a long biology cabinet with shelves of stuffed birds and glass jars. Attic under a long sloped roof: headmaster's office, then a storage attic with a broken hole in the floor, connected at the same level to a bell tower on the right with a big old bell without clapper. Underground stone boiler room and a low crawl tunnel of stone and roots leading into it through an open hole in its left wall; the tunnel starts at an open shaft with iron rungs in the schoolyard left of the building, next to a cobbled path. The front door on the left is closed with a chain and padlock. Staircases stand against the back walls behind unbroken front floor beams. Plain rectangular paned school windows, teal-green oil-painted wainscot, peeling cream plaster, dark wood, cast iron, weak yellow school lamps, cold moonlight. Outside autumn fog, wet leaves, bare trees, iron fence, wooden swing frame without seat, no snow. Floors perfectly horizontal, front half of every floor empty. No tall hall, no balconies, no giant blackboard, no gothic or church look, no characters, no moon, no text, no letters, no loose furniture. 3840x2160.
 
-### B. Úkryty a veci (priečinok `dom3/nabytok/`) – AŽ PO SCHVÁLENÍ PRIEREZU
+### B. Úkryty a veci (priečinok `dom3/nabytok/`)
 Pravidlá ako pri nábytku Domu 2: každý kus samostatne, priehľadné pozadie, **rovno spredu**, mierne zhora, bez tieňa a podlahy, stojí pri zadnej stene, aspoň 3× väčší než v tabuľke. Miesta sa ešte spresnia podľa hotového prierezu.
 
 | Č. | Stav | Súbor | Kde (stred x, spodok y) | Šírka × výška | Čo kresliť |
@@ -130,7 +130,7 @@ Pravidlá ako pri nábytku Domu 2: každý kus samostatne, priehľadné pozadie,
 | | ⬜ | `kluc-veza.png`, `kluc-katedra.png` | do ruky | 512×512 | Veľký starý kľúč od veže a malý kľúčik od katedry. |
 | | ⬜ | `ruka-leti.png` | | 512×512 | Torova odopnutá kostená ruka s natiahnutými prstami. |
 
-### C. Učiteľ prírodopisu (priečinok `dom3/ucitel/`) – AŽ PO SCHVÁLENÍ PRIEREZU
+### C. Učiteľ prírodopisu (priečinok `dom3/ucitel/`)
 **Nie je z kriedy, je to skutočná postava.** Najprv karta postavy, tú ukáž martimu. **Kartu `ucitel-karta.png` môžeš urobiť hneď**, od prierezu nezávisí. Veľmi vysoký, chudý a zhrbený, **takmer dvakrát vyšší ako Tor**, na poschodí sa hlavou skoro dotýka stropu. Dlhé tenké nohy a ruky, obnosený tmavozelený tvídový kabát so záplatami na lakťoch, vesta, vyviazaný sivý šál, riedke biele vlasy. Hrubé okrúhle okuliare, v ktorých sa odráža svetlo, takže mu nevidno oči. Na opasku veľký zväzok kľúčov, na kabáte prišpendlené papierové štítky ako na exponátoch (bez písmen). V ruke **dlhá drevená tyč s mosadzným hákom**, ktorou vešia kostru na stojan. Je prísny, krátkozraký a trochu smutný, nie zlý. Žiadna krv. Bunka 768×768, chodidlá na y 737, pohľad doprava, priehľadné pozadie, všade rovnaká mierka.
 
 | Stav | Súbor | Snímok | Čo kresliť |
@@ -146,7 +146,7 @@ Pravidlá ako pri nábytku Domu 2: každý kus samostatne, priehľadné pozadie,
 | ⬜ | `sheet-ucitel-otocka.png` | 12 | Otočí sa sprava doľava. |
 | ⬜ | `sheet-ucitel-koniec.png` | 24 | Počuje zvon, vydýchne, zloží okuliare a utrie si ich do šálu. Oprie tyč, nasadí si klobúk a mierne sa ukloní. |
 
-### D. Tor a Fifo – AŽ PO SCHVÁLENÍ PRIEREZU
+### D. Tor a Fifo
 **Tor kostlivec** (`tor-kostlivec/`) presne podľa `tor-kostlivec/sheet-chodza.png`: holé kosti, tmavomodrý motýlik, modré oči, žiadne oblečenie. Bunka 512×512, chodidlá na y 481, pohľad doprava, priehľadné pozadie.
 **Fifo** (`burka/`) presne podľa `burka/burka-karta.png`, veľkosť ako v `burka/sheet-beh.png`.
 
@@ -167,7 +167,7 @@ Pravidlá ako pri nábytku Domu 2: každý kus samostatne, priehľadné pozadie,
 | ⬜ | `burka/sheet-fifo-taha.png` | 16 | Zahryznutý do lana cúva a ťahá. Slučka. |
 | ⬜ | `burka/sheet-fifo-steka.png` | 12 | Veselo šteká a poskakuje na mieste. |
 
-### E. Nástrahy (priečinok `dom3/nastrahy/`) – AŽ PO SCHVÁLENÍ PRIEREZU
+### E. Nástrahy (priečinok `dom3/nastrahy/`)
 Sú to obyčajné školské veci, žiadne kúzla. Musia byť viditeľné na prvý pohľad, svetlejšie než pozadie. Bunka 512×512, spodok y 481.
 
 | Stav | Súbor | Snímok | Čo kresliť |
