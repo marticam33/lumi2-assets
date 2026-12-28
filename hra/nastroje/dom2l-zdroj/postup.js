@@ -20,4 +20,7 @@ const POS=(()=>{const K='lumi2.postup',V=1;let n=0,konec=0,peciem=null;
   // roztopené izby sa do maľby domu zapečú, len čo sú obrázky načítané
   function tik(dt){if(peciem&&hc()&&ok(IMG.teplo)){for(const i of peciem){const q=LAMPS[i],m={i,x:q.x,y:q.ly};if(i!==PEC)field(m);bake(m)}peciem=null}n+=dt;if(n>2){n=0;uloz()}}
   const hned=()=>{try{uloz()}catch(e){}};addEventListener('pagehide',hned);document.addEventListener('visibilitychange',()=>{if(document.hidden)hned()});
+  // skratka na skúšanie konca (marti 28. 12. 02:00): trikrát za sebou K postaví Tora k mozaike, dom je teplý a všetko nájdené
+  let kn=0,kt=0;addEventListener('keydown',e=>{if(e.code!=='KeyK'||e.repeat)return;const c=performance.now();kn=c-kt<900?kn+1:1;kt=c;if(kn<3)return;konec=1;const j=a=>a.map(()=>1);
+    pis({v:V,f:3,x:VIT.x+60,fc:-1,fire:j(S.fire),lives:S.lives>0?S.lives:3,cp:null,svi:1,kluc:1,odom:1,dv:1,vlo:3,tep:1,elix:1,olS:S.olS||0,divM:1,seen:{...S.seen,diera:1},caj:0,kon:1,pes:'volna',sh:j(SHARDS),mi:HOD.map(q=>[q.f,q.x]),gla:j(GLA),drv:j(DRV),drvR:DRV.map(()=>1),pac:[1,1],hl:HL.map(q=>[q.co,1,1])});location.reload()});
   return {obnov,tik,hotovo(){konec=1;pis(null)}}})();
