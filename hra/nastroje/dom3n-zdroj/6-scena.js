@@ -21,7 +21,7 @@ const cr=(x,y,w,h,f)=>{g.save();g.beginPath();g.rect(x,y,w,h);g.clip();f();g.res
 const LIST=Array.from({length:70},(_,i)=>[rnd(-96,96),rnd(-20,5),rnd(4,9),rnd(0,3),['#8a4a1c','#a8632a','#6e3a18','#b67a34'][i%4]]);
 function nabytok(n){tien(n.x,n.y+6,n.w*.62,.5);vec(n.k,n.x,n.y);}
 // dvere v bočnej stene vidno zboku, preto sa obrázok zúži a stúpa do diaľky
-function dvereBok(x0,x1,yh0,yh1,yd0,yd1,al=1,co='dvere'){const q=ATL.veci[co][0],I=IMG.veci;if(!ok(I))return;const n=Math.abs(Math.round(x1-x0)),s=Math.sign(x1-x0);g.save();g.globalAlpha=al;for(let i=0;i<n;i+=2){const u=i/n,a=lerp(yh0,yh1,u),b=lerp(yd0,yd1,u);g.drawImage(I,q[0]+u*(q[2]-6),q[1],q[2]/n*2,q[3],x0+s*i,a,2.6,b-a)}g.fillStyle='rgba(12,8,14,.35)';g.beginPath();g.moveTo(x0,yh0);g.lineTo(x1,yh1);g.lineTo(x1,yd1);g.lineTo(x0,yd0);g.fill();g.restore()}
+function dvereBok(x0,x1,yh0,yh1,yd0,yd1,al=1,co='dvere'){const q=ATL.veci[co][0],I=IMG.veci;if(!ok(I))return;const n=Math.abs(Math.round(x1-x0)),s=Math.sign(x1-x0);g.save();g.globalAlpha=al;for(let i=0;i<n;i+=2){const u=i/n,a=lerp(yh0,yh1,u),b=lerp(yd0,yd1,u);g.drawImage(I,q[0]+u*(q[2]-6),q[1],q[2]/n*2,q[3],x0+s*i,a,2.6,b-a)}g.fillStyle=co==='dvere'?'rgba(12,8,14,.6)':'rgba(12,8,14,.35)';g.beginPath();g.moveTo(x0,yh0);g.lineTo(x1,yh1);g.lineTo(x1,yd1);g.lineTo(x0,yd0);g.fill();g.restore()}
 function drawDom(){const q=S.q;if(ok(IMG.dom)){g.drawImage(IMG.dom,0,0);if(S.cam<0){g.save();g.scale(-1,1);g.drawImage(IMG.dom,0,0,302,H,-2,0,302,H);g.restore()}}
   // zvon vo veži
   g.save();g.translate(3110,178);g.rotate(S.zv||0);if(ok(IMG.zvon))g.drawImage(IMG.zvon,-90,-8);if(q.zvon){vec('zvon-srdce',0,208,.62)}g.restore();if(q.zvon&&!(S.cut&&S.cut.i===0)){const p=new Path2D();const x=3110+Math.sin(S.zv||0)*-60;p.moveTo(x,372);p.quadraticCurveTo(3110,440,3110,512);lanoCiara(p,6)}
@@ -29,8 +29,8 @@ function drawDom(){const q=S.q;if(ok(IMG.dom)){g.drawImage(IMG.dom,0,0);if(S.cam
   if(!q.vez)dvereBok(2836,2770,212,250,590,540);
   const vo=q.von?1:S.von||0;if(vo>0){g.save();g.globalAlpha=vo;const z=g.createLinearGradient(3350,0,3396,0);z.addColorStop(0,'#070c14');z.addColorStop(1,'#131c2a');g.fillStyle=z;g.beginPath();g.moveTo(3352,1242);g.lineTo(3392,1222);g.lineTo(3392,1546);g.lineTo(3352,1452);g.fill();g.restore();svetlo(3372,1400,150,'120,160,220',.1*vo)}
   // veci na stenách
-  vec('kabatik',1046,1424);if(!q.kk)vec('kluc-katedra',1036,1222,.42);if(!q.kv)vec('kluc-veza',2560,800,.62);if(!q.srd&&!q.vyt&&!S.nes&&!q.zvon)vec('zvon-srdce',2626,1376,.9);
-  if(S.kres>0||q.vid.kres||1)g.save(),g.translate(1370,890),g.rotate(-.04),g.scale(.16,.16),vec('kresba',0,0),g.restore();
+  vec('kabatik',1046,1424);if(!q.kk)vec('kluc-katedra',1022,1236,.42);if(!q.kv)vec('kluc-veza',2620,742,.62);if(!q.srd&&!q.vyt&&!S.nes&&!q.zvon)vec('zvon-srdce',2626,1376,.9);
+  if(S.kres>0||q.vid.kres||1)g.save(),g.translate(1370,890),g.rotate(-.04),g.scale(.16,.16),g.globalAlpha=.8,vec('kresba',0,0),g.restore();
   for(const n of NAB)nabytok(n);
   vec(q.mre||S.mre>.5?'paka1':'paka0',1937,1760,.8);vec(q.lav||S.lav>.5?'paka1':'paka0',2755,445,.8);
   // poklop a studňa
@@ -46,7 +46,7 @@ function drawDom(){const q=S.q;if(ok(IMG.dom)){g.drawImage(IMG.dom,0,0);if(S.cam
   FOT.forEach(([f,x],i)=>{if(q.fo.includes(i)||!ok(IMG.foto))return;const y=vl(f,x)+8;svetlo(x,y,52,'255,215,150',.35);g.save();g.translate(x,y);g.rotate(.25*Math.sin(S.t+i));g.fillStyle='#efe2c4';g.fillRect(-22,-16,44,32);g.drawImage(IMG.foto,120+i*120,150,190,132,-19,-13,38,26);g.restore()});
   SVI.forEach(([f,x],i)=>{if(q.sv.includes(i)||!ok(IMG.zivot))return;const y=vl(f,x)+4;svetlo(x,y-10,80,'255,180,90',.45);const I=IMG.zivot,k=I.naturalWidth/2;g.drawImage(I,0,0,k,I.naturalHeight,x-26,y-30,52,52)});
   if(S.pad)vec(S.pad.n,S.pad.x,S.pad.y,S.pad.t?.9:.5);if(q.srd&&!S.pad){svetlo(q.srd.x,FL[q.srd.f].y-30,70,'255,200,120',.25);vec('zvon-srdce',q.srd.x,FL[q.srd.f].y+2,.9)}
-  if(S.vz>0&&q.vyt===1)for(const [y,h] of [[1345,136],[912,140],[440,140]])svetlo(2062,y,90,'255,200,120',.5*clamp(1-Math.abs(lerp(1345,440,S.vz)-y)/170,0,1));
+  if(S.vz>0&&q.vyt===1)for(const [y,h] of [[1312,120],[868,120],[318,100]])svetlo(VYT,y,90,'255,200,120',.5*clamp(1-Math.abs(lerp(1345,440,S.vz)-y)/170,0,1));
   // lávka cez dieru
   vec('lavka',DIERA[1]+6,566,1,S.lav*11.9)}
 function drawVpredu(){const q=S.q;{const z=ease(S.mre)*370;cr(1700,1606,300,470,()=>dvereBok(MRE-34,MRE+22,1606-z,1640-z,2052-z,1912-z,1,'mreza'))}
@@ -114,7 +114,7 @@ function update(dt){S.t+=dt;tlacidla();const c=()=>{for(const k in pressed)press
     else updTor(dt);
     updUcitel(dt);updFifo(dt);updNastrahy(dt);updZber();if(S.q.von&&!S.q.zav&&p.f===1&&p.x>3440&&!p.jh)elaScena()}
   if(S.ruka)updRuka(dt);updPad(dt);if(S.cas.length){const v=S.cas;S.cas=[];for(const c of v){c.t-=dt;if(c.t<=0)c.fn();else S.cas.push(c)}}POS.tik(dt);kamera(dt);hudba(dt);c()}
-window.LUMI2={S,U,FI,GLO,KNI,PAS,FL,near,update,render,hod,uhol,lanoVedie,otocLano,otvorFoto,zazvon,elaScena,EL,keys,pressed,cv,schovaj,NAB,tp(f,x){S.p.f=f;S.p.x=x;S.p.y=FL[f].y;S.p.tr=S.p.hide=null;S.snap=1}};
+window.LUMI2={S,U,FI,SCH,start,krokTr,GLO,KNI,PAS,FL,near,update,render,hod,uhol,lanoVedie,otocLano,otvorFoto,zazvon,elaScena,EL,keys,pressed,cv,schovaj,NAB,tp(f,x){S.p.f=f;S.p.x=x;S.p.y=FL[f].y;S.p.tr=S.p.hide=null;S.snap=1}};
 if(POS.obnov())say('Pokračujem tam, kde som skončil.',3.5);else uvod();
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!window.LUMI2.stop){update(dt);render()}requestAnimationFrame(loop)}
