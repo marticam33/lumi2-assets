@@ -21,7 +21,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2306t';
+const V='?v=2306v';
 const IMG={};for(const k of ['dom','kyvadlo','zivot','paka','paka-stena','tor-chrbat','lampas','zosit','zosit2','zosit3','vedro','poklop-diera','g-kukucka','g-zavazie','zavazie-strop','g-zrkadlo3','g-komoda','nab-truhla-povala','nab-postel','nab-stol-pracovna','nab-skrina','nab-skrina-otv','nab-kreslo','piv-vinica','piv-regal','piv-uhlie','piv-debny','piv-retaz','nab-policka-hracky','nab-stol-dielna','nab-konik','nab-otcove-hodiny-bez-kyvadla','nab-otcove-kyvadlo','cerv','zamok','dop-zavaraniny','mreza-mriez','mreza-rura','p28-kufre','p28-hodiny2','nab-truhla-telo','nab-truhla-veko','nab-truhla-dielna','list-otca','mreza-studna'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
@@ -104,7 +104,7 @@ function loadBuf(n){const a=acx();if(!a||BUF[n]||BUFP[n])return;BUFP[n]=fetch('s
 function playBuf(n,t0,dur,vol,rate){const a=acx();if(!a)return false;const b=BUF[n];if(!b){loadBuf(n);return true}
   const sN=a.createBufferSource(),gn=a.createGain(),v=Math.min(1,vol*(LSET.sfx??1)),now=a.currentTime;sN.buffer=b;sN.playbackRate.value=rate;gn.gain.value=v;sN.connect(gn);gn.connect(a.destination);
   if(dur){const e=now+dur/rate;gn.gain.setValueAtTime(v,Math.max(now,e-.06));gn.gain.linearRampToValueAtTime(0,e);sN.start(now,t0,dur+.02)}else sN.start(now,t0||0);return true}
-const SFXN=['s-place','s-land','secret','pick','lever','s-wrong','s-step','s-jump','s-crash','rattle','mirror','konik-vrzanie','gong','cuckoo','tik-natiahnutie','tik-krok','squeak','shard','s-toy','memory','hr-kaca','hr-mys','prisera-zvuky','h-lak','kolo-skripanie'];
+const SFXN=['s-place','s-land','secret','pick','lever','s-wrong','s-step','s-jump','s-crash','rattle','mirror','konik-vrzanie','gong','cuckoo','tik-natiahnutie','tik-krok','squeak','shard','s-toy','memory','hr-kaca','hr-mys','prisera-zvuky','h-lak','kolo-skripanie','kolo-prichod'];
 const SFX={};function sfxSeg(n,t0,dur,vol=.4,rate=1){if(!started||LSET.mute)return;if(playBuf(n,t0,dur,vol,rate))return;let a=SFX[n];if(!a)a=SFX[n]=new Audio('snd/'+n+'.mp3');const c=a.cloneNode();c.volume=Math.min(1,vol*(LSET.sfx??1));c.playbackRate=rate;try{c.currentTime=t0}catch(e){}c.play().catch(()=>{});setTimeout(()=>{c.pause()},dur*1000/rate)}
 function sfx(n,vol=.4,rate=1){if(!started||LSET.mute)return;if(playBuf(n,0,0,vol,rate))return;let a=SFX[n];if(!a)a=SFX[n]=new Audio('snd/'+n+'.mp3');const c=a.cloneNode();c.volume=Math.min(1,vol*(LSET.sfx??1));c.playbackRate=rate;c.play().catch(()=>{})}
 
@@ -447,7 +447,7 @@ function shadow(x,y,w,a){const gr=g.createRadialGradient(x,y,0,x,y,w);gr.addColo
 // po 8 s nečinnosti sa Tor otočí dopredu a zakýva ako v menu, potom každých 15 s (rovnako v Dome 2)
 const WAVE=[...Array.from({length:9},(_,i)=>71-i),...Array.from({length:37},(_,i)=>24+i),...Array.from({length:10},(_,i)=>62+i)];
 function idleTick(dt){const p=S.p,busy=p.mode!=='walk'||p.mv||p.hide||p.uk>0||S.act||p.jh||S.death||S.flash>0||S.end||S.note||S.room||Object.values(keys).some(Boolean);
-  if(busy){S.idle=0;S.idleN=8;S.wv=null;return}S.idle=(S.idle||0)+dt;if(S.wv!=null&&(S.t-S.wv)*24>=WAVE.length)S.wv=null;if(S.wv==null&&S.idle>=(S.idleN||8)){S.wv=S.t;S.idle=0;S.idleN=15}}
+  if(busy){S.idle=0;S.idleN=8;S.wv=null;return}S.idle=(S.idle||0)+dt;if(S.wv!=null&&(S.t-S.wv)*24>=WAVE.length)S.wv=null;/* marti 28. 12. 00:51: kývanie s veľkým úsmevom do napätej hry nepatrí, Tor v pokoji len ticho stojí a dýcha (tor-stoji16) */}
 function boyKey(p){
   if(p.jh){const n=nfr('boy','tor-skok-');return 'tor-skok-'+(1+Math.min(n-1,Math.floor((p.jv>0?.5-p.jv/1120:.5+(-p.jv)/1120)*n)))}
   if(S.wv!=null&&sprReady('tsm')){const i=Math.floor((S.t-S.wv)*24);if(i<WAVE.length)return 'tsm-'+WAVE[i]}
@@ -827,7 +827,7 @@ function updToy(q,dt){q.safe=Math.max(0,(q.safe||0)-dt);const P=S.p,dd=()=>Math.
     if(Math.abs(q.v)<14){q.v=0;q.st='rest'}}}
 function spawnDanger(f,x){const t=S.tik;let d=0;if(M.hid<=0&&M.f===f&&Math.abs(M.x-x)<800)d+=5;if(t.f===f&&Math.abs(t.x-x)<650)d+=3-Math.abs(t.x-x)/325;
   for(const q of TOYS)if(q.f===f&&Math.abs(q.x-x)<260&&toyDanger(q))d+=1.5;if(f===0&&S.steam&&x>2400&&x<2720)d+=4;return d}
-function safeSpawn(){GR.st='wait';GR.t=30+Math.random()*10;const C0=S.cp!=null?LANTS[S.cp]:{f:3,x:1250},b=FL[C0.f];let best=null;
+function safeSpawn(){GR.st='wait';GR.t=grWait();const C0=S.cp!=null?LANTS[S.cp]:{f:3,x:1250},b=FL[C0.f];let best=null;
   for(const C of [C0,...LANTS.filter(q=>q!==C0),{f:3,x:1250}])for(const o of [40,-60,160,-180,300,-320]){const x=clamp(C.x+o,FL[C.f].x0+30,FL[C.f].x1-30),z=spawnDanger(C.f,x)+(C===C0?0:.8)+Math.abs(o)/600;if(!best||z<best.z)best={f:C.f,x,z}}
   
   if(M.f===best.f&&M.hid<=0&&Math.abs(M.x-best.x)<1000){M.st='roam';mTravel(best.f===2?1:2)}M.st='roam';M.saw=0;
@@ -876,14 +876,15 @@ function updVisit(dt){const p=S.p;
 // ===== PRÍŠERA DOMU 1: ozubené kolieska (marti 26. 12. 02:32, namiesto červa) =====
 // Raz za 30–45 s zarachotia v stenách, o 2,5 s sa na Torovom poschodí vykotúľa rad 1–3 koliesok
 // z ďalšieho konca a prejde celou podlahou. Kto stojí v ceste (nie v skrýši), toho zrazia. Preskočiť sa nedajú.
-const GR={st:'wait',t:32,f:1,dir:1,x:0,n:1,a:0,snd:0},GRR=58,GRGAP=100,GRV=420;/* marti 23:53: Tor je rýchlejší (400), koleso tiež, aby naháňačka nebola ľahšia */
+function grWait(){/* marti 28. 12. 00:46: príchody nesmú mať rytmus */const r=Math.random();return r<.2?10+Math.random()*8:r<.75?20+Math.random()*20:40+Math.random()*25}
+const GR={st:'wait',t:26+Math.random()*14,f:1,dir:1,x:0,n:1,a:0,snd:0},GRR=58,GRGAP=100,GRV=420;/* marti 23:53: Tor je rýchlejší (400), koleso tiež, aby naháňačka nebola ľahšia */
 function updGear(dt){const p=S.p;if(S.room||S.end||S.camF)return;
-  if(GR.st==='wait'){if(S.act||S.death)return;GR.t-=dt;if(GR.t<=0){const f=pFloor(),F=FL[f];GR.f=f;{let d=Math.random()<.5?1:-1;if(GR.ld===d&&Math.random()<.7)d=-d;if(d>0&&p.x-F.x0<380)d=-1;if(d<0&&F.x1-p.x<380)d=1;GR.dir=GR.ld=d}GR.n=1;GR.passed=0;GR.st='warn';GR.t=5;GR.wt=5;GR.sc=1;GR.ent=grPickEnt(f,p.x);/* marti 27. 12. 14:32: občas len samotné veľké koleso bleskovo preletí celú podlahu *//* marti 14:33: raz 6 článkov, raz 3; čím menej, tým rýchlejší */{const n=GR.ent==='wall'&&Math.random()<.3?0:1+Math.floor(Math.random()*6);GR.dash=n?0:1;GR.cr=[44,40,36,32,28,24].slice(0,n);GR.spd=1+(6-n)*.16}S.shake=Math.max(S.shake||0,.3);sfx('kolo-skripanie',.85);
+  if(GR.st==='wait'){if(S.act||S.death)return;GR.t-=dt;if(GR.t<=0){const f=pFloor(),F=FL[f];GR.f=f;{let d=Math.random()<.5?1:-1;if(GR.ld===d&&Math.random()<.7)d=-d;if(d>0&&p.x-F.x0<380)d=-1;if(d<0&&F.x1-p.x<380)d=1;GR.dir=GR.ld=d}GR.n=1;GR.passed=0;GR.st='warn';GR.wt=GR.t=2.4+Math.random()*3.8;GR.fake=GR.seen&&Math.random()<.18;GR.seen=1;GR.sc=1;GR.ent=grPickEnt(f,p.x);/* marti 27. 12. 14:32: občas len samotné veľké koleso bleskovo preletí celú podlahu *//* marti 14:33: raz 6 článkov, raz 3; čím menej, tým rýchlejší */{const n=GR.ent==='wall'&&Math.random()<.3?0:1+Math.floor(Math.random()*6);GR.dash=n?0:1;GR.cr=[44,40,36,32,28,24].slice(0,n);GR.spd=1+(6-n)*.16}S.shake=Math.max(S.shake||0,.3);sfx('kolo-skripanie',.95,.9+Math.random()*.2);setTimeout(()=>{if(GR.st==='warn')sfx('kolo-prichod',.55,.8)},350);
     if(GR.ent==='wall')say(GR.dir>0?'V stene vľavo sa rozbehol hodinový strojček… schovaj sa!':'V stene vpravo sa rozbehol hodinový strojček… schovaj sa!',4);else if(GR.ent==='ceil')say('Nad hlavou niečo tiká… zo stropu sa sype prach. Schovaj sa!',4);else say('Pod podlahou čosi cvaká… dosky sa chvejú. Schovaj sa!',4)}return}
   if(GR.st==='warn'){GR.t-=dt;{const k=1-GR.t/GR.wt;if(Math.random()<dt*(2+6*k))S.shake=Math.max(S.shake||0,.15+.5*k);
     if(GR.ent==='ceil'&&Math.random()<dt*(4+16*k))GRD.push({x:GR.ex+(Math.random()-.5)*GRR*1.6,y:grCeil(GR.f,GR.ex),vy:40+Math.random()*80,r:2+Math.random()*4,f:GR.f});
     if(GR.ent==='floor'&&Math.random()<dt*(3+10*k))GRD.push({x:GR.ex+(Math.random()-.5)*GRR*1.4,y:FY(GR.f,GR.ex)-2,vy:-120-Math.random()*160,r:2+Math.random()*3,f:GR.f,fl:1})}
-    if(GR.t<=0&&GR.ent!=='wall'){grEnter();return}if(GR.t<=0){const F=FL[GR.f],wx=GR.dir>0?F.x0-8:F.x1+8;GR.st='roll';GR.x=GR.dir>0?F.x0-GRR*.6:F.x1+GRR*.6;GR.a=0;GR.dy=-95;GR.vy=0;GR.v=0;GR.hold=GR.dash?0:-1;GR.eye=0;GR.puff=0;if(GR.dash){GR.v=GRV*1.5;GR.stop=0;GR.run=99;GR.red=1}S.shake=Math.max(S.shake||0,1);sfx('s-crash',.6,.7);sfx('gong',.35,.8);GRP.push({x:wx,y:FY(GR.f,wx)-GRR-95,t:0,dir:-GR.dir,f:GR.f})}return}
+    if(GR.t<=0&&GR.fake){GR.fake=0;GR.st='wait';GR.t=6+Math.random()*9;sfx('s-rattleup',.35,.6);say('Strojček stíchol… zatiaľ.',2.5);return}if(GR.t<=0&&GR.ent!=='wall'){grEnter();return}if(GR.t<=0){const F=FL[GR.f],wx=GR.dir>0?F.x0-8:F.x1+8;GR.st='roll';GR.x=GR.dir>0?F.x0-GRR*.6:F.x1+GRR*.6;GR.a=0;GR.dy=-95;GR.vy=0;GR.v=0;GR.hold=GR.dash?0:-1;GR.eye=0;GR.puff=0;if(GR.dash){GR.v=GRV*1.5;GR.stop=0;GR.run=99;GR.red=1}S.shake=Math.max(S.shake||0,1);sfx('s-crash',.6,.7);sfx('gong',.35,.8);sfx('kolo-prichod',.9);GRP.push({x:wx,y:FY(GR.f,wx)-GRR-95,t:0,dir:-GR.dir,f:GR.f})}return}
   if(GR.st==='roll'){const F=FL[GR.f];if(GR.dy<0||GR.vy<0){GR.vy+=1800*dt;GR.dy+=GR.vy*dt;if(GR.dy>=0){GR.dy=0;if(GR.vy>200){GR.vy=-GR.vy*.35;S.shake=Math.max(S.shake||0,.6);sfx('s-land',.5,.6)}else GR.vy=0}}if(GR.grow>0){GR.grow-=dt;const st=GR.grow>1.1?0:GR.grow>.45?1:2,want=[.32,.62,1][st];if(want>GR.sc+.01){GR.sc=want;GR.dy=-(st===2?70:45);GR.vy=-200;S.shake=Math.max(S.shake||0,.35+st*.15);sfx('s-land',.45,1.4-st*.3);GRP.push({x:GR.x,y:FY(GR.f,GR.x)-GRR*GR.sc,t:0,dir:0,f:GR.f})}if(GR.grow<=0){GR.grow=0;GR.sc=1}}
     if(GR.hold<0&&GR.ent!=='wall'){if(!GR.grow&&GR.dy===0&&GR.vy===0)GR.hold=1.1}else if(GR.hold<0){const tx=GR.dir>0?F.x0+GRR+4:F.x1-GRR-4;GR.x+=clamp(tx-GR.x,-140*dt,140*dt);GR.a+=GR.dir*140*dt/GRR;if(GR.dy===0&&GR.vy===0&&Math.abs(tx-GR.x)<2)GR.hold=1.1}if(GR.hold>0){GR.hold-=dt;GR.eye=GR.hold;if(GR.hold<=0){GR.hold=0;sfx('gong',.3,.6)}}else if(GR.hold===0){// marti 26.12. 16:32: nekotúľa sa stále, zastane a znova sa rozbehne rýchlejšie
       if(GR.stop>0){GR.stop-=dt;GR.v=Math.max(0,GR.v-GRV*3.2*dt);if(GR.stop<=0){GR.stop=0;GR.boost=1.3+Math.random()*.25;GR.run=.8+Math.random()*2.2;sfx('gong',.2,.8)}}
@@ -904,7 +905,7 @@ function grCeil(f,x){return FY(f,x)-(f===3?360:470)}
 function grPickEnt(f,px){const F=FL[f],opts=[];const sides=[-1,1].map(sd=>{const d=420+Math.random()*230,x=px+sd*d;return x>F.x0+GRR+60&&x<F.x1-GRR-60?x:null}).filter(x=>x!=null);
   const last=GR.ent;let pool=['wall','ceil','ceil','floor'];if(!sides.length)pool=['wall'];else if(last&&pool.length>1)pool=pool.filter(e=>e!==last||Math.random()<.25);
   const e=pool[Math.floor(Math.random()*pool.length)];if(e!=='wall'){GR.ex=sides[Math.floor(Math.random()*sides.length)];GR.dir=Math.sign(px-GR.ex)||1}return e}
-function grEnter(){const F=FL[GR.f];GR.st='roll';GR.x=GR.ex;GR.a=0;GR.v=0;GR.hold=-1;GR.eye=0;GR.puff=0;GR.vy=0;
+function grEnter(){const F=FL[GR.f];sfx('kolo-prichod',.9,.95+Math.random()*.1);GR.st='roll';GR.x=GR.ex;GR.a=0;GR.v=0;GR.hold=-1;GR.eye=0;GR.puff=0;GR.vy=0;
   if(GR.ent==='ceil'){GR.sc=1;GR.dy=-(FY(GR.f,GR.x)-grCeil(GR.f,GR.x))+GRR*2;GR.grow=0;S.shake=Math.max(S.shake||0,.8);sfx('s-crash',.6,.9);GRP.push({x:GR.x,y:grCeil(GR.f,GR.x)+GRR*.6,t:0,dir:0,f:GR.f});for(let i=0;i<14;i++)GRD.push({x:GR.x+(Math.random()-.5)*GRR*2.4,y:grCeil(GR.f,GR.x),vy:Math.random()*120,r:2+Math.random()*5,f:GR.f})}
   else{GR.sc=0;GR.dy=0;GR.grow=1.7;sfx('s-crash',.4,1.3)}}
 function drawGearDebris(dt){for(let i=GRD.length-1;i>=0;i--){const q=GRD[i];q.vy+=900*dt;q.y+=q.vy*dt;const fy=FY(q.f,q.x);if(q.y>fy){GRD.splice(i,1);continue}g.fillStyle=i%3?'rgba(120,100,80,.85)':'rgba(70,55,40,.9)';g.beginPath();g.arc(q.x,q.y,q.r,0,7);g.fill()}}
