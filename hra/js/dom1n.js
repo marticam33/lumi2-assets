@@ -21,7 +21,7 @@ addEventListener('resize',fit);fit();
 function goFull(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;const el=d.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 const MOB=matchMedia('(pointer:coarse)').matches;
 const T2=document.getElementById('touch2');if(T2)T2.style.visibility='visible';
-const V='?v=2306t';
+const V='?v=2306u';
 const IMG={};for(const k of ['dom','kyvadlo','zivot','paka','paka-stena','tor-chrbat','lampas','zosit','zosit2','zosit3','vedro','poklop-diera','g-kukucka','g-zavazie','zavazie-strop','g-zrkadlo3','g-komoda','nab-truhla-povala','nab-postel','nab-stol-pracovna','nab-skrina','nab-skrina-otv','nab-kreslo','piv-vinica','piv-regal','piv-uhlie','piv-debny','piv-retaz','nab-policka-hracky','nab-stol-dielna','nab-konik','nab-otcove-hodiny-bez-kyvadla','nab-otcove-kyvadlo','cerv','zamok','dop-zavaraniny','mreza-mriez','mreza-rura','p28-kufre','p28-hodiny2','nab-truhla-telo','nab-truhla-veko','nab-truhla-dielna','list-otca','mreza-studna'])
   {IMG[k]=new Image();IMG[k].src='img/dom1n/'+k+'.webp'+V}
 IMG.ohen=new Image();IMG.ohen.src='img/dom1/krb-ohen.webp?v=2102f';
@@ -447,7 +447,7 @@ function shadow(x,y,w,a){const gr=g.createRadialGradient(x,y,0,x,y,w);gr.addColo
 // po 8 s nečinnosti sa Tor otočí dopredu a zakýva ako v menu, potom každých 15 s (rovnako v Dome 2)
 const WAVE=[...Array.from({length:9},(_,i)=>71-i),...Array.from({length:37},(_,i)=>24+i),...Array.from({length:10},(_,i)=>62+i)];
 function idleTick(dt){const p=S.p,busy=p.mode!=='walk'||p.mv||p.hide||p.uk>0||S.act||p.jh||S.death||S.flash>0||S.end||S.note||S.room||Object.values(keys).some(Boolean);
-  if(busy){S.idle=0;S.idleN=8;S.wv=null;return}S.idle=(S.idle||0)+dt;if(S.wv!=null&&(S.t-S.wv)*24>=WAVE.length)S.wv=null;if(S.wv==null&&S.idle>=(S.idleN||8)){S.wv=S.t;S.idle=0;S.idleN=15}}
+  if(busy){S.idle=0;S.idleN=8;S.wv=null;return}S.idle=(S.idle||0)+dt;if(S.wv!=null&&(S.t-S.wv)*24>=WAVE.length)S.wv=null;/* marti 28. 12. 00:51: kývanie s veľkým úsmevom do napätej hry nepatrí, Tor v pokoji len ticho stojí a dýcha (tor-stoji16) */}
 function boyKey(p){
   if(p.jh){const n=nfr('boy','tor-skok-');return 'tor-skok-'+(1+Math.min(n-1,Math.floor((p.jv>0?.5-p.jv/1120:.5+(-p.jv)/1120)*n)))}
   if(S.wv!=null&&sprReady('tsm')){const i=Math.floor((S.t-S.wv)*24);if(i<WAVE.length)return 'tsm-'+WAVE[i]}
