@@ -2,13 +2,17 @@ if(location.hash==='#dom1')history.replaceState(null,'','#dom1n');
 // herný ovládač (Gamepad API): tlačidlá sa prekladajú na klávesy, ktoré už hra pozná
 (()=>{if(window.__lumiPad||!navigator.getGamepads)return;window.__lumiPad=1;const st={};
 const send=(code,down)=>{if(!!st[code]===down)return;st[code]=down;try{dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code,key:code,bubbles:true}))}catch(e){}};
-const toast=t=>{const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);background:rgba(10,8,20,.82);color:#f3e9d2;font:600 18px Georgia,serif;padding:8px 18px;border-radius:10px;z-index:99999;pointer-events:none';document.body.append(d);setTimeout(()=>d.remove(),2600)};
-addEventListener('gamepadconnected',e=>toast('🎮 Ovládač pripojený'));addEventListener('gamepaddisconnected',()=>toast('Ovládač odpojený'));
-const loop=()=>{let ps=[];try{ps=navigator.getGamepads()||[]}catch(e){}const want={};
+const toast=t=>{const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);background:rgba(10,8,20,.82);color:#f3e9d2;font:600 18px Georgia,serif;padding:8px 18px;border-radius:10px;z-index:99999;pointer-events:none';document.body.append(d);setTimeout(()=>d.remove(),4500)};
+addEventListener('gamepadconnected',e=>{const ps=/054c|sony|dualsense|dualshock|playstation|^wireless controller/i.test(e.gamepad.id);window.LUMIPAD=ps?'✕':'A';toast(ps?'🎮 ✕ skok · □ použiť, schovať sa · ○ späť':'🎮 A skok · X použiť, schovať sa · B späť')});addEventListener('gamepaddisconnected',()=>{window.LUMIPAD='';toast('Ovládač odpojený')});
+// marti 28. 12.: ✕ (na Xboxe A) je v dome skok, □ (X) je použiť a schovať sa. V menu, v knihe, vo filme a v minihrách ✕ potvrdzuje ako doteraz.
+// O význame ✕ sa rozhodne pri stlačení a drží sa až do pustenia, aby sa pri otvorení knihy nezmenil v polovici.
+const okno=()=>{let S=null;try{S=window.LUMI2&&LUMI2.S}catch(e){}return !S||!!(S.note||S.letter||S.dial||S.pz||S.sk||S.mini||S.film||S.cut||S.aim||S.paused||S.over||S.end>0||S.kon>0||S.ui||S.mem>0||window.LUMI2MINI&&LUMI2MINI.active&&LUMI2MINI.active()||document.querySelector('.koniec'))};let krizik=0;
+const loop=()=>{let ps=[],dole=0;try{ps=navigator.getGamepads()||[]}catch(e){}const want={};
 for(const g of ps){if(!g)continue;const b=i=>!!(g.buttons[i]&&g.buttons[i].pressed),ax=g.axes||[];
  if(b(14)||ax[0]<-.5)want.ArrowLeft=1;if(b(15)||ax[0]>.5)want.ArrowRight=1;if(b(12)||ax[1]<-.6)want.ArrowUp=1;if(b(13)||ax[1]>.6)want.ArrowDown=1;
- if(b(0)){want.KeyE=1;want.Enter=1}if(b(1)||b(9))want.Escape=1;if(b(2)||b(3))want.Space=1;if(b(8))want.KeyZ=1}
-for(const c of ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyE','Enter','Escape','Space','KeyZ'])send(c,!!want[c]);requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
+ if(b(0))dole=1;if(b(2)){want.KeyE=1;want.Enter=1}if(b(1)||b(9))want.Escape=1;if(b(3))want.Space=1;if(b(8))want.KeyZ=1;/* R1 = štekot Fifa v Dome 3 */if(b(5)&&location.hash==='#dom3')want.KeyF=1}
+ krizik=dole?krizik||(okno()?1:2):0;if(krizik===1){want.KeyE=1;want.Enter=1}else if(krizik===2)want.Space=1;
+for(const c of ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyE','Enter','Escape','Space','KeyZ','KeyF'])send(c,!!want[c]);requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
 // LUMI 2 – mapa domov a nahrávanie jednotlivých domov
 {
 const HOUSES=[
@@ -88,7 +92,7 @@ else if(h){
 function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.visibility='hidden'}
   const cv=document.getElementById('c'),g=cv.getContext('2d'),VW=1280,VH=720,TAU=Math.PI*2;
   // hudba mapy (spustí sa po prvom dotyku / klávese, prehliadač inak nedovolí)
-  const SET=Object.assign({mus:1,sfx:1,sub:true},store.get('lumi2.set')||{});const MUS=new Audio('snd/hudba-mapa.mp3?v=2012f');MUS.loop=true;MUS.volume=.32*SET.mus;const MUSM=new Audio('snd/hudba-menu.mp3?v=2012k');MUSM.loop=true;MUSM.volume=.4*SET.mus;let muted=!!SET.mute;MUS.muted=MUSM.muted=muted;
+  const SET=Object.assign({mus:1,sfx:1,sub:true},store.get('lumi2.set')||{});const MUS=new Audio('snd/hudba-mapa.mp3?v=2012f');MUS.loop=true;MUS.volume=.32*SET.mus;const MUSM=new Audio('snd/hudba-menu.mp3?v=2615k');MUSM.loop=true;MUSM.volume=.4*SET.mus;let muted=!!SET.mute;MUS.muted=MUSM.muted=muted;
   let INTRO=false;/* hrá úvodný film: menu pod ním stojí a mlčí (marti 28. 12. 00:26) */
   const startMus=()=>{if(muted||INTRO)return;(title&&!fade?MUSM:MUS).play().catch(()=>{})};
   const setMute=m=>{muted=m;SET.mute=m;store.set('lumi2.set',SET);MUS.muted=MUSM.muted=m;if(!m)startMus()};
