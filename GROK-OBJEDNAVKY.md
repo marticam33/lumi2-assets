@@ -26,13 +26,15 @@ Nahrádza PRIORITU 2 a riadok „Dom 3“ v PRIORITE 18. Staré obrázky v `dom3
 
 **Tón:** detská hra, milá, ale strašidelná ako Little Nightmares. Krivé, preveľké a tajomné veci, žiadna krv ani hnus.
 
-**Zmena príbehu (marti, 28. 12. 02:16): „Školská kostra na úteku“.** Žiadna magická krieda, nič nakreslené neožíva. **Nové rozloženie budovy (marti, 28. 12. 02:23):** veľká hala s obrovskou tabuľou je zrušená, pôsobila ako kaplnka. Škola má dlhé priechodné miestnosti. **Starý náčrt `ref-dom3-rozlozenie.jpg` ani starý prierez už neplatia**, platí len toto zadanie a náčrt č. 2.
+**Zmena príbehu (marti, 28. 12. 02:16): „Školská kostra na úteku“.** Žiadna magická krieda, nič nakreslené neožíva. **Nové rozloženie budovy (marti, 28. 12. 02:23):** veľká hala s obrovskou tabuľou je zrušená, pôsobila ako kaplnka. Škola má dlhé priechodné miestnosti. **Platí len toto zadanie a náčrt č. 3**, staršie náčrty už nie.
 
-**Dej v troch vetách:** Tor je už kostlivec a so šteňaťom Fifom príde zľava do školy, kde sa hodina nikdy neskončila, lebo Mesiac rozobral zvon vo veži. Prísny učiteľ prírodopisu si myslí, že mu z kabinetu ušla učebná kostra, a chce si Tora zavesiť späť na stojan. Tor odopína a hádže ruku na nedostupné miesta, s Fifom nájde diely zvona a zazvoní na koniec hodiny.
+**Oprava prierezu (28. 12. 02:45):** druhý prierez má správne rozloženie miestností, ale izby sú ploché. Treba ho nakresliť nanovo s hĺbkou ako v Dome 1 a s novým vstupom podzemím (marti, 28. 12. 02:38). Pôvodné zadanie pýtalo príliš úzku podlahu, to bola chyba zadania, nie tvoja.
+
+**Dej v troch vetách:** Tor je už kostlivec a so šteňaťom Fifom hľadá sestru Elu. Jej stopy vedú k zamknutej škole, preto sa dnu dostanú podzemnou chodbou. V škole sa hodina, lebo Mesiac rozobral zvon vo veži. Prísny učiteľ prírodopisu si myslí, že mu z kabinetu ušla učebná kostra, a chce si Tora zavesiť späť na stojan. Tor odopína a hádže ruku na nedostupné miesta, s Fifom nájde diely zvona a zazvoní na koniec hodiny.
 
 **Predlohy:**
 - `dom1/dom1-prierez-cisty.png` (na `main`): **štýl, kamera, hĺbka izieb a hrúbka stien.** Tvar domu z neho NEBER.
-- `dom3/ref/ref-dom3-rozlozenie-2.jpg` (na vetve `claude/project-thread-7wqxmi`): rozloženie školy. Je zmenšený na polovicu, čísla v ňom aj nižšie sú pixely obrázka 3840×2160. Ružové a modré obdĺžniky, čísla a texty **nekresli**.
+- `dom3/ref/ref-dom3-rozlozenie-3.jpg` (na vetve `claude/project-thread-7wqxmi`): rozloženie školy **aj hĺbka izieb**. Je zmenšený na polovicu, čísla v ňom aj nižšie sú pixely obrázka 3840×2160. Ružové a modré obdĺžniky, čísla a texty **nekresli**.
 
 ### A. Prierez školy ⭐ NAJPRV TOTO
 | Stav | Súbor | Čo kresliť |
@@ -41,56 +43,73 @@ Nahrádza PRIORITU 2 a riadok „Dom 3“ v PRIORITE 18. Staré obrázky v `dom3
 
 **Čím sa líši od Domov 1 a 2 (dôležité):** ozajstná stará dedinská škola. Na každom poschodí sú len **dve dlhé miestnosti**, nie tri malé izby, a priechod medzi nimi je otvorený. Budova je široká a nízka, hore má dlhú šikmú strechu a vpravo z nej vystupuje veža so zvonom. **Žiadna vysoká hala, žiadne balkóny, žiadna obrovská tabuľa, nič, čo pripomína kostol alebo kaplnku.** Okná sú obyčajné školské, obdĺžnikové a delené na tabuľky, nie gotické.
 
-**Farby:** studená zelenomodrá olejová farba na stenách do výšky pása, nad ňou ošúpaná krémová omietka, tmavé drevo, liatina. Slabé žlté školské lampy, oknami padá dnu mesačné svetlo. Dom 1 bol hnedý a teplý, Dom 2 ľadovo modrý, škola má byť zelenkavá a zaprášená. Vonku **jeseň a hmla, žiadny sneh**: mokré lístie, holé stromy, liatinový plot, vľavo školská brána, vpravo dvor s prázdnou hojdačkou.
+**Farby:** studená zelenomodrá olejová farba na stenách do výšky pása, nad ňou ošúpaná krémová omietka, tmavé drevo, liatina. Slabé žlté školské lampy, oknami padá dnu mesačné svetlo. Dom 1 bol hnedý a teplý, Dom 2 ľadovo modrý, škola má byť zelenkavá a zaprášená. Vonku **jeseň a hmla, žiadny sneh**: mokré lístie, holé stromy, liatinový plot, vľavo školská brána a dláždená cestička ku škole, vpravo dvor, na ňom x 3600–3830 drevený rám hojdačky **bez sedadla a reťazí** (tie sa v hre hýbu).
 
-**Podlahy, po ktorých Tor chodí (predná hrana, rovné a vodorovné):** podkrovie y 570, 1. poschodie y 1060, prízemie y 1550, kotolňa y 2050. Zadná stena sa podlahy dotýka asi o 45 px vyššie. Tor má výšku 210 px.
+**Podlahy, po ktorých Tor chodí (predná hrana, rovné a vodorovné):** podkrovie y 570, 1. poschodie y 1060, prízemie y 1550, kotolňa y 2050. Tor má výšku 210 px.
+
+**HĹBKA IZIEB (najdôležitejšia oprava), presne ako v `dom1/dom1-prierez-cisty.png`:**
+- Každá miestnosť je krabica, do ktorej sa pozeráme: zadná stena, **ľavá a pravá bočná stena v perspektíve**, kus stropu s trámami a široká podlaha, ktorej dosky sa zbiehajú dozadu.
+- Zadná stena sa podlahy dotýka v prízemí na y 1430 (podlaha je v obraze 120 px hlboká), v kotolni na y 1905, na 1. poschodí na y 985, v podkroví na y 525.
+- Zadná stena je z každej strany asi o 70 px užšia než miestnosť.
+- Priechody medzi miestnosťami sú dverné otvory v bočných stenách, vidno ich zboku ako v Dome 1.
+- Svetlo lámp dopadá na podlahu a steny, v kútoch je tma.
+- Schody stoja pri zadnej stene. Otvor na schody je len v zadnej polovici podlahy, **predný trám podlahy je všade celý** (okrem diery v podkroví) a schody idú za ním. Žiadne tmavé obdĺžniky na stene za schodmi.
+- Lampy nesmú visieť pred schodmi ani pred oknami.
 
 | Miestnosť | x | Čo v nej je v maľbe |
 |---|---|---|
-| Dlhá šatňa a chodba (prízemie) | 420–1920 | Vchodové dvere úplne vľavo na x 410, otvorené. Dlhý rad háčikov na zadnej stene, jeden háčik veľmi vysoko pri x 1010. Pri zemi na x 515 vetracia mriežka. Okná, školské hodiny. |
-| Telocvičňa (prízemie) | 1920–3420 | Drevená podlaha s čiarami, vysoko okná s mrežou, basketbalový kôš pri x 2800, zo stropu pri x 2620 visí prázdny hák. Pri x 3240–3340 **rebriny ako rebrík** od podlahy až k otvoru v strope. Úplne vpravo na x 3420 zavreté zadné dvere na dvor. |
+| Dlhá šatňa a chodba (prízemie) | 420–1920 | Vchodové dvere v ľavej bočnej stene, **zatvorené, zvonka reťaz so zámkom**. Rad háčikov na zadnej stene x 700–1330, y 1290. Malé okná sú až nad háčikmi, nikdy nie za nimi. Jeden háčik veľmi vysoko pri x 1010. Vľavo v podlahe pri x 540 vetracia mriežka. Školské hodiny. |
+| Telocvičňa (prízemie) | 1920–3420 | Drevená podlaha s čiarami, vysoko okná s mrežou, basketbalový kôš pri x 2800, zo stropu pri x 2620 visí prázdny hák. Pri x 3225–3325 **rebriny ako rebrík** od podlahy až k otvoru v strope. V pravej bočnej stene zavreté zadné dvere na dvor. |
 | Dlhá trieda (1. poschodie) | 420–1860 | Obyčajná školská tabuľa x 730–1040, y 720–900, rad okien, detské kresby na stene. |
-| Dlhý kabinet biológie (1. poschodie) | 1860–3420 | Police s vypchatými vtákmi a sklenenými nádobami, obrazy rastlín a zvierat bez textu. Prázdna vysoká polica x 2460–2660, y 790. Pri x 3230–3350 otvor v podlahe, kam vedú rebriny z telocvične. |
-| Riaditeľňa (podkrovie) | 1000–1860 | Vľavo šikmý strop. Drevené obloženie, okrúhle okno, portrét prísneho pána. |
-| Podkrovie (sklad pomôcok) | 1860–2780 | Trámy, zvinuté mapy. **V podlahe je prelomená diera x 2260–2640** cez celú hĺbku, vidno cez ňu do kabinetu, okraje sú z ulomených dosiek. |
-| Veža so zvonicou | 2780–3360, y 110–570 | Podlaha v rovine s podkrovím, otvorené oblé okná, za nimi nočná obloha. Veľký starý zvon, stred x 3070, y 275, **bez srdca**. |
-| Kotolňa (pod zemou) | 1400–2900 | Kamenné steny, potrubie, veľký liatinový kotol x 2600–2860. |
-| Vetracia šachta (pod zemou) | 480–1400 | Nízka chodbička v reze ako krtia nora: z chodby zvislo dolu pri x 515, potom vodorovne y 1917–2050 do kotolne. Prejde ňou len šteňa. |
+| Dlhý kabinet biológie (1. poschodie) | 1860–3420 | Police s vypchatými vtákmi (sova, vrana) a sklenenými nádobami, obrazy rastlín bez textu. Prázdna vysoká polica x 2460–2660, y 790. **Stena x 2720–3160 je prázdna**, bez políc a obrazov, stojan a medveď tam prídu neskôr. Pri x 3215–3335 otvor v podlahe, kam vedú rebriny z telocvične. |
+| Riaditeľňa (podkrovie) | 1000–1860 | Vľavo šikmý strop. Drevené obloženie, okrúhle okno, portrét prísneho pána s fúzmi (s tvárou). |
+| Podkrovie (sklad pomôcok) | 1860–2840 | Trámy, zvinuté mapy. **V podlahe je prelomená diera x 2390–2720** cez celú hĺbku vrátane predného trámu, vidno cez ňu dolu do kabinetu, okraje sú z ulomených dosiek. Medzi schodmi (vrch x 2150) a dierou ostane pevná podlaha. |
+| Veža so zvonicou | 2840–3380, y 110–570 | Podlaha v rovine s podkrovím, medzi nimi jasný dverný otvor, otvorené oblé okná, za nimi nočná obloha. Veľký starý zvon, stred x 3110, y 275, **bez srdca**. |
+| Kotolňa (pod zemou) | 1400–2900 | Kamenné steny, potrubie, veľký liatinový kotol x 2560–2800. |
+| **Podzemná chodba** (nová) | 120–1400 | Vstup je na dvore vľavo od školy: šachta v zemi x 120–270 so železnými stúpačkami, od y 1550 dolu na y 2050. **Hore je otvorená, veko nekresli**, je to pohyblivá vec. Odtiaľ ide vodorovne nízka chodba z kameňa a koreňov, y 1917–2050, až do kotolne, kde ústi **otvoreným otvorom v ľavej bočnej stene**. Tor sa ňou plazí. |
+| Vetracia šachtička | 470–560 | Úzka zvislá šachtička od mriežky v chodbe dolu do podzemnej chodby. Prejde ňou len šteňa. |
 
 **Cesty medzi podlahami (schody sú vždy pri zadnej stene):**
-- Chodba → trieda: spodok x 1840, vrch x 1560.
-- Kabinet → podkrovie: spodok x 2380, vrch x 2120.
-- Chodba → kotolňa: vrch x 1480, spodok x 1720.
-- Telocvičňa → kabinet: rebriny x 3240–3340.
-- Výťah na školské pomôcky: štyri rovnaké dvierka 120×140 presne nad sebou na x 1960–2080, spodok y 515 (podkrovie), y 1005 (kabinet), y 1495 (telocvičňa) a y 1995 (kotolňa).
+- Chodba → trieda: spodok x 1800, vrch x 1520.
+- Kabinet → podkrovie: spodok x 2410, vrch x 2150.
+- Chodba → kotolňa: vrch x 1480, spodok x 1740.
+- Telocvičňa → kabinet: rebriny x 3225–3325.
+- Výťah na školské pomôcky: štyri rovnaké dvierka 120×140 presne nad sebou na zadnej stene x 1998–2118, spodok y 510 (podkrovie), y 975 (kabinet), y 1420 (telocvičňa) a y 1895 (kotolňa).
 
-**Nekresli:** postavy, Mesiac (obloha x 250–650, y 60–420 musí byť čistá, bez strechy, vetiev a mrakov), lavice, katedru, vešiak s kabátmi, kôš s loptami, žinenky, stojan s kostrou, vypchatého medveďa, písací stôl, uhlie, mrežu v kotolni, páky ani iný voľný nábytok. Tieto veci dodá časť B. Predná polovica každej podlahy je prázdna, chodí tam Tor. Nikde nie je text ani písmená.
+**Nekresli:** postavy, Mesiac (obloha x 250–650, y 60–420 musí byť čistá, bez strechy, vetiev a mrakov), lavice, katedru, vešiak s kabátmi, kôš s loptami, žinenky, stojan s kostrou, vypchatého medveďa, písací stôl, uhlie, mrežu v kotolni, páky, veko poklopu, sedadlo hojdačky ani iný voľný nábytok. Tieto veci dodá časť B. Predná polovica každej podlahy je prázdna, chodí tam Tor. Nikde nie je text ani písmená.
 
 **Prompt (môžeš použiť priamo):**
-> Dark whimsical storybook game background, Little Nightmares mood but child friendly, highly detailed 2.5D painted cutaway cross-section of an old abandoned village school at night, front view, camera slightly above, same rendering style, room depth and wall thickness as the reference dom1-prierez-cisty. Wide low school building with only two very long connected rooms on each floor, open doorways between them. Ground floor: long cloakroom corridor with rows of coat hooks, then a long gymnasium with wall bars and a basketball hoop. First floor: long classroom with an ordinary blackboard and a row of windows, then a long biology cabinet with shelves of stuffed birds and glass jars. Attic under a long sloped roof: headmaster's office, then a storage attic with a broken hole in the floor, connected at the same level to a bell tower on the right with a big old bell without clapper. Underground stone boiler room and a narrow low ventilation tunnel leading to it from the left. Plain rectangular paned school windows, teal-green oil-painted wainscot, peeling cream plaster, dark wood, cast iron, weak yellow school lamps, cold moonlight. Outside autumn fog, wet leaves, bare trees, iron fence, empty swing, no snow. Floors perfectly horizontal, front half of every floor empty. No tall hall, no balconies, no giant blackboard, no gothic or church look, no characters, no moon, no text, no letters, no loose furniture. 3840x2160.
+> Dark whimsical storybook game background, Little Nightmares mood but child friendly, highly detailed 2.5D painted cutaway cross-section of an old abandoned village school at night, front view, camera slightly above, same rendering style as the reference dom1-prierez-cisty. EVERY ROOM IS A DEEP 3D BOX like in the reference: back wall set far back, visible left and right side walls in perspective, ceiling beams, wide receding wooden floor planks, doorways seen in the side walls, warm lamp light falling on the floor and dark corners; not a flat wall. Wide low school building with only two very long connected rooms on each floor, open doorways between them. Ground floor: long cloakroom corridor with rows of coat hooks, then a long gymnasium with wall bars and a basketball hoop. First floor: long classroom with an ordinary blackboard and a row of windows, then a long biology cabinet with shelves of stuffed birds and glass jars. Attic under a long sloped roof: headmaster's office, then a storage attic with a broken hole in the floor, connected at the same level to a bell tower on the right with a big old bell without clapper. Underground stone boiler room and a low crawl tunnel of stone and roots leading into it through an open hole in its left wall; the tunnel starts at an open shaft with iron rungs in the schoolyard left of the building, next to a cobbled path. The front door on the left is closed with a chain and padlock. Staircases stand against the back walls behind unbroken front floor beams. Plain rectangular paned school windows, teal-green oil-painted wainscot, peeling cream plaster, dark wood, cast iron, weak yellow school lamps, cold moonlight. Outside autumn fog, wet leaves, bare trees, iron fence, wooden swing frame without seat, no snow. Floors perfectly horizontal, front half of every floor empty. No tall hall, no balconies, no giant blackboard, no gothic or church look, no characters, no moon, no text, no letters, no loose furniture. 3840x2160.
 
 ### B. Úkryty a veci (priečinok `dom3/nabytok/`) – AŽ PO SCHVÁLENÍ PRIEREZU
 Pravidlá ako pri nábytku Domu 2: každý kus samostatne, priehľadné pozadie, **rovno spredu**, mierne zhora, bez tieňa a podlahy, stojí pri zadnej stene, aspoň 3× väčší než v tabuľke. Miesta sa ešte spresnia podľa hotového prierezu.
 
 | Č. | Stav | Súbor | Kde (stred x, spodok y) | Šírka × výška | Čo kresliť |
 |---|---|---|---|---|---|
-| 1 | ⬜ | `nab3-kabaty.png` | chodba 800, 1505 | 260×300 | Vešiak s ťažkými detskými kabátmi až po zem, v strede jeden prázdny háčik. Tor tam visí medzi kabátmi. |
-| 2 | ⬜ | `nab3-katedra.png` | trieda 590, 1015 | 240×150 | Učiteľská katedra, vpredu plná až po zem. |
-| 3 | ⬜ | `nab3-straty.png` | chodba 1180, 1505 | 150×160 | Vysoká debna strát a nálezov s čiapkami a rukavicami, vpredu plná. |
-| 4 | ⬜ | `nab3-lopty.png` | telocvičňa 2350, 1505 | 200×170 | Drôtený kôš plný kožených lôpt. Medzi nimi Torovi trčí len temeno lebky. |
-| 5 | ⬜ | `nab3-zinenky.png` | telocvičňa 2920, 1505 | 230×130 | Stoh žineniek a drevený kôň. |
-| 6 | ⬜ | `nab3-stojan.png` | kabinet 2760, 1015 | 120×280 | **Prázdny kovový stojan na školskú kostru** s háčikom hore a štítkom bez písmen. Tor sa naň postaví a tvári sa ako učebná pomôcka. |
-| 7 | ⬜ | `nab3-zvon-maly.png` | zvonica 2880, 525 | 150×170 | Prasknutý menší zvon položený na podlahe. |
-| 8 | ⬜ | `nab3-uhlie.png` | kotolňa 2330, 2005 | 220×160 | Vozík s uhlím a lopatou. |
-| 9 | ⬜ | `nab3-medved.png` | kabinet 3030, 1015 | 200×300 | Veľký vypchatý medveď na drevenom podstavci, trochu smiešny, nie krvilačný. Tor sa skryje za ním. |
-| 10 | ⬜ | `nab3-riaditel-stol.png` | riaditeľňa 1420, 525 | 260×150 | Ťažký písací stôl, vpredu plný až po zem, na ňom zatvorená triedna kniha. |
-| L | ⬜ | `nab3-lavica.png` | trieda 1130 a 1280, 1015 | 125×115 | Stará drevená školská lavica so sedadlom. Hra ju použije dvakrát. Nie je to úkryt. |
-| Ela | ⬜ | `nab3-lavica-ela.png` | trieda 1430, 1015 | 125×115 | Tá istá lavica s vyrytou mašľou. Nie je to úkryt. |
-| 11 | ⬜ | `sheet-lavka.png` | podkrovie, diera 2260–2640, y 570 | bunka 768×768 | 12 snímok: drevená sklápacia lávka na reťaziach. Na začiatku stojí zvisle pri pravom okraji diery, na konci leží vodorovne cez celú dieru doľava. |
-| 12 | ⬜ | `paka-stena.png` | podkrovie 2705, 500 a kotolňa 1892, 1860 | 512×512 | Liatinová páka na stene, dva stavy vedľa seba: hore a dole. |
-| 13 | ⬜ | `sheet-mreza.png` | kotolňa 1800, 2050 | bunka 512×1024 | 8 snímok: železná mreža cez celú výšku kotolne sa vysunie hore. Kresli ju šikmo, ako stojí naprieč izbou od zadnej steny dopredu, výška 440 px v hre. |
-| 14 | ⬜ | `sheet-dvere-veza.png` | medzi podkrovím a vežou 2780, 570 | bunka 512×768 | 8 snímok: ťažké drevené dvere s veľkým zámkom sa otvoria. |
+| 1 | ⬜ | `nab3-kabaty.png` | chodba 820, 1440 | 260×300 | Vešiak s ťažkými detskými kabátmi až po zem, v strede jeden prázdny háčik. Tor tam visí medzi kabátmi. |
+| 2 | ⬜ | `nab3-katedra.png` | trieda 590, 992 | 240×150 | Učiteľská katedra, vpredu plná až po zem. |
+| 3 | ⬜ | `nab3-straty.png` | chodba 1200, 1440 | 150×160 | Vysoká debna strát a nálezov s čiapkami a rukavicami, vpredu plná. |
+| 4 | ⬜ | `nab3-lopty.png` | telocvičňa 2350, 1440 | 200×170 | Drôtený kôš plný kožených lôpt. Medzi nimi Torovi trčí len temeno lebky. |
+| 5 | ⬜ | `nab3-zinenky.png` | telocvičňa 2920, 1440 | 230×130 | Stoh žineniek a drevený kôň. |
+| 6 | ⬜ | `nab3-stojan.png` | kabinet 2790, 992 | 120×280 | **Prázdny kovový stojan na školskú kostru** s háčikom hore a štítkom bez písmen. Tor sa naň postaví a tvári sa ako učebná pomôcka. |
+| 7 | ⬜ | `nab3-zvon-maly.png` | zvonica 2970, 530 | 130×150 | Prasknutý menší zvon položený na podlahe. |
+| 8 | ⬜ | `nab3-uhlie.png` | kotolňa 2330, 1915 | 220×160 | Vozík s uhlím a lopatou. |
+| 9 | ⬜ | `nab3-medved.png` | kabinet 3050, 992 | 200×300 | Veľký vypchatý medveď na drevenom podstavci, trochu smiešny, nie krvilačný. Tor sa skryje za ním. |
+| 10 | ⬜ | `nab3-riaditel-stol.png` | riaditeľňa 1420, 530 | 260×150 | Ťažký písací stôl, vpredu plný až po zem, na ňom zatvorená triedna kniha. |
+| L | ⬜ | `nab3-lavica.png` | trieda 1130 a 1280, 992 | 125×115 | Stará drevená školská lavica so sedadlom. Hra ju použije dvakrát. Nie je to úkryt. |
+| Ela | ⬜ | `nab3-lavica-ela.png` | trieda 1425, 992 | 125×115 | Tá istá lavica s vyrytou mašľou. Nie je to úkryt. |
+| 11 | ⬜ | `sheet-lavka.png` | podkrovie, diera 2390–2720, y 570 | bunka 768×768 | 12 snímok: drevená sklápacia lávka na reťaziach. Na začiatku stojí zvisle pri pravom okraji diery, na konci leží vodorovne cez celú dieru doľava. |
+| 12 | ⬜ | `paka-stena.png` | podkrovie 2755, 465 a kotolňa 1937, 1760 | 512×512 | Liatinová páka na stene, dva stavy vedľa seba: hore a dole. |
+| 13 | ⬜ | `sheet-mreza.png` | kotolňa 1850, 2050 | bunka 512×1024 | 8 snímok: železná mreža cez celú výšku kotolne sa vysunie hore. Kresli ju šikmo, ako stojí naprieč izbou od zadnej steny dopredu, výška 440 px v hre. |
+| 14 | ⬜ | `sheet-dvere-veza.png` | medzi podkrovím a vežou 2840, 570 | bunka 512×768 | 8 snímok: ťažké drevené dvere s veľkým zámkom sa otvoria. |
 | 15 | ⬜ | `sheet-dvere-dvor.png` | telocvičňa vpravo 3420, 1550 | bunka 512×768 | 8 snímok: zadné školské dvere sa otvoria na dvor v hmle. |
+| 16 | ⬜ | `sheet-poklop-dvor.png` | dvor vľavo 195, 1560 | bunka 512×512 | 8 snímok: hrdzavé železné veko šachty prikryté mokrým lístím sa zdvihne a preklopí dozadu. |
+| 17 | ⬜ | `sheet-hojdacka.png` | dvor vpravo 3715 | bunka 512×512 | 16 snímok: sedadlo hojdačky na reťaziach sa samo jemne hojdá. Slučka, rám nekresli. |
+| Ela | ⬜ | `ela-stopy.png` | cestička | 1024×256 | Rad drobných detských šľapají, slabo svietia do modra, priehľadné pozadie. |
+| Ela | ⬜ | `ela-stuha.png` | na poklope a do ruky | 512×512 | Elina stuha z vlasov, presne podľa `ela/ela-karta.png`. |
+| Ela | ⬜ | `ela-kabatik.png` | chodba, nízky háčik | 256×384 | Malý detský kabátik na háčiku, veľkosťou pre Elu. |
+| Ela | ⬜ | `ela-kresba.png` | na Elinej lavici | 1024×768 | Čerstvá detská kresba farbičkami: kostlivec s tmavomodrým motýlikom drží za ruku dievčatko, vedľa beží šteňa. Bez textu. |
+| Ela | ⬜ | `sheet-ela-silueta.png` | okno triedy, dvor | bunka 512×512 | 16 snímok: priesvitná modrá silueta Ely (podľa `dom10/ela-duch-karta.png`) prejde okolo, zastane, otočí hlavu a rozplynie sa. |
 | | ⬜ | `zvon-srdce.png`, `zvon-lano.png`, `zvon-cap.png` | do ruky | 512×512 | Tri diely zvona: ťažké železné srdce s okom, zvinuté hrubé lano, hrubý mosadzný čap. |
 | | ⬜ | `kluc-veza.png`, `kluc-katedra.png` | do ruky | 512×512 | Veľký starý kľúč od veže a malý kľúčik od katedry. |
 | | ⬜ | `ruka-leti.png` | | 512×512 | Torova odopnutá kostená ruka s natiahnutými prstami. |
@@ -120,6 +139,8 @@ Pravidlá ako pri nábytku Domu 2: každý kus samostatne, priehľadné pozadie,
 | ⬜ | `tor-kostlivec/sheet-kost-beh.png` | 16 | Beh. Slučka. |
 | ⬜ | `tor-kostlivec/sheet-kost-chodza24.png` | 24 | Plynulá chôdza. Slučka. |
 | ⬜ | `tor-kostlivec/sheet-kost-tichy.png` | 16 | Zakráda sa po špičkách, ruky si drží na rebrách, aby neštrkal. Slučka. |
+| ⬜ | `tor-kostlivec/sheet-kost-plazi.png` | 16 | Plazí sa po štyroch nízkou chodbou. Slučka. |
+| ⬜ | `tor-kostlivec/sheet-kost-zdvihne.png` | 16 | Skloní sa, oboma rukami zdvihne ťažké veko zo zeme a odklopí ho. Veko nekresli. |
 | ⬜ | `tor-kostlivec/sheet-kost-hod-ruky.png` | 16 | Odopne si ľavú ruku z ramena a hodí ju dopredu a hore, ostane bez nej. Letiacu ruku nekresli. |
 | ⬜ | `tor-kostlivec/sheet-kost-nasadi-ruku.png` | 12 | Vezme ruku zo zeme a zacvakne si ju späť. |
 | ⬜ | `tor-kostlivec/sheet-kost-stojan.png` | 12 | Vystúpi na stojan a stuhne ako školská kostra, na konci žmurkne. Stojan nekresli. |
