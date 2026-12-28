@@ -62,3 +62,23 @@ for b in B:
     o.paste(Image.fromarray(q), (x, 0)); print([x, 0, b[2] - b[0], b[3] - b[1]]); x += b[2] - b[0] + 2
 o.paste(F[1], (x, 0)); print('fľaša', [x, 0, F[1].width, F[1].height])  # skákajúca baňka v zamrznutej izbe
 o.save(IMG + 'dom2l/lad.webp', quality=90, method=6)
+
+# Zamrznutá skákajúca fľaštička (FLA v ulohy.js) je v lad.webp vpravo od krýh. Fialová tvár svieti, aby ju hráč hneď videl (marti 28. 12. 01:06)
+def flasticka():
+    import cv2
+    b = Image.open(IMG + 'dom2l/veci2.webp').convert('RGBA').crop((247, 384, 373, 584)).resize((173, 275), Image.LANCZOS)
+    q = np.array(b).astype('float32'); a = q[..., 3] / 255
+    d = cv2.distanceTransform((a > .5).astype('uint8'), cv2.DIST_L2, 5)
+    r = np.random.default_rng(4); n = cv2.GaussianBlur(r.random(a.shape).astype('float32'), (0, 0), 3); n = (n - n.min()) / (n.max() - n.min())
+    z = cv2.GaussianBlur(r.random(a.shape).astype('float32'), (0, 0), .8); z = (z - z.min()) / (z.max() - z.min())
+    hrana = np.clip(1.25 - d / (5 + 16 * n), 0, 1)                     # námraza od okraja skla dovnútra
+    y = np.linspace(0, 1, a.shape[0])[:, None]
+    sila = np.clip(hrana * (.72 + .28 * z) + .5 * (y < .2) * z, 0, .95)[..., None]
+    q[..., :3] = np.clip(q[..., :3] * 1.18, 0, 255) * (1 - sila) + (np.array([206, 230, 255]) * (.8 + .25 * z[..., None])) * sila
+    b = Image.fromarray(np.clip(q, 0, 255).astype('uint8'), 'RGBA')
+    k = Image.open(IMG + 'dom2l/lad.webp').convert('RGBA').crop((0, 0, 915, 316))
+    o = Image.new('RGBA', (1092, 316)); o.paste(k, (0, 0)); o.alpha_composite(b, (917, 0))
+    o.save(IMG + 'dom2l/lad.webp', quality=90, method=6); print('fľaštička', o.size)
+
+
+flasticka()

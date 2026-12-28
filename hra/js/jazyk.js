@@ -356,6 +356,7 @@ const SLOVA=[
 ['vyliezť do skleníka','climb up to the greenhouse','ins Gewächshaus klettern'],
 ['roztopiť ľad','melt the ice','Eis schmelzen'],
 ['zobrať páčidlo','take the crowbar','Brecheisen nehmen'],
+['Strojček stíchol… zatiaľ.','The clockwork has gone quiet… for now.','Das Uhrwerk ist verstummt… vorerst.'],
 ['pozrieť skúmavky','look at the test tubes','Reagenzgläser ansehen'],
 ['poliať ľad','pour it on the ice','das Eis begießen'],
 ['Tento ľad je hrubší než ostatný, lampáš naň nestačí. Čo to má lekárnik na stole?','This ice is thicker than the rest, the lantern can’t melt it. What is that on the apothecary’s table?','Dieses Eis ist dicker als das andere, die Laterne reicht nicht. Was steht da auf dem Tisch des Apothekers?'],

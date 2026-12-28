@@ -9,8 +9,8 @@ function vec2(n,x,y,h,o={}){const q=VE2[n],i=IMG.veci2;if(!ok(i))return;const w=
 // veci v ľade sa dajú uvoľniť dvoma spôsobmi: lampou v izbe, alebo pomaly lampášom zblízka
 const lad01=o=>Math.max(o.roz||0,o.f===KOM?0:clamp(warmAt(o.f,o.x)*1.6,0,1)),vLade=o=>o.lad&&lad01(o)<.97;
 // nepravidelná kryha s tmavým priehľadným stredom (img/dom2l/lad.webp): 0 nízka, 1 vysoká, 2 stredná; ako sa topí, sadá si a kvapká
-im('lad','img/dom2l/lad.webp');
-const KRY=[[0,0,386,195],[388,0,257,314],[647,0,266,244]],FLA=[915,0,143,275];
+im('lad','img/dom2l/lad.webp?n=2615a');
+const KRY=[[0,0,386,195],[388,0,257,314],[647,0,266,244]],FLA=[917,0,173,275];
 function kryha(i,x,y,h,k){if(k>=.97||!ok(IMG.lad))return;const q=KRY[i],H=h*(1-k*.55),w=q[2]/q[3]*h*(1-k*.18);g.save();g.globalAlpha*=clamp((1-k)*2.6,0,1);g.drawImage(vyrez(IMG.lad,'kry'+i,q,'brightness(.86)'),x-w/2,y-H,w,H);
   if(k>.03){g.fillStyle='rgba(196,226,255,.85)';for(let j=0;j<5;j++){const u=(S.t*(.8+j*.13)+j*.37)%1,X=x+w*(-.36+j*.18),Y0=y-H*(.62-.1*(j%3));g.globalAlpha=(1-u)*.9;g.beginPath();g.ellipse(X,lerp(Y0,y-3,u*u),2.1,2.6+3.4*u,0,0,7);g.fill()}}g.restore()}
 function drawLad(o,h,i=0){kryha(i,o.x,(o.y??FY(o.f))+8,h,o.lad?lad01(o):1)}
