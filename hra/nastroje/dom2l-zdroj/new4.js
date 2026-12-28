@@ -6,10 +6,10 @@ const ax0=()=>(pressed.R?1:0)-(pressed.L?1:0);
 function updTor(dt){const p=S.p;if(S.act){updAct(dt);return}if(S.show>0){p.mv=false;return}if(p.hide&&(p.hk??1)<1)p.hk=Math.min(1,p.hk+dt/.3);if(p.uk>0){p.uk-=dt/.26;p.mv=false;return}if(p.hide){p.mv=false;if(pressed.U||pressed.D||p.hk>=1&&ax0())unhide();return}const ax=(keys.R?1:0)-(keys.L?1:0);
   if(p.mode==='walk'){const n=near(p);if(pressed.D&&n&&n.D){n.D();return}if(!keys.U)p.drz=0;const hore=!p.jh&&(p.drz||pressed.U&&!pressed.J&&!vChodzi(p));if(hore&&n&&n.U){p.drz=0;n.U();return}
     const L=linkAt(p,hore?1:-1);if((hore||pressed.D)&&!p.jh&&L){p.drz=0;p.mode='lad';p.lk=L;p.lt=hore?0:1;p.x=hore?L.a.x:L.b.x;p.vx=0;return}
-    if(pressed.U&&!p.jh){p.drz=pressed.J?0:1;p.jv=560;p.jh=.01;sfx('s-jump',.3)}
+    if(pressed.U&&!p.jh){p.drz=pressed.J?0:1;p.jv=560;p.jh=.01;skokZac(p);sfx('s-jump',.3)}
     if(ax)p.face=ax;p.vx=p.vx||0;const tv=ax*TCH,ac=TCH/(!p.jh&&naLade(p.f,p.x)?1.1:ax?.1:.09);p.vx+=clamp(tv-p.vx,-ac*dt,ac*dt);p.mv=Math.abs(p.vx)>25;const F=FL[p.f],ox=p.x;p.x=clamp(p.x+p.vx*dt,F.x0,F.x1);if(p.x===F.x0||p.x===F.x1)p.vx=0;const o=p.wd;p.wd+=Math.abs(p.x-ox);p.y=FY(p.f);
     if(p.mv&&Math.floor(o/160)!==Math.floor(p.wd/160))sfx('s-step',.2,.9+Math.random()*.2);if(!p.mv&&!ax)p.wd=0;
-    if(p.jh){p.jv-=1700*dt;p.jh=Math.max(0,p.jh+p.jv*dt);if(!p.jh){sfx('s-land',.3);p.jv=0}}
+    if(p.jh){p.jv-=1700*dt;p.jh=Math.max(0,p.jh+p.jv*dt);if(!p.jh){sfx('s-land',.3);p.jv=0;skokKon(p)}}
   }else{const L=p.lk,ya=FY(L.a.f),yb=FY(L.b.f),dir=(keys.U?1:0)-(keys.D?1:0);p.lt=clamp(p.lt+dir*dt/((ya-yb)/TSCH),0,1);p.mv=!!dir;p.cl=(p.cl||0)+(dir?dt*TSCH/330:0);p.x=lerp(L.a.x,L.b.x,p.lt);p.y=lerp(ya,yb,p.lt);
     if(p.lt>=1&&dir>0){p.mode='walk';p.f=L.b.f;p.y=yb}else if(p.lt<=0&&dir<0){p.mode='walk';p.f=L.a.f;p.y=ya}}}
 // hudba: pokojná zasnežená počas hľadania, úplne iná pri Mrazivej panej (marti 28. 12. 00:51). Pokojná stíchne už pri varovaní, hudba panej začne vždy od začiatku

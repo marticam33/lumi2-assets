@@ -11,7 +11,12 @@ function torL(a,i,x,y,fl){if(!pohLit('torl',a,i,x,y,fl))return false;const q=PLA
 const krokF=(x,c,n)=>{const v=x/c*n%n;return v<0?v+n:v};
 // marti 28. 12. 00:34: nohy sa nesmú šmýkať. Dĺžka cyklu je zmeraná z chodidla opretého o zem: chôdza 360 px na 24 snímok, beh 320 px na 16 snímok. Pri plnej rýchlosti Tor beží, chôdza ostáva na rozbeh a krátke kroky
 const krok=(d,b)=>b?['beh',krokF(d,320,16)]:['chodza',krokF(d,360,24)];
-function drawTor(x,y,face){const p=S.p,fl=face<0;
+// marti 28. 12. 01:44: Tor sa v skoku nesmie zmenšiť. Skáče preto v tých istých snímkach ako beží: odraz, rozkročený let, dopad na prednú nohu. Z miesta len zdvihne koleno
+const SKBEH=[[4,5,6,7,8,9,10],[12,13,14,15,0,1,2]],SKMIE=[11,12,13,13,13,12,11],skokU=p=>clamp((560-p.jv)/1120,0,.999);
+function skokZac(p){const b=Math.abs(p.vx||0)>120,i=krokF(p.wd,320,16);p.sks=b?SKBEH[i>=1&&i<9?0:1]:SKMIE;p.skn=b?7:2}
+function skokKon(p){if(p.sks&&p.sks!==SKMIE)p.wd=(p.sks[6]+.5)*20;p.sks=null} // beh pokračuje od nohy, na ktorú dopadol
+function drawSkok(p,x,y,fl){if(!p.sks)skokZac(p);const u=skokU(p),n=p.sks.length;g.save();g.translate(x,y-100);g.rotate((fl?-1:1)*p.skn*(u*2-1)*Math.PI/180);g.translate(-x,100-y);const r=torL('beh',p.sks[Math.floor(u*n)],x,y,fl);g.restore();return r}
+function drawTor(x,y,face){const p=S.p,fl=face<0;if(p.jh&&p.mode!=='lad'&&drawSkok(p,x,y,fl))return;
   if(p.mode!=='lad'&&!p.jh){if(drawKyv(x,y,fl))return;if(p.mv?torL(...krok(p.wd,Math.abs(p.vx)>200),x,y,fl):torL('stoji',S.t*8%16,x,y,fl))return}
   const key=boyKey(p),sw=p.mv?Math.sin(p.wd/88*Math.PI)*.22:Math.sin(S.t*1.6)*.05;
   if(p.mode==='lad'){litSprite('boy',key,x,y,false,TORK);drawLamp(x+30,y-92,.12,.85);return}
