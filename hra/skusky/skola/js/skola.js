@@ -5,7 +5,7 @@ function fit(){VW=Math.round(Math.max(900,Math.min(1800,VH*innerWidth/innerHeigh
 addEventListener('resize',fit);fit();
 const MOB=matchMedia('(pointer:coarse)').matches,TEL=MOB&&Math.min(innerWidth,innerHeight)<600,ZK=TEL?.72:.56,UI=TEL?1.3:1,W=2880,H=1830,TOP=-900;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,u)=>a+(b-a)*u,ease=u=>u*u*(3-2*u),rnd=(a,b)=>a+Math.random()*(b-a),cyk=(d,c,n)=>((d/c*n)%n+n)%n;
-const IMG={};let nacit=0;for(const k of ['skola','nabytok','tor','ucitel','fifo','veci','zivot']){const i=IMG[k]=new Image();i.onload=()=>nacit++;i.src='img/'+k+'.webp'}
+const IMG={};let nacit=0;for(const k of ['skola','nabytok','tor','ucitel','fifo','veci','zivot']){const i=IMG[k]=new Image();i.onload=()=>nacit++;i.src='img/'+k+'.webp?v=2'}
 // ===== ovládanie a zvuk =====
 const keys={},pressed={},MAP={ArrowLeft:'L',KeyA:'L',ArrowRight:'R',KeyD:'R',ArrowUp:'U',KeyW:'U',Space:'U',ArrowDown:'D',KeyS:'D',KeyE:'D',Enter:'D',KeyF:'F'};
 let started=false,mute=false;const AU={},SFX={};
