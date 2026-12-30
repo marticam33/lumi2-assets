@@ -41,7 +41,13 @@ big.sort(key=lambda i:(ST[i][1]>900,ST[i][0]))
 for i,n,q in zip(big,('tien1','tien2','kolotoc','stopa1','stopa2','ulomok1','ulomok2','ulomok3'),(.62,.62,.62,.62,.62,.2,.2,.26)):
     x0,y0,w0,h0=ST[i][:4]; C=np.array(TI)[y0:y0+h0,x0:x0+w0].copy(); C[LB[y0:y0+h0,x0:x0+w0]!=i]=0
     TV[n]=Image.fromarray(C).resize((round(w0*q),round(h0*q)),Image.LANCZOS)
-TA=Image.new('RGBA',(1400,760)); x=y=r=0; TM={}
+# tien2 = druhá podoba dymu bez Ely (Ela sa kreslí len z tien1, aby sa pri prelínaní nezdvojila), dym = chumáč na vlečku
+from PIL import ImageDraw,ImageFilter,ImageChops
+_B=lambda i:ST[i][:2]; _m=Image.new('L',TI.size,255); ImageDraw.Draw(_m).ellipse((1320,372,1612,720),fill=0); _m=_m.filter(ImageFilter.GaussianBlur(14))
+_x,_y=map(int,_B(big[1])); _q=_m.crop((_x,_y,_x+int(ST[big[1]][2]),_y+int(ST[big[1]][3]))).resize(TV['tien2'].size); TV['tien2'].putalpha(ImageChops.multiply(TV['tien2'].getchannel('A'),_q))
+_p=TI.crop((640,60,860,280)); _k=Image.new('L',(220,220),0); ImageDraw.Draw(_k).ellipse((34,34,186,186),fill=255); _p.putalpha(ImageChops.multiply(_p.getchannel('A'),_k.filter(ImageFilter.GaussianBlur(18)))); TV['dym']=_p.resize((130,130),Image.LANCZOS)
+print('kotva Ely',[(round((ax-_B(b)[0])*.62),round((ay-_B(b)[1])*.62)) for b,ax,ay in((big[0],727,427),(big[1],1467,435))])
+TA=Image.new('RGBA',(1400,900)); x=y=r=0; TM={}
 for n,I in TV.items():
     if x+I.width>1400: x=0; y+=r+4; r=0
     TA.paste(I,(x,y)); TM[n]=[x,y,I.width,I.height]; x+=I.width+4; r=max(r,I.height)
