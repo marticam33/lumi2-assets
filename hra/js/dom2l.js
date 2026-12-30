@@ -736,7 +736,7 @@ function hudKFilmu(f,v){const h=FHUD;if(!h)return;fhudHlas(1);if(f.stoji>.25){h.
   if(Math.abs(r)>.35&&n-FHS>1500&&h.seekable.length&&h.seekable.end(0)>=c){FHS=n;h.currentTime=c;h.playbackRate=1}else h.playbackRate=Math.abs(r)>.06?1+clamp(r*.3,-.05,.05):1}
 let FILM=null;const filmPreskoc=(x,y)=>x>VW-230&&y<74;
 // začne sa sťahovať už pri skladaní vitráže, aby sa na koniec nečakalo
-function pripravFilm(){if(FILM)return;FHUD=new Audio('snd/hudba-dom2-film.mp3?v=2615h');FHUD.preload='auto';FHUD.load();const v=document.createElement('video');v.playsInline=true;v.preload='auto';v.src='video/dom2-film'+(v.canPlayType('video/mp4; codecs="avc1.64001f"')?'.mp4':'.webm')+'?v=2615s';FILM={v,t:0,stoji:0,c:-1,hra:0,koniec:0};v.onended=v.onerror=()=>{FILM.koniec=1;if(S.kon>0)TOU('')};v.load()}
+function pripravFilm(){if(FILM)return;FHUD=new Audio('snd/hudba-dom2-film.mp3?v=2615h');FHUD.preload='auto';FHUD.load();const v=document.createElement('video');v.playsInline=true;v.preload='auto';v.src='video/dom2-film'+(v.canPlayType('video/mp4; codecs="avc1.64001f"')?'.mp4':'.webm')+'?v=2615w';FILM={v,t:0,stoji:0,c:-1,hra:0,koniec:0};v.onended=v.onerror=()=>{FILM.koniec=1;if(S.kon>0)TOU('')};v.load()}
 function koniecFilmu(){FILM.koniec=1;FILM.presk=1;TOU('');try{FILM.v.pause()}catch(e){}}
 // vracia true, kým film beží
 function updFilm(dt){pripravFilm();const f=FILM,v=f.v;if(f.koniec){f.dz=Math.max(0,(f.dz??1)-(f.presk?dt*1.2:0));fhudHlas(f.dz);if(!f.dz&&FHUD)FHUD.pause();return false}

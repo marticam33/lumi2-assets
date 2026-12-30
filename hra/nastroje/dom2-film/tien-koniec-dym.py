@@ -8,7 +8,7 @@ I,A,O=sys.argv[1:4];W,H,F=1280,720,24
 at=Image.open(A).convert('RGBA');S=[at.crop((0,0,526,528)),at.crop((530,0,1051,519)).resize((526,528))]
 # veža v zábere (x, vrch y) podľa snímok; Tieň letí k nej
 TW=[(55.8,808,180),(56.5,784,176),(57.2,756,170),(57.8,724,170),(58.5,700,150),(59.2,662,150),(59.8,660,150),(61.4,645,150)]
-T0,T1=56.0,60.2
+T0,T1=55.52,59.5 # marti 31. 12. 00:53: Tieň je od prvej snímky pred Torom a Fifom, nesmie prilietať spoza nich
 tw=lambda t,k:np.interp(t,[a[0] for a in TW],[a[k] for a in TW])
 r=subprocess.Popen(['ffmpeg','-v','error','-i',I,'-an','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
 w=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(F),'-i','-','-c:v','libx264','-qp','0','-preset','ultrafast',O],stdin=subprocess.PIPE)
@@ -19,10 +19,10 @@ while True:
     t=n/F;n+=1
     if T0<t<T1:
         u=(t-T0)/(T1-T0);tx,ty=tw(t,1),tw(t,2)
-        KT=[56.0,56.8,57.6,58.5,59.3,60.2];c=lambda P:float(np.mean([np.interp(t+d,KT,P) for d in np.linspace(-.3,.3,13)]))
-        h=int(c([460,390,250,135,78,32]));x=c([-190,210,455,672,tx-6,tx]);y=c([190,170,122,82,ty-62,ty+6])+5*math.sin(t*3);e=u
+        KT=[55.52,56.4,57.2,58.0,58.8,59.5];c=lambda P:float(np.mean([np.interp(t+d,KT,P) for d in np.linspace(-.3,.3,13)]))
+        h=int(c([176,158,124,88,52,26]));x=c([566,576,602,634,tx-26,tx]);y=c([104,104,116,142,ty-4,ty+8])+3*math.sin(t*3);e=u
         m=.5+.5*math.sin(t*4.2);sp=S[0].copy();q2=S[1].copy();q2.putalpha(q2.getchannel('A').point(lambda v:int(v*m)));sp.alpha_composite(q2)
-        sp=sp.rotate(-10*(1-e),expand=True,resample=Image.BICUBIC);k=h/528;sp=sp.resize((max(1,int(sp.width*k)),max(1,int(sp.height*k))),Image.LANCZOS)
+        sp=sp.rotate(-6*(1-e),expand=True,resample=Image.BICUBIC);k=h/528;sp=sp.resize((max(1,int(sp.width*k)),max(1,int(sp.height*k))),Image.LANCZOS)
         if h>200:sp=sp.filter(ImageFilter.GaussianBlur((h-200)/150))
         a=np.asarray(sp).astype(float);a[...,:3]*=np.array([.95,1.0,1.1])
         al=min(1,(1-u)/.07);a[...,3]*=al
