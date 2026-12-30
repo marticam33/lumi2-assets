@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tieň ako dym bez tváre (UKÁŽKA, marti ešte neschválil(a)). Mení živú 2615r: tien.webp, dom1n.js, dom2l.js, jazyk.js.
+"""Tieň ako dym bez tváre (schválené martim 30. 12. 13:17, v hre od 2615s). Mení 2615r: tien.webp, dom1n.js, dom2l.js, jazyk.js.
 Použitie: tien-dym.py <priečinok hra> <zdroj tien-dym.png>"""
 import sys,re
 import numpy as np,cv2
@@ -36,6 +36,12 @@ ed('dom1n.js',("'img/spolu/tien.webp'+V","'img/spolu/tien.webp?n=2615s'"),
  ("h=lerp(128,44,e),x=lerp(1128,1158,e)+Math.sin(C.t*2.4)*2,y=lerp(356,322,e)","h=lerp(94,24,e),x=lerp(1166,1168,e)+Math.sin(C.t*2.4)*1.5,y=lerp(346,318,e)"),
  ("g.fillRect(1100,190,132,270);\n","g.fillRect(1100,190,132,270);g.globalAlpha=a;tienKus('sklo',1166,356,90,153);\n"),
  ("tienKus('tien1',x,y,h,h);g.globalAlpha=a*m;tienKus('tien2',x,y,h,h);","g.translate(x,y);g.rotate((m-.5)*.07);tienKus('zrk',0,0,h*.784*(1+.03*m),h);"))
+# veta po polnoci sa nesmie prekrývať s nápisom Polnoc
+ed('dom1n.js',('y0=low&&!inRoom?92:','y0=low&&!inRoom||S.camF&&S.camF.tien?92:'))
+# film 1 s Grokovým záberom, film 2 s dymom: nové adresy, nová veta
+ed('dom1n.js',("'video/dom1-film.webm')+V","'video/dom1-film.webm')+'?v=2615s'"),('[37.7,"Prešla na druhú stranu…"]','[37.35,"Čierny tieň ju ťahal preč…"]'))
+ed('jazyk.js',("['Prešla na druhú stranu…','She went through to the other side…','Sie ist auf die andere Seite gegangen…']","['Čierny tieň ju ťahal preč…','A black shadow was dragging her away…','Ein schwarzer Schatten zog sie fort…']"),("'j=2615q'","'j=2615s'"))
+ed('dom2l.js',("'.webm')+'?v=2615q'","'.webm')+'?v=2615s'"))
 STARA='Fifo mu odtrhol kus plášťa! Bránil Elu.';NOVA='Fifo z neho vyhryzol kus dymu! Bránil Elu.'
 ed('dom2l.js',('tien.webp?n=2615q','tien.webp?n=2615s'),(STARA,NOVA),('PLX=2590','PLX=2626'),("kus('plast',PLX,468,92,42)","g.globalCompositeOperation='lighter';svetlo(PLX,462,44,'110,140,255',.4+.08*Math.sin(t*1.9));g.globalCompositeOperation='source-over';for(let i=0;i<3;i++){g.globalAlpha=.8-.2*i;kus('plast',PLX+(i-1)*13+Math.sin(t*1.3+i*2)*3,462-i%2*9-Math.sin(t*1.7+i)*2,104-i*16,50-i*8)}"))
 ed('jazyk.js',("['Fifo mu odtrhol kus plášťa! Bránil Elu.','Fifo tore off a piece of its cloak! He was protecting Ela.','Fifo hat ihm ein Stück vom Umhang abgerissen! Er hat Ela beschützt.'",

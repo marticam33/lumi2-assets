@@ -48,14 +48,14 @@ const S={t:0,p:{x:2560,y:1556,f:1,face:-1,wd:0,mv:false,mode:'walk',lk:null,lt:0
 function say(t,d=3.6){S.msg={t,d,a:0}}
 // ===== Tieň Mesiaca (marti 30. 12.): stopa zamrznutá v ľade vedie z lekárne pod rozbité okno, odtlačok Elinej dlane, kus plášťa pri Fifovi =====
 const TAT={tien1:[0,0,526,528],tien2:[530,0,521,519],stopa1:[0,530,517,119],stopa2:[521,530,303,100],gombik:[0,650,73,64],plast:[90,650,243,110],dlan:[340,650,170,190]};
-im('tien','img/spolu/tien.webp?n=2615q');
-const STO=[[1,2390,1553,1,-1,.8],[2,1880,1022,2,-1,1],[2,1290,1022,1,-1,.8],[3,1330,478,1,1,.7],[3,1590,478,2,1,.9]],DLX=1292,DLY=800,PLX=2590;
+im('tien','img/spolu/tien.webp?n=2615s');
+const STO=[[1,2390,1553,1,-1,.8],[2,1880,1022,2,-1,1],[2,1290,1022,1,-1,.8],[3,1330,478,1,1,.7],[3,1590,478,2,1,.9]],DLX=1292,DLY=800,PLX=2626;
 function drawStopa(){if(!ok(IMG.tien))return;const t=S.t,kus=(n,x,y,w,h,fl)=>{const q=TAT[n];g.save();g.translate(x,y);if(fl)g.scale(-1,1);g.drawImage(IMG.tien,q[0],q[1],q[2],q[3],-w/2,-h/2,w,h);g.restore()};
   for(const [f,x,y,n,s,k] of STO){const q=TAT['stopa'+n],w=q[2]*k,h=q[3]*k*.38,u=warmAt(f,x);g.save();g.globalCompositeOperation='lighter';g.translate(x,y);g.scale(1,.16);svetlo(0,0,w*.58,'80,110,255',.3+.06*Math.sin(t*1.7+x));g.restore();g.save();g.globalAlpha=.72+.24*u;kus('stopa'+n,x,y,w,h,s<0);g.restore()}
   {const u=1-warmAt(2,DLX);if(u>.03){g.save();g.globalAlpha=.9*u;kus('dlan',DLX,DLY,68,76);g.restore()}}
-  g.save();shadow(PLX,480,62,.6);kus('plast',PLX,468,92,42);g.restore()}
+  g.save();shadow(PLX,480,62,.6);g.globalCompositeOperation='lighter';svetlo(PLX,462,44,'110,140,255',.4+.08*Math.sin(t*1.9));g.globalCompositeOperation='source-over';for(let i=0;i<3;i++){g.globalAlpha=.8-.2*i;kus('plast',PLX+(i-1)*13+Math.sin(t*1.3+i*2)*3,462-i%2*9-Math.sin(t*1.7+i)*2,104-i*16,50-i*8)};g.restore()}
 function updStopa(){const p=S.p;if(ROOM()||p.mode!=='walk'||S.act||S.msg||p.hide||P.st==='chase'||P.st==='hunt'||S.death||S.flash>0)return;const pri=(k,f,x,r,t,d)=>{if(!S.seen[k]&&p.f===f&&Math.abs(p.x-x)<r){S.seen[k]=1;say(t,d);return 1}};
-  pri('tst',1,2390,260,'Tá istá čierna stopa. Tieň tu bol.',3.6)||warmAt(2,DLX)<.5&&pri('tdl',2,DLX,90,'Elina dlaň. Je blízko.',3.6)||pri('tok',3,1590,100,'Tadiaľto s ňou preletel. Preto je okno rozbité.',4)||B.st!=='lad'&&pri('tpl',3,PLX,160,'Fifo mu odtrhol kus plášťa! Bránil Elu.',4)}
+  pri('tst',1,2390,260,'Tá istá čierna stopa. Tieň tu bol.',3.6)||warmAt(2,DLX)<.5&&pri('tdl',2,DLX,90,'Elina dlaň. Je blízko.',3.6)||pri('tok',3,1590,100,'Tadiaľto s ňou preletel. Preto je okno rozbité.',4)||B.st!=='lad'&&pri('tpl',3,PLX,160,'Fifo z neho vyhryzol kus dymu! Bránil Elu.',4)}
 const lit=i=>S.fire[i]>0,litN=()=>S.fire.filter(q=>q>0).length;
 
 // ===== päť lámp a veľká pec: lampa rozohreje len okolie, pec v pivnici nakoniec roztopí celý dom =====
@@ -736,7 +736,7 @@ function hudKFilmu(f,v){const h=FHUD;if(!h)return;fhudHlas(1);if(f.stoji>.25){h.
   if(Math.abs(r)>.35&&n-FHS>1500&&h.seekable.length&&h.seekable.end(0)>=c){FHS=n;h.currentTime=c;h.playbackRate=1}else h.playbackRate=Math.abs(r)>.06?1+clamp(r*.3,-.05,.05):1}
 let FILM=null;const filmPreskoc=(x,y)=>x>VW-230&&y<74;
 // začne sa sťahovať už pri skladaní vitráže, aby sa na koniec nečakalo
-function pripravFilm(){if(FILM)return;FHUD=new Audio('snd/hudba-dom2-film.mp3?v=2615h');FHUD.preload='auto';FHUD.load();const v=document.createElement('video');v.playsInline=true;v.preload='auto';v.src='video/dom2-film'+(v.canPlayType('video/mp4; codecs="avc1.64001f"')?'.mp4':'.webm')+'?v=2615q';FILM={v,t:0,stoji:0,c:-1,hra:0,koniec:0};v.onended=v.onerror=()=>{FILM.koniec=1;if(S.kon>0)TOU('')};v.load()}
+function pripravFilm(){if(FILM)return;FHUD=new Audio('snd/hudba-dom2-film.mp3?v=2615h');FHUD.preload='auto';FHUD.load();const v=document.createElement('video');v.playsInline=true;v.preload='auto';v.src='video/dom2-film'+(v.canPlayType('video/mp4; codecs="avc1.64001f"')?'.mp4':'.webm')+'?v=2615s';FILM={v,t:0,stoji:0,c:-1,hra:0,koniec:0};v.onended=v.onerror=()=>{FILM.koniec=1;if(S.kon>0)TOU('')};v.load()}
 function koniecFilmu(){FILM.koniec=1;FILM.presk=1;TOU('');try{FILM.v.pause()}catch(e){}}
 // vracia true, kým film beží
 function updFilm(dt){pripravFilm();const f=FILM,v=f.v;if(f.koniec){f.dz=Math.max(0,(f.dz??1)-(f.presk?dt*1.2:0));fhudHlas(f.dz);if(!f.dz&&FHUD)FHUD.pause();return false}

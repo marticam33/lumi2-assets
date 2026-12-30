@@ -112,7 +112,7 @@ const SLOVA=[
 ['Tá istá čierna stopa. Tieň tu bol.','The same black trail. The Shadow was here.','Dieselbe schwarze Spur. Der Schatten war hier.'],
 ['Elina dlaň. Je blízko.','Ela’s hand. She is close.','Elas Hand. Sie ist ganz nah.'],
 ['Tadiaľto s ňou preletel. Preto je okno rozbité.','It flew through here with her. That’s why the window is broken.','Hier ist er mit ihr hindurchgeflogen. Darum ist das Fenster zerbrochen.'],
-['Fifo mu odtrhol kus plášťa! Bránil Elu.','Fifo tore off a piece of its cloak! He was protecting Ela.','Fifo hat ihm ein Stück vom Umhang abgerissen! Er hat Ela beschützt.'],
+['Fifo z neho vyhryzol kus dymu! Bránil Elu.','Fifo bit off a piece of its smoke! He was protecting Ela.','Fifo hat ihm ein Stück Rauch abgebissen! Er hat Ela beschützt.'],
 ['Ela! Elaaa! Kde si?','Ela! Elaaa! Where are you?','Ela! Elaaa! Wo bist du?'],
 ['Pokračujem tam, kde som skončil.','I’ll carry on where I left off.','Ich mache da weiter, wo ich aufgehört habe.'],
 ['Naťahovacia myš ťa zelektrizovala!','The wind-up mouse gave you a shock!','Die Aufziehmaus hat dir einen Schlag verpasst!'],
@@ -287,7 +287,7 @@ const SLOVA=[
 ['Ela nikde.','Ela was nowhere.','Ela war nirgends.'],
 ['A potom… sa zrkadlo rozsvietilo.','And then… the mirror lit up.','Und dann… leuchtete der Spiegel auf.'],
 ['Ela?…','Ela?…','Ela?…'],
-['Prešla na druhú stranu…','She went through to the other side…','Sie ist auf die andere Seite gegangen…'],
+['Čierny tieň ju ťahal preč…','A black shadow was dragging her away…','Ein schwarzer Schatten zog sie fort…'],
 ['Mesiac sa uškrnul.','The Moon grinned.','Der Mond grinste.'],
 ['Myslel si, že sa budem báť.','He thought I’d be scared.','Er dachte, ich hätte Angst.'],
 ['A mal pravdu…','And he was right…','Und er hatte recht…'],
@@ -577,7 +577,7 @@ const VZORY=[
 [/^(\d+) FPS · snímka (.+) ms \(najhoršia (.+)\) · výpočet (.+)$/,m=>`${m[1]} FPS · frame ${m[2]} ms (worst ${m[3]}) · work ${m[4]}`,m=>`${m[1]} FPS · Bild ${m[2]} ms (längstes ${m[3]}) · Rechnung ${m[4]}`]];
 // hlasy a filmy, ktoré majú vlastnú nahrávku: snd/vo/zosit-ely.mp3 -> snd/vo/zosit-ely_en.mp3
 // pri každej zmene cudzojazyčných nahrávok zvýšiť, inak prehliadač hrá staré z pamäte
-const NAHRANE='j=2615q';
+const NAHRANE='j=2615s';
 const NAHRATE=['snd/vo/zosit-ely.mp3','snd/vo/list-otca.mp3','snd/vo/tor-ela.mp3','snd/tor-ela.mp3','snd/ela-chyt-ma.mp3','snd/ela-tu-som.mp3','snd/tor-burka.mp3'];
 // filmy majú obraz spoločný (živá hra smie mať spolu najviac 256 MB), v inom jazyku k nemu hrá vlastná zvuková stopa video/intro_en.mp3
 const FILMY=/(^|\/)(video\/(?:intro|dom1-film|dom2-film))\.(?:mp4|webm)(\?.*)?$/;
