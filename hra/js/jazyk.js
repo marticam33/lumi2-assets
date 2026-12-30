@@ -638,5 +638,5 @@ function vlajka(g,l,x,y,w,on){const W=46,H=30,h=w*H/W;g.save();g.translate(x-w/2
   else{r('#000',0,0,W,10);r('#dd0000',0,10,W,10);r('#ffce00',0,20,W,10)}
   g.restore();g.globalAlpha=1;g.strokeStyle=on?'rgba(243,212,138,.95)':'rgba(200,215,255,.3)';g.lineWidth=on?2.5:1;g.beginPath();g.roundRect(0,0,w,h,4);g.stroke();g.restore()}
 window.TR=TR;window.LOC=LOC;
-window.JAZYK={get l(){return L},nazov:()=>NAZVY[L],jazyky:JAZYKY,set:setLang,dalsi(d=1){setLang(JAZYKY[(i+d+3)%3])},vlajka,chyba:CHYBA,slova:SLOVA};
+window.JAZYK={get l(){return L},t:TR,nazov:()=>NAZVY[L],jazyky:JAZYKY,set:setLang,dalsi(d=1){setLang(JAZYKY[(i+d+3)%3])},vlajka,chyba:CHYBA,slova:SLOVA};
 }
