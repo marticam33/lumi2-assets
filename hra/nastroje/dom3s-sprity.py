@@ -3,15 +3,31 @@
 import json, subprocess, cv2, numpy as np
 from PIL import Image
 Z='nastroje/zdroje/dom3-skuska/'; O='skusky/skola/'
-P=Image.new('RGB',(2880,1830)); P.paste(Image.open(Z+'trieda.webp').crop((0,0,2880,870)),(0,0)); P.paste(Image.open(Z+'chodba.webp'),(0,870)); P.save(O+'img/skola.webp',quality=88)
+# celá škola: y 0 = strop triedy, zvonica je nad ním (posun TOP), dole kabinet a krátka chodba
+from PIL import ImageDraw, ImageFilter
+TOP=900; tr=Image.open(Z+'trieda.webp').convert('RGB'); ch=Image.open(Z+'chodba.webp').convert('RGB'); vz=Image.open(Z+'veza.webp').convert('RGB')
+ka=Image.open(Z+'kabinet.webp').convert('RGB').resize((985,985),Image.LANCZOS)
+P=Image.new('RGB',(2880,1830+TOP)); P.paste(tr.crop((0,0,2880,870)),(0,TOP)); P.paste(ch,(0,TOP+870)); P.paste(ka.crop((0,0,985,960)),(0,TOP+870)); P.paste(ch.crop((0,0,76,960)),(985,TOP+870))
+m=Image.new('L',(2880,960),255); d=ImageDraw.Draw(m)
+for i in range(40): d.line((0,920+i,2880,920+i),fill=round(255*(1-i/40)))
+P.paste(vz,(0,0),m)
+# poklop pri rebríku: tmavý otvor z maľby schodov v triede, dole v strope a hore v podlahe
+d0=tr.crop((1690,722,1960,758))
+def otvor(cx,y,w0,w1,h):
+    q=Image.new('L',(300,h+8),0); ImageDraw.Draw(q).polygon([(150-w0/2,4),(150+w0/2,4),(150+w1/2,h+4),(150-w1/2,h+4)],fill=255); q=q.filter(ImageFilter.GaussianBlur(1.6))
+    P.paste(d0.resize((300,h+8)),(cx-150,TOP+y-4),q)
+otvor(440,112,176,150,40); otvor(440,-146,150,176,40)
+P.save(O+'img/skola.webp',quality=88)
 def vyrez(f,x,y,w,h,k):
     I=Image.open(Z+f).convert('RGBA').crop((x,y,x+w,y+h)); I=I.crop(I.getchannel('A').point(lambda a:255 if a>30 else 0).getbbox())
     return I.resize((round(I.width*k),round(I.height*k)),Image.LANCZOS)
 c,t='nabytok-chodba.png','nabytok-trieda.png'
 V={'skrinka':vyrez(c,55,55,262,885,.41),'skrinka-otv':vyrez(c,370,55,340,885,.41),'kabaty':vyrez(c,765,262,640,680,.45),'mapa':vyrez(c,1470,112,560,830,.44),
  'lavica1':vyrez(t,38,610,364,250,.62),'lavica2':vyrez(t,426,580,364,280,.62),'skrina':vyrez(t,794,198,340,660,.54),'skrina-otv':vyrez(t,1165,198,345,660,.54),'katedra':vyrez(t,1530,462,486,396,.62)}
+k='nabytok-kabinet.png'; al=np.array(Image.open(Z+k).convert('RGBA'))[:,:,3]>30; st=np.flatnonzero(np.diff(np.r_[0,(al.sum(0)>0).astype(int),0])); bx=[(a,b) for a,b in zip(st[::2],st[1::2]) if b-a>40]; assert len(bx)==6,bx
+for (a,b),n,q in zip(bx,('zvon','rebrik','stojan','truhla','bedna','podstavec'),(.62,.62,.39,.44,.42,.42)): V[n]=vyrez(k,a,0,b-a,al.shape[0],q)
 L=Image.open(Z+'lampas.png').convert('RGBA'); L=L.crop(L.getchannel('A').point(lambda a:255 if a>30 else 0).getbbox()); V['lampas']=L.resize((round(L.width*74/L.height),74),Image.LANCZOS)
-W=1500; A=Image.new('RGBA',(W,1000)); x=y=r=0; M={}
+W=1500; A=Image.new('RGBA',(W,1700)); x=y=r=0; M={}
 for n,I in V.items():
     if x+I.width+4>W: x=0; y+=r+4; r=0
     A.paste(I,(x,y)); M[n]=[x,y,I.width,I.height]; x+=I.width+4; r=max(r,I.height)
