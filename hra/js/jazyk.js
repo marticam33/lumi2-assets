@@ -103,7 +103,7 @@ const SLOVA=[
 ['Esc = Mapa domov','Esc = Map of houses','Esc = Karte der Häuser'],
 // ===== Dom 1: vety =====
 // Tieň Mesiaca, Domy 1 a 2 (30. 12.)
-['Zrkadlo zo mňa spravilo ducha!','The mirror turned me into a ghost!','Der Spiegel hat mich in einen Geist verwandelt!'],
+['Som čoraz bledší. Mením sa na ducha!','I’m getting paler and paler. I’m turning into a ghost!','Ich werde immer blasser. Ich verwandle mich in einen Geist!'],
 ['Čo to bolo? Videl som svoje kosti!','What was that? I saw my own bones!','Was war das? Ich habe meine Knochen gesehen!'],
 ['Čierna stopa… Niečo tadiaľto vlieklo Elu.','A black trail… Something dragged Ela this way.','Eine schwarze Spur… Etwas hat Ela hier entlanggezerrt.'],
 ['zdvihnúť gombík','pick up the button','den Knopf aufheben'],
@@ -119,7 +119,7 @@ const SLOVA=[
 ['Ťažké závažie z hodín ťa zrazilo k zemi!','A heavy clock weight knocked you to the ground!','Ein schweres Uhrgewicht hat dich zu Boden geschlagen!'],
 ['Na polici v skrini pod starými kabátmi ležalo železné koliesko. Patrí na ventil kotla!','On a shelf in the wardrobe, under the old coats, lay an iron wheel. It belongs on the boiler valve!','Auf einem Brett im Schrank, unter alten Mänteln, lag ein Eisenrad. Es gehört auf das Ventil am Kessel!'],
 ['Kameň zapadol do steny! Za múrom zarachotila reťaz… mreža sa zdvihla zo studne a uvoľnila sa západka vedra.','The stone slid into the wall! A chain rattled behind it… the grate rose from the well and the bucket’s latch came loose.','Der Stein rutschte in die Wand! Dahinter rasselte eine Kette… das Gitter hob sich vom Brunnen und die Sperre am Eimer löste sich.'],
-['Som duch, ale tento dom ma drží. Bez Ely neodídem.','I’m a ghost, but this house holds me. I won’t leave without Ela.','Ich bin ein Geist, aber dieses Haus hält mich fest. Ohne Ela gehe ich nicht.'],
+['Vchodové dvere sú zamknuté na ťažkú visiacu zámku a v škárach je námraza. Vonku je len sneh a ticho… Bez Ely odtiaľto neodídem.','The front door is locked with a heavy padlock and there is frost in the cracks. Outside there is only snow and silence… I’m not leaving without Ela.','Die Haustür ist mit einem schweren Schloss verriegelt und in den Ritzen sitzt Reif. Draußen sind nur Schnee und Stille… Ohne Ela gehe ich hier nicht weg.'],
 ['Kľúčik zapadol, dvakrát cvaklo a zámok spadol na zem. Teraz sa dá páka potiahnuť.','The key fitted, two clicks, and the lock fell to the floor. Now the lever can be pulled.','Der Schlüssel passte, es klickte zweimal und das Schloss fiel zu Boden. Jetzt lässt sich der Hebel ziehen.'],
 ['Kľúčik zapadol, zámok cvakol a spadol na zem. Teraz sa dá páka potiahnuť.','The key fitted, the lock clicked and fell to the floor. Now the lever can be pulled.','Der Schlüssel passte, das Schloss klickte und fiel zu Boden. Jetzt lässt sich der Hebel ziehen.'],
 ['Páka cvakla, poklop sa s vŕzganím otvoril a do pivnice sa spustil rebrík!','The lever clicked, the trapdoor creaked open and a ladder slid down into the cellar!','Der Hebel klickte, die Luke ging knarrend auf und eine Leiter glitt in den Keller!'],

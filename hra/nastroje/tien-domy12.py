@@ -58,26 +58,19 @@ d.v("Musíme nájsť Elu… skôr, než si Mesiac vezme aj ju.","Tam je! Nesie j
 assert d.t.count("?v=2615h")>=1;d.t=d.t.replace("'.webm')+'?v=2615h'","'.webm')+'?v=2615q'")
 d.w()
 KOS='[[0,0,95,212,-46,-212],[99,0,69,214,-42,-214],[172,0,85,213,-45,-213],[261,0,92,215,-46,-215],[357,0,46,218,-25,-218],[407,0,97,211,-51,-211],[508,0,88,216,-46,-216],[600,0,55,217,-26,-217],[659,0,55,215,-31,-215]]'
-# ---------- Tor je po prechode zrkadlom duch (marti 30. 12. 03:31): bledší, stále chlapec
-DUCH="""// Tor je po prechode zrkadlom duch (marti 30. 12.): bledý, jemne svieti, pri zemi sa stráca
-let DUCH=0;function duchFarba(){tg.globalCompositeOperation='source-atop';tg.fillStyle='rgba(188,210,255,.36)';tg.fillRect(0,0,600,600);tg.globalCompositeOperation='destination-out';const q=tg.createLinearGradient(0,530,0,584);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.42)');tg.fillStyle=q;tg.fillRect(0,530,600,70);tg.globalCompositeOperation='source-over'}
-function duchZiara(x,y){const r=135,a=.2+.045*Math.sin(S.t*2.1),q=g.createRadialGradient(x,y-98,8,x,y-98,r);q.addColorStop(0,'rgba(150,188,255,'+a+')');q.addColorStop(1,'rgba(150,188,255,0)');g.save();g.globalCompositeOperation='lighter';g.fillStyle=q;g.fillRect(x-r,y-98-r,2*r,2*r);g.restore()}
+# ---------- Tor bledne na ducha až v Dome 2, v Dome 1 a vo filmoch ostáva farebný (marti 30. 12. 03:59)
+DUCH="""// Tor v Dome 2 postupne bledne na ducha (marti 30. 12. 03:59): na začiatku je farebný, s úlomkami, sklíčkami a teplom bledší
+let DUCH=0;function bledost(){const c=SHARDS.filter(v=>v.got).length+GLA.filter(v=>v.got).length,k=Math.min(1,c/10+(S.fire.filter(v=>v>0).length>4?.3:0));S.bl=S.bl===undefined?k:S.bl+(k-S.bl)*.01;if(S.bl>.28&&!S.seen.bl&&!S.msg&&!S.act&&!S.death&&S.p.mode==='walk'&&P.st!=='chase'){S.seen.bl=1;say('Som čoraz bledší. Mením sa na ducha!',3.5)}return S.bl}
+function duchFarba(){const k=S.bl||0;if(k<.01)return;tg.globalCompositeOperation='source-atop';tg.fillStyle='rgba(188,210,255,'+.38*k+')';tg.fillRect(0,0,600,600);tg.globalCompositeOperation='destination-out';const q=tg.createLinearGradient(0,530,0,584);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,'+.42*k+')');tg.fillStyle=q;tg.fillRect(0,530,600,70);tg.globalCompositeOperation='source-over'}
+function duchZiara(x,y){const r=135,a=(S.bl||0)*(.2+.045*Math.sin(S.t*2.1)),q=g.createRadialGradient(x,y-98,8,x,y-98,r);q.addColorStop(0,'rgba(150,188,255,'+a+')');q.addColorStop(1,'rgba(150,188,255,0)');g.save();g.globalCompositeOperation='lighter';g.fillStyle=q;g.fillRect(x-r,y-98-r,2*r,2*r);g.restore()}
 """
-d=F('dom1n.js')
-d.v("function litSprite(set,key,x,y,flip,k){set=setOf",DUCH+"function litSprite(set,key,x,y,flip,k){DUCH=set==='boy';set=setOf")
-d.v("tg.fillRect(rx,ry,RW,RH)}\n  if(WV)","tg.fillRect(rx,ry,RW,RH)}if(DUCH){duchFarba();duchZiara(x,y)}\n  if(WV)")
-d.v("g.save();g.__F='brightness(.82)';g.drawImage(ib,c.x-w/2,c.y+4-h-(c.lean||0)*.4,w,h);g.restore()","tg.setTransform(1,0,0,1,0,0);tg.globalCompositeOperation='source-over';tg.clearRect(0,0,600,600);tg.drawImage(ib,300-w/2,580-h,w,h);duchFarba();duchZiara(c.x,c.y);g.drawImage(TC,c.x-300,c.y+4-580-(c.lean||0)*.4)")
-d.v("  if(!S.tst&&S.p.f===3","  if(!S.duch&&S.elaSaid&&S.p.f===3&&S.p.mode==='walk'&&!S.msg&&!(S.emerge>0)&&S.t>4){S.duch=1;say('Zrkadlo zo mňa spravilo ducha!',3)}\n  if(!S.tst&&S.p.f===3")
-d.v("'tst','gomb'];","'tst','gomb','duch'];")
-d.v("say('Vchodové dvere sú zamknuté na ťažkú visiacu zámku a v škárach je námraza. Vonku je len sneh a ticho… Bez Ely odtiaľto neodídem.',5)","say('Som duch, ale tento dom ma drží. Bez Ely neodídem.',4.5)")
-d.w()
 d=F('dom2l.js')
 d.v("function litSprite(set,key,x,y,flip,k){set=setOf",DUCH+"""// v mesačnom svetle (nie v pivnici) Torovi čoraz častejšie preblikne kostra, premena príde až na konci vo filme
 im('kost','img/spolu/kost.webp?n=2615q');const KOS="""+KOS+""";
 function kostK(){const p=S.p;if(p.f<1||p.hide||S.act||S.death||S.kon>0||ROOM())return 0;const T=S.fire.filter(v=>v>0).length>4?5:Math.max(6,15-1.5*SHARDS.filter(v=>v.got).length),u=S.t%T;if(S.t<20||u>.7)return 0;return Math.sin(u/.7*Math.PI)*(.72+.28*Math.sign(Math.sin(u*38)))}
 function kostra(a,x,y,fl,k){if(!ok(IMG.kost))return;const q=KOS[a==='stoji'?8:Math.floor((((S.p.wd/360)%1+1)%1)*8)%8],m=.97;tg.setTransform(1,0,0,1,0,0);tg.globalCompositeOperation='source-over';tg.clearRect(0,0,600,600);tg.save();tg.translate(300,580);if(fl)tg.scale(-1,1);tg.drawImage(IMG.kost,q[0],q[1],q[2],q[3],q[4]*m,q[5]*m,q[2]*m,q[3]*m);tg.restore();duchFarba();const o=g.globalAlpha;g.globalAlpha=o*k;g.drawImage(TC,x-300,y-580);g.globalAlpha=o;if(!S.seen.kos&&k>.6&&!S.msg){S.seen.kos=1;say('Čo to bolo? Videl som svoje kosti!',3)}}
 """+"function litSprite(set,key,x,y,flip,k){DUCH=set==='boy';set=setOf")
-d.v("  g.drawImage(TC,x-ox,y-oy)}\nfunction shadow","  if(DUCH){duchFarba();duchZiara(x,y)}g.drawImage(TC,x-ox,y-oy)}\nfunction shadow")
+d.v("  g.drawImage(TC,x-ox,y-oy)}\nfunction shadow","  if(DUCH){bledost();duchFarba();duchZiara(x,y)}g.drawImage(TC,x-ox,y-oy)}\nfunction shadow")
 d.v("pohyb(tg,s,a,i,PMR[s]);tg.restore();tonuj(x,y);return true}","pohyb(tg,s,a,i,PMR[s]);tg.restore();DUCH=s==='torl'||s==='torp';const kk=s==='torl'&&/^(chodza|beh|stoji)$/.test(a)?kostK():0,o=g.globalAlpha;if(kk)g.globalAlpha=o*(1-.85*kk);tonuj(x,y);g.globalAlpha=o;if(kk)kostra(a,x,y,fl,kk);return true}")
 d.w()
 # ---------- úvodné karty domov
@@ -94,8 +87,7 @@ riadok('Za zrkadlom je zima. Niekde v tme šteká malý pes.','Za zrkadlom je zi
 riadok('Tadiaľto som prišiel. Ďalej za Elou ma pustí až o polnoci.','Stopa mizne v zrkadle. Pustí ma až o polnoci.','The trail vanishes into the mirror. It won’t let me through until midnight.','Die Spur verschwindet im Spiegel. Er lässt mich erst um Mitternacht durch.')
 riadok('Mám všetkých šesť! Mesiac bude zas celý.','Mám všetkých šesť! Bez nich bude Tieň slabší.','I’ve got all six! Without them the Shadow will be weaker.','Ich habe alle sechs! Ohne sie wird der Schatten schwächer.')
 riadok('Musíme nájsť Elu… skôr, než si Mesiac vezme aj ju.','Tam je! Nesie ju k škole. Fifo, ideme!','There she is! It’s taking her to the school. Fifo, let’s go!','Da ist sie! Er bringt sie zur Schule. Fifo, los!')
-riadok('Vchodové dvere sú zamknuté na ťažkú visiacu zámku a v škárach je námraza. Vonku je len sneh a ticho… Bez Ely odtiaľto neodídem.','Som duch, ale tento dom ma drží. Bez Ely neodídem.','I’m a ghost, but this house holds me. I won’t leave without Ela.','Ich bin ein Geist, aber dieses Haus hält mich fest. Ohne Ela gehe ich nicht.')
-N=[('Zrkadlo zo mňa spravilo ducha!','The mirror turned me into a ghost!','Der Spiegel hat mich in einen Geist verwandelt!'),
+N=[('Som čoraz bledší. Mením sa na ducha!','I’m getting paler and paler. I’m turning into a ghost!','Ich werde immer blasser. Ich verwandle mich in einen Geist!'),
 ('Čo to bolo? Videl som svoje kosti!','What was that? I saw my own bones!','Was war das? Ich habe meine Knochen gesehen!'),
 ('Čierna stopa… Niečo tadiaľto vlieklo Elu.','A black trail… Something dragged Ela this way.','Eine schwarze Spur… Etwas hat Ela hier entlanggezerrt.'),
 ('zdvihnúť gombík','pick up the button','den Knopf aufheben'),

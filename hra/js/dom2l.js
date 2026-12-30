@@ -172,9 +172,10 @@ function lightAt(x,y){let w=0,c=[0,0,0];for(const L of LIGHTS){if(!Lon(L))contin
   let m=0;for(const M of MOON){m+=clamp(1-Math.hypot(x-M[0],y-M[1])/(M[2]*2.4),0,1)}return {w:Math.min(1,w),c:w?c.map(v=>v/w):[255,170,80],m:Math.min(1,m)}}
 const TC=document.createElement('canvas');TC.width=600;TC.height=600;const tg=TC.getContext('2d');tg.imageSmoothingQuality='high';g.imageSmoothingQuality='high';
 let FROST=0,GOLD=0; // námraza a zlatenie pred rozplynutím na hviezdičky
-// Tor je po prechode zrkadlom duch (marti 30. 12.): bledý, jemne svieti, pri zemi sa stráca
-let DUCH=0;function duchFarba(){tg.globalCompositeOperation='source-atop';tg.fillStyle='rgba(188,210,255,.36)';tg.fillRect(0,0,600,600);tg.globalCompositeOperation='destination-out';const q=tg.createLinearGradient(0,530,0,584);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.42)');tg.fillStyle=q;tg.fillRect(0,530,600,70);tg.globalCompositeOperation='source-over'}
-function duchZiara(x,y){const r=135,a=.2+.045*Math.sin(S.t*2.1),q=g.createRadialGradient(x,y-98,8,x,y-98,r);q.addColorStop(0,'rgba(150,188,255,'+a+')');q.addColorStop(1,'rgba(150,188,255,0)');g.save();g.globalCompositeOperation='lighter';g.fillStyle=q;g.fillRect(x-r,y-98-r,2*r,2*r);g.restore()}
+// Tor v Dome 2 postupne bledne na ducha (marti 30. 12. 03:59): na začiatku je farebný, s úlomkami, sklíčkami a teplom bledší
+let DUCH=0;function bledost(){const c=SHARDS.filter(v=>v.got).length+GLA.filter(v=>v.got).length,k=Math.min(1,c/10+(S.fire.filter(v=>v>0).length>4?.3:0));S.bl=S.bl===undefined?k:S.bl+(k-S.bl)*.01;if(S.bl>.28&&!S.seen.bl&&!S.msg&&!S.act&&!S.death&&S.p.mode==='walk'&&P.st!=='chase'){S.seen.bl=1;say('Som čoraz bledší. Mením sa na ducha!',3.5)}return S.bl}
+function duchFarba(){const k=S.bl||0;if(k<.01)return;tg.globalCompositeOperation='source-atop';tg.fillStyle='rgba(188,210,255,'+.38*k+')';tg.fillRect(0,0,600,600);tg.globalCompositeOperation='destination-out';const q=tg.createLinearGradient(0,530,0,584);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,'+.42*k+')');tg.fillStyle=q;tg.fillRect(0,530,600,70);tg.globalCompositeOperation='source-over'}
+function duchZiara(x,y){const r=135,a=(S.bl||0)*(.2+.045*Math.sin(S.t*2.1)),q=g.createRadialGradient(x,y-98,8,x,y-98,r);q.addColorStop(0,'rgba(150,188,255,'+a+')');q.addColorStop(1,'rgba(150,188,255,0)');g.save();g.globalCompositeOperation='lighter';g.fillStyle=q;g.fillRect(x-r,y-98-r,2*r,2*r);g.restore()}
 // v mesačnom svetle (nie v pivnici) Torovi čoraz častejšie preblikne kostra, premena príde až na konci vo filme
 im('kost','img/spolu/kost.webp?n=2615q');const KOS=[[0,0,95,212,-46,-212],[99,0,69,214,-42,-214],[172,0,85,213,-45,-213],[261,0,92,215,-46,-215],[357,0,46,218,-25,-218],[407,0,97,211,-51,-211],[508,0,88,216,-46,-216],[600,0,55,217,-26,-217],[659,0,55,215,-31,-215]];
 function kostK(){const p=S.p;if(p.f<1||p.hide||S.act||S.death||S.kon>0||ROOM())return 0;const T=S.fire.filter(v=>v>0).length>4?5:Math.max(6,15-1.5*SHARDS.filter(v=>v.got).length),u=S.t%T;if(S.t<20||u>.7)return 0;return Math.sin(u/.7*Math.PI)*(.72+.28*Math.sign(Math.sin(u*38)))}
@@ -189,7 +190,7 @@ function tonuj(x,y){const ox=300,oy=580,L=lightAt(x,y-80);tg.globalCompositeOper
   if(L.w>0.05){const gr=tg.createLinearGradient(0,0,600,0);const c='rgba('+L.c.map(Math.round).join(',')+',';gr.addColorStop(0,c+(.16*L.w)+')');gr.addColorStop(1,c+(.04*L.w)+')');tg.fillStyle=gr;tg.fillRect(0,0,600,600)}
   tg.fillStyle='rgba(120,160,255,'+(0.02+0.05*L.m)+')';tg.fillRect(0,0,600,600);
   if(FROST>0){tg.fillStyle='rgba(125,192,255,'+FROST*.75+')';tg.fillRect(0,0,600,600)}if(GOLD>0){tg.fillStyle='rgba(255,236,175,'+GOLD*.6+')';tg.fillRect(0,0,600,600)}
-  if(DUCH){duchFarba();duchZiara(x,y)}g.drawImage(TC,x-ox,y-oy)}
+  if(DUCH){bledost();duchFarba();duchZiara(x,y)}g.drawImage(TC,x-ox,y-oy)}
 function shadow(x,y,w,a){const gr=g.createRadialGradient(x,y,0,x,y,w);gr.addColorStop(0,'rgba(0,0,6,'+a+')');gr.addColorStop(1,'rgba(0,0,6,0)');g.save();g.translate(x,y);g.scale(1,.25);g.translate(-x,-y);g.fillStyle=gr;g.fillRect(x-w,y-w,w*2,w*2);g.restore()}
 function boyKey(p){const st=S.skel?'kost-':'tor-',set=S.skel?'kost':'boy';
   if(p.jh){const n=nfr(set,st+'skok-');return st+'skok-'+(1+Math.min(n-1,Math.floor((p.jv>0?.5-p.jv/1120:.5+(-p.jv)/1120)*n)))}
