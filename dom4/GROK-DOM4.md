@@ -3,7 +3,7 @@
 **Grok, pre Dom 4 platí len tento súbor.** Čierny kôň ani drevený vlk už neplatia (marti, 30. 12.: vlk bol na deti príliš strašidelný). Staré obrázky v `dom4/` a `koniky/` nie sú predloha štýlu.
 
 **Hotové ✅:** karta kohúta `dom4/kohut/kohut-karta.png`. Je dobrá, netreba ju prerábať.
-**Kresli teraz LEN jednu izbu z časti A a ukáž ju martimu.** Celý dom naraz nekresli, podľa schválenej izby pôjdu ostatné.
+**Izba z časti A je nakreslená ✅** (`dom4/izba-kolotoc.png`). Neprekresľuj ju, rozmery, lampy a steny dorovnal Claude (`dom4/izba-kolotoc-upravena.png`). **Teraz nekresli nič**, ďalšie izby prídu, keď marti upravenú izbu schváli.
 
 **Tón:** detská hra, napínavá a trochu strašidelná, nie hrôzostrašná.
 
