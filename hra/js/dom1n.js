@@ -144,12 +144,18 @@ const S={t:0,svk:{},emerge:1.6,safeT:3,p:{x:1175,y:474,f:3,face:1,wd:0,mv:false,
 // marti 27. 12. 03:32: koniec Domu 1 je spomienka → výber domov → (po výbere Domu 2) film → Dom 2. Film hrá dom1n.js pri #dom1n-film (hub.js), len raz.
 /* marti 27. 12. 21:10: postup v dome sa ukladá (lumi2.dom1n.save), aby nová verzia hry ani zatvorenie neposlali Tora od začiatku */
 const SAVEK='lumi2.postup',SAVEF=['inv','used','placed','shards','lives','trap','keyDrop','steam','mid','mirror','wellUp','krb','wellTry','stoneP','grU','roomSeen','readL','rShard','rChest','elaSaid','svk','keyF','klkTry','cnd','tst','gomb'];
-function saveGame(){if(S.end||S.death||S.flash>0||S.act||S.room||S.p.mode!=='walk'||S.p.hide||S.emerge>0)return;const o={v:1,p:[S.p.f,Math.round(S.p.x)],lock:!!S.lockT,grT:!!S.grT};for(const k of SAVEF)if(S[k]!==undefined)o[k]=S[k];try{const a=JSON.parse(localStorage.getItem(SAVEK)||'{}')||{};a.dom1=o;localStorage.setItem(SAVEK,JSON.stringify(a))}catch(e){}}
+function saveGame(){if(S.skus||S.end||S.death||S.flash>0||S.act||S.room||S.p.mode!=='walk'||S.p.hide||S.emerge>0)return;const o={v:1,p:[S.p.f,Math.round(S.p.x)],lock:!!S.lockT,grT:!!S.grT};for(const k of SAVEF)if(S[k]!==undefined)o[k]=S[k];try{const a=JSON.parse(localStorage.getItem(SAVEK)||'{}')||{};a.dom1=o;localStorage.setItem(SAVEK,JSON.stringify(a))}catch(e){}}
 function loadGame(){let o=null;try{o=(JSON.parse(localStorage.getItem(SAVEK))||{}).dom1}catch(e){}if(!o||o.v!==1)return false;for(const k of SAVEF)if(o[k]!==undefined)S[k]=o[k];if(o.lock)S.lockT=-9;if(o.grT)S.grT=-99;if(S.trap)S.trapT=1;if(S.used&&S.used.kluc)S.levF=S.trap?10:1;
   S.p.f=o.p[0];S.p.x=o.p[1];S.p.y=FY(S.p.f,S.p.x);S.p.mode='walk';S.emerge=0;S.safeT=5;S.elaSaid=1;S.camSnap=1;S.resumed=1;return true}
 let saveT=4;function saveTick(dt){saveT-=dt;if(saveT<=0){saveT=2;saveGame()}}
 addEventListener('pagehide',()=>saveGame());document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame()});
 const FILMMODE=location.hash==='#dom1n-film';if(FILMMODE){S.end=3;S.pz={fin:1,b:[],e:0,t:0,done:1,moves:0};S.emerge=0}else loadGame();
+// ===== SKÚŠKA: skratka do finále (marti 31. 12. 00:43), pred vydaním odstrániť =====
+if(!FILMMODE){const b=document.createElement('button');b.textContent='⏭ Finále';b.title='Skúška: rovno k zrkadlu po polnoci';b.style.cssText="position:fixed;right:12px;top:78px;z-index:4;min-height:44px;padding:6px 16px;border-radius:22px;border:2px solid #c9a24a;background:#17111fdd;color:#f3e9d2;font:600 19px 'EB Garamond',Georgia,serif;cursor:pointer;touch-action:manipulation";
+  const chod=()=>{const p=S.p;b.blur();if(S.end||S.room||S.dial||S.death||S.skus)return;saveGame();S.skus=1;b.remove();S.emerge=0;S.act=null;S.msg=null;S.elaSaid=1;S.tst=1;S.safeT=30;Object.assign(p,{hide:null,f:3,x:1290,y:FY(3,1290),vx:0,jh:0,mode:'walk',face:-1,alpha:1});S.camSnap=1;GR.t=Math.max(GR.t||0,40);midnight()};
+  b.addEventListener('click',chod);document.body.append(b);addEventListener('hashchange',()=>b.remove());
+  let n=0,t=0;addEventListener('keydown',e=>{if(e.code!=='KeyK'||e.repeat)return;const c=performance.now();n=c-t<900?n+1:1;t=c;if(n>2)chod()})}
+// ===== koniec skúšky =====
 // hračky ako nástrahy: treba ich preskočiť (▲), dotyk = pokus preč
 const TOYS=[
   {k:'mys',f:2,x:2000,x0:1760,x1:2240,sp:200,dir:1,w:70,h:52,run:6,lab:'Naťahovacia myš ťa zelektrizovala!'},
