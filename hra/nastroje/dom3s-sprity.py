@@ -34,6 +34,18 @@ for n,I in V.items():
 A.crop((0,0,W,y+r)).save(O+'img/nabytok.webp',quality=92); print(M)
 at=json.loads(subprocess.check_output(['node','-e',"const t=require('fs').readFileSync('nastroje/dom3n-zdroj/0-atlas.js','utf8');console.log(JSON.stringify(new Function(t+';return ATL')()))"]))
 at={k:at[k] for k in ('tor','ucitel','fifo','veci')}
+# Tieň Mesiaca s Elou, kolotoč v diaľke, čierna stopa a úlomky
+import cv2 as _c
+TI=Image.open(Z+'tien-mesiaca.png').convert('RGBA'); _,LB,ST,_x=_c.connectedComponentsWithStats(_c.dilate((np.array(TI)[:,:,3]>25).astype('uint8'),np.ones((15,15)))); TV={}; big=[i for i in range(1,len(ST)) if ST[i][4]>2000]
+big.sort(key=lambda i:(ST[i][1]>900,ST[i][0]))
+for i,n,q in zip(big,('tien1','tien2','kolotoc','stopa1','stopa2','ulomok1','ulomok2','ulomok3'),(.62,.62,.62,.62,.62,.2,.2,.26)):
+    x0,y0,w0,h0=ST[i][:4]; C=np.array(TI)[y0:y0+h0,x0:x0+w0].copy(); C[LB[y0:y0+h0,x0:x0+w0]!=i]=0
+    TV[n]=Image.fromarray(C).resize((round(w0*q),round(h0*q)),Image.LANCZOS)
+TA=Image.new('RGBA',(1400,760)); x=y=r=0; TM={}
+for n,I in TV.items():
+    if x+I.width>1400: x=0; y+=r+4; r=0
+    TA.paste(I,(x,y)); TM[n]=[x,y,I.width,I.height]; x+=I.width+4; r=max(r,I.height)
+TA.crop((0,0,1400,y+r)).save(O+'img/tien.webp',quality=92); print(TM)
 # koniec palice v každej snímke učiteľa (tam visí lampáš)
 U=np.array(Image.open('img/dom3n/ucitel.webp').convert('RGBA')); H={}
 for a,F in at['ucitel'].items():
@@ -44,5 +56,5 @@ for a,F in at['ucitel'].items():
         if a=='otocka' and len(H[a])>5: j=wx.argmin()
         else: j=wx.argmax()
         H[a].append([int(wx[j]),int(ys[j]+q[5])])
-open(O+'js/atlas.js','w').write('const ATL='+json.dumps(at,separators=(',',':'))+';\nconst NAT='+json.dumps(M)+';\nconst HAK='+json.dumps(H,separators=(',',':'))+';\n')
+open(O+'js/atlas.js','w').write('const ATL='+json.dumps(at,separators=(',',':'))+';\nconst NAT='+json.dumps(M)+';\nconst TAT='+json.dumps(TM)+';\nconst HAK='+json.dumps(H,separators=(',',':'))+';\n')
 print({a:v[:6] for a,v in H.items()})
