@@ -5,7 +5,7 @@ function fit(){VW=Math.round(Math.max(900,Math.min(1800,VH*innerWidth/innerHeigh
 addEventListener('resize',fit);fit();
 const MOB=matchMedia('(pointer:coarse)').matches,TEL=MOB&&Math.min(innerWidth,innerHeight)<600,ZK=TEL?.72:.56,UI=TEL?1.3:1,W=2880,H=1830,TOP=-900;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,u)=>a+(b-a)*u,ease=u=>u*u*(3-2*u),rnd=(a,b)=>a+Math.random()*(b-a),cyk=(d,c,n)=>((d/c*n)%n+n)%n;
-const IMG={};let nacit=0;for(const k of ['skola','nabytok','tor','ucitel','fifo','veci','zivot','tien']){const i=IMG[k]=new Image();i.onload=()=>nacit++;i.src='img/'+k+'.webp?v=3'}
+const IMG={};let nacit=0;for(const k of ['skola','nabytok','tor','ucitel','fifo','veci','zivot','tien']){const i=IMG[k]=new Image();i.onload=()=>nacit++;i.src='img/'+k+'.webp?v=4'}
 // ===== ovládanie a zvuk =====
 const keys={},pressed={},MAP={ArrowLeft:'L',KeyA:'L',ArrowRight:'R',KeyD:'R',ArrowUp:'U',KeyW:'U',Space:'U',ArrowDown:'D',KeyS:'D',KeyE:'D',Enter:'D',KeyF:'F'};
 let started=false,mute=false;const AU={},SFX={};
@@ -113,7 +113,7 @@ function drawUlomky(){for(let i=0;i<6;i++){const u=ULO[i],e=u.z?(S.t-u.t)/.7:0;i
 // Tieň letí ponad strechu ku kolotoču
 const TIE=()=>{const f=S.fin;return f&&f.t>13.6?clamp((f.t-13.6)/7.4,0,1):0};
 function drawTien(){const f=S.fin;if(!(f&&f.t>13.2||S.zvoni))return;const o=S.zvoni?1:clamp((f.t-13.2)/2,0,1),q=TAT.kolotoc,kx=1960,ky=-352;g.save();g.beginPath();g.rect(0,TOP,W,-374-TOP);g.clip();g.globalAlpha=o;svetlo(kx,ky-90,260,'255,170,80',.4*o*(1+.05*Math.sin(S.t*7)));g.drawImage(IMG.tien,q[0],q[1],q[2],q[3],kx-q[2]*.4,ky-q[3]*.8,q[2]*.8,q[3]*.8);g.restore();
-  const u=TIE();if(!u||u>=1)return;const e=u*u*(1.6-.6*u),x=lerp(930,1900,e),y=lerp(-470,-560,Math.sin(u*Math.PI))+Math.sin(S.t*2.2)*12*(1-u),k=lerp(1,.24,e),al=clamp(u*8,0,1)*clamp((1-u)*7,0,1),m=.5+.5*Math.sin(S.t*2.6);for(const [n,a] of [['tien1',1],['tien2',m]]){const z=TAT[n];g.globalAlpha=al*a;g.drawImage(IMG.tien,z[0],z[1],z[2],z[3],x-z[2]*k*.75,y-z[3]*k*.5,z[2]*k,z[3]*k)}g.globalAlpha=1}
+  const u=TIE();if(!u||u>=1)return;const e=u*u*(1.6-.6*u),x=lerp(930,1900,e),y=lerp(-470,-560,Math.sin(u*Math.PI))+Math.sin(S.t*2.2)*12*(1-u),k=lerp(1,.24,e),al=clamp(u*8,0,1)*clamp((1-u)*7,0,1),m=.5+.5*Math.sin(S.t*2.6);for(const [n,a] of [['tien1',1],['tien2',m]]){const z=TAT[n];g.globalAlpha=al*a;g.drawImage(IMG.tien,z[0],z[1],z[2],z[3],x-z[2]*k*.75,y-z[3]*k*.5,z[2]*k,z[3]*k)}g.globalAlpha=1;svetlo(x+32*k,y,230*k,'185,215,255',(.3+.06*Math.sin(S.t*3))*al)}
 function updGlobus(dt){stopy();const p=S.p,tu=p.f===1&&!p.tr;if(GL.st==='stoji'){GL.v=0;if(tu&&!S.death){if(S.mam&&!S.vid.gl1){S.vid.gl1=1;GL.t=Math.min(GL.t,.8)}GL.t-=dt}if(GL.t<=0){GL.st='kyve';GL.t=1.15;sfx('squeak',.3,.75)}return}
   if(GL.st==='kyve'){GL.t-=dt;GL.k=Math.sin(S.t*17)*5;if(GL.t<=0){GL.k=0;GL.st='ide';GL.rz=0;raz('glo','Glóbus! Preskočiť!',1.8)}return}
   GL.v=Math.min(330,GL.v+dt*420);GL.x+=GL.s*GL.v*dt;GL.o+=GL.s*GL.v*dt;GL.vh=(GL.vh||0)-900*dt;GL.h+=GL.vh*dt;if(GL.h<=0){GL.h=0;GL.vh=Math.random()<.5?rnd(60,130):0;if((GL.rz-=dt)<=0){GL.rz=.09;sfx('s-land',tu?.16:.05,rnd(.7,.95))}}
