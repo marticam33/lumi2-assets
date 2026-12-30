@@ -14,7 +14,7 @@ function sfx(n,v=.4,r=1){if(!started||mute)return;const a=SFX[n]||(SFX[n]=new Au
 const kd=k=>{if(!keys[k])pressed[k]=true;keys[k]=true;audio()},ku=k=>{keys[k]=false};
 addEventListener('keydown',e=>{const k=MAP[e.code];if(k){if(e.code==='Space'&&!keys.U)pressed.J=true;kd(k);e.preventDefault()}});addEventListener('keyup',e=>{const k=MAP[e.code];if(k)ku(k)});addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 for(const b of document.querySelectorAll('[data-k]')){const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(x){}b.classList.add('on');kd(k)});for(const v of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(v,()=>{b.classList.remove('on');ku(k)})}
-cv.addEventListener('pointerdown',()=>{audio();if(S.kon>1.2)start0();else if(S.uv||S.fin&&S.fin.t>5)S.klik=1});document.getElementById('znova').onclick=()=>start0();document.getElementById('zvuk').onclick=e=>{mute=!mute;audio();e.currentTarget.style.opacity=mute?.4:1};
+cv.addEventListener('pointerdown',()=>{audio();if(S.kon>1.2)start0();else if(S.uv||S.fin&&S.fin.t>5)S.klik=1});document.getElementById('znova').onclick=()=>start0();document.getElementById('finale').onclick=e=>{e.currentTarget.blur();audio();finale()};document.getElementById('zvuk').onclick=e=>{mute=!mute;audio();e.currentTarget.style.opacity=mute?.4:1};
 // ovládač: ✕ skok, □ činnosť, R1 Fifo
 const PAD={};function pad(){const G=(navigator.getGamepads?[...navigator.getGamepads()]:[]).find(x=>x);if(!G)return;const b=i=>G.buttons[i]&&G.buttons[i].pressed,x=G.axes[0]||0,y=G.axes[1]||0,N={L:b(14)||x<-.4,R:b(15)||x>.4,U:b(12)||y<-.6||b(0),D:b(13)||y>.6||b(2),F:b(5)};if(b(0)&&!PAD.J)pressed.J=true;PAD.J=b(0);for(const k in N){if(N[k]&&!PAD[k])kd(k);if(!N[k]&&PAD[k])ku(k);PAD[k]=N[k]}}
 // ===== svet: f 0 kabinet a chodba, f 1 trieda, f 2 zvonica =====
@@ -174,6 +174,8 @@ const smer=(o,Z,tx,ty,dt,v=2.2)=>{const w=VW/Z,h=VH/Z,k=S.snap?1:1-Math.exp(-dt*
 const ZC=()=>Math.min(VH/(H-TOP),VW/W);
 const UVT=[[.6,4.4,'Tieň Mesiaca vláči Elu z domu do domu.'],[4.9,8.8,'Zvonu zobral srdce. Kým nezazvoní, učiteľ nikoho nepustí.'],[9.3,13.6,'Čierna stopa! Fifo vrčí. Tadiaľto ju niesol.']];
 const FNT=[[5.2,8.8,'„Zvoní? Tak teda… koniec vyučovania.“'],[14,17.4,'Zvon ho vyplašil. Tam je! Nesie Elu!'],[17.8,21.6,'Letí ku kolotoču.'],[22.2,25.6,'Na okne ostala jej stuha. Fifo, ideme!']];
+// skratka na skúšanie: Tor stojí pri zvone so srdcom, ▼ spustí záver
+function finale(){start0();S.uv=0;S.zv=0;S.klik=0;S.t=0;S.mam=1;const p=S.p;p.f=2;p.y=FL[2].y;p.x=BELL.x-20;p.face=1;S.snap=1;say('Stlač ▼ a zazvoň.',4)}
 function updUvod(dt){const t=S.uv+=dt;S.zv=Math.sin(t*2.1)*.13*clamp((t-3.5)/1.5,0,1)*clamp((11-t)/2,0,1);if(t<4.3)smer(0,ZC(),W/2,0,dt);else if(t<8.7)smer(0,ZK*1.15,BELL.x,-420,dt,1.8);else smer(0,ZK,S.p.x+70,S.p.y-330,dt,2);
   if(t>8.9){FI.dir=1;const v=t-8.9;if(v<.5){FI.an='beh';FI.x=lerp(1200,1236,v*2);FI.wd+=dt*160}else if(v<3){FI.an='hrabe';FI.t=(v*.55)%1.1}else FI.an='sedi';if(!S.vid.vr&&v>.6){S.vid.vr=1;sfx('vrci',.7)}}
   if(t>.7&&(pressed.D||pressed.U||pressed.L||pressed.R||pressed.F||S.klik)||t>13.8){S.uv=0;S.zv=0;S.snap=t<13;FI.an='sedi';S.klik=0;S.t=0;say('Srdce zvona musel nechať niekde v škole.',3.8)}}
