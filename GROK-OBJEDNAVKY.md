@@ -35,6 +35,20 @@ Single object, game prop for a children's adventure game, soft 3D cartoon render
 
 ---
 
+## PRIORITA 43 – Film Domu 1: Tieň Mesiaca odnáša Elu v zrkadle (30. 12. 2026)
+
+Jeden krátky záber, ktorý nahradí 35,5–39 s vo filme Domu 1. Dnes sa tam Ela v zrkadle usmieva a máva, v novom príbehu ju však odnáša čierny Tieň Mesiaca. Ela je po prechode zrkadlom duch: bledá, jemne svietiaca, v bielej nočnej košeli.
+
+**Referencie:** [zrkadlo z dnešného filmu](https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-sgcf72/dom1/ref/ref-p43-zrkadlo-film.jpg) (rovnaké zrkadlo, povala, sviečky a záber) · [Tieň Mesiaca s Elou](https://github.com/marticam33/lumi2-assets/blob/claude/project-thread-sgcf72/dom1/ref/ref-p43-tien-ela.jpg) (presná podoba oboch)
+
+| Súbor | Prompt | Stav |
+|---|---|---|
+| `dom1/film3/film1-tien.mp4` | `Animate the first reference image as the starting composition, but without the smiling girl. Static front view of the ornate mirror in the dark attic, candles flickering, clocks on both sides, camera very slowly pushing in. Inside the glowing mirror is a cold snowy moonlit night. The Moon Shadow from the second reference (tall black cloak of smoke without legs, pale crescent-moon face with one glowing eye) glides away from us into the depth of the mirror, carrying the little ghost girl from the second reference in one arm. She is pale and softly glowing, in a long white nightgown, brown pigtails with pink bows, frightened, reaching one hand back towards us. They get smaller and vanish in the snowy dark, black smoke trails dissolve on the glass. Soft 3D cartoon animated family film style, spooky but suitable for children, no blood, no text, no smiling, no speech.` | ⬜ |
+
+**Video:** 4–5 sekúnd, 16:9, 1280×720 alebo viac, 24 fps, mp4 (H.264), bez hudby a bez hlasu.
+
+---
+
 ## PRIORITA 1 – Dom 2: Búdny dvor (už sa hrá s dočasnou grafikou)
 
 Tor (už kostlivec) prejde zrkadlom na starý dvor plný psích búd. Stráži ho obrovské šteňa **Búrka**, ktoré miluje kosti… a Tor je samá kosť. Tor musí nájsť píšťalku, veľkú kosť a starú deku, aby sa Búrka upokojil. Potom si spomenie: Búrka bol jeho pes.
