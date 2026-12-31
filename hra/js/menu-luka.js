@@ -26,7 +26,7 @@ const seq={};function pose(id,list,t){seq[id]={list,i:-1,next:t};stepPose(id,t)}
 function stepPose(id,t){const q=seq[id];while(q&&t>=q.next){q.i++;const p=q.list[q.i];if(!p){delete seq[id];A[id].pose=null;A[id].stT=t-9e3;return}A[id].pose=p;A[id].pt=q.next;q.next+=p[2]}}
 // Tor zamáva a smeje sa; Ela sa chichoce do dlane a len raz za čas vyskočí od radosti; Fifo sa prikrčí k hre, vrtí chvostom a sadne si
 const wave=()=>[F('tor-smiech',71,63,1.2),F('tor-smiech',24,60,1.1),F('tor-smiech',62,71,1.2)];
-const bones=()=>[F('kost-lak',117,100,1.4),F('kost-lak',82,97,1),F('kost-lak',98,117,1.3)];
+const bones=()=>[F('kost-lak',18,36,1.1),F('kost-lak',36,42,.5),F('kost-lak',36,18,1.1)];
 const giggles=()=>[F('ela-smiech',13,25,1.3),F('ela-smiech',33,51,1.1),F('ela-smiech',51,36,1.1),F('ela-smiech',25,13,1.3)];
 const hopEla=()=>{return[F('ela-smiech',13,25,1.3),F('ela-smiech',57,98,1.05)]};
 const bow=()=>[F('burka-hra',14,64,1.15),F('burka-hra',28,12,1.2)],sit=()=>[F('burka-hra',92,120),F('burka-hra',120,106)];
@@ -125,8 +125,8 @@ function moonStep(t,dt){if(!moon.t){moon.t=t;moon.len=16000}
   moon.sh=p==='shine'?Math.sin(Math.PI*u):0;
   if(p==='shine'&&u>.12&&!shock&&!kost){stop();shock={t,done:false};pose('tor',[F('tor-lak',34,56,1.1),F('tor-lak',56,72,.6)],t)}
   if(p==='shine'&&u>.52&&shock&&!shock.done){shock.done=true;change(1,t);
-    // zľakne sa sám seba: pozrie si na ruky, nadskočí a nakoniec sa rozosmeje; Ela si zakryje ústa a potom sa smeje s ním
-    pose('tor',[F('kost-lak',18,42),F('kost-lak',45,119)],t);pose('ela',[F('ela-smiech',13,25,1.3),F('ela-smiech',33,48),F('ela-smiech',48,54,.25),F('ela-smiech',54,36),F('ela-smiech',25,13)],t);pose('burka',[F('burka-hra',92,120),F('burka-hra',120,106,.6)],t);bark(.2);play('rattle',vol*.4)}
+    // zľakne sa sám seba: pozrie si na ruky, zosmutnie a skloní hlavu, nesmeje sa (marti 31. 12.); Ela si zakryje ústa
+    pose('tor',[F('kost-lak',18,42),F('kost-lak',45,54,.7),F('kost-lak',69,84,.6),F('kost-lak',84,72,.6),F('kost-lak',24,18,.5)],t);pose('ela',[F('ela-smiech',13,25,1.3),F('ela-smiech',33,48),F('ela-smiech',48,54,.25),F('ela-smiech',54,36),F('ela-smiech',25,13)],t);pose('burka',[F('burka-hra',92,120),F('burka-hra',120,106,.6)],t);bark(.2);play('rattle',vol*.4)}
   if(shock&&shock.done&&t-shock.t>5300){shock=null}
   if(p==='out'&&u>.62&&kost&&!(crowd('tor',120)&&u<.98)){change(0,t);pose('tor',wave(),t);giggle('ela',.25)}
   // v pokoji ho otáča príbeh alebo ťuknutie, nie časovač
@@ -151,12 +151,13 @@ function grass(g,x,y,k){const w=200*k,h=34*k,sx=x-w/2,sy=Math.min(VH-h,y-h+9*k),
 function spr(g,name,f,x,y,k,d,alpha){const q=SH[name];if(!ok(q.i)||alpha<=0)return;const w=q.i.naturalWidth/q.c,h=q.i.naturalHeight/Math.ceil(q.n/q.c);f=clamp(f,0,q.n-1);g.save();g.globalAlpha=alpha;g.translate(x,y);k*=q.m;g.scale(d*k,k);g.drawImage(q.i,f%q.c*w,(f/q.c|0)*h,w,h,-w/2,-h+q.b,w,h);g.restore()}
 const run=(name,s)=>{const q=SH[name];return Math.floor(s/q.step)%q.n},pong=(t,a,b,ms)=>{const n=b-a,u=Math.floor(t/ms)%(2*n);return a+(u<n?u:2*n-u)};
 // st = státie (od, do, ms na snímku), stop = zabrzdenie z behu, turn = otočka cez pohľad na nás
-const ANI={tor:{beh:'tor-beh',st:['tor-lak',20,33,85],stop:['tor-lak',4,20],turn:['tor-smiech',70,63]},kost:{beh:'kost-beh',st:['kost-lak',111,120,90],stop:['kost-lak',3,9],turn:['kost-lak',117,102]},
+// kostlivec v pokoji: snímky 99–120 majú otvorenú čeľusť a vyzerajú ako smiech, preto stojí v 16–20
+const ANI={tor:{beh:'tor-beh',st:['tor-lak',20,33,85],stop:['tor-lak',4,20],turn:['tor-smiech',70,63]},kost:{beh:'kost-beh',st:['kost-lak',16,20,220],stop:['kost-lak',3,16],turn:['kost-lak',12,20]},
   ela:{beh:'ela-beh',st:['ela-smiech',12,16,150],stop:['ela-smiech',1,12],turn:['ela-smiech',14,25]},burka:{beh:'burka-beh',st:['burka-hra',107,120,60],stop:['burka-hra',94,107],turn:['burka-hra',95,90]}};
 // vyberie [hárok, snímka, smer] pre túto chvíľu
 function frame(id,t,kst){const a=A[id],w=ANI[id==='tor'&&kst?'kost':id];
   const tu=(t-a.turn)/420;if(tu<1){const [sh,p,q]=w.turn,u=1-Math.abs(tu*2-1);return[sh,Math.round(p+(q-p)*u),tu<.5?-a.f:a.f]}
-  if(a.pose){let [sh,f,d]=a.pose;if(id==='tor'&&(sh[0]==='k')!==!!kst)return kst?['kost-lak',117,a.f]:['tor-lak',72,a.f];const u=clamp((t-a.pt)/d,0,1);return[sh,Math.round(f[0]+(f[1]-f[0])*u),a.f]}
+  if(a.pose){let [sh,f,d]=a.pose;if(id==='tor'&&(sh[0]==='k')!==!!kst)return kst?['kost-lak',18,a.f]:['tor-lak',72,a.f];const u=clamp((t-a.pt)/d,0,1);return[sh,Math.round(f[0]+(f[1]-f[0])*u),a.f]}
   const mv=a.sv>=(a.mv?26:40);if(mv!==!!a.mv){a.mv=mv;a.stT=t}
   if(!mv){const [sh,p,q]=w.stop,u=(t-(a.stT||0))/(Math.abs(q-p)/24*1000);if(u<1)return[sh,Math.round(p+(q-p)*u),a.f];return[w.st[0],pong(t,w.st[1],w.st[2],w.st[3]),a.f]}
   return[w.beh,run(w.beh,a.s),a.f]}
