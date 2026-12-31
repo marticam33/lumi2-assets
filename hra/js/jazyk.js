@@ -493,12 +493,12 @@ const SLOVA=[
 ['A po dome sa zakrádala ona… tichá ako sneh.','And through the house she crept… silent as snow.','Und durchs Haus schlich sie… leise wie Schnee.'],
 ['Skrýval som sa pred ňou… v každom kúte.','I hid from her… in every corner.','Ich versteckte mich vor ihr… in jedem Winkel.'],
 ['Ale ona ma našla.','But she found me.','Aber sie hat mich gefunden.'],
-['A veľmi sa nahnevala!','And she was furious!','Und sie wurde furchtbar wütend!'],
+['A rozzúrila sa ako víchrica!','And she raged like a blizzard!','Und sie tobte wie ein Schneesturm!'],
 ['Tak som zakúril.','So I lit the fire.','Also machte ich Feuer.'],
-['A celý dom… sa zrazu nadýchol.','And the whole house… suddenly breathed again.','Und das ganze Haus… atmete plötzlich auf.'],
+['A celý dom zrazu ožil!','And the whole house suddenly came alive!','Und das ganze Haus erwachte plötzlich zum Leben!'],
 ['Fifo? Aj ty si tu? V tomto svete?','Fifo? You’re here too? In this world?','Fifo? Du bist auch hier? In dieser Welt?'],
-['Lenže ja som zobudil, čo malo spať…','But I had woken what was meant to sleep…','Doch ich hatte geweckt, was schlafen sollte…'],
-['A Mesiac to videl.','And the Moon saw it.','Und der Mond hat es gesehen.'],
+['A ja som oživil, čo malo ostať spať…','And I had awakened what should have stayed asleep…','Und ich hatte geweckt, was weiterschlafen sollte…'],
+['A niekto ma celý čas sledoval…','And someone had been watching me all along…','Und jemand hatte mich die ganze Zeit beobachtet…'],
 ['Zavolal ma do svojho svetla… a bolo to krásne.','He called me into his light… and it was beautiful.','Er rief mich in sein Licht… und es war wunderschön.'],
 ['Nevedel som… čo si za to vezme.','I didn’t know… what he would take for it.','Ich wusste nicht… was er dafür nehmen würde.'],
 ['Čo… čo sa to so mnou stalo?!','What… what happened to me?!','Was… was ist mit mir passiert?!'],
@@ -507,7 +507,9 @@ const SLOVA=[
 ['Nechal mi len kosti.','He left me only bones.','Nur die Knochen ließ er mir.'],
 ['Fifo… ty ma spoznávaš? Aj takto?','Fifo… do you know me? Even like this?','Fifo… erkennst du mich? Auch so?'],
 ['Dobrý pes…','Good boy…','Braver Hund…'],
-['Tam je! Nesie ju k škole. Fifo, ideme!','There she is! It’s taking her to the school. Fifo, let’s go!','Da ist sie! Er bringt sie zur Schule. Fifo, los!'],
+['Ela! Vidím ju!','Ela! I see her!','Ela! Ich sehe sie!'],
+['Nesie ju k Mesiacu. Musím ju stihnúť!','It’s taking her to the Moon. I have to reach her in time!','Er bringt sie zum Mond. Ich muss sie rechtzeitig einholen!'],
+['Fifo, ideme!','Fifo, let’s go!','Fifo, los!'],
 // ===== minihry =====
 ['Minihra','Mini-game','Minispiel'],
 ['Ťukni, stlač šípku alebo medzerník a začni','Tap, press an arrow or space to start','Tippe oder drücke Pfeil oder Leertaste, um zu beginnen'],
@@ -577,7 +579,7 @@ const VZORY=[
 [/^(\d+) FPS · snímka (.+) ms \(najhoršia (.+)\) · výpočet (.+)$/,m=>`${m[1]} FPS · frame ${m[2]} ms (worst ${m[3]}) · work ${m[4]}`,m=>`${m[1]} FPS · Bild ${m[2]} ms (längstes ${m[3]}) · Rechnung ${m[4]}`]];
 // hlasy a filmy, ktoré majú vlastnú nahrávku: snd/vo/zosit-ely.mp3 -> snd/vo/zosit-ely_en.mp3
 // pri každej zmene cudzojazyčných nahrávok zvýšiť, inak prehliadač hrá staré z pamäte
-const NAHRANE='j=2615s';
+const NAHRANE='j=2616a';
 const NAHRATE=['snd/vo/zosit-ely.mp3','snd/vo/list-otca.mp3','snd/vo/tor-ela.mp3','snd/tor-ela.mp3','snd/ela-chyt-ma.mp3','snd/ela-tu-som.mp3','snd/tor-burka.mp3'];
 // filmy majú obraz spoločný (živá hra smie mať spolu najviac 256 MB), v inom jazyku k nemu hrá vlastná zvuková stopa video/intro_en.mp3
 const FILMY=/(^|\/)(video\/(?:intro|dom1-film|dom2-film))\.(?:mp4|webm)(\?.*)?$/;
