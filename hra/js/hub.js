@@ -82,9 +82,36 @@ window.LUMI2HUB={koniec:koniecHry,
 const VER=(document.currentScript&&document.currentScript.src.split('v=')[1])||'0';
 // Čas nahratia je v index.html pri hub.js: data-cas="<verzia> <dátum a čas>". Ukáže sa, len keď sedí s číslom vo v=.
 const CAS=((document.currentScript&&document.currentScript.dataset.cas)||'').split(' '),VERT='Verzia '+VER+(CAS[0]===VER?' · '+CAS.slice(1).join(' '):'');
-// logo hry (marti 31. 12. 18:29): x = stred, y = horný okraj, v = výška kresby bez žiary; kým sa nenačíta, vypíše sa názov písmom
-const LOGOI=new Image();LOGOI.src='img/logo.webp?v=2616c';
-window.LOGO=(g,x,y,v)=>{g.save();if(LOGOI.complete&&LOGOI.naturalWidth){const s=v/679;g.shadowBlur=0;g.imageSmoothingQuality='high';g.drawImage(LOGOI,x-617*s/2,y-40*s,617*s,759*s)}else{g.textAlign='center';g.fillStyle='#f0e2bf';g.font='700 '+Math.round(v*.17)+'px "Cinzel Decorative",serif';g.fillText('Tor Tales',x,y+v/2)}g.restore()};
+// logo hry (marti 31. 12. 18:29, rozhýbané 18:31): LOGO(g, stred x, horný okraj y, výška v kresby bez žiary, čas t od ukázania).
+// Zlaté konáriky vyrastú z motýlika, mašľa sa občas zatrepe, po mesiaci a písmenách prejde mesačný lesk. Hárok img/logo-pohyb.webp robí nastroje/nazov-hry/anim.py.
+// Pri nastavení „lite“ alebo obmedzenom pohybe v systéme logo stojí. Kým sa nenačíta, vypíše sa názov písmom.
+const LOGOI=new Image();LOGOI.src='img/logo-pohyb.webp?v=2616d';
+const LOGOM=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)')}catch(e){return{}}})(),LGN=14,LGY=656+LGN*180;let logoT0=0,logoT1=-1e9,logoC=null;
+const LGT=[[61,594],[63,624],[142,623],[164,634],[575,602],[571,630],[473,624],[526,625]];// špičky konárikov, kde sa zablysne
+window.LOGO=(g,x,y,v,t)=>{const now=performance.now(),nap=t!==undefined;if(now-logoT1>400)logoT0=now;logoT1=now;
+  if(!(LOGOI.complete&&LOGOI.naturalWidth)){logoT0=now;g.save();g.textAlign='center';g.fillStyle='#f0e2bf';g.font='700 '+Math.round(v*.17)+'px "Cinzel Decorative",serif';g.fillText('Tor Tales',x,y+v/2);g.restore();return}
+  const stoji=!nap&&(LOGOM.matches||(store.get('lumi2.set')||{}).lite);if(!nap)t=(now-logoT0)/1000;if(stoji)t=3;
+  const s=v/679,cl=u=>Math.max(0,Math.min(1,u)),ea=u=>1-Math.pow(1-cl(u),3),pr=ea(t/.6),I=LOGOI;
+  g.save();g.shadowBlur=0;g.imageSmoothingQuality='high';g.globalAlpha*=pr;const A=g.globalAlpha;
+  g.translate(x,y+v/2+(stoji?0:Math.sin(t*1.1)*2.2*v/300));const z=s*(.94+.06*pr);g.scale(z,z);g.translate(-308.5,-379.5);
+  // konáriky (za motýlikom), každá strana sa jemne kýve okolo svojho začiatku
+  const r=cl((t-.4)/1.15),f=r*r*(3-2*r)*LGN-1,k=Math.floor(f),u=f-k;
+  if(f>-1)for(const L of [1,0]){const px=L?228:414,w=L?308:309,sx=L?0:308;g.save();g.translate(px,671);g.rotate(stoji?0:(L?1:-1)*Math.sin(t*.9+(L?0:.7))*.016*r);g.translate(-px,-671);
+    if(k>=0){g.globalAlpha=A;g.drawImage(I,sx,656+k*180,w,180,sx,579,w,180)}
+    if(u>0&&k<LGN-1){g.globalAlpha=A*u;g.drawImage(I,sx,656+(k+1)*180,w,180,sx,579,w,180)}g.restore()}
+  g.globalAlpha=A;g.drawImage(I,0,0,617,656,0,0,617,656);
+  // mašľa: krídla sa stiahnu a pružne vrátia, uzol stojí
+  const tb=t<5.5?t-.3:(t-5.5)%6.5,tr=stoji||tb<0?0:Math.exp(-tb*2.1)*Math.sin(tb*11);
+  for(const L of [1,0]){g.save();g.translate(320,672);g.rotate((L?1:-1)*tr*.05);g.scale(1-Math.abs(tr)*.035+(stoji?0:Math.sin(t*1.7)*.006),1+tr*.05);g.translate(-320,-672);g.drawImage(I,L?0:120,LGY,120,140,L?200:320,600,120,140);g.restore()}
+  g.drawImage(I,103,LGY+43,34,43,303,643,34,43);
+  if(!stoji){
+    // mesačný lesk
+    const tl=t<7?t-1.35:(t-7)%7.5,q=tl/1.15;if(q>0&&q<1){const hc=nap?1:.5;if(!logoC)logoC=document.createElement('canvas');if(logoC.height!==656*hc){logoC.width=617*hc;logoC.height=656*hc}const c=logoC.getContext('2d'),X=-260+q*1240;
+      c.setTransform(hc,0,0,hc,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,617,656);const G=c.createLinearGradient(X-85,0,X+85,60);G.addColorStop(0,'rgba(200,225,255,0)');G.addColorStop(.5,'rgba(235,245,255,.62)');G.addColorStop(1,'rgba(200,225,255,0)');
+      c.fillStyle=G;c.fillRect(0,0,617,656);c.globalCompositeOperation='destination-in';c.drawImage(I,0,0,617,656,0,0,617,656);g.globalCompositeOperation='lighter';g.drawImage(logoC,0,0,617,656)}
+    // zlaté záblesky na špičkách
+    g.globalCompositeOperation='lighter';if(t>1.4){const n=Math.floor((t-1.4)/1.3),h=((t-1.4)/1.3-n)/.55,[a,b]=LGT[(n*3)%8];if(h<1){const m=Math.sin(h*Math.PI),R=20*m;g.globalAlpha=A*m;g.fillStyle='#ffe9b0';g.translate(a,b);g.rotate(h*.6);g.beginPath();for(let i=0;i<8;i++){const e=i%2?R*.16:R;g.lineTo(Math.cos(i*Math.PI/4)*e,Math.sin(i*Math.PI/4)*e)}g.fill()}}}
+  g.restore()};
 const load=src=>new Promise((ok,err)=>{const s=document.createElement('script');s.src=src+'?v='+VER;s.onload=ok;s.onerror=err;document.body.appendChild(s)});
 const m=/^#dom(\d+)$/.exec(location.hash),h=m&&HOUSES.find(x=>x.n===+m[1]&&x.ready);
 const hideLoad=()=>{const l=document.getElementById('load');if(l)l.remove()};
@@ -148,10 +175,10 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
   const nextHouse=()=>{const l=store.get('lumi2.last');if(l&&!LUMI2HUB.isDone(l))return l;const h=HOUSES.find(h=>h.ready&&!LUMI2HUB.isDone(h.n));return h?h.n:1};
     // Úvodné video: ak existuje video/intro.mp4, Nová hra ho prehrá a potom ide rovno do Domu 1
     function playIntro(){if(INTRO)return;INTRO=true;MUSM.pause();MUS.pause();if(window.LUKA)LUKA.ticho();const done=()=>LUMI2HUB.go(1);
-      fetch('video/intro.mp4?v=2616c',{method:'HEAD'}).then(r=>{if(!r.ok)return done();
+      fetch('video/intro.mp4?v=2616d',{method:'HEAD'}).then(r=>{if(!r.ok)return done();
         try{MUSM&&MUSM.pause&&MUSM.pause();MUS&&MUS.pause&&MUS.pause()}catch(e){}
         const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;background:#000;z-index:99;display:flex;align-items:center;justify-content:center';
-        const v=document.createElement('video');v.src='video/intro.mp4?v=2616c';v.playsInline=true;v.style.cssText='width:100%;height:100%;object-fit:contain';
+        const v=document.createElement('video');v.src='video/intro.mp4?v=2616d';v.playsInline=true;v.style.cssText='width:100%;height:100%;object-fit:contain';
         const sk=document.createElement('div');sk.textContent='Preskočiť ›';sk.style.cssText='position:absolute;right:24px;bottom:20px;color:#ffe3a3;font:600 22px "EB Garamond",serif;opacity:.75';
         w.append(v,sk);document.body.append(w);let end=0;const fin=()=>{if(end)return;end=1;removeEventListener('keydown',fin,true);w.remove();done()};
         v.onended=fin;v.onerror=fin;w.addEventListener('pointerdown',fin);setTimeout(()=>addEventListener('keydown',fin,true),300);
