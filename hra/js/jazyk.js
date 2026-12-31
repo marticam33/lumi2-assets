@@ -35,6 +35,9 @@ const SLOVA=[
 ['Šípky = vybrať','Arrows = choose','Pfeile = auswählen'],
 ['Enter = zväčšiť','Enter = enlarge','Enter = vergrößern'],
 ['G alebo Esc = späť na mapu','G or Esc = back to the map','G oder Esc = zurück zur Karte'],
+['✕ pokračovať','✕ continue','✕ weiter'],
+['A pokračovať','A continue','A weiter'],
+['B  Preskočiť ›','B  Skip ›','B  Überspringen ›'],
 ['Preskočiť ›','Skip ›','Überspringen ›'],
 ['🎮 ✕ skok · □ použiť, schovať sa · ○ späť','🎮 ✕ jump · □ use, hide · ○ back','🎮 ✕ springen · □ benutzen, verstecken · ○ zurück'],
 ['🎮 A skok · X použiť, schovať sa · B späť','🎮 A jump · X use, hide · B back','🎮 A springen · X benutzen, verstecken · B zurück'],
@@ -66,7 +69,7 @@ const SLOVA=[
 // ===== tlačidlá a hlásenia nad hrou =====
 ['Načítavam…','Loading…','Wird geladen…'],
 ['Otoč mobil na šírku – hra bude väčšia','Turn your phone sideways – the game will be bigger','Dreh das Handy quer – dann wird das Spiel größer'],
-['LUMI 2, hra','LUMI 2, a game','LUMI 2, Spiel'],
+['Tor Tales, hra','Tor Tales, a game','Tor Tales, Spiel'],
 ['doľava','left','links'],['doprava','right','rechts'],
 ['použiť / rozpad / dole','use / fall apart / down','benutzen / zerfallen / runter'],
 ['skok / hore','jump / up','springen / hoch'],
@@ -89,8 +92,8 @@ const SLOVA=[
 ['Skúsiť znova','Try again','Noch einmal'],
 ['Na mapu','To the map','Zur Karte'],
 // ===== úvodná karta domu =====
-['Otcove hodiny stoja. A Ela sa stratila v zrkadle.','Dad’s clock has stopped. And Ela is lost in the mirror.','Papas Uhr steht still. Und Ela ist im Spiegel verschwunden.'],
-['Za zrkadlom je zima. Niekde v tme šteká malý pes.','It is cold beyond the mirror. Somewhere in the dark a little dog is barking.','Hinter dem Spiegel ist es kalt. Irgendwo im Dunkeln bellt ein kleiner Hund.'],
+['Otcove hodiny stoja. A čierny tieň odvliekol Elu do zrkadla.','Dad’s clock has stopped. And a black shadow dragged Ela into the mirror.','Papas Uhr steht still. Und ein schwarzer Schatten hat Ela in den Spiegel gezerrt.'],
+['Za zrkadlom je zima. Čierna stopa vedie do zamrznutého domu.','It is cold beyond the mirror. A black trail leads to a frozen house.','Hinter dem Spiegel ist es kalt. Eine schwarze Spur führt zu einem gefrorenen Haus.'],
 ['Lavice sú prázdne, ale krieda na tabuli sa ešte hýbe.','The desks are empty, but the chalk on the blackboard is still moving.','Die Bänke sind leer, aber die Kreide an der Tafel bewegt sich noch.'],
 ['Koníky sa točia samy. Hrá flašinet, ktorý nikto nepočuje.','The horses turn by themselves. A barrel organ plays and nobody hears it.','Die Pferdchen drehen sich allein. Eine Drehorgel spielt, die niemand hört.'],
 ['Pradiarka pradie nite z mesačného svetla.','The Spinner spins thread out of moonlight.','Die Spinnerin spinnt Fäden aus Mondlicht.'],
@@ -102,6 +105,17 @@ const SLOVA=[
 ['Klikni alebo stlač medzerník','Click or press space','Klicke oder drücke die Leertaste'],
 ['Esc = Mapa domov','Esc = Map of houses','Esc = Karte der Häuser'],
 // ===== Dom 1: vety =====
+// Tieň Mesiaca, Domy 1 a 2 (30. 12.)
+['Som čoraz bledší. Mením sa na ducha!','I’m getting paler and paler. I’m turning into a ghost!','Ich werde immer blasser. Ich verwandle mich in einen Geist!'],
+['Čo to bolo? Videl som svoje kosti!','What was that? I saw my own bones!','Was war das? Ich habe meine Knochen gesehen!'],
+['Čierna stopa… Niečo tadiaľto vlieklo Elu.','A black trail… Something dragged Ela this way.','Eine schwarze Spur… Etwas hat Ela hier entlanggezerrt.'],
+['zdvihnúť gombík','pick up the button','den Knopf aufheben'],
+['Gombík z Elinej košieľky. Bránila sa.','A button from Ela’s nightgown. She fought back.','Ein Knopf von Elas Nachthemd. Sie hat sich gewehrt.'],
+['Ela! Pusti ju!','Ela! Let her go!','Ela! Lass sie los!'],
+['Tá istá čierna stopa. Tieň tu bol.','The same black trail. The Shadow was here.','Dieselbe schwarze Spur. Der Schatten war hier.'],
+['Elina dlaň. Je blízko.','Ela’s hand. She is close.','Elas Hand. Sie ist ganz nah.'],
+['Tadiaľto s ňou preletel. Preto je okno rozbité.','It flew through here with her. That’s why the window is broken.','Hier ist er mit ihr hindurchgeflogen. Darum ist das Fenster zerbrochen.'],
+['Fifo z neho vyhryzol kus dymu! Bránil Elu.','Fifo bit off a piece of its smoke! He was protecting Ela.','Fifo hat ihm ein Stück Rauch abgebissen! Er hat Ela beschützt.'],
 ['Ela! Elaaa! Kde si?','Ela! Elaaa! Where are you?','Ela! Elaaa! Wo bist du?'],
 ['Pokračujem tam, kde som skončil.','I’ll carry on where I left off.','Ich mache da weiter, wo ich aufgehört habe.'],
 ['Naťahovacia myš ťa zelektrizovala!','The wind-up mouse gave you a shock!','Die Aufziehmaus hat dir einen Schlag verpasst!'],
@@ -125,7 +139,7 @@ const SLOVA=[
 ['Kúsky Mesiaca. Sú poschovávané po celom dome.','Pieces of the Moon. They are hidden all over the house.','Stücke vom Mond. Sie sind im ganzen Haus versteckt.'],
 ['Olej do lampy. Šetrím ho na tmavé miesta.','Lamp oil. I’m saving it for dark places.','Lampenöl. Ich spare es für dunkle Orte auf.'],
 ['ručička','the hand','der Zeiger'],['závažie','the weight','das Gewicht'],['kyvadielko','the pendulum','das Pendel'],
-['Tadiaľto som prišiel. Ďalej za Elou ma pustí až o polnoci.','This is the way I came. It won’t let me through to Ela until midnight.','Hier bin ich hergekommen. Zu Ela lässt er mich erst um Mitternacht.'],
+['Stopa mizne v zrkadle. Pustí ma až o polnoci.','The trail vanishes into the mirror. It won’t let me through until midnight.','Die Spur verschwindet im Spiegel. Er lässt mich erst um Mitternacht durch.'],
 ['Malý kľúčik. Hodí sa do zámky na páke pri poklope?','A small key. Would it fit the lock on the lever by the trapdoor?','Ein kleiner Schlüssel. Ob er in das Schloss am Hebel neben der Luke passt?'],
 ['Poklop sa nedá otvoriť rukou. Hneď vedľa je páka so zámkou.','The trapdoor won’t open by hand. Right next to it there’s a lever with a lock.','Die Luke geht von Hand nicht auf. Gleich daneben ist ein Hebel mit einem Schloss.'],
 ['Ventilu chýba koliesko, holou rukou sa nedá otočiť. Otec ho možno odložil niekde hore v dielni.','The valve is missing its wheel and won’t turn by hand. Maybe Dad put it away somewhere up in the workshop.','Dem Ventil fehlt das Rad, mit bloßer Hand lässt es sich nicht drehen. Vielleicht hat Papa es oben in der Werkstatt verstaut.'],
@@ -163,10 +177,7 @@ const SLOVA=[
 ['Kto diely nájde, nech hodiny opraví a spustí a nastaví ich na čas, keď zastali. Vraj o polnoci sa otvorí, čo je zatvorené.','Whoever finds the parts, mend the clock, start it, and set it to the time when it stopped. They say that at midnight, what is closed will open.','Wer die Teile findet, repariere die Uhr, setze sie in Gang und stelle sie auf die Zeit, zu der sie stehen blieb. Um Mitternacht, heißt es, öffnet sich, was verschlossen ist.'],
 ['ťukni na diel vedľa prázdneho miesta','tap a piece next to the empty space','tippe auf ein Teil neben dem leeren Platz'],
 ['Esc  Preskočiť ›','Esc  Skip ›','Esc  Überspringen ›'],
-['✕ pokračovať','✕ continue','✕ weiter'],
-['A pokračovať','A continue','A weiter'],
 ['○  Preskočiť ›','○  Skip ›','○  Überspringen ›'],
-['B  Preskočiť ›','B  Skip ›','B  Überspringen ›'],
 ['Náhradné závažie do otcových hodín. Otec ho tu schoval pred červom.','A spare weight for Dad’s clock. Dad hid it here from the worm.','Ein Ersatzgewicht für Papas Uhr. Papa hat es hier vor dem Wurm versteckt.'],
 ['Otcova dielňa pod studňou.','Dad’s workshop beneath the well.','Papas Werkstatt unter dem Brunnen.'],
 ['Pod studňou je ukrytá otcova tajná dielňa…','Dad’s secret workshop is hidden beneath the well…','Unter dem Brunnen liegt Papas geheime Werkstatt…'],
@@ -279,7 +290,7 @@ const SLOVA=[
 ['Ela nikde.','Ela was nowhere.','Ela war nirgends.'],
 ['A potom… sa zrkadlo rozsvietilo.','And then… the mirror lit up.','Und dann… leuchtete der Spiegel auf.'],
 ['Ela?…','Ela?…','Ela?…'],
-['Prešla na druhú stranu…','She went through to the other side…','Sie ist auf die andere Seite gegangen…'],
+['Čierny tieň ju ťahal preč…','A black shadow was dragging her away…','Ein schwarzer Schatten zog sie fort…'],
 ['Mesiac sa uškrnul.','The Moon grinned.','Der Mond grinste.'],
 ['Myslel si, že sa budem báť.','He thought I’d be scared.','Er dachte, ich hätte Angst.'],
 ['A mal pravdu…','And he was right…','Und er hatte recht…'],
@@ -301,7 +312,7 @@ const SLOVA=[
 ['Svietia všetky! Ale zima ťahá zdola, z pivnice…','They’re all lit! But the cold is creeping up from the cellar…','Alle brennen! Aber die Kälte zieht von unten herauf, aus dem Keller…'],
 ['Tajná dielňa! O tejto v dome asi nikto nevie…','A secret workshop! I bet nobody in the house knows about this one…','Eine geheime Werkstatt! Von der weiß im Haus wohl niemand…'],
 ['Náhradná sviečka! Mám o pokus viac.','A spare candle! I have one more try.','Eine Ersatzkerze! Ich habe einen Versuch mehr.'],
-['Mám všetkých šesť! Mesiac bude zas celý.','I’ve got all six! The Moon will be whole again.','Ich habe alle sechs! Der Mond wird wieder ganz.'],
+['Mám všetkých šesť! Bez nich bude Tieň slabší.','I’ve got all six! Without them the Shadow will be weaker.','Ich habe alle sechs! Ohne sie wird der Schatten schwächer.'],
 ['Úlomok Mesiaca! Určite ich tu bude viac.','A shard of the Moon! There must be more of them here.','Ein Mondsplitter! Hier gibt es bestimmt noch mehr.'],
 ['Úlomok uviazol v ľade. Chcelo by to teplo.','The shard is stuck in the ice. It needs some warmth.','Der Splitter steckt im Eis. Da bräuchte es Wärme.'],
 ['Zase ten chlad…','That cold again…','Schon wieder diese Kälte…'],
@@ -485,12 +496,12 @@ const SLOVA=[
 ['A po dome sa zakrádala ona… tichá ako sneh.','And through the house she crept… silent as snow.','Und durchs Haus schlich sie… leise wie Schnee.'],
 ['Skrýval som sa pred ňou… v každom kúte.','I hid from her… in every corner.','Ich versteckte mich vor ihr… in jedem Winkel.'],
 ['Ale ona ma našla.','But she found me.','Aber sie hat mich gefunden.'],
-['A veľmi sa nahnevala!','And she was furious!','Und sie wurde furchtbar wütend!'],
+['A rozzúrila sa ako víchrica!','And she raged like a blizzard!','Und sie tobte wie ein Schneesturm!'],
 ['Tak som zakúril.','So I lit the fire.','Also machte ich Feuer.'],
-['A celý dom… sa zrazu nadýchol.','And the whole house… suddenly breathed again.','Und das ganze Haus… atmete plötzlich auf.'],
+['A celý dom zrazu ožil!','And the whole house suddenly came alive!','Und das ganze Haus erwachte plötzlich zum Leben!'],
 ['Fifo? Aj ty si tu? V tomto svete?','Fifo? You’re here too? In this world?','Fifo? Du bist auch hier? In dieser Welt?'],
-['Lenže ja som zobudil, čo malo spať…','But I had woken what was meant to sleep…','Doch ich hatte geweckt, was schlafen sollte…'],
-['A Mesiac to videl.','And the Moon saw it.','Und der Mond hat es gesehen.'],
+['A ja som oživil, čo malo ostať spať…','And I had awakened what should have stayed asleep…','Und ich hatte geweckt, was weiterschlafen sollte…'],
+['A niekto ma celý čas sledoval…','And someone had been watching me all along…','Und jemand hatte mich die ganze Zeit beobachtet…'],
 ['Zavolal ma do svojho svetla… a bolo to krásne.','He called me into his light… and it was beautiful.','Er rief mich in sein Licht… und es war wunderschön.'],
 ['Nevedel som… čo si za to vezme.','I didn’t know… what he would take for it.','Ich wusste nicht… was er dafür nehmen würde.'],
 ['Čo… čo sa to so mnou stalo?!','What… what happened to me?!','Was… was ist mit mir passiert?!'],
@@ -499,7 +510,9 @@ const SLOVA=[
 ['Nechal mi len kosti.','He left me only bones.','Nur die Knochen ließ er mir.'],
 ['Fifo… ty ma spoznávaš? Aj takto?','Fifo… do you know me? Even like this?','Fifo… erkennst du mich? Auch so?'],
 ['Dobrý pes…','Good boy…','Braver Hund…'],
-['Musíme nájsť Elu… skôr, než si Mesiac vezme aj ju.','We have to find Ela… before the Moon takes her too.','Wir müssen Ela finden… bevor der Mond auch sie holt.'],
+['Ela! Vidím ju!','Ela! I see her!','Ela! Ich sehe sie!'],
+['Nesie ju k Mesiacu. Musím ju stihnúť!','It’s taking her to the Moon. I have to reach her in time!','Er bringt sie zum Mond. Ich muss sie rechtzeitig einholen!'],
+['Fifo, ideme!','Fifo, let’s go!','Fifo, los!'],
 // ===== minihry =====
 ['Minihra','Mini-game','Minispiel'],
 ['Ťukni, stlač šípku alebo medzerník a začni','Tap, press an arrow or space to start','Tippe oder drücke Pfeil oder Leertaste, um zu beginnen'],
@@ -569,8 +582,8 @@ const VZORY=[
 [/^(\d+) FPS · snímka (.+) ms \(najhoršia (.+)\) · výpočet (.+)$/,m=>`${m[1]} FPS · frame ${m[2]} ms (worst ${m[3]}) · work ${m[4]}`,m=>`${m[1]} FPS · Bild ${m[2]} ms (längstes ${m[3]}) · Rechnung ${m[4]}`]];
 // hlasy a filmy, ktoré majú vlastnú nahrávku: snd/vo/zosit-ely.mp3 -> snd/vo/zosit-ely_en.mp3
 // pri každej zmene cudzojazyčných nahrávok zvýšiť, inak prehliadač hrá staré z pamäte
-const NAHRANE='j=2615n';
-const NAHRATE=['snd/vo/zosit-ely.mp3','snd/vo/list-otca.mp3','snd/vo/tor-ela.mp3','snd/tor-ela.mp3','snd/ela-chyt-ma.mp3','snd/ela-tu-som.mp3','snd/tor-burka.mp3'];
+const NAHRANE='j=2616e';
+const NAHRATE=['snd/vo/zosit-ely.mp3','snd/vo/list-otca.mp3','snd/vo/tor-ela.mp3','snd/tor-ela.mp3','snd/ela-chyt-ma.mp3','snd/ela-tu-som.mp3','snd/tor-burka.mp3','snd/h-chichot.mp3'];
 // filmy majú obraz spoločný (živá hra smie mať spolu najviac 256 MB), v inom jazyku k nemu hrá vlastná zvuková stopa video/intro_en.mp3
 const FILMY=/(^|\/)(video\/(?:intro|dom1-film|dom2-film))\.(?:mp4|webm)(\?.*)?$/;
 const JAZYKY=['sk','en','de'],NAZVY={sk:'Slovenčina',en:'English',de:'Deutsch'},KLUC='lumi2.lang',SK=/[áéíóúýčďľĺňŕšťžôÁÉÍÓÚÝČĎĽŇŠŤŽ]/;
@@ -630,5 +643,5 @@ function vlajka(g,l,x,y,w,on){const W=46,H=30,h=w*H/W;g.save();g.translate(x-w/2
   else{r('#000',0,0,W,10);r('#dd0000',0,10,W,10);r('#ffce00',0,20,W,10)}
   g.restore();g.globalAlpha=1;g.strokeStyle=on?'rgba(243,212,138,.95)':'rgba(200,215,255,.3)';g.lineWidth=on?2.5:1;g.beginPath();g.roundRect(0,0,w,h,4);g.stroke();g.restore()}
 window.TR=TR;window.LOC=LOC;
-window.JAZYK={get l(){return L},nazov:()=>NAZVY[L],jazyky:JAZYKY,set:setLang,dalsi(d=1){setLang(JAZYKY[(i+d+3)%3])},vlajka,chyba:CHYBA,slova:SLOVA};
+window.JAZYK={get l(){return L},t:TR,nazov:()=>NAZVY[L],jazyky:JAZYKY,set:setLang,dalsi(d=1){setLang(JAZYKY[(i+d+3)%3])},vlajka,chyba:CHYBA,slova:SLOVA};
 }
