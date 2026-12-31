@@ -82,6 +82,9 @@ window.LUMI2HUB={koniec:koniecHry,
 const VER=(document.currentScript&&document.currentScript.src.split('v=')[1])||'0';
 // Čas nahratia je v index.html pri hub.js: data-cas="<verzia> <dátum a čas>". Ukáže sa, len keď sedí s číslom vo v=.
 const CAS=((document.currentScript&&document.currentScript.dataset.cas)||'').split(' '),VERT='Verzia '+VER+(CAS[0]===VER?' · '+CAS.slice(1).join(' '):'');
+// logo hry (marti 31. 12. 18:29): x = stred, y = horný okraj, v = výška kresby bez žiary; kým sa nenačíta, vypíše sa názov písmom
+const LOGOI=new Image();LOGOI.src='img/logo.webp?v=2616c';
+window.LOGO=(g,x,y,v)=>{g.save();if(LOGOI.complete&&LOGOI.naturalWidth){const s=v/679;g.shadowBlur=0;g.imageSmoothingQuality='high';g.drawImage(LOGOI,x-617*s/2,y-40*s,617*s,759*s)}else{g.textAlign='center';g.fillStyle='#f0e2bf';g.font='700 '+Math.round(v*.17)+'px "Cinzel Decorative",serif';g.fillText('Tor Tales',x,y+v/2)}g.restore()};
 const load=src=>new Promise((ok,err)=>{const s=document.createElement('script');s.src=src+'?v='+VER;s.onload=ok;s.onerror=err;document.body.appendChild(s)});
 const m=/^#dom(\d+)$/.exec(location.hash),h=m&&HOUSES.find(x=>x.n===+m[1]&&x.ready);
 const hideLoad=()=>{const l=document.getElementById('load');if(l)l.remove()};
@@ -145,10 +148,10 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
   const nextHouse=()=>{const l=store.get('lumi2.last');if(l&&!LUMI2HUB.isDone(l))return l;const h=HOUSES.find(h=>h.ready&&!LUMI2HUB.isDone(h.n));return h?h.n:1};
     // Úvodné video: ak existuje video/intro.mp4, Nová hra ho prehrá a potom ide rovno do Domu 1
     function playIntro(){if(INTRO)return;INTRO=true;MUSM.pause();MUS.pause();if(window.LUKA)LUKA.ticho();const done=()=>LUMI2HUB.go(1);
-      fetch('video/intro.mp4?v=2616b',{method:'HEAD'}).then(r=>{if(!r.ok)return done();
+      fetch('video/intro.mp4?v=2616c',{method:'HEAD'}).then(r=>{if(!r.ok)return done();
         try{MUSM&&MUSM.pause&&MUSM.pause();MUS&&MUS.pause&&MUS.pause()}catch(e){}
         const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;background:#000;z-index:99;display:flex;align-items:center;justify-content:center';
-        const v=document.createElement('video');v.src='video/intro.mp4?v=2616b';v.playsInline=true;v.style.cssText='width:100%;height:100%;object-fit:contain';
+        const v=document.createElement('video');v.src='video/intro.mp4?v=2616c';v.playsInline=true;v.style.cssText='width:100%;height:100%;object-fit:contain';
         const sk=document.createElement('div');sk.textContent='Preskočiť ›';sk.style.cssText='position:absolute;right:24px;bottom:20px;color:#ffe3a3;font:600 22px "EB Garamond",serif;opacity:.75';
         w.append(v,sk);document.body.append(w);let end=0;const fin=()=>{if(end)return;end=1;removeEventListener('keydown',fin,true);w.remove();done()};
         v.onended=fin;v.onerror=fin;w.addEventListener('pointerdown',fin);setTimeout(()=>addEventListener('keydown',fin,true),300);
@@ -249,8 +252,8 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
     if(window.LUKA)LUKA.draw(g,t,!!SET.lite,muted?0:SET.sfx);else{g.fillStyle='#0b0d24';g.fillRect(0,0,VW,VH)}
     // tlačidlá a názov sú vľavo, preto je ľavý okraj jemne stmavený
     const vg=g.createLinearGradient(0,0,470,0);vg.addColorStop(0,'rgba(5,6,20,.62)');vg.addColorStop(1,'rgba(5,6,20,0)');g.fillStyle=vg;g.fillRect(0,0,470,VH);
-    const cx=BX+BW/2;g.textAlign='center';g.shadowColor='#bcd4ff';g.shadowBlur=30;g.fillStyle='#f6ecd6';g.font='700 62px "Cinzel Decorative",serif';g.fillText('Tor Tales',cx,114);g.shadowBlur=0;
-    g.font='600 29px "EB Garamond"';g.fillStyle='#e7dcff';g.fillText('Torovo dobrodružstvo',cx,158);
+    const cx=BX+BW/2;g.textAlign='center';const lh=Math.min(330,BY()-72);LOGO(g,cx,16,lh);
+    g.font='600 29px "EB Garamond"';g.fillStyle='#e7dcff';g.fillText('Torovo dobrodružstvo',cx,16+lh+34);
     verDraw();menuDraw(t);topDraw()}
   // v úvodnom menu sa ťuká priamo na tlačidlá, dotykové šípky by ich vľavo zakrývali
   const TB=document.getElementById('touch');
@@ -260,8 +263,8 @@ function mapScreen(){{const t2=document.getElementById('touch2');if(t2)t2.style.
     for(const f of flies){const u=(f.p+t*f.s/1000)%9,i=Math.floor(u),fr=u-i,a=P[i],b=P[Math.min(9,i+1)],x=a.x+(b.x-a.x)*fr+Math.sin(t/700+f.o)*14,y=a.y+(b.y-a.y)*fr+18+Math.cos(t/900+f.o)*10;g.globalAlpha=.35+.35*Math.sin(t/400+f.o);g.fillStyle='#ffe9b0';g.beginPath();g.arc(x,y,2,0,TAU);g.fill()}g.globalAlpha=1;
     const tg=g.createLinearGradient(0,0,0,150);tg.addColorStop(0,'rgba(5,6,20,.7)');tg.addColorStop(1,'rgba(5,6,20,0)');g.fillStyle=tg;g.fillRect(0,0,VW,150);
     P.forEach((p,i)=>house(i,p.x,p.y,t));
-    g.textAlign='center';g.fillStyle='#f0e2bf';g.shadowColor='#bcd4ff';g.shadowBlur=20;g.font='700 52px "Cinzel Decorative",serif';g.fillText('Tor Tales',VW/2,70);g.shadowBlur=0;
-    g.font='600 26px "EB Garamond"';g.fillStyle='#cdb9e6';g.fillText('vyber dom',VW/2,100);
+    g.textAlign='center';LOGO(g,112,78,200);
+    g.font='600 36px "EB Garamond"';g.fillStyle='#f0e2bf';g.fillText('vyber dom',VW/2,50);
     g.fillStyle='rgba(12,8,20,.8)';g.beginPath();g.roundRect(VW-240,14,224,48,24);g.fill();g.font='600 21px "EB Garamond"';g.fillStyle='#ffe3a3';g.fillText('🖼 Galéria (G)',VW-128,44);
     g.textAlign='left';g.fillStyle='#bfe0ff';g.font='600 21px "EB Garamond"';g.fillText('◆ '+LUMI2HUB.shards()+'/30 mesačných úlomkov',184,44);g.textAlign='center';
     const h=HOUSES[sel];g.fillStyle='rgba(12,8,20,.8)';g.beginPath();g.roundRect(VW/2-300,VH-92,600,64,32);g.fill();

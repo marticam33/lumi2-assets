@@ -87,7 +87,7 @@ function houseCard(g,n,name,t){const W=1280,H=720,cx=W/2;
   if(im.complete&&im.naturalWidth){const s=Math.min(400/im.naturalWidth,330/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
     g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.ellipse(cx,560,w*.42,16,0,0,6.283);g.fill();g.drawImage(im,cx-w/2,555-h+by,w,h)}
   const vg=g.createRadialGradient(cx,H/2,240,cx,H/2,780);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(4,2,10,.92)');g.fillStyle=vg;g.fillRect(0,0,W,H);
-  g.textAlign='center';g.fillStyle='#f0e2bf';g.font='700 34px "Cinzel Decorative",serif';g.fillText('Tor Tales',cx,62);
+  g.textAlign='center';LOGO(g,235,225,260);
   g.font='600 46px "EB Garamond"';g.shadowColor='rgba(0,0,0,.8)';g.shadowBlur=12;g.fillStyle='#f4e6c4';g.fillText('Dom '+n+' · '+name,cx,128);
   g.font='italic 500 26px "EB Garamond"';g.fillStyle='#cdb9e6';g.globalAlpha=Math.min(1,t*.8);g.fillText(HCARD_LINE[n]||'',cx,170);g.globalAlpha=1;g.shadowBlur=0;
   const p=.75+.25*Math.sin(t*3);g.fillStyle='rgba(18,10,32,.82)';g.strokeStyle='rgba(233,200,130,'+(.5+.4*p)+')';g.lineWidth=2;g.beginPath();g.roundRect(cx-140,600,280,54,27);g.fill();g.stroke();
