@@ -1,0 +1,21 @@
+// bot prejde skúšku haly ako hráč; node skuska-bot.js [port] [priečinok na snímky]
+const {chromium}=require('playwright');(async()=>{const PORT=process.argv[2]||8150,OUT=process.argv[3];const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});p.on('pageerror',e=>console.log('ERR',e.message));p.on('requestfailed',r=>{if(!/font/.test(r.url()))console.log('FAIL',r.url())});await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(1500);
+await p.evaluate(()=>{const L=HALA;L.stop=true;window.krok=(n)=>{const {S,keys,pressed,HID,VECI,SED,uh}=L,p=S.p,K=L.K;for(const q of 'LRUD')keys[q]=false;const pr=k=>pressed[k]=true,hold=k=>keys[k]=true;
+ const go=(x,r=20)=>{if(Math.abs(x-p.x)>r){hold(x>p.x?'R':'L');return false}return true};
+ if(S.uv){if(S.uv>.5)pr('D');return}if(S.fin||S.kon||S.death||p.ber||p.sk2)return;
+ const neb=!['prec','uviaz'].includes(K.st)&&!(K.st==='odid'&&K.al<.9),tuF=(p.f===1?1:0)===K.f;
+ if(p.hide){if(!neb&&p.hk>=1)pr('D');return}
+ if(p.reb){hold(p.reb>0?'U':'D');return}
+ const naKol=()=>{if(p.f===1){if(go(1140))pr('D')}else if(go(660,60))pr('U')};
+ if(neb&&tuF&&S.safeT<=0&&!(n%5===4&&Math.random()<.5)){if(p.f===2){pr('D');return}const h=HID.filter(h=>h.f===p.f).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];if(go(h.x))pr('D');return}
+ if(K.st==='uviaz'){if(p.f===2){if(L.kz(L.torUhol())>.3)pr('U')}else if(p.f===1){if(go(1140))pr('D')}else{hold('R');if(p.x>1180)pr('D')}return}
+ if(!S.hlava){if(p.f===2){if(L.kz(L.torUhol())>.3)pr('U')}else if(p.f===0){if(go(1140))pr('U')}else if(go(180))pr('D');return}
+ if(!S.motyl||!S.navnada){if(p.f!==2)return naKol();const c=S.motyl?SED.a:VECI[1].a,d=uh(c-p.a);if(Math.abs(d)>.1)hold((d>0)===(L.kz(L.torUhol())>=0)?'R':'L');else pr('D');return}
+ if(p.f===2){if(L.kz(L.torUhol())>.3)pr('U');return}if(p.f===0){if(go(935))pr('D')}}});
+for(let n=0;n<14;n++)console.log(JSON.stringify(await p.evaluate(n=>{const L=HALA,S=L.S;document.getElementById('znova').click();let t=0,was=0,sm=[],hid=0,st={},nan=0,vis=0,os=0;while(!S.kon&&t<400){krok(n);L.update(1/30);t+=1/30;if(S.death&&!was)sm.push([t|0,S.p.f,S.p.x|0,S.p.hide?1:0]);was=!!S.death;if(S.p.hide)hid+=1/30;const s=L.K.st;if(s!==os){st[s]=(st[s]||0)+1;os=s}if(!isFinite(S.p.x+S.p.y+L.K.x+L.K.y+S.cam+S.camY))nan=1}return {n,t:t|0,sm,hid:hid|0,st,ul:S.ul,kon:!!S.kon,nan,kde:S.kon?'':[S.p.f,S.p.x|0,S.hlava,S.motyl,S.navnada,L.K.st]}},n)));
+if(OUT){const ss=async(n)=>{await p.evaluate(()=>HALA.render());await p.screenshot({path:OUT+'/'+n+'.png'})};
+ const az=async(f,m=200)=>p.evaluate(([f,m])=>{const F=new Function('L','S','K','return '+f);let t=0;while(t<m&&!F(HALA,HALA.S,HALA.K)){krok(0);HALA.update(1/30);t+=1/30}return t},[f,m]);
+ for(const [n,f] of [['0','S.uv>.45'],['1','S.t>3'],['5',"S.p.f==1&&S.p.x<300"],['2',"K.st=='pri'&&K.t<1"],['3',"K.st=='stopa'&&S.p.hide&&S.p.hk>=1"],['4',"K.st=='vetri'&&K.t>.6&&S.p.hide"],['4b',"K.st=='vetri'&&K.t>1.9&&S.p.hide"],['6',"S.p.f==2&&!S.p.sk2&&S.motyl"],['7',"S.navnada&&S.p.f==2&&!S.p.ber"],['8',"K.st=='zbada'&&K.t>.5"],['9',"K.st=='navn'&&Math.abs(K.x-HALA.kx(S.rot+HALA.SED.a))<260"],['10',"K.st=='uviaz'&&K.ut>1.5"],['11',"S.fin>5"],['12',"S.kon>1.5"]]){let t=200;for(let j=0;j<4&&t>=199;j++){await p.evaluate(()=>document.getElementById('znova').click());t=await az(f+'||S.kon>0');if(n!=='12'&&await p.evaluate(()=>HALA.S.kon>0))t=200;if(n==='12')t=await az(f)};if(t>=199)console.log('NEDOSIAHNUTE',n);await ss(n)}
+ await p.evaluate(()=>{document.getElementById('znova').click();const {S}=HALA;S.uv=0;S.p.x=600;HALA.K.t=.1});await p.evaluate(()=>{for(let i=0;i<400&&!(HALA.S.death&&HALA.S.death.t>1);i++)HALA.update(1/30)});await ss('13')}
+if(OUT)for(const [n,w,h] of [['m1',844,390],['m2',390,844]]){const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true,isMobile:true,deviceScaleFactor:1});const q=await c.newPage();await q.goto('http://localhost:'+PORT+'/');await q.waitForTimeout(1800);await q.evaluate(()=>{HALA.S.uv=0;HALA.S.p.x=430});await q.waitForTimeout(900);await q.screenshot({path:OUT+'/'+n+'.png'});await c.close()}
+console.log('ms',await p.evaluate(()=>{const t=performance.now();for(let i=0;i<60;i++)HALA.render();document.getElementById('c').getContext('2d').getImageData(0,0,1,1);return (performance.now()-t)/60}));await b.close()})()
