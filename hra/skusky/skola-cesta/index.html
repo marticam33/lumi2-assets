@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tor Tales: škola</title>
+<meta name="claude:search" content="Skúšobná hra v nočnej škole. Malý kostlivec Tor ide izbami zľava doprava, zbiera úlomky Mesiaca a tri časti kľúča, skrýva sa pred učiteľom s lampášom a na konci zachráni psa Fifa z pivnice. Ovláda sa šípkami, ovládačom alebo dotykom.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&subset=latin-ext&display=swap" rel="stylesheet">
+<style>:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;height:100%;background:#04040a;color:#f3e9d2;font:16px/1.5 Cinzel,Georgia,serif;overflow:hidden}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}canvas{display:block;touch-action:none;outline:none}
+#t{position:fixed;inset:auto 0 0 0;display:none;justify-content:space-between;padding:0 18px 16px;pointer-events:none}#t div{display:flex;gap:14px}
+button{pointer-events:auto;width:68px;height:68px;border-radius:50%;border:2px solid #f3e9d266;background:#141428aa;color:#f3e9d2;font:600 26px sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}button.on{background:#4a78c8aa}
+#hore{position:fixed;top:10px;left:10px;display:flex;gap:8px}#hore button{width:44px;height:44px;font-size:19px}#hore #finale{width:auto;border-radius:22px;padding:0 18px;font:600 15px Cinzel,Georgia,serif}
+@media (pointer:coarse){#t{display:flex}}@media (pointer:coarse) and (orientation:portrait){#wrap{place-items:start center;padding-top:64px}}</style></head>
+<body><div id="wrap"><canvas id="c" aria-label="Tor Tales, skúška školy"></canvas></div>
+<div id="hore"><button id="znova" aria-label="začať odznova">↻</button><button id="zvuk" aria-label="zvuk">♪</button><button id="finale" aria-label="prejsť rovno do pivnice">Finále</button></div>
+<div id="t"><div><button data-k="L" aria-label="doľava">◀</button><button data-k="R" aria-label="doprava">▶</button></div><div><button data-k="D" aria-label="činnosť, skryť sa">▼</button><button data-k="U" aria-label="skok">▲</button></div></div>
+<script src="js/atlas.js?v=4"></script><script src="js/rekv.js?v=4"></script><script src="js/hra.js?v=4"></script></body></html>
